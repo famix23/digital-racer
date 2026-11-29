@@ -524,11 +524,25 @@ SEO_ORIGINAL_TITLES = {
     p["url"]: SEO_SHORT_TITLES[p["url"]] + _title_suffix(p)
     for p in products
 }
+# Narrow, source-verified search-title pilot. Never changes seller titles or copy.
+# Each entry is guarded by the original metadata value; stale overrides are ignored.
+FEATURE_FIRST_TITLE_PILOT = {
+    "/p/rare-acc-mission-impossible-b-m416-glacier-max-x-suit-ultimate-sets/": ("PUBG Mobile account - RARE ACC MISSION IMPOSSIBLE B + M416 | Digital Racer", "M416 Glacier MAX | Mission Impossible B | X-Suit | PUBG Mobile"),
+    "/p/lv74-loaded-id-4-x-suits-pharaoh-igni-gala-anu-macabre-ultimate-32/": ("PUBG Mobile account - Lv74 Loaded ID 4 X-Suits | Digital Racer", "M416 Glacier Lv6 | 4 X-Suits | 32 GunLabs | PUBG Mobile Lv74"),
+    "/p/gc-max-account-34-mythics-17-gunlabs-max-glacier-m416-max-scar-l-max/": ("PUBG Mobile account - GC MAX ACCOUNT 34 MYTHICS 17 GUNLABS MAX | Digital Racer", "M416 Glacier MAX | 34 Mythics | 17 GunLabs | PUBG Mobile Lv63"),
+    "/p/dc68-lv-71-amf-7-rpmax-109-set-21-mythic-105-weapon-11-lab-m416/": ("PUBG Mobile account - DC68 Lv 71/AMF/7 RPMAX/109 SET 21 MYTHIC | Digital Racer", "M416 Glacier Lv7 MAX | 21 Mythics | PUBG Mobile Lv71 | DC68"),
+    "/p/foxy-flare-multiverse-detective-ultimate-m416-glacier-max-pyre/": ("PUBG Mobile account - Foxy Flare + Multiverse Detective | Digital Racer", "M416 Glacier MAX | Pyre Druvaen X-Suit 5★ | PUBG Mobile Account"),
+}
 SEO_META_TITLES = {}
 for p in products:
     url = p["url"]
     suffix = _title_suffix(p)
     original = SEO_ORIGINAL_TITLES[url]
+    pilot = FEATURE_FIRST_TITLE_PILOT.get(url)
+    if (pilot and p["raw"].get("seo_title") == pilot[0]
+            and re.search(r"\b(?:m416\s+glacier|glacier\s+m416)\b", p["clean_display_title"], re.I)):
+        SEO_META_TITLES[url] = pilot[1]
+        continue
     if p["raw"].get("seo_title"):
         SEO_META_TITLES[url] = truncate(p["raw"]["seo_title"], MAX_SEARCH_TITLE_LENGTH)
         continue
