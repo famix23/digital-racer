@@ -211,6 +211,9 @@ def build_shop_hubs(root, products, write, check_only=False, changed=None):
                     'before ordering.</p><div class="dr-feature-grid">' +
                     "".join(groups) + '</div></section>'
                 )
+        if slug == "pubg-mobile-accounts":
+            from build_feature_collections import collection_navigation
+            features += collection_navigation(products)
         # The canonical category hubs are independently indexable; a filter
         # query on /catalog is not a distinct indexable category landing page.
         links = " ".join(

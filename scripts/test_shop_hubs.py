@@ -102,6 +102,42 @@ def main():
         for linked in config:
             if linked["slug"] != slug:
                 assert 'href="/shop/' + linked["slug"] + '/">' in page, (slug, "missing canonical category link")
+    # Check every collection page against the unchanged seller-title inventory.
+    from build_feature_collections import groups_for, route, PAGE_SIZE
+    overrides = json.loads((ROOT / "content/product-title-overrides.json").read_text(encoding="utf-8"))
+    products = []
+    for item, entry in zip(items, manifest):
+        supplied = next((item.get(key) for key in ("original_title", "source_title", "seller_title")
+                         if isinstance(item.get(key), str) and item.get(key).strip()), None)
+        products.append({"category": item["category"], "display_title": supplied if supplied is not None else overrides.get(item["title"], item["title"]), "url": entry["url"]})
+    account_hub = (ROOT / "shop/pubg-mobile-accounts/index.html").read_text(encoding="utf-8")
+    checked = 0
+    for collection, matches in groups_for(products):
+        slug = collection[0]
+        assert 'href="' + route(slug, 1) + '"' in account_hub
+        total = (len(matches) + PAGE_SIZE - 1) // PAGE_SIZE
+        all_links = []
+        for number in range(1, total + 1):
+            target = route(slug, number)
+            page = (ROOT / target.lstrip("/") / "index.html").read_text(encoding="utf-8")
+            assert HOST + target in urls, (target, "missing from sitemap")
+            assert '<link rel="canonical" href="' + HOST + target + '">' in page
+            assert '<meta name="robots" content="index,follow">' in page
+            assert page.count("<h1>") == 1
+            assert 'href="/shop/pubg-mobile-accounts/"' in page
+            for other_number in range(1, total + 1):
+                assert 'href="' + route(slug, other_number) + '"' in page
+            links = re.findall(r'<a class="collection-(?:product|link)" href="([^"]+)"', page)
+            chunk = matches[(number-1)*PAGE_SIZE:number*PAGE_SIZE]
+            assert links == [p["url"] for p in chunk], (target, "wrong or missing listing links")
+            assert len(set(links)) == len(links)
+            schema = json.loads(re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, flags=re.S)[0])
+            assert schema["url"] == HOST + target and schema["mainEntity"]["numberOfItems"] == len(links)
+            assert [item["url"] for item in schema["mainEntity"]["itemListElement"]] == [HOST + link for link in links]
+            all_links.extend(links)
+            checked += 1
+        assert all_links == [p["url"] for p in matches]
+    print(f"Passed {checked} feature collection pages with complete source-backed product links and sitemap.")
     print(f"Passed: {len(config)} canonical category hubs, metadata, internal navigation, real products and sitemap links.")
 
 if __name__ == "__main__":
