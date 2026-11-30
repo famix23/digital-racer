@@ -1,3 +1,4 @@
+import { serveCatalogBundle } from "./catalog-bundle.mjs";
 import { giftRoute } from "./gifting.mjs";
 export { GiftStore } from "./gifting.mjs";
 /**
@@ -103,6 +104,6 @@ export default {
         }
       }
     }
-    return env.ASSETS.fetch(request);
+    return (await serveCatalogBundle(request, env.ASSETS)) ?? env.ASSETS.fetch(request);
   },
 };

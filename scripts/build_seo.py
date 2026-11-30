@@ -240,6 +240,8 @@ for it in items:
     if not title.strip():
         continue
     slug = slugify(title)
+    if it.get("asset_bundle") is True:
+        slug = "pubg-mobile-listing-" + slug
     if slug in used:
         price_slug = re.sub(r"[^0-9]+", "-", str(it.get("price", ""))).strip("-")
         slug = f"{slug}-{price_slug}" if price_slug else slug
@@ -796,7 +798,8 @@ def product_page(p, others):
     s = replace_one(s, r'\n<script>\n  const urlParams', lambda m: f"\n<script>window.DR_PRESET = {preset};</script>" + m.group(0), f, "main script")
     if it.get("supplier_listing_id"):
         s = s.replace("\n        Instant Delivery\n", "\n        Digital Delivery\n")
-        s = s.replace("Verified Account", "Account Details" if "account" in p["category"].lower() else "Item Details")
+        if it.get("asset_bundle") is not True:
+            s = s.replace("Verified Account", "Account Details" if "account" in p["category"].lower() else "Item Details")
         s = s.replace('>Instant</span>', '>Digital delivery</span>')
         s = s.replace('<span>SECURE GUARANTEE:</span> All transactions and asset transfers are verified and protected for smooth delivery.',
                       '<span>ORDER DETAILS:</span> Order directly from Digital Racer using Buy Now.')
@@ -912,6 +915,9 @@ for rel in ("404.html", "admin/index.html", "about/index.html",
             "guides/pubg-mobile-skins-explained/index.html", "blog/index.html"):
     write(rel, read(rel))
 write("ads.txt", ADSENSE_AUTHORIZATION)
+
+from pack_catalog import build_catalog_packs
+build_catalog_packs(ROOT, products, CHECK_ONLY, changed)
 
 if CHECK_ONLY:
     if changed:
