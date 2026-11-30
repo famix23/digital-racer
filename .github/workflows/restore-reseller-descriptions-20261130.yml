@@ -1,0 +1,43 @@
+name: Restore verified reseller descriptions (repair branch only)
+on:
+  push:
+    branches: [fix/restore-original-reseller-descriptions-20261130]
+    paths:
+      - ".github/workflows/restore-reseller-descriptions-20261130.yml"
+      - "content/reseller-description-recovery-20261130-batch-*.json"
+      - "scripts/restore_reseller_descriptions_20261130.py"
+permissions:
+  contents: write
+concurrency:
+  group: restore-reseller-descriptions-20261130
+  cancel-in-progress: false
+jobs:
+  repair:
+    if: github.ref == 'refs/heads/fix/restore-original-reseller-descriptions-20261130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/restore-original-reseller-descriptions-20261130
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Apply verified source descriptions only
+        run: python scripts/restore_reseller_descriptions_20261130.py
+      - name: Rebuild and check generated catalog
+        run: |
+          python scripts/build_seo.py
+          python scripts/build_seo.py --check
+      - name: Commit generated repairs to the repair branch
+        run: |
+          git diff --stat
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add inventory.json assets/catalog-search.json p/
+          if ! git diff --cached --quiet; then
+            git commit -m "Restore source-verified reseller descriptions and regenerate product pages"
+            git push origin HEAD:refs/heads/fix/restore-original-reseller-descriptions-20261130
+          fi
