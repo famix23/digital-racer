@@ -32,7 +32,7 @@
  "name": "BENTLEY SPORTS CAR",
  "sku": "bentley-sports-car",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes 46 Mythic items, Golden Pharaoh and UMP45. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. GOLDEN PHARAOH X SUIT LVL 2 ANUKHARA X SUIT LVL 1 KILLING MACHINE SET ARTIC WITCH SET RHYTHM RIDER SET ULTIMATE BAGPACK FULL LOADED ACCOUNT ACCOUNT LVL HIGH 59 COLLECTION LVL HIGH 46 MYTHIC FASHION 40/50 16x GUN-LAB 2.7 BIG METRAILS EXTRA M416 THE ROARING LVL 5 AKM THE CODEBREAK LVL 4 EMP UMP45 THE RED LVL 4 SCAR-L THE PMGC MYTHIC KILL MSG OTHER GUN LAB IN VIDEO LOGIN FULL CLEAR EMAIL AND NUMBER CHANG INSTANT",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-bentley-sports-car-d9b6c7e60bb9.png"
  ],
@@ -318,7 +318,30 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes 46 Mythic items, Golden Pharaoh and UMP45.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">GOLDEN PHARAOH X SUIT LVL 2 
+ANUKHARA X SUIT LVL 1 
+KILLING MACHINE SET 
+ARTIC WITCH SET 
+RHYTHM RIDER SET 
+ULTIMATE BAGPACK 
+FULL LOADED ACCOUNT
+
+
+ACCOUNT LVL HIGH 59
+COLLECTION LVL HIGH 46
+MYTHIC FASHION 40/50
+
+🔫 16x GUN-LAB 🔫 
+2.7 BIG METRAILS EXTRA
+
+🔫 M416 THE ROARING LVL 5
+🔫 AKM THE CODEBREAK LVL 4
+🔫 EMP UMP45 THE RED LVL 4
+🔫 SCAR-L THE PMGC MYTHIC KILL MSG
+🔫 OTHER GUN LAB IN VIDEO
+
+LOGIN FULL CLEAR
+EMAIL AND NUMBER CHANG INSTANT</div></div>
       </div>
     </div>
     
@@ -482,7 +505,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

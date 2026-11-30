@@ -32,7 +32,7 @@
  "name": "Lv73 | M416 Glacier Lv5 + Sealed Nether Lv4 | M762 Little Pony Lv4 | Avatar Mythic 44/50 | 118 Gun Skins | Weapon Lab 17 | Mummy Set | 140 Sets (Queen Witch, Assassin Gothic, Underworld Aristocrat)",
  "sku": "lv73-m416-glacier-lv5-sealed-nether-lv4-m762-little-pony-lv4-avatar",
  "category": "PUBG Mobile Account",
- "description": "Lv73 M416 Glacier Lv5 + Sealed Nether Lv4 M762 Little Pony Lv4 Avatar Mythic 44/50 118 Gun Skins. See the inventory details for this PUBG Mobile account. The offer lists 118 Gun Lab skins. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Level : 73 Avatar mythic fashion 44/50 M416 : Glacier level 5 M416 : Sealed nether level 4 M762 : little pony level 4 Skin weapon : 118 Weapon lab : 17 Mumi Outfit sett : 140 Assasin Gothic Ratu penyihir Cool to be HUT Underworld aristocrat Helm : 17 Glacier Bags : 16 S28 Emot : 65 Material small 2 Material Vehicle 4 Login Email",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lv73-m416-glacier-lv5-sealed-nether-lv4-m762-fdbabef78b3c.webp"
  ],
@@ -318,7 +318,39 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Lv73 M416 Glacier Lv5 + Sealed Nether Lv4 M762 Little Pony Lv4 Avatar Mythic 44/50 118 Gun Skins. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 118 Gun Lab skins.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Level : 73 
+
+Avatar mythic fashion 44/50 
+
+M416 : Glacier level 5  
+M416 : Sealed nether level 4  
+M762 : little pony level 4  
+
+Skin weapon : 118 
+
+Weapon lab : 17 
+
+Mumi 
+
+Outfit sett : 140
+Assasin Gothic 
+Ratu penyihir 
+Cool to be HUT
+Underworld aristocrat 
+
+
+Helm : 17
+Glacier 
+
+Bags : 16
+S28 
+
+Emot : 65 
+
+Material small 2 
+Material Vehicle 4 
+
+Login Email</div></div>
       </div>
     </div>
     
@@ -482,7 +514,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

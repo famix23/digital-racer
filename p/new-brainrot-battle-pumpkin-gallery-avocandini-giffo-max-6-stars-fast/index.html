@@ -32,7 +32,7 @@
  "name": "New 🎃 BRAINROT BATTLE 🎃  Pumpkin Gallery🎃  Avocandini Giffo🦉🥑| Max | 6 STARS⭐⭐⭐⭐⭐⭐ | Fast and Safe",
  "sku": "new-brainrot-battle-pumpkin-gallery-avocandini-giffo-max-6-stars-fast",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. New BRAINROT BATTLE Pumpkin Gallery Avocandini Giffo Max 6 STARS Fast and Safe. Avocandini Giffo (Brainrot Royale/Battle) Send Me Your ID How to Order: Send your UID after payment Accept friend request Receive your item within 10 minutes Any per-second earnings shown are in-game resources.",
+ "description": "New BRAINROT BATTLE Pumpkin Gallery Avocandini Giffo | Max | 6 STARS | Fast and Safe Avocandini Giffo (Brainrot Royale/Battle) Instant Delivery (Fast & Safe) Send Me Your ID Send your UID after payment Accept friend request Receive your item within 10 minutes",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-new-brainrot-battle-pumpkin-gallery-avocandin-620426e67eed.jpg"
  ],
@@ -318,7 +318,22 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. New BRAINROT BATTLE Pumpkin Gallery Avocandini Giffo Max 6 STARS Fast and Safe.</p><p>Avocandini Giffo🦉🥑(Brainrot Royale/Battle) 🔥</p><p>✅ Send Me Your ID</p><p>📩 How to Order:</p><p>Send your UID after payment</p><p>Accept friend request</p><p>Receive your item within 10 minutes</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">New 🎃 BRAINROT BATTLE 🎃  Pumpkin Gallery🎃  Avocandini Giffo🦉🥑| Max | 6 STARS⭐⭐⭐⭐⭐⭐ | Fast and Safe
+
+Avocandini Giffo🦉🥑(Brainrot Royale/Battle) 🔥
+
+✅ Instant Delivery (Fast &amp; Safe)
+
+
+✅ Send Me Your ID
+
+
+
+Send your UID after payment
+
+Accept friend request
+
+Receive your item within 10 minutes</div></div>
       </div>
     </div>
     
@@ -482,7 +497,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "DUAL M416 + GLACIER + TIDAL EMBRACE + AKM COMBO + 2X SUIT",
  "sku": "dual-m416-glacier-tidal-embrace-akm-combo-2x-suit",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and X-Suit cosmetics. DUAL M416 + GLACIER + TIDAL EMBRACE + AKM COMBO + 2X SUIT. Account Levl 64(high) Collection Levl 48 47x Mythic Fashion Session Rp on/Maxx Loaded Inventry 2X-SUIT Blood Raven X-Suit(2-Star) Phoenixtra X-Suit(1-Star) Wedding Tuxedo Set Armored Hunter Set Invader Set Luminarch Watcher Set Darkmoon Corvus Set Skeletal Rider Set Baby Drogan Set Little Citizens Set Tech Enforcer Set More Set, 23x Gunlabs Tidel Embrance-M416(Lv.2) Glacier-M416(Lv.5) Pulsing Light-AKM(Lv.4) Splendid Assault-S1897(Maxx) Nautical Expert-SLR(Maxx) Chow Blaster-Scar-L(Maxx) More 3,2,1 1x Mythic Parashoot 1x Mythic Glider 1-Big Material 2-Mythic Emblem LOGINS DEATILS MAIL + NUM",
+ "description": "PUBG Mobile Account. Account Levl 64(high) Collection Levl 48 47x Mythic Fashion Session Rp on/Maxx Loaded Inventry 2X-SUIT Blood Raven X-Suit(2-Star) Phoenixtra X-Suit(1-Star) Wedding Tuxedo Set Armored Hunter Set Invader Set Luminarch Watcher Set Darkmoon Corvus Set Skeletal Rider Set Baby Drogan Set Little Citizens Set Tech Enforcer Set More Set, 23x Gunlabs Tidel Embrance-M416(Lv.2) Glacier-M416(Lv.5) Pulsing Light-AKM(Lv.4) Splendid Assault-S1897(Maxx) Nautical Expert-SLR(Maxx) Chow Blaster-Scar-L(Maxx) More 3,2,1 1x Mythic Parashoot 1x Mythic Glider 1-Big Material 2-Mythic Emblem LOGINS DEATILS MAIL + NUM",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-dual-m416-glacier-tidal-embrace-akm-combo-2x-c882cdfcfdee.webp"
  ],
@@ -318,7 +318,38 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and X-Suit cosmetics. DUAL M416 + GLACIER + TIDAL EMBRACE + AKM COMBO + 2X SUIT.</p><p>Account Levl 64(high)</p><p>Collection Levl 48</p><p>47x Mythic Fashion</p><p>Session Rp on/Maxx</p><p>Loaded Inventry</p><p>2X-SUIT</p><p>Blood Raven X-Suit(2-Star)⭐⭐</p><p>Phoenixtra X-Suit(1-Star)⭐</p><p>Wedding Tuxedo Set</p><p>Armored Hunter Set</p><p>Invader Set</p><p>Luminarch Watcher Set</p><p>Darkmoon Corvus Set</p><p>Skeletal Rider Set</p><p>Baby Drogan Set</p><p>Little Citizens Set</p><p>Tech Enforcer Set</p><p>More Set,</p><p>23x Gunlabs</p><p>Tidel Embrance-M416(Lv.2)</p><p>Glacier-M416(Lv.5)</p><p>Pulsing Light-AKM(Lv.4)</p><p>Splendid Assault-S1897(Maxx)</p><p>Nautical Expert-SLR(Maxx)</p><p>Chow Blaster-Scar-L(Maxx)</p><p>More 3,2,1</p><p>1x Mythic Parashoot</p><p>1x Mythic Glider</p><p>1-Big Material</p><p>2-Mythic Emblem</p><p>LOGINS DEATILS</p><p>MAIL + NUM</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Account Levl 64(high)
+Collection Levl 48
+47x Mythic Fashion
+Session Rp on/Maxx
+Loaded Inventry
+2X-SUIT
+Blood Raven X-Suit(2-Star)⭐⭐
+Phoenixtra X-Suit(1-Star)⭐
+Wedding Tuxedo Set
+Armored Hunter Set
+Invader Set
+Luminarch Watcher Set
+Darkmoon Corvus Set
+Skeletal Rider Set
+Baby Drogan Set
+Little Citizens Set
+Tech Enforcer Set
+More Set,
+23x Gunlabs
+Tidel Embrance-M416(Lv.2)
+Glacier-M416(Lv.5)
+Pulsing Light-AKM(Lv.4)
+Splendid Assault-S1897(Maxx)
+Nautical Expert-SLR(Maxx)
+Chow Blaster-Scar-L(Maxx)
+More 3,2,1
+1x Mythic Parashoot
+1x Mythic Glider
+1-Big Material
+2-Mythic Emblem
+LOGINS DEATILS
+ MAIL + NUM</div></div>
       </div>
     </div>
     
@@ -482,7 +513,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

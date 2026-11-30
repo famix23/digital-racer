@@ -32,7 +32,7 @@
  "name": "Level 63 Account | M416 Glacier) | MK14 Dragon (Level 5) | Dodge | Mummy/Racer Top | Level 70 Rank Gold Mythic skins 100+ Leveled weapons 50+ Kill chats 10+ Sport cars 1-5 ( 1534 )",
  "sku": "level-63-account-m416-glacier-mk14-dragon-level-5-dodge-mummy-racer",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Mythic items. Level 63 Account M416 Glacier MK14 Dragon Level 5 Dodge Mummy/Racer Top Level 70 Rank Gold Mythic skins. Links: / + / Mail / Number | (shift) Golden Mummy , Eater of Souls, Golden suit , Grace of Lovers, Gold suit , First world, Myth helmet , Piercing Fang, Golden Hair , High Voltage Discharge, Top , Mummy, Top , Racer, Red Myth rucksack , Raven, Pants , City walker, Dodge Improved M416 , Water Tide, 4lvl + body kits Mk14 , Dragon Lord, 5lvl P90 , Golden Pegasus, 6lvl Kalash , Temple of Light and Darkness, 5lvl+body kits Mg3 , Heavenly Huntress, 4lvl+body kits Skar , Powerful Bass, 4lvl Avik , Blinding Snake, 4lvl+body kits Amr , Scorching Blessing, 4lvl+body kits Jump , Jubilee",
+ "description": "PUBG Mobile Account. Links: / + / Mail / Number | (shift) Golden Mummy , Eater of Souls, Golden suit , Grace of Lovers, Gold suit , First world, Myth helmet , Piercing Fang, Golden Hair , High Voltage Discharge, Top , Mummy, Top , Racer, Red Myth rucksack , Raven, Pants , City walker, Dodge Improved M416 , Water Tide, 4lvl + body kits Mk14 , Dragon Lord, 5lvl P90 , Golden Pegasus, 6lvl Kalash , Temple of Light and Darkness, 5lvl+body kits Mg3 , Heavenly Huntress, 4lvl+body kits Skar , Powerful Bass, 4lvl Avik , Blinding Snake, 4lvl+body kits Amr , Scorching Blessing, 4lvl+body kits Jump , Jubilee",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-level-63-account-m416-glacier-mk14-dragon-lev-38fa3540b152.webp"
  ],
@@ -318,7 +318,27 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Mythic items. Level 63 Account M416 Glacier MK14 Dragon Level 5 Dodge Mummy/Racer Top Level 70 Rank Gold Mythic skins.</p><p>🔸Links: / + / Mail / Number | (shift)</p><p>Golden Mummy &quot;Eater of Souls&quot;</p><p>Golden suit &quot;Grace of Lovers&quot;</p><p>Gold suit &quot;First world&quot;</p><p>Myth helmet &quot;Piercing Fang&quot;</p><p>Golden Hair &quot;High Voltage Discharge&quot;</p><p>Top &quot;Mummy&quot;</p><p>Top &quot;Racer&quot; Red</p><p>Myth rucksack &quot;Raven&quot;</p><p>Pants &quot;City walker&quot;</p><p>❗️Dodge</p><p>Improved 🔫⬇️</p><p>🔹M416 &quot;Water Tide&quot; 4lvl + body kits❗️</p><p>🔹Mk14 &quot;Dragon Lord&quot; 5lvl❗️</p><p>🔹P90 &quot;Golden Pegasus&quot; 6lvl❗️</p><p>🔹Kalash &quot;Temple of Light and Darkness&quot; 5lvl+body kits❗️</p><p>🔹Mg3 &quot;Heavenly Huntress&quot; 4lvl+body kits❗️</p><p>🔹Skar &quot;Powerful Bass&quot; 4lvl❗️</p><p>🔹Avik &quot;Blinding Snake&quot; 4lvl+body kits❗️</p><p>🔹Amr &quot;Scorching Blessing&quot; 4lvl+body kits❗️</p><p>🔹Jump &quot;Jubilee&quot;❗️</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔸Links: / + / Mail / Number | (shift)
+Golden Mummy &quot;Eater of Souls&quot;
+Golden suit &quot;Grace of Lovers&quot;
+Gold suit &quot;First world&quot;
+Myth helmet &quot;Piercing Fang&quot;
+Golden Hair &quot;High Voltage Discharge&quot;
+Top &quot;Mummy&quot;
+Top &quot;Racer&quot; Red
+Myth rucksack &quot;Raven&quot;
+Pants &quot;City walker&quot;
+❗️Dodge
+Improved 🔫⬇️
+🔹M416 &quot;Water Tide&quot; 4lvl + body kits❗️
+🔹Mk14 &quot;Dragon Lord&quot; 5lvl❗️
+🔹P90 &quot;Golden Pegasus&quot; 6lvl❗️
+🔹Kalash &quot;Temple of Light and Darkness&quot; 5lvl+body kits❗️
+🔹Mg3 &quot;Heavenly Huntress&quot; 4lvl+body kits❗️
+🔹Skar &quot;Powerful Bass&quot; 4lvl❗️
+🔹Avik &quot;Blinding Snake&quot; 4lvl+body kits❗️
+🔹Amr &quot;Scorching Blessing&quot; 4lvl+body kits❗️
+🔹Jump &quot;Jubilee&quot;❗️</div></div>
       </div>
     </div>
     
@@ -482,7 +502,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

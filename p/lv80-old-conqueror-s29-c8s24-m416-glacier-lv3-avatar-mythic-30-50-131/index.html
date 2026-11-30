@@ -32,7 +32,7 @@
  "name": "Lv80 OLD | Conqueror S29/C8S24 | M416 Glacier Lv3 | Avatar Mythic 30/50 | 131 Gun Skins | 168 Sets (Queen Witch, Cycle 8) | Weapon Lab 3 | Glacier Helm",
  "sku": "lv80-old-conqueror-s29-c8s24-m416-glacier-lv3-avatar-mythic-30-50-131",
  "category": "PUBG Mobile Account",
- "description": "Lv80 OLD Conqueror S29/C8S24 M416 Glacier Lv3 Avatar Mythic 30/50 131 Gun Skins 168 Sets (Queen. See the inventory details for this PUBG Mobile account. The offer lists 131 Gun Lab skins. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Level : 80 congqoeror S29, C8S24 Avatar mythic fashion 30/50 M416 : Glacier level 3 Jumlah weapon : 131 Weapon lab : 3 Outfit sett : 168 Quen Witch Cycle 8 Helm : 15 Glacier Tas : 13 S29 Emot : 88 Material Small 2 Login Email",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lv80-old-conqueror-s29-c8s24-m416-glacier-lv3-cb20262eb300.webp"
  ],
@@ -318,7 +318,33 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Lv80 OLD Conqueror S29/C8S24 M416 Glacier Lv3 Avatar Mythic 30/50 131 Gun Skins 168 Sets (Queen. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 131 Gun Lab skins.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Level : 80 
+
+congqoeror S29, C8S24 
+
+Avatar mythic fashion 30/50 
+
+M416 : Glacier level 3 
+
+Jumlah weapon : 131 
+
+Weapon lab : 3 
+
+Outfit sett : 168
+Quen Witch 
+Cycle 8 
+
+Helm : 15
+Glacier 
+
+Tas : 13
+S29 
+
+Emot : 88 
+
+Material Small 2 
+
+Login Email</div></div>
       </div>
     </div>
     
@@ -482,7 +508,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

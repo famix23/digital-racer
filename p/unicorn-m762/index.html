@@ -32,7 +32,7 @@
  "name": "UNICORN M762",
  "sku": "unicorn-m762",
  "category": "PUBG Mobile Account",
- "description": "UNICORN M762. See the inventory details for this PUBG Mobile account. The offer lists collection level 1. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. M4 GLACIER LVL 6 + UNICORN M762 COMBO 55.5 COLLECTION Extra Mythics With Emote 55.5 Collection Mythic Fasion Done Old Rps Old Outfits Mythic Helmat Mythic Bagpacks All Gun Skins All Cars Skins M4 Glacier Level 6 M762 Level 3 Ump Level 3 Other Level 1-2",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-unicorn-m762-e9388295451b.png"
  ],
@@ -318,7 +318,30 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>UNICORN M762. See the inventory details for this PUBG Mobile account.</p><p>The offer lists collection level 1.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">✨M4 GLACIER LVL 6 + UNICORN M762 ⸱ COMBO ⸱ 55.5 COLLECTION✨
+
+Extra Mythics With Emote 
+
+55.5 Collection 
+
+Mythic Fasion Done 
+
+Old Rps 
+Old Outfits
+
+
+Mythic Helmat
+Mythic Bagpacks
+
+All Gun Skins
+All Cars Skins
+
+M4 Glacier Level 6
+M762 Level 3
+
+Ump Level 3
+
+Other Level 1-2</div></div>
       </div>
     </div>
     
@@ -482,7 +505,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

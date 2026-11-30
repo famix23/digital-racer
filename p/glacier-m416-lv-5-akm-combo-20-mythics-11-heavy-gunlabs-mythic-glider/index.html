@@ -32,7 +32,7 @@
  "name": "GLACIER M416 LV.5 + AKM COMBO | 20 MYTHICS | 11 HEAVY GUNLABS | MYTHIC GLIDER | LEVEL 61 | COLLECTION 37 | LOADED INVENTORY",
  "sku": "glacier-m416-lv-5-akm-combo-20-mythics-11-heavy-gunlabs-mythic-glider",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Gun Lab skins. GLACIER M416 LV.5 + AKM COMBO 20 MYTHICS 11 HEAVY GUNLABS MYTHIC GLIDER LEVEL 61 COLLECTION 37 LOADED. Account levl 61(high) Collection levl 37 20x Mathic Fashion Sesson Rp on/Maxx Loaded inventry Glacier Set Moonrise Serenade Set Season Series(2026H1) Panda Darling Set Naruto Outfit Set Elite Hidden Leaf Ninja Set More Set, 11x Heavy gunlab Glacier-M416(Lv.5) Ghillie Dragon-AKM(Lv.1) Concerto Of Love-M762(Lv.1) Splendid Assault-S1897(Maxx) Rebel Roguefox-Dp28(Maxx) More 3,2,1 1-BIG MATERIAL 2-Mythic Emblem MYTHIC GLIDER LOGIN DEATILS MAIL + NUM",
+ "description": "PUBG Mobile Account. Account levl 61(high) Collection levl 37 20x Mathic Fashion Sesson Rp on/Maxx Loaded inventry Glacier Set Moonrise Serenade Set Season Series(2026H1) Panda Darling Set Naruto Outfit Set Elite Hidden Leaf Ninja Set More Set, 11x Heavy gunlab Glacier-M416(Lv.5) Ghillie Dragon-AKM(Lv.1) Concerto Of Love-M762(Lv.1) Splendid Assault-S1897(Maxx) Rebel Roguefox-Dp28(Maxx) More 3,2,1 1-BIG MATERIAL 2-Mythic Emblem MYTHIC GLIDER LOGIN DEATILS MAIL + NUM",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-glacier-m416-lv-5-akm-combo-20-mythics-11-hea-3d1d4df37a01.webp"
  ],
@@ -318,7 +318,30 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Gun Lab skins. GLACIER M416 LV.5 + AKM COMBO 20 MYTHICS 11 HEAVY GUNLABS MYTHIC GLIDER LEVEL 61 COLLECTION 37 LOADED.</p><p>Account levl 61(high)</p><p>Collection levl 37</p><p>20x Mathic Fashion</p><p>Sesson Rp on/Maxx</p><p>Loaded inventry</p><p>Glacier Set</p><p>Moonrise Serenade Set</p><p>Season Series(2026H1)</p><p>Panda  Darling Set</p><p>Naruto Outfit Set</p><p>Elite Hidden Leaf Ninja Set</p><p>More Set,</p><p>11x Heavy gunlab</p><p>Glacier-M416(Lv.5)</p><p>Ghillie Dragon-AKM(Lv.1)</p><p>Concerto Of Love-M762(Lv.1)</p><p>Splendid Assault-S1897(Maxx)</p><p>Rebel Roguefox-Dp28(Maxx)</p><p>More 3,2,1</p><p>1-BIG MATERIAL</p><p>2-Mythic Emblem</p><p>MYTHIC GLIDER</p><p>LOGIN DEATILS</p><p>MAIL + NUM</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Account levl 61(high)
+Collection levl 37
+20x Mathic Fashion
+Sesson Rp on/Maxx
+Loaded inventry
+Glacier Set
+Moonrise Serenade Set
+Season Series(2026H1)
+Panda  Darling Set
+Naruto Outfit Set
+Elite Hidden Leaf Ninja Set
+More Set,
+11x Heavy gunlab
+Glacier-M416(Lv.5)
+Ghillie Dragon-AKM(Lv.1)
+Concerto Of Love-M762(Lv.1)
+Splendid Assault-S1897(Maxx)
+Rebel Roguefox-Dp28(Maxx)
+More 3,2,1
+1-BIG MATERIAL
+2-Mythic Emblem
+MYTHIC GLIDER
+LOGIN DEATILS
+ MAIL + NUM</div></div>
       </div>
     </div>
     
@@ -482,7 +505,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

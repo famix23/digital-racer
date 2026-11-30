@@ -32,7 +32,7 @@
  "name": "Pubg Mobile Global【 Silver III RANK MIDDLE - EAST】✦【E-MAIL LOGIN】✦【Level 13+】✦【Full Access】",
  "sku": "pubg-mobile-global-silver-iii-rank-middle-east-e-mail-login-level-13",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale. Global Silver III RANK MIDDLE - EAST E-MAIL LOGIN Level 13+ Full Access. Perfect for players who want a fresh PUBG Mobile account without starting completely from zero. Delivery:",
+ "description": "Why Buy This Account? Perfect for players who want a fresh PUBG Mobile account without starting completely from zero. Delivery: After successful purchase, the account login information will be delivered. I’ll make sure to fix your problem as soon as possible.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-global-silver-iii-rank-middle-east-e-mail-log-74c5cff516f7.png"
  ],
@@ -318,7 +318,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale. Global Silver III RANK MIDDLE - EAST E-MAIL LOGIN Level 13+ Full Access.</p><p>Perfect for players who want a fresh PUBG Mobile account without starting completely from zero.</p><p>Delivery:</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Why Buy This Account?
+Perfect for players who want a fresh PUBG Mobile account without starting completely from zero.
+
+Delivery:
+After successful purchase, the account login information will be delivered.
+
+I’ll make sure to fix your problem as soon as possible.</div></div>
       </div>
     </div>
     
@@ -482,7 +488,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "PGM464 👑 DIMENSIONAL DIVA ULTIMATE SET | ❄ ️ M416 SEALED NETHER LVL 7 | ⚡ AUG ABYSSAL LVL 5",
  "sku": "pgm464-dimensional-diva-ultimate-set-m416-sealed-nether-lvl-7-aug",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Gun Lab skins and Mythic items. PGM464 DIMENSIONAL DIVA ULTIMATE SET M416 SEALED NETHER LVL 7 AUG ABYSSAL LVL 5. MF 49/50 | UF 1/30 Account Level 69 | Collection Level 49 ULTIMATES Dimensional Diva Ultimate Set MYTHICS & OUTFITS Glacier Set Invader Set Paradise Bikini Galaxy Swimsuit Bind Noble Mask Crew Shirt HELMETS & BACKPACKS Glacier Helmet Butterfly Wings Bagpack 23X GUN LAB M416 Sealed Nether (Lvl 6) AUG Abyssal Howl (Lvl 5) M762 8-Bit Unicorn (Lvl 4) M24 Killer Tune (Lvl 4) 3x RP guns maxed out (Lvl 3) Rest basic EXTRAS S5 Pony Hair 3x Mythic Emblem 1x Falcon Buddy",
+ "description": "PUBG Mobile Account. MF 49/50 | UF 1/30 Account Level 69 | Collection Level 49 ULTIMATES Dimensional Diva Ultimate Set MYTHICS & OUTFITS Glacier Set Invader Set Paradise Bikini Galaxy Swimsuit Bind Noble Mask Crew Shirt HELMETS & BACKPACKS Glacier Helmet Butterfly Wings Bagpack 23X GUN LAB M416 Sealed Nether (Lvl 6) AUG Abyssal Howl (Lvl 5) M762 8-Bit Unicorn (Lvl 4) M24 Killer Tune (Lvl 4) 3x RP guns maxed out (Lvl 3) Rest basic EXTRAS S5 Pony Hair 3x Mythic Emblem 1x Falcon Buddy",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-pgm464-dimensional-diva-ultimate-set-m416-sea-9718519f49c4.jpg"
  ],
@@ -318,7 +318,31 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Gun Lab skins and Mythic items. PGM464 DIMENSIONAL DIVA ULTIMATE SET M416 SEALED NETHER LVL 7 AUG ABYSSAL LVL 5.</p><p>📊 MF 49/50 | UF 1/30</p><p>⭐ Account Level 69 | Collection Level 49</p><p>👑 ULTIMATES</p><p>💃 Dimensional Diva Ultimate Set</p><p>💎 MYTHICS &amp; OUTFITS</p><p>❄️ Glacier Set</p><p>👾 Invader Set</p><p>👙 Paradise Bikini</p><p>🌌 Galaxy Swimsuit</p><p>🎭 Bind Noble Mask</p><p>👕 Crew Shirt</p><p>🪖 HELMETS &amp; BACKPACKS</p><p>❄️ Glacier Helmet</p><p>🦋 Butterfly Wings Bagpack</p><p>🔫 23X GUN LAB</p><p>🌀 M416 Sealed Nether (Lvl 6)</p><p>🐺 AUG Abyssal Howl (Lvl 5)</p><p>🦄 M762 8-Bit Unicorn (Lvl 4)</p><p>🎵 M24 Killer Tune (Lvl 4)</p><p>🎯 3x RP guns maxed out (Lvl 3)</p><p>✅ Rest basic</p><p>✨ EXTRAS</p><p>🐴 S5 Pony Hair</p><p>🏅 3x Mythic Emblem</p><p>🦅 1x Falcon Buddy</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">📊 MF 49/50 | UF 1/30
+⭐ Account Level 69 | Collection Level 49
+👑 ULTIMATES
+💃 Dimensional Diva Ultimate Set
+💎 MYTHICS &amp; OUTFITS
+❄️ Glacier Set
+👾 Invader Set
+👙 Paradise Bikini
+🌌 Galaxy Swimsuit
+🎭 Bind Noble Mask
+👕 Crew Shirt
+🪖 HELMETS &amp; BACKPACKS
+❄️ Glacier Helmet
+🦋 Butterfly Wings Bagpack
+🔫 23X GUN LAB
+🌀 M416 Sealed Nether (Lvl 6)
+🐺 AUG Abyssal Howl (Lvl 5)
+🦄 M762 8-Bit Unicorn (Lvl 4)
+🎵 M24 Killer Tune (Lvl 4)
+🎯 3x RP guns maxed out (Lvl 3)
+✅ Rest basic
+✨ EXTRAS
+🐴 S5 Pony Hair
+🏅 3x Mythic Emblem
+🦅 1x Falcon Buddy</div></div>
       </div>
     </div>
     
@@ -482,7 +506,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

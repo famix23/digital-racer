@@ -32,7 +32,7 @@
  "name": "✨☄️| BRAINROT ROYAL |🍳Padellone Testosterone🍳|⭐️⭐️⭐️⭐️⭐️⭐️|flaring☄️✨",
  "sku": "brainrot-royal-padellone-testosterone-flaring",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. BRAINROT ROYAL Padellone Testosterone flaring. | 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋 | Padellone Testosteroni | |flaring The photo can be seen below Any per-second earnings shown are in-game resources.",
+ "description": "BRAINROT ROYAL | Padellone Testosterone | |flaring | 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋 | Padellone Testosteroni | |flaring The photo can be seen below",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-brainrot-royal-padellone-testosterone-flaring-bc449caa6b9b.jpg"
  ],
@@ -318,7 +318,11 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. BRAINROT ROYAL Padellone Testosterone flaring.</p><p>✨☄️| 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋 |🍳Padellone Testosteroni🍳|⭐️⭐️⭐️⭐️⭐️⭐️|flaring☄️✨</p><p>The photo can be seen below👇</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">✨☄️| BRAINROT ROYAL |🍳Padellone Testosterone🍳|⭐️⭐️⭐️⭐️⭐️⭐️|flaring☄️✨
+
+✨☄️| 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋 |🍳Padellone Testosteroni🍳|⭐️⭐️⭐️⭐️⭐️⭐️|flaring☄️✨
+
+The photo can be seen below👇</div></div>
       </div>
     </div>
     
@@ -482,7 +486,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "🔷Discount🔷️AVAILABLE M416 (7) GURU / PORSCHE SPORT CAR / 🔷FULL ACCESS🔷, Sale, 69 level, Rank: Ace, 70+ Mythic skins, 30+ upgradeable weapons, 10+ Kill chats, 1-5 Sport cars",
  "sku": "discount-available-m416-7-guru-porsche-sport-car-full-access-sale-69",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Mythic items. Discount AVAILABLE M416 7 GURU / PORSCHE SPORT CAR / FULL ACCESS , Sale, 69 level, Rank Ace, 70+ Mythic. There are only 2 bindings on the account - Email (give/rebind) number (change) The account has never been played with cheats, there is a risk no ban Brief overview of the account: • M416 “Silver Guru” - 7 • Mk14, Galactic Gold, - 4 • “Thunderstorm” “Otherworldly Pumpkin” – 4 • UMP45 “Rainbow Sting” - 4 • UZI “Romantic Moments” – 4 • Thompson “Candy Cane” machine gun – 4 • M762 “8-bit pony” - 4 • MG3 “Soaring Dragon” – 4 • SCAR-L “Shining Citadel” - 4 • ACE32 “Forest Spring” - 3 Detailed Account Review:",
+ "description": "PUBG Mobile Account. There are only 2 bindings on the account - Email (give/rebind) number (change) The account has never been played with cheats, there is a risk no ban Brief overview of the account: • M416 “Silver Guru” - 7 • Mk14, Galactic Gold, - 4 • “Thunderstorm” “Otherworldly Pumpkin” – 4 • UMP45 “Rainbow Sting” - 4 • UZI “Romantic Moments” – 4 • Thompson “Candy Cane” machine gun – 4 • M762 “8-bit pony” - 4 • MG3 “Soaring Dragon” – 4 • SCAR-L “Shining Citadel” - 4 • ACE32 “Forest Spring” - 3 Detailed Account Review:",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-discount-available-m416-7-guru-porsche-sport-e666ec37ae70.webp"
  ],
@@ -318,7 +318,21 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Mythic items. Discount AVAILABLE M416 7 GURU / PORSCHE SPORT CAR / FULL ACCESS , Sale, 69 level, Rank Ace, 70+ Mythic.</p><p>There are only 2 bindings on the account - Email (give/rebind) number (change)</p><p>The account has never been played with cheats, there is a risk</p><p>no ban ✅</p><p>Brief overview of the account:</p><p>• M416 “Silver Guru” - 7</p><p>• Mk14 &quot;&quot;Galactic Gold&quot;&quot; - 4</p><p>• “Thunderstorm” “Otherworldly Pumpkin” – 4</p><p>• UMP45 “Rainbow Sting” - 4</p><p>• UZI “Romantic Moments” – 4</p><p>• Thompson “Candy Cane” machine gun – 4</p><p>• M762 “8-bit pony” - 4</p><p>• MG3 “Soaring Dragon” – 4</p><p>• SCAR-L “Shining Citadel” - 4</p><p>• ACE32 “Forest Spring” - 3</p><p>Detailed Account Review:</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">There are only 2 bindings on the account - Email (give/rebind) number (change)
+The account has never been played with cheats, there is a risk
+no ban ✅
+Brief overview of the account:
+• M416 “Silver Guru” - 7
+• Mk14 &quot;&quot;Galactic Gold&quot;&quot; - 4
+• “Thunderstorm” “Otherworldly Pumpkin” – 4
+• UMP45 “Rainbow Sting” - 4
+• UZI “Romantic Moments” – 4
+• Thompson “Candy Cane” machine gun – 4
+• M762 “8-bit pony” - 4
+• MG3 “Soaring Dragon” – 4
+• SCAR-L “Shining Citadel” - 4
+• ACE32 “Forest Spring” - 3
+Detailed Account Review:</div></div>
       </div>
     </div>
     
@@ -482,7 +496,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

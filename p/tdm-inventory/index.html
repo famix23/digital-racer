@@ -32,7 +32,7 @@
  "name": "TDM Inventory ✅",
  "sku": "tdm-inventory",
  "category": "PUBG Mobile Account",
- "description": "TDM Inventory. See the inventory details for this PUBG Mobile account. The offer lists 83 Mythic items, 26 Gun Lab skins and M416 Glacier. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Offer description Full email access Original email DUO GC COMBO + X-SUIT + TDM INVENTORY + OLD RP 83 MYTHIC 84 ID LEVEL H 60 COLLECTION s7 TO MAX s7 BEARD LAUGH EMOTE YES/NO ALL OLD EMOTES VERDANT X-SUIT 1ST ANNIVERSARY /S9 BAGPACK S2 COMBAT JACKET SHIRT WALKER SHIRT 1X POP CARD 26x GUNLAB 15x KILL MSGS M416 GLACIER LVL 5 UMP GLACIER LVL 1 M762 UNICORN LVL 4 DP-28 NAUTICAL WARRIOR LVL 4 VECTOR GLIDED LVL 4 M24 SEAVEN SEAS LVL 4 MK14 GALAXY LVL 4 MG3 DRAGON LVL 4 M14A4 EDGE LVL 2 SLR NAUTICAL LVL 3/KILL UZI SENTRY LVL 3/KILL DBS PINK LVL 3/KILL THOMSON PINK LVL 3/KILL PP-19 GREEN LVL 3/KIL 2x mini MATERIAL OTHER BASIC MYTHIC/OUTFITS SEASON 7 MYTHIC SET LION CHAMPION SET ROYAL BUNNY SET FIEND HUNTRESS SET LOGINS:- CLEAR MAIL + NUMBER",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-tdm-inventory-b6b7780326e8.png"
  ],
@@ -318,7 +318,57 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>TDM Inventory. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 83 Mythic items, 26 Gun Lab skins and M416 Glacier.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Offer description
+Full email access
+Original email
+ DUO GC COMBO + X-SUIT + TDM INVENTORY + OLD RP
+
+♥️83 MYTHIC
+♥️84 ID LEVEL H
+♥️60 COLLECTION
+
+♥️s7 TO MAX
+♥️s7 BEARD
+♥️ LAUGH EMOTE
+♥️YES/NO ALL OLD EMOTES
+
+♥️VERDANT X-SUIT 🌟🌟
+♥️1ST ANNIVERSARY /S9 BAGPACK
+♥️S2 COMBAT  JACKET SHIRT
+♥️WALKER SHIRT
+1X POP CARD
+
+    🔫26x GUNLAB
+    🔫15x KILL MSGS
+
+🔫M416 GLACIER LVL 5
+🔫UMP GLACIER LVL 1
+🔫M762 UNICORN LVL 4
+🔫 DP-28 NAUTICAL WARRIOR LVL 4
+🔫 VECTOR GLIDED LVL 4
+🔫M24 SEAVEN SEAS LVL 4
+🔫MK14 GALAXY LVL 4
+🔫MG3 DRAGON LVL 4
+🔫 M14A4 EDGE LVL 2
+🔫 SLR NAUTICAL LVL 3/KILL
+🔫 UZI SENTRY LVL 3/KILL
+🔫DBS PINK LVL 3/KILL
+🔫 THOMSON PINK LVL 3/KILL
+🔫PP-19 GREEN LVL 3/KIL
+🔫2x mini MATERIAL
+
+🔫OTHER BASIC
+
+ 👕MYTHIC/OUTFITS
+
+👕SEASON 7 MYTHIC SET
+👕LION CHAMPION SET
+👕ROYAL BUNNY SET
+👕FIEND HUNTRESS SET
+
+
+⚡️LOGINS:- CLEAR
+⚡️ MAIL + NUMBER</div></div>
       </div>
     </div>
     
@@ -482,7 +532,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

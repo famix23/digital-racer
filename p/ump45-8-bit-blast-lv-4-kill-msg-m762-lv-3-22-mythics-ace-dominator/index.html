@@ -32,7 +32,7 @@
  "name": "🔥 UMP45 8-Bit Blast Lv.4 (Kill Msg) + M762 Lv.3 | 22 Mythics | Ace Dominator | Upgradable UAZ + Wolf Pet | Level 62",
  "sku": "ump45-8-bit-blast-lv-4-kill-msg-m762-lv-3-22-mythics-ace-dominator",
  "category": "PUBG Mobile Account",
- "description": "UMP45 8-Bit Blast Lv.4 (Kill Msg) + M762 Lv.3 22 Mythics Ace Dominator Upgradable UAZ + Wolf Pet. See the inventory details for this PUBG Mobile account. The offer lists collection level 40 and 22 Mythic items. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. MYTHIC FASHION 22/300 HIGHEST RANK: ACE DOMINATOR WOLF COMPANION (PET) 4x MINI MATERIALS | 1x RENAME ID CARD Level: 62 Collection Level: 40 GUN-LAB UMP45 8-Bit Blast Lv.4 (Kill Msg) M762 Lv.3 DP-28 Lv.3 (RP) UZI Lv.2 NS2000 Lv.2 + More Upgradable Guns Included MYTHIC OUTFITS 22x Total Mythic Fashion Items & Sets VEHICLES Upgradable UAZ LOGINS & SECURITY 3rd Email / Link 3 Only (Full Access Included) Clean and secure account DELIVERY",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-ump45-8-bit-blast-lv-4-kill-msg-m762-lv-3-22-6ce11333be6d.jpg"
  ],
@@ -318,7 +318,33 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>UMP45 8-Bit Blast Lv.4 (Kill Msg) + M762 Lv.3 22 Mythics Ace Dominator Upgradable UAZ + Wolf Pet. See the inventory details for this PUBG Mobile account.</p><p>The offer lists collection level 40 and 22 Mythic items.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔆 MYTHIC FASHION 22/300
+🔆 HIGHEST RANK: ACE DOMINATOR
+🔆 WOLF COMPANION (PET)
+🔆 4x MINI MATERIALS | 1x RENAME ID CARD
+
+♠️ Level: 62
+♠️ Collection Level: 40
+
+🔫 GUN-LAB
+🔫 UMP45 8-Bit Blast Lv.4 (Kill Msg)
+🔫 M762 Lv.3
+🔫 DP-28 Lv.3 (RP)
+🔫 UZI Lv.2
+🔫 NS2000 Lv.2
+🔫 + More Upgradable Guns Included
+
+🥋 MYTHIC OUTFITS
+🥋 22x Total Mythic Fashion Items &amp; Sets
+
+🏎️ VEHICLES
+🏎️ Upgradable UAZ
+
+🔐 LOGINS &amp; SECURITY
+🔐 3rd Email / Link 3 Only (Full Access Included)
+🔐 Clean and secure account
+
+🚀 DELIVERY</div></div>
       </div>
     </div>
     
@@ -482,7 +508,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

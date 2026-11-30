@@ -32,7 +32,7 @@
  "name": "A170|LV 50|4TITLE|21 SET|10 WEAPON|REVOLT RABBIT-G36C DESERT CAMO-M416|S28-MK27|FOREST STROLL-SKS|DESERT CAMO-UZI|S29-UMP45|GOLD ASIA C9S31|13 EMOTE|9 PARACHUTE",
  "sku": "a170-lv-50-4title-21-set-10-weapon-revolt-rabbit-g36c-desert-camo",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Mythic items. A170 LV 50 4TITLE 21 SET 10 WEAPON REVOLT RABBIT-G36C DESERT CAMO-M416 S28-MK27 FOREST STROLL-SKS DESERT. [PUBG GLOBAL] MAIL LINK LOGIN Android & iOS Device - 50 ACC LV - 4 TITLE - MERIT 100 - GOLD ASIA C9S31 - 21 SET - 1 HELMET - 20 HAIRCAP - 4 BACKPACK (1 MYTHIC) - VICTOR - 10 WEAPON REVOLT RABBIT-G36C DESERT CAMO-M416 S28-MK27 FOREST STROLL-SKS C8S23-MINI14 DESERT CAMO-UZI S29-UMP45 ASTRAL GOLDEN MOON-THOMPSON SMG - 13 EMOTE - 9 PARACHUTE ------------------------------------- PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON'T WANT TO TAKE THE RISK, THEN DON'T BUY IT!!! #Best Quality, Affordable Price DreamChaser88",
+ "description": "PUBG Mobile Account. [PUBG GLOBAL] MAIL LINK LOGIN Android & iOS Device - 50 ACC LV - 4 TITLE - MERIT 100 - GOLD ASIA C9S31 - 21 SET - 1 HELMET - 20 HAIRCAP - 4 BACKPACK (1 MYTHIC) - VICTOR - 10 WEAPON REVOLT RABBIT-G36C DESERT CAMO-M416 S28-MK27 FOREST STROLL-SKS C8S23-MINI14 DESERT CAMO-UZI S29-UMP45 ASTRAL GOLDEN MOON-THOMPSON SMG - 13 EMOTE - 9 PARACHUTE ------------------------------------- PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON'T WANT TO TAKE THE RISK, THEN DON'T BUY IT!!! DreamChaser88",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-a170-lv-50-4title-21-set-10-weapon-revolt-rab-85b21960d1bf.webp"
  ],
@@ -318,7 +318,32 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Mythic items. A170 LV 50 4TITLE 21 SET 10 WEAPON REVOLT RABBIT-G36C DESERT CAMO-M416 S28-MK27 FOREST STROLL-SKS DESERT.</p><p>[PUBG GLOBAL]</p><p>MAIL LINK LOGIN</p><p>Android &amp; iOS Device</p><ul><li>50 ACC LV</li><li>4 TITLE</li><li>MERIT 100</li><li>GOLD ASIA C9S31</li><li>21 SET</li><li>1 HELMET</li><li>20 HAIRCAP</li><li>4 BACKPACK (1 MYTHIC)</li><li>VICTOR</li><li>10 WEAPON</li></ul><p>REVOLT RABBIT-G36C</p><p>DESERT CAMO-M416</p><p>S28-MK27</p><p>FOREST STROLL-SKS</p><p>C8S23-MINI14</p><p>DESERT CAMO-UZI</p><p>S29-UMP45</p><p>ASTRAL GOLDEN MOON-THOMPSON SMG</p><ul><li>13 EMOTE</li><li>9 PARACHUTE</li><li>------------------------------------</li></ul><p>PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON&#x27;T WANT TO TAKE THE RISK, THEN DON&#x27;T BUY IT!!!</p><p>#Best Quality, Affordable Price</p><p>DreamChaser88</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">[PUBG GLOBAL]
+MAIL LINK LOGIN
+Android &amp; iOS Device
+- 50 ACC LV
+- 4 TITLE
+- MERIT 100
+- GOLD ASIA C9S31
+- 21 SET 
+- 1 HELMET 
+- 20 HAIRCAP 
+- 4 BACKPACK (1 MYTHIC)
+- VICTOR
+- 10 WEAPON
+REVOLT RABBIT-G36C
+DESERT CAMO-M416
+S28-MK27
+FOREST STROLL-SKS
+C8S23-MINI14
+DESERT CAMO-UZI
+S29-UMP45
+ASTRAL GOLDEN MOON-THOMPSON SMG
+- 13 EMOTE 
+- 9 PARACHUTE
+-------------------------------------
+PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON&#x27;T WANT TO TAKE THE RISK, THEN DON&#x27;T BUY IT!!!
+DreamChaser88</div></div>
       </div>
     </div>
     
@@ -482,7 +507,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "⚡2x Lamborghini 👑 M416 Sealed Max ✨ Yellow Hair 🏆 101 Mythics",
  "sku": "2x-lamborghini-m416-sealed-max-yellow-hair-101-mythics",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Pharaoh and X-Suit cosmetics. 2x Lamborghini M416 Sealed Max Yellow Hair 101 Mythics. 2x Lamborghini • M416 Sealed Max • Yellow Hair • 101 Mythics No refunds if you change your mind or buy the wrong item. Please check everything before purchase Account details: Account Level: 80 Collection Level: 62 101 Mythics Black Lamborghini (Dacia) Green Lamborghini (Coupe RB) M416 Sealed Nether - Level 7 AKM Bunny Munchkin - Level 4 Pharaoh X-Suit (2 Stars) Gunslinger Set Invader Set Time Voyager Set Eerie Doll Set Mousetech Set Thunderblaze Cover ( Yellow Hair) Boxerbolt Shoes (Gilt) Trendy Edge Top Urban Walker Pants Glacier Helmet Time Traveler Backpack Additional information Platinum Level 80 100+ Mythic Skins 1-5 Sports Cars 5+ Kill Chats 30+ Upgradable Weapons",
+ "description": "PUBG Mobile Account. 2x Lamborghini • M416 Sealed Max • Yellow Hair • 101 Mythics INSTANT DELIVERY - login is sent automatically right after payment Full access: account + linked email, you are the sole owner No refunds if you change your mind or buy the wrong item. Please check everything before purchase Account details: Account Level: 80 Collection Level: 62 101 Mythics Black Lamborghini (Dacia) Green Lamborghini (Coupe RB) M416 Sealed Nether - Level 7 AKM Bunny Munchkin - Level 4 Pharaoh X-Suit (2 Stars) Gunslinger Set Invader Set Time Voyager Set Eerie Doll Set Mousetech Set Thunderblaze Cover ( Yellow Hair) Boxerbolt Shoes (Gilt) Trendy Edge Top Urban Walker Pants Glacier Helmet Time Traveler Backpack Additional information Platinum Level 80 100+ Mythic Skins 1-5 Sports Cars 5+ Kill Chats 30+ Upgradable Weapons",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-2x-lamborghini-m416-sealed-max-yellow-hair-10-b413d807aefa.jpg"
  ],
@@ -318,7 +318,40 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Pharaoh and X-Suit cosmetics. 2x Lamborghini M416 Sealed Max Yellow Hair 101 Mythics.</p><p>2x Lamborghini • M416 Sealed Max • Yellow Hair • 101 Mythics</p><p>✅ No refunds if you change your mind or buy the wrong item. Please check everything before purchase</p><p>📋 Account details:</p><p>Account Level: 80</p><p>Collection Level: 62</p><p>101 Mythics</p><p>Black Lamborghini (Dacia)</p><p>Green Lamborghini (Coupe RB)</p><p>M416 Sealed Nether - Level 7</p><p>AKM Bunny Munchkin - Level 4</p><p>Pharaoh X-Suit (2 Stars)</p><p>Gunslinger Set</p><p>Invader Set</p><p>Time Voyager Set</p><p>Eerie Doll Set</p><p>Mousetech Set</p><p>Thunderblaze Cover ( Yellow Hair)</p><p>Boxerbolt Shoes (Gilt)</p><p>Trendy Edge Top</p><p>Urban Walker Pants</p><p>Glacier Helmet</p><p>Time Traveler Backpack</p><p>📋 Additional information</p><p>Platinum</p><p>Level 80</p><p>100+ Mythic Skins</p><p>1-5 Sports Cars</p><p>5+ Kill Chats</p><p>30+ Upgradable Weapons</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">2x Lamborghini • M416 Sealed Max • Yellow Hair • 101 Mythics
+
+✅ INSTANT DELIVERY - login is sent automatically right after payment
+✅ Full access: account + linked email, you are the sole owner
+✅ No refunds if you change your mind or buy the wrong item. Please check everything before purchase
+
+📋 Account details:
+Account Level: 80
+Collection Level: 62
+101 Mythics
+Black Lamborghini (Dacia)
+Green Lamborghini (Coupe RB)
+M416 Sealed Nether - Level 7
+AKM Bunny Munchkin - Level 4
+Pharaoh X-Suit (2 Stars)
+Gunslinger Set
+Invader Set
+Time Voyager Set
+Eerie Doll Set
+Mousetech Set
+Thunderblaze Cover ( Yellow Hair)
+Boxerbolt Shoes (Gilt)
+Trendy Edge Top
+Urban Walker Pants
+Glacier Helmet
+Time Traveler Backpack
+
+📋 Additional information
+Platinum
+Level 80
+100+ Mythic Skins
+1-5 Sports Cars
+5+ Kill Chats
+30+ Upgradable Weapons</div></div>
       </div>
     </div>
     
@@ -482,7 +515,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

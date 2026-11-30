@@ -32,7 +32,7 @@
  "name": "Lv47 | M416 Glacier Lv3 | Mythic 4/5 | 23 Gun Skins | Weapon Lab 3 | 33 Sets (Cycle 9) | Glacier Helm | Boxing Brawl Backpack",
  "sku": "lv47-m416-glacier-lv3-mythic-4-5-23-gun-skins-weapon-lab-3-33-sets",
  "category": "PUBG Mobile Account",
- "description": "Lv47 M416 Glacier Lv3 Mythic 4/5 23 Gun Skins Weapon Lab 3 33 Sets (Cycle 9) Glacier Helm Boxing. See the inventory details for this PUBG Mobile account. The offer lists 47 Mythic items and 23 Gun Lab skins. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Level :47 Mythic 4/5 M416 : glacier level 3 Skin weapon : 23 Weapon lab : 3 Outfit sett : 33 Cycle 9 Helm : 6 Glacier Bags : 4 Boxing brawl Emot : 22 Material Small 4 Login Email",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lv47-m416-glacier-lv3-mythic-4-5-23-gun-skins-4af08c6a985c.webp"
  ],
@@ -318,7 +318,30 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Lv47 M416 Glacier Lv3 Mythic 4/5 23 Gun Skins Weapon Lab 3 33 Sets (Cycle 9) Glacier Helm Boxing. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 47 Mythic items and 23 Gun Lab skins.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Level :47 
+
+Mythic 4/5 
+
+M416 : glacier level 3 
+
+Skin weapon : 23 
+
+Weapon lab : 3 
+
+Outfit sett : 33
+Cycle 9 
+
+Helm : 6
+Glacier 
+
+Bags : 4
+Boxing brawl 
+
+Emot : 22 
+
+Material Small 4 
+
+Login Email</div></div>
       </div>
     </div>
     
@@ -482,7 +505,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "🧿 Lv84 OG ID | S4 All Face & Hair ✨ | S5 Pony + S7 Beard 🧔 | 18 Kill-Msg GunLabs 🔫 | Glacier M4 ❄️ | Rare Emotes 🎭 | Mail Only 📩",
  "sku": "lv84-og-id-s4-all-face-hair-s5-pony-s7-beard-18-kill-msg-gunlabs",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Pharaoh. Lv84 OG ID S4 All Face & Hair S5 Pony + S7 Beard 18 Kill-Msg GunLabs Glacier M4 Rare Emotes Mail Only. ARCANE JESTER 4 + GLACIER CAMBO IN CHEAP Lvl 86 (High) 136 Myhtic Fashion 68 Collection S2s11 Conq 1x Myhtic Lobby Loaded Inventory 3 X-Suit Ar-Jester Fiore Ignis Gunslinger Set Invader Set Steel Soldier Set Killing Machine Set Night Phantasma Set Sweet SongBird Set 32x Gun Lab M416 Glacier Max M416 Raoring Lvl 3 Akm Glacier Lvl 4 M762 8-Bit Uni Lvl 4 Uzi Romantic Lvl 4 M24 Pharaoh Lvl 2 More 3,2,1 Login Email+Number Fresh",
+ "description": "PUBG Mobile Account. ARCANE JESTER 4 + GLACIER CAMBO IN CHEAP Lvl 86 (High) 136 Myhtic Fashion 68 Collection S2s11 Conq 1x Myhtic Lobby Loaded Inventory 3 X-Suit Ar-Jester Fiore Ignis Gunslinger Set Invader Set Steel Soldier Set Killing Machine Set Night Phantasma Set Sweet SongBird Set 32x Gun Lab M416 Glacier Max M416 Raoring Lvl 3 Akm Glacier Lvl 4 M762 8-Bit Uni Lvl 4 Uzi Romantic Lvl 4 M24 Pharaoh Lvl 2 More 3,2,1 Login Email+Number Fresh",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lv84-og-id-s4-all-face-hair-s5-pony-s7-beard-a2a1a4ed16aa.jpg"
  ],
@@ -318,7 +318,40 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Pharaoh. Lv84 OG ID S4 All Face &amp; Hair S5 Pony + S7 Beard 18 Kill-Msg GunLabs Glacier M4 Rare Emotes Mail Only.</p><p>ARCANE JESTER 4 + GLACIER CAMBO IN CHEAP ❤</p><p>Lvl 86 (High)</p><p>136 Myhtic Fashion</p><p>68 Collection</p><p>S2s11 Conq</p><p>1x Myhtic Lobby ❗</p><p>Loaded Inventory</p><p>3 X-Suit</p><p>Ar-Jester ⭐⭐⭐⭐</p><p>Fiore ⭐</p><p>Ignis ⭐</p><p>Gunslinger Set</p><p>Invader Set</p><p>Steel Soldier Set</p><p>Killing Machine Set</p><p>Night Phantasma Set</p><p>Sweet SongBird Set</p><p>32x Gun Lab</p><p>M416 Glacier Max</p><p>M416 Raoring Lvl 3</p><p>Akm Glacier Lvl 4</p><p>M762 8-Bit Uni Lvl 4</p><p>Uzi Romantic Lvl 4</p><p>M24 Pharaoh Lvl 2</p><p>More 3,2,1</p><p>Login</p><p>Email+Number Fresh</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">ARCANE JESTER 4 + GLACIER CAMBO IN CHEAP ❤
+
+Lvl 86 (High)
+136 Myhtic Fashion
+68 Collection
+S2s11 Conq
+1x Myhtic Lobby ❗
+Loaded Inventory
+
+3 X-Suit
+
+Ar-Jester ⭐⭐⭐⭐
+Fiore ⭐
+Ignis ⭐
+
+Gunslinger Set
+Invader Set
+Steel Soldier Set
+Killing Machine Set
+Night Phantasma Set
+Sweet SongBird Set
+
+32x Gun Lab
+
+M416 Glacier Max
+M416 Raoring Lvl 3
+Akm Glacier Lvl 4
+M762 8-Bit Uni Lvl 4
+Uzi Romantic Lvl 4
+M24 Pharaoh Lvl 2
+More 3,2,1
+
+Login
+Email+Number Fresh</div></div>
       </div>
     </div>
     
@@ -482,7 +515,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "Glacier ❄️ m416 🔫 Level.5 🆙 Beary Bouqet Set 🧸 Faerie Luster Set 🧚 Season Series Set 🌟 8x Mythic Fashions 👑 11x Gunlabs 🧪 Full Email Access 🔑",
  "sku": "glacier-m416-level-5-beary-bouqet-set-faerie-luster-set-season-series",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Gun Lab skins and Mythic items. Glacier m416 Level.5 Beary Bouqet Set Faerie Luster Set Season Series Set 8x Mythic Fashions 11x Gunlabs. Please Read Description and Check Full Details and Images Before Purchasing : Full Access Everything Changeable : Email , Phone Number , Region , Server Popularity Level : 450 K Total Popularity Exclusive Mythics : Fearless Battlestriker Mythic Set Quantum Harmony Mythic Set Sanctum Maiden Mythic Set Precision Kit Mythic Set Wavesong Sprite Mythic Set And Much More Check Images 16x Gunlab Skins : Radiant Citadel - SCAR-L - Level.4 - Kill Message Arcance Star Chart - Skorpion - Level.3 - Kill Message Nautical Expert - SLR - Level.3 - Kill Message Wandering Circus - AUG - Level.3 - Advanced Form Check Images For More Details Pictures Grenade,Stun,Smokes,Molotovs : 1x Legendary Grenades 4x Legendary Smoke Gernades 4x Legendary Stun Grenade 1x Legendary Molotov Cocktail And So Much More Check Images For Additional Details",
+ "description": "PUBG Mobile Account. Please Read Description and Check Full Details and Images Before Purchasing : Full Access Everything Changeable : Email , Phone Number , Region , Server Popularity Level : 450 K Total Popularity Exclusive Mythics : Fearless Battlestriker Mythic Set Quantum Harmony Mythic Set Sanctum Maiden Mythic Set Precision Kit Mythic Set Wavesong Sprite Mythic Set And Much More Check Images 16x Gunlab Skins : Radiant Citadel - SCAR-L - Level.4 - Kill Message Arcance Star Chart - Skorpion - Level.3 - Kill Message Nautical Expert - SLR - Level.3 - Kill Message Wandering Circus - AUG - Level.3 - Advanced Form Check Images For More Details Pictures Grenade,Stun,Smokes,Molotovs : 1x Legendary Grenades 4x Legendary Smoke Gernades 4x Legendary Stun Grenade 1x Legendary Molotov Cocktail And So Much More Check Images For Additional Details",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-glacier-m416-level-5-beary-bouqet-set-faerie-95b620ffdd82.webp"
  ],
@@ -318,7 +318,33 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Gun Lab skins and Mythic items. Glacier m416 Level.5 Beary Bouqet Set Faerie Luster Set Season Series Set 8x Mythic Fashions 11x Gunlabs.</p><p>⭐ Please Read Description and Check Full Details and Images Before Purchasing ⭐:</p><p>✔️ Full Access</p><p>📫 Everything Changeable : Email , Phone Number , Region , Server</p><p>🧨 Popularity Level : 450 K Total Popularity</p><p>💎Exclusive Mythics💎:</p><p>✨Fearless Battlestriker Mythic Set</p><p>✨Quantum Harmony Mythic Set</p><p>✨Sanctum Maiden Mythic Set</p><p>✨Precision Kit Mythic Set</p><p>✨Wavesong Sprite Mythic Set</p><p>✨And Much More Check Images</p><p>🔫16x Gunlab Skins🔫:</p><p>💀Radiant Citadel - SCAR-L - Level.4 - Kill Message</p><p>💀Arcance Star Chart - Skorpion - Level.3 - Kill Message</p><p>💀Nautical Expert - SLR - Level.3 - Kill Message</p><p>💀Wandering Circus - AUG - Level.3 - Advanced Form</p><p>💀Check Images For More Details Pictures</p><p>💣 Grenade,Stun,Smokes,Molotovs💣 :</p><p>💥1x Legendary Grenades</p><p>💥4x Legendary Smoke Gernades</p><p>💥4x Legendary Stun Grenade</p><p>💥1x Legendary Molotov Cocktail</p><p>💥And So Much More Check Images For Additional Details</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">⭐ Please Read Description and Check Full Details and Images Before Purchasing ⭐:
+✔️ Full Access 
+📫 Everything Changeable : Email , Phone Number , Region , Server
+🧨 Popularity Level : 450 K Total Popularity
+
+💎Exclusive Mythics💎:
+
+✨Fearless Battlestriker Mythic Set
+✨Quantum Harmony Mythic Set
+✨Sanctum Maiden Mythic Set 
+✨Precision Kit Mythic Set
+✨Wavesong Sprite Mythic Set
+✨And Much More Check Images
+
+🔫16x Gunlab Skins🔫:
+💀Radiant Citadel - SCAR-L - Level.4 - Kill Message
+💀Arcance Star Chart - Skorpion - Level.3 - Kill Message
+💀Nautical Expert - SLR - Level.3 - Kill Message
+💀Wandering Circus - AUG - Level.3 - Advanced Form
+💀Check Images For More Details Pictures
+
+💣 Grenade,Stun,Smokes,Molotovs💣 :
+💥1x Legendary Grenades
+💥4x Legendary Smoke Gernades
+💥4x Legendary Stun Grenade
+💥1x Legendary Molotov Cocktail
+💥And So Much More Check Images For Additional Details</div></div>
       </div>
     </div>
     
@@ -482,7 +508,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

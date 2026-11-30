@@ -32,7 +32,7 @@
  "name": "【Level 60】PUBG Mobile GLOBAL | EVERYDAY HAVE STOCK | Login Linked Email | LvL 60+✦RANDOM SERVER",
  "sku": "level-60pubg-mobile-global-everyday-have-stock-login-linked-email-lvl",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale. Level 60 PUBG Mobile GLOBAL EVERYDAY HAVE STOCK Login Linked Email LvL 60+ RANDOM SERVER. LOGIN Full Access Single Login Season RANK RANDOM Rank 60+ Level No Cheat No Hack Use LegitPush / FRESH ACCOUNT SAFE AND GUARANTE If you buy a lot, there will be a discount. What are you waiting for? Come on, buy it.",
+ "description": "PUBG Mobile Account. LOGIN Full Access Single Login Season RANK RANDOM Rank 60+ Level No Cheat No Hack Use LegitPush / FRESH ACCOUNT",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-level-60-pubg-mobile-global-everyday-have-sto-04c10dfea52d.webp"
  ],
@@ -318,7 +318,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale. Level 60 PUBG Mobile GLOBAL EVERYDAY HAVE STOCK Login Linked Email LvL 60+ RANDOM SERVER.</p><p>LOGIN Full Access</p><p>Single Login</p><p>Season RANK RANDOM</p><p>Rank 60+ Level</p><p>No Cheat</p><p>No Hack Use</p><p>LegitPush / FRESH ACCOUNT</p><p>SAFE AND GUARANTE</p><p>If you buy a lot, there will be a discount.</p><p>What are you waiting for? Come on, buy it.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">LOGIN Full Access
+Single Login
+Season RANK RANDOM
+Rank 60+ Level
+No Cheat
+No Hack Use
+LegitPush / FRESH ACCOUNT</div></div>
       </div>
     </div>
     
@@ -482,7 +488,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

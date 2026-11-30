@@ -32,7 +32,7 @@
  "name": "🔥 OLD RPs | OG EMOTES | BLUE SHORT | LIZARD LV.6 | MANY KILL MESSAGES | RARE OG ITEMS",
  "sku": "old-rps-og-emotes-blue-short-lizard-lv-6-many-kill-messages-rare-og",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale. OLD RPs OG EMOTES BLUE SHORT LIZARD LV.6 MANY KILL MESSAGES RARE OG ITEMS. EXTRA RARE ITEMS Old RP Items Yes/No Emotes Blue Shorts Lizard – Level 6 Many Kill Messages More Rare & OG Items Available Check All Screenshots for Full Inventory Details!",
+ "description": "PUBG Mobile Account. EXTRA RARE ITEMS Old RP Items Yes/No Emotes Blue Shorts Lizard – Level 6 Many Kill Messages More Rare & OG Items Available Check All Screenshots for Full Inventory Details!",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-old-rps-og-emotes-blue-short-lizard-lv-6-many-f55a077e60c6.jpg"
  ],
@@ -318,7 +318,16 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale. OLD RPs OG EMOTES BLUE SHORT LIZARD LV.6 MANY KILL MESSAGES RARE OG ITEMS.</p><p>✨ EXTRA RARE ITEMS</p><p>🏆 Old RP Items</p><p>🚫 Yes/No Emotes</p><p>🔵 Blue Shorts</p><p>🦎 Lizard – Level 6</p><p>💬 Many Kill Messages</p><p>🔥 More Rare &amp; OG Items Available</p><p>📸 Check All Screenshots for Full Inventory Details!</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">✨ EXTRA RARE ITEMS
+
+🏆 Old RP Items
+🚫 Yes/No Emotes
+🔵 Blue Shorts
+🦎 Lizard – Level 6
+💬 Many Kill Messages
+🔥 More Rare &amp; OG Items Available
+
+📸 Check All Screenshots for Full Inventory Details!</div></div>
       </div>
     </div>
     
@@ -482,7 +491,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

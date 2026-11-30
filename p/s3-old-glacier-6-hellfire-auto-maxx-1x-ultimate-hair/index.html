@@ -32,7 +32,7 @@
  "name": "S3 OLD + GLACIER 6 + HELLFIRE AUTO MAXX + 1x ULTIMATE HAIR",
  "sku": "s3-old-glacier-6-hellfire-auto-maxx-1x-ultimate-hair",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Gun Lab skins. S3 OLD + GLACIER 6 + HELLFIRE AUTO MAXX + 1x ULTIMATE HAIR. Account Levl 75(high) Collection Levl 58 76x Mythic Fashion Session Rp on S11,S15,S16,S17,S18 Maxx/ S12,S13,S14,S19-(M7-A22) Pake Ponni Loaded Inventry Glacier Set Pilot Jacket Find Huntress Set Kitty Set Begonia Witch Set Scarlet Fox Set Feral Scavenger Set Gothic Lady Set Carnival Set Sapphire Fairy Set Ruby Fairy Set PMGC 2021 set More Set, 16x Gunlabs HELLFIRE-AKM MAXX Glacier-M416(Lv.6) PAPillon Kiss-Ace32(Lv.4) Pumpkin Carol-Groza(Lv.2) Killer Tune-M24(Lv.2) More 3,2,1 3-Big Material 1-Mini Material 3-Mythic Emblem LOGINS DEATILS MAIL + NUM",
+ "description": "PUBG Mobile Account. Account Levl 75(high) Collection Levl 58 76x Mythic Fashion Session Rp on S11,S15,S16,S17,S18 Maxx/ S12,S13,S14,S19-(M7-A22) Pake Ponni Loaded Inventry Glacier Set Pilot Jacket Find Huntress Set Kitty Set Begonia Witch Set Scarlet Fox Set Feral Scavenger Set Gothic Lady Set Carnival Set Sapphire Fairy Set Ruby Fairy Set PMGC 2021 set More Set, 16x Gunlabs HELLFIRE-AKM MAXX Glacier-M416(Lv.6) PAPillon Kiss-Ace32(Lv.4) Pumpkin Carol-Groza(Lv.2) Killer Tune-M24(Lv.2) More 3,2,1 3-Big Material 1-Mini Material 3-Mythic Emblem LOGINS DEATILS MAIL + NUM",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-s3-old-glacier-6-hellfire-auto-maxx-1x-ultima-500ee9f3d0c8.webp"
  ],
@@ -318,7 +318,38 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Gun Lab skins. S3 OLD + GLACIER 6 + HELLFIRE AUTO MAXX + 1x ULTIMATE HAIR.</p><p>Account Levl 75(high)</p><p>Collection Levl 58</p><p>76x Mythic Fashion</p><p>Session Rp on S11,S15,S16,S17,S18</p><p>Maxx/ S12,S13,S14,S19-(M7-A22)</p><p>Pake Ponni</p><p>Loaded Inventry</p><p>Glacier Set</p><p>Pilot Jacket</p><p>Find Huntress Set</p><p>Kitty Set</p><p>Begonia Witch Set</p><p>Scarlet Fox Set</p><p>Feral Scavenger Set</p><p>Gothic Lady Set</p><p>Carnival Set</p><p>Sapphire Fairy Set</p><p>Ruby Fairy Set</p><p>PMGC 2021 set</p><p>More Set,</p><p>16x Gunlabs</p><p>HELLFIRE-AKM MAXX</p><p>Glacier-M416(Lv.6)</p><p>PAPillon Kiss-Ace32(Lv.4)</p><p>Pumpkin Carol-Groza(Lv.2)</p><p>Killer Tune-M24(Lv.2)</p><p>More 3,2,1</p><p>3-Big Material</p><p>1-Mini Material</p><p>3-Mythic Emblem</p><p>LOGINS DEATILS</p><p>MAIL + NUM</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Account Levl 75(high)
+Collection Levl 58
+76x Mythic Fashion
+Session Rp on S11,S15,S16,S17,S18
+Maxx/ S12,S13,S14,S19-(M7-A22)
+Pake Ponni
+Loaded Inventry
+Glacier Set
+Pilot Jacket
+Find Huntress Set
+Kitty Set
+Begonia Witch Set
+Scarlet Fox Set
+Feral Scavenger Set
+Gothic Lady Set
+Carnival Set
+Sapphire Fairy Set
+Ruby Fairy Set
+PMGC 2021 set
+More Set,
+16x Gunlabs
+HELLFIRE-AKM MAXX
+Glacier-M416(Lv.6)
+PAPillon Kiss-Ace32(Lv.4)
+Pumpkin Carol-Groza(Lv.2)
+Killer Tune-M24(Lv.2)
+More 3,2,1
+3-Big Material
+1-Mini Material
+3-Mythic Emblem
+LOGINS DEATILS
+ MAIL + NUM</div></div>
       </div>
     </div>
     
@@ -482,7 +513,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

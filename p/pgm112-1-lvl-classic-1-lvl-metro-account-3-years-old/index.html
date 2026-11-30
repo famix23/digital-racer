@@ -32,7 +32,7 @@
  "name": "PGM112 🧊1 LVL CLASSIC🧊 1 LVL METRO🧊ACCOUNT 3 YEARS OLD🧊",
  "sku": "pgm112-1-lvl-classic-1-lvl-metro-account-3-years-old",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale. PGM112 1 LVL CLASSIC 1 LVL METRO ACCOUNT 3 YEARS OLD. READY-MADE ACC 15 LVL IN THE SUBWAY AND 30 LVL IN THE CLASSICS Metro account Level 30 in the classics 15 +- level in the subway",
+ "description": "PUBG Mobile Account. READY-MADE ACC 15 LVL IN THE SUBWAY AND 30 LVL IN THE CLASSICS Metro account Level 30 in the classics 15 +- level in the subway",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-pgm112-1-lvl-classic-1-lvl-metro-account-3-ye-ebeeb7deeef4.jpg"
  ],
@@ -318,7 +318,12 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale. PGM112 1 LVL CLASSIC 1 LVL METRO ACCOUNT 3 YEARS OLD.</p><p>🔥READY-MADE ACC 15 LVL IN THE SUBWAY AND 30 LVL IN THE CLASSICS🔥</p><p>✨ Metro account✨</p><p>✅ Level 30 in the classics</p><p>✅ 15 +- level in the subway</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥READY-MADE ACC 15 LVL IN THE SUBWAY AND 30 LVL IN THE CLASSICS🔥
+
+
+✨ Metro account✨
+✅ Level 30 in the classics
+✅ 15 +- level in the subway</div></div>
       </div>
     </div>
     
@@ -482,7 +487,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

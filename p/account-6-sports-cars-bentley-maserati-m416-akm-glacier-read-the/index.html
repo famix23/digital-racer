@@ -32,7 +32,7 @@
  "name": "⚫ACCOUNT⚫🚘6 SPORTS CARS BENTLEY / MASERATI🚘❄️M416 + AKM \"GLACIER\"❄️❗READ THE DESCRIPTION CAREFULLY❗",
  "sku": "account-6-sports-cars-bentley-maserati-m416-akm-glacier-read-the",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes AKM Glacier. The listing identifies World of Wonder as the in-game transfer mode. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. ACCOUNT 6 SPORTS CARS BENTLEY / MASERATI M416 + AKM , GLACIER, READ THE DESCRIPTION CAREFULLY IMPORTANT! ACCOUNT STATUS Linked accounts: Email + Phone (I will change these to yours). The account has an outstanding UC balance (a debt) of just over 600,000 UC (the exact amount is not specified). Due to this outstanding balance, the following restrictions apply: Classic ranked mode is unavailable. Playing in a team (squad/duo) is unavailable. Available modes (solo play only): - Ultimate Royale (unranked). - Other unranked modes. - TDM (Team Deathmatch). - WOW (World of Wonder). The account is being sold with this outstanding balance and the current restrictions in place. There is no guarantee that the debt can be cleared or that full access can be restored. Please read the description carefully before making a purchase!",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-account-6-sports-cars-bentley-maserat-233cef170b5f.jpg"
  ],
@@ -318,7 +318,52 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes AKM Glacier.</p><p>The listing identifies World of Wonder as the in-game transfer mode. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">⚫ACCOUNT⚫🚘6 SPORTS CARS BENTLEY / MASERATI🚘❄️M416 + AKM &quot;GLACIER&quot;❄️❗READ THE DESCRIPTION CAREFULLY❗
+
+⚠️ IMPORTANT! ACCOUNT STATUS ⚠️
+
+
+
+🔐 Linked accounts: Email + Phone (I will change these to yours).
+
+
+
+
+
+
+The account has an outstanding UC balance (a debt) of just over 600,000 UC (the exact amount is not specified).
+
+
+
+Due to this outstanding balance, the following restrictions apply:
+
+
+
+❌ Classic ranked mode is unavailable.
+
+❌ Playing in a team (squad/duo) is unavailable.
+
+
+
+✅ Available modes (solo play only):
+
+
+
+- Ultimate Royale (unranked).
+
+- Other unranked modes.
+
+- TDM (Team Deathmatch).
+
+- WOW (World of Wonder).
+
+
+
+⚠️ The account is being sold with this outstanding balance and the current restrictions in place. There is no guarantee that the debt can be cleared or that full access can be restored.
+
+
+
+Please read the description carefully before making a purchase!</div></div>
       </div>
     </div>
     
@@ -482,7 +527,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

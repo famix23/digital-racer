@@ -32,7 +32,7 @@
  "name": "⭐️NEW⭐️ BRAINROT - ROYALE⭐️⭐️⭐️LASER⭐️⭐️⭐️GALLERY — SEE ⭐️⭐️⭐️SCREENSHOT⭐️⭐️⭐️",
  "sku": "new-brainrot-royale-laser-gallery-see-screenshot",
  "category": "PUBG Mobile In-Game Item",
- "description": "NEW BRAINROT - ROYALE LASER GALLERY SEE SCREENSHOT. Shop this PUBG Mobile in-game item at Digital Racer. Check the collectible variant, star tier and in-game resource rate shown in the product image.",
+ "description": "NEW 𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 - ROYALE LASER GALLERY — SEE SCREENSHOT Please Read Carefully: Price per 1 Brainrot There is no cooldown for this item; if you don't mind waiting, you can reserve a Brainrot. How the transaction works: You pay for the item You provide your ID I send you a friend request We load into the BRAINROT BATTLE WoW map I send you the purchased item",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-new-brainrot-royale-laser-gallery-see-screens-d1ff51491d61.jpg"
  ],
@@ -318,7 +318,34 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>NEW BRAINROT - ROYALE LASER GALLERY SEE SCREENSHOT. Shop this PUBG Mobile in-game item at Digital Racer.</p><p>Check the collectible variant, star tier and in-game resource rate shown in the product image.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">⭐️NEW⭐️ 𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 - ROYALE⭐️⭐️⭐️LASER⭐️⭐️⭐️GALLERY — SEE ⭐️⭐️⭐️SCREENSHOT⭐️⭐️⭐️
+
+📌 Please Read Carefully:
+
+
+
+⛔ Price per 1 Brainrot
+
+
+
+
+🔸 There is no cooldown for this item; if you don&#x27;t mind waiting, you can reserve a Brainrot.
+
+
+
+📌 How the transaction works:
+
+
+
+🔻 You pay for the item
+
+🔻 You provide your ID
+
+🔻 I send you a friend request
+
+🔻 We load into the *BRAINROT BATTLE* WoW map
+
+🔻 I send you the purchased item</div></div>
       </div>
     </div>
     
@@ -482,7 +509,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

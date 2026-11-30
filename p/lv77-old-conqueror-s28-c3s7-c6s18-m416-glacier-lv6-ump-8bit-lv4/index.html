@@ -32,7 +32,7 @@
  "name": "Lv77 OLD | Conqueror S28/C3S7/C6S18 | M416 Glacier Lv6 | UMP 8bit Lv4 | Crimson Skyblade Lv2 | 165 Gun Skins | 195 Sets (Queen Witch, Spectral Duskbride, Invader) | WL15 | Helm/Bags S28",
  "sku": "lv77-old-conqueror-s28-c3s7-c6s18-m416-glacier-lv6-ump-8bit-lv4",
  "category": "PUBG Mobile Account",
- "description": "Lv77 OLD Conqueror S28/C3S7/C6S18 M416 Glacier Lv6 UMP 8bit Lv4 Crimson Skyblade Lv2 165 Gun Skins. See the inventory details for this PUBG Mobile account. The offer lists 165 Gun Lab skins. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Level : 77 Congqoeror S28,C3S7,C6S18 M416 : glacier level 6 Ump : 8 bit blast level 4 M416 : Crimson skyblade level 2 Skin weapon : 165 Weapon lab : 15 Outfit sett : 195 Invader Quen Witch Spectral duskbride Helm : 27 S28 Bags : 32 S28 Emot : 95 Material Vehicle 3 Material Small q Login Email",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lv77-old-conqueror-s28-c3s7-c6s18-m416-glacie-f30ff63f27ff.webp"
  ],
@@ -318,7 +318,35 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Lv77 OLD Conqueror S28/C3S7/C6S18 M416 Glacier Lv6 UMP 8bit Lv4 Crimson Skyblade Lv2 165 Gun Skins. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 165 Gun Lab skins.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Level : 77 
+
+Congqoeror S28,C3S7,C6S18 
+
+M416 : glacier level 6  
+Ump : 8 bit blast level 4  
+M416 : Crimson skyblade level 2  
+
+Skin weapon : 165 
+
+Weapon lab : 15 
+
+Outfit sett : 195
+Invader
+Quen Witch 
+Spectral duskbride 
+
+Helm : 27
+S28 
+
+Bags : 32
+S28 
+
+Emot : 95 
+
+Material Vehicle 3
+Material Small q 
+
+Login Email</div></div>
       </div>
     </div>
     
@@ -482,7 +510,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

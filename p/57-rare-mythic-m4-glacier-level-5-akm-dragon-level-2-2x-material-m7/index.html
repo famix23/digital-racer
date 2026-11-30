@@ -32,7 +32,7 @@
  "name": "57 RARE MYTHIC 🌟 M4 GLACIER LEVEL 5 🌟 AKM DRAGON LEVEL 2 🌟 2X MATERIAL 🌟 M7 STAR CORE LEVEL 2 🌟 DP LEVEL 3 🌟 SCAR-L X AWM X VICTOR 🌟 19X GUN LAB 🌟 EXTRA",
  "sku": "57-rare-mythic-m4-glacier-level-5-akm-dragon-level-2-2x-material-m7",
  "category": "PUBG Mobile Account",
- "description": "57 RARE MYTHIC M4 GLACIER LEVEL 5 AKM DRAGON LEVEL 2 2X MATERIAL M7 STAR CORE LEVEL 2 DP LEVEL 3. See the inventory details for this PUBG Mobile account. The offer lists 19 Gun Lab skins and SCAR-L. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. M4 × Akm × Scaral × Old Rps M4 Glacier Lvl 5 | Akm Dragon Lvl 2 + 2x Material | M7 Star Core Lvl 2 | Dp Lvl 3 • Scarl • Awm • Victor • 19x Gun Lab Demanding | Total Mythic 57 • Extra Mythic Rare • Loaded Inventory",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-57-rare-mythic-m4-glacier-level-5-akm-dragon-c4d461d1f356.jpg"
  ],
@@ -318,7 +318,9 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>57 RARE MYTHIC M4 GLACIER LEVEL 5 AKM DRAGON LEVEL 2 2X MATERIAL M7 STAR CORE LEVEL 2 DP LEVEL 3. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 19 Gun Lab skins and SCAR-L.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">M4 × Akm × Scaral × Old Rps ♥️
+
+M4 Glacier Lvl 5 | Akm Dragon Lvl 2 + 2x Material | M7 Star Core Lvl 2 | Dp Lvl 3 • Scarl • Awm • Victor • 19x Gun Lab Demanding | Total Mythic 57 • Extra Mythic Rare •  Loaded Inventory</div></div>
       </div>
     </div>
     
@@ -482,7 +484,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

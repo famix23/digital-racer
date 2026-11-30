@@ -32,7 +32,7 @@
  "name": "M416 GLACIER LVL 5 🔥M762 LVL 4 🔥10 GUNLAB 🔥71 MYTHICS 🔥LVL 72",
  "sku": "m416-glacier-lvl-5-m762-lvl-4-10-gunlab-71-mythics-lvl-72",
  "category": "PUBG Mobile Account",
- "description": "M416 GLACIER LVL 5 M762 LVL 4 10 GUNLAB 71 MYTHICS LVL 72. See the inventory details for this PUBG Mobile account. The offer lists account level 72, collection level 55, 71 Mythic items and 10 Gun Lab skins. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. ACCOUNT LEVEL 72 TOTAL MYTHIC 71 COLLECTION LVL 55 INVADER MASK MYHTIC C8S23 ULTIMATE ROYAL LEGEND 10X TOTAL GUNLAB 07X MINI MATERIALS M416 THE GLACIER LVL 5 M762 8 BIT UNICORN LVL 4 DP-28 BLOODBANE LVL 1 MANY MORE LEVEL 1.... EXTRA MYTHIC GUN SLINGER SET FIEND HUNTRESS SET JUSTICE DEFENDOR SET MEGUMI FUSHIGURO SET GODZILLA COSTUME BURNING GODZILLA SET AVIAN TYRANT SET SAMURAI OPS SET NIGHT TEROR SET DEADLY SICKLE SET GURADIAN ARMOR SET STRING ENSEMBLE SET NIGHT DANCER SET INSECT QUEEN SET MARINE MARAUDER SET NIGHT STALKER SET DEEP FRIED SET AND MANY MORE... EXTRA INVENTORY 01X MYHTIC EMBLEM FRAG 07X MINI MATERIALS 22X PAINTS 3RD EMAIL",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m416-glacier-lvl-5-m762-lvl-4-10-gunlab-71-my-fffdf93b3497.jpg"
  ],
@@ -318,7 +318,46 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>M416 GLACIER LVL 5 M762 LVL 4 10 GUNLAB 71 MYTHICS LVL 72. See the inventory details for this PUBG Mobile account.</p><p>The offer lists account level 72, collection level 55, 71 Mythic items and 10 Gun Lab skins.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">ACCOUNT LEVEL 72
+TOTAL MYTHIC 71
+COLLECTION LVL 55
+INVADER MASK MYHTIC
+C8S23 ULTIMATE ROYAL LEGEND 
+
+    10X TOTAL GUNLAB
+    07X MINI MATERIALS
+
+M416 THE GLACIER LVL 5
+M762 8 BIT UNICORN LVL 4
+DP-28 BLOODBANE LVL 1
+MANY MORE LEVEL 1....
+
+ EXTRA MYTHIC 
+GUN SLINGER SET
+FIEND HUNTRESS SET
+JUSTICE DEFENDOR SET
+MEGUMI FUSHIGURO SET
+GODZILLA COSTUME
+BURNING GODZILLA SET
+AVIAN TYRANT SET
+SAMURAI OPS SET
+NIGHT TEROR SET
+DEADLY SICKLE SET
+GURADIAN ARMOR SET
+STRING ENSEMBLE SET
+NIGHT DANCER SET
+INSECT QUEEN SET
+MARINE MARAUDER SET
+NIGHT STALKER SET
+DEEP FRIED SET
+AND MANY MORE... 
+
+ EXTRA INVENTORY
+01X MYHTIC EMBLEM FRAG
+07X MINI MATERIALS
+22X PAINTS
+
+3RD EMAIL</div></div>
       </div>
     </div>
     
@@ -482,7 +521,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

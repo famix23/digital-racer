@@ -32,7 +32,7 @@
  "name": "M416 Glacier Lvl 3\"P90 Lvl 3\"Bizon/Dp (KillMsg)MF 25\"Lvl 61\"Nightrose Uza\"Dune Daica\"Mythic Helemt/Bag\"Rename Card\"Europe Ace",
  "sku": "m416-glacier-lvl-3-p90-lvl-3-bizon-dp-killmsg-mf-25-lvl-61-nightrose",
  "category": "PUBG Mobile Account",
- "description": "M416 Glacier Lvl 3 P90 Lvl 3 Bizon/Dp (KillMsg)MF 25 Lvl 61 Nightrose Uza Dune Daica Mythic. See the inventory details for this PUBG Mobile account. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. M416 Glacier Lvl 3 P90 Lvl 3, Bizon/Dp (KillMsg) Mythic Fashion 25, Lvl 61 Nightrose Uza, Dune Daica Mythic Helemt/Bag, Rename Card Europe Rank Ace Sever/Region Changed Possible Login Single Email/Number",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m416-glacier-lvl-3-p90-lvl-3-bizon-dp-killmsg-bc2d7b1dc7d2.jpg"
  ],
@@ -318,7 +318,21 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>M416 Glacier Lvl 3 P90 Lvl 3 Bizon/Dp (KillMsg)MF 25 Lvl 61 Nightrose Uza Dune Daica Mythic. See the inventory details for this PUBG Mobile account.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">M416 Glacier Lvl 3
+
+P90 Lvl 3&quot;Bizon/Dp (KillMsg)
+
+Mythic Fashion 25&quot;Lvl 61
+
+Nightrose Uza&quot;Dune Daica
+
+Mythic Helemt/Bag&quot;Rename Card
+
+Europe Rank Ace
+
+Sever/Region Changed Possible 
+
+Login Single Email/Number</div></div>
       </div>
     </div>
     
@@ -482,7 +496,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

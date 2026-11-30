@@ -32,7 +32,7 @@
  "name": "🔥 Trio Glacier Combo | M416 Glacier Lv6 | AKM Admiral Lv5 | UMP Glacier Lv4 | 1 Ultimate Set | Load",
  "sku": "trio-glacier-combo-m416-glacier-lv6-akm-admiral-lv5-ump-glacier-lv4-1",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier. Trio Glacier Combo M416 Glacier Lv6 AKM Admiral Lv5 UMP Glacier Lv4 1 Ultimate Set Load. • DEMANDED INVENTORY • LOADED ACCOUNT • PREMIUM COLLECTOR PIECE • ALL LOGIN CLEAR CHECK PHOTOS FOR COMPLETE INVENTORY LOGINS • MAIL + NUMBER",
+ "description": "PUBG Mobile Account. • DEMANDED INVENTORY • LOADED ACCOUNT • PREMIUM COLLECTOR PIECE • ALL LOGIN CLEAR CHECK PHOTOS FOR COMPLETE INVENTORY LOGINS • MAIL + NUMBER",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-trio-glacier-combo-m416-glacier-lv6-akm-admir-a1bb83b87a93.webp"
  ],
@@ -318,7 +318,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier. Trio Glacier Combo M416 Glacier Lv6 AKM Admiral Lv5 UMP Glacier Lv4 1 Ultimate Set Load.</p><p>• DEMANDED INVENTORY</p><p>• LOADED ACCOUNT</p><p>• PREMIUM COLLECTOR PIECE</p><p>• ALL LOGIN CLEAR</p><p>📹 CHECK PHOTOS FOR COMPLETE INVENTORY</p><p>🔑 LOGINS</p><p>• MAIL + NUMBER</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">• DEMANDED INVENTORY
+• LOADED ACCOUNT
+• PREMIUM COLLECTOR PIECE
+• ALL LOGIN CLEAR
+📹 CHECK PHOTOS FOR COMPLETE INVENTORY
+🔑 LOGINS
+• MAIL + NUMBER</div></div>
       </div>
     </div>
     
@@ -482,7 +488,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

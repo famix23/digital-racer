@@ -32,7 +32,7 @@
  "name": "🎯 LEVEL 77 • 37 MYTHICS • S12–M9 MAX RP • COLLECTION LVL 48",
  "sku": "level-77-37-mythics-s12m9-max-rp-collection-lvl-48",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Mythic items. LEVEL 77 37 MYTHICS S12 M9 MAX RP COLLECTION LVL 48. MYTHIC FASHION 37/300 OLD ROYALE PASSES: S12 TO M9 MAX COLLECTION LEVEL: 48 Level: 77 Collection Level: 48 MYTHIC & OG RP OUTFITS S12 to M9 Max Royale Pass Outfits & Rewards 37x Total Mythic Fashion Items & Sets EXTRA ITEMS Loaded Old OG Inventory LOGINS & SECURITY Email Linked + Phone Number Linked (Full Access Included) Clean & Secure Logins DELIVERY",
+ "description": "PUBG Mobile Account. MYTHIC FASHION 37/300 OLD ROYALE PASSES: S12 TO M9 MAX COLLECTION LEVEL: 48 Level: 77 Collection Level: 48 MYTHIC & OG RP OUTFITS S12 to M9 Max Royale Pass Outfits & Rewards 37x Total Mythic Fashion Items & Sets EXTRA ITEMS Loaded Old OG Inventory LOGINS & SECURITY Email Linked + Phone Number Linked (Full Access Included) Clean & Secure Logins DELIVERY",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-level-77-37-mythics-s12-m9-max-rp-collection-149f3d84bada.jpg"
  ],
@@ -318,7 +318,25 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Mythic items. LEVEL 77 37 MYTHICS S12 M9 MAX RP COLLECTION LVL 48.</p><p>🔆 MYTHIC FASHION 37/300</p><p>🔆 OLD ROYALE PASSES: S12 TO M9 MAX</p><p>🔆 COLLECTION LEVEL: 48</p><p>♠️ Level: 77</p><p>♠️ Collection Level: 48</p><p>🥋 MYTHIC &amp; OG RP OUTFITS</p><p>🥋 S12 to M9 Max Royale Pass Outfits &amp; Rewards</p><p>🥋 37x Total Mythic Fashion Items &amp; Sets</p><p>💎 EXTRA ITEMS</p><p>💎 Loaded Old OG Inventory</p><p>🔐 LOGINS &amp; SECURITY</p><p>🔐 Email Linked + Phone Number Linked (Full Access Included)</p><p>🔐 Clean &amp; Secure Logins</p><p>🚀 DELIVERY</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔆 MYTHIC FASHION 37/300
+🔆 OLD ROYALE PASSES: S12 TO M9 MAX
+🔆 COLLECTION LEVEL: 48
+
+♠️ Level: 77
+♠️ Collection Level: 48
+
+🥋 MYTHIC &amp; OG RP OUTFITS
+🥋 S12 to M9 Max Royale Pass Outfits &amp; Rewards
+🥋 37x Total Mythic Fashion Items &amp; Sets
+
+💎 EXTRA ITEMS
+💎 Loaded Old OG Inventory
+
+🔐 LOGINS &amp; SECURITY
+🔐 Email Linked + Phone Number Linked (Full Access Included)
+🔐 Clean &amp; Secure Logins
+
+🚀 DELIVERY</div></div>
       </div>
     </div>
     
@@ -482,7 +500,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

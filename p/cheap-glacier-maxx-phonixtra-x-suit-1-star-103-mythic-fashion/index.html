@@ -32,7 +32,7 @@
  "name": "CHEAP GLACIER MAXX - PHONIXTRA X-SUIT(1-STAR) -103 MYTHIC FASHION - HUNTRESS SET - 22x GUN LAB UMP EVO MAXX -",
  "sku": "cheap-glacier-maxx-phonixtra-x-suit-1-star-103-mythic-fashion",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and X-Suit cosmetics. CHEAP GLACIER MAXX - PHONIXTRA X-SUIT 1-STAR -103 MYTHIC FASHION - HUNTRESS SET - 22x GUN LAB UMP EVO MAXX. GLACIER MAXX + 63 COLLECTION + XSUITE 106 MYTHIC 79 ID LEVEL ( H ) 63 COLLECTION ANNIVERSARY BAG WNADERER OUTFIT PHONIXTRA XSUITE 22x GUNLAB M416 GLACIER LVL 7 UMP EVOLUTION 3/KILL UZI SPIRIT LVL 3/KILL s1897 ASSAULT 3/KILL MACHETE DARK 3/KILL M762 UNICORN LVL 1 M24 SEVENSEAS LVL 1 GROZA PUMPKIN LVL 1 2x MINI MATERIAL OTHER BASIC EXTRA s28 HELMET s28 BAGPACK PONY HAIR DAWN HUNTREST SET",
+ "description": "PUBG Mobile Account. GLACIER MAXX + 63 COLLECTION + XSUITE 106 MYTHIC 79 ID LEVEL ( H ) 63 COLLECTION ANNIVERSARY BAG WNADERER OUTFIT PHONIXTRA XSUITE 22x GUNLAB M416 GLACIER LVL 7 UMP EVOLUTION 3/KILL UZI SPIRIT LVL 3/KILL s1897 ASSAULT 3/KILL MACHETE DARK 3/KILL M762 UNICORN LVL 1 M24 SEVENSEAS LVL 1 GROZA PUMPKIN LVL 1 2x MINI MATERIAL OTHER BASIC EXTRA s28 HELMET s28 BAGPACK PONY HAIR DAWN HUNTREST SET",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-cheap-glacier-maxx-phonixtra-x-suit-1-star-10-170c35e22484.webp"
  ],
@@ -318,7 +318,30 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and X-Suit cosmetics. CHEAP GLACIER MAXX - PHONIXTRA X-SUIT 1-STAR -103 MYTHIC FASHION - HUNTRESS SET - 22x GUN LAB UMP EVO MAXX.</p><p>GLACIER MAXX + 63 COLLECTION + XSUITE</p><p>♥️106 MYTHIC</p><p>♥️79 ID LEVEL ( H )</p><p>♥️63 COLLECTION</p><p>♥️ANNIVERSARY BAG</p><p>♥️WNADERER OUTFIT</p><p>♥️PHONIXTRA XSUITE</p><p>🌟</p><p>🔫22x GUNLAB</p><p>🔫M416 GLACIER LVL 7</p><p>🔫UMP EVOLUTION 3/KILL</p><p>🔫UZI SPIRIT LVL 3/KILL</p><p>🔫s1897 ASSAULT 3/KILL</p><p>🔫MACHETE DARK 3/KILL</p><p>🔫M762 UNICORN LVL 1</p><p>🔫M24 SEVENSEAS LVL 1</p><p>🔫GROZA PUMPKIN LVL 1</p><p>🔫2x MINI MATERIAL</p><p>🔫OTHER BASIC</p><p>👕EXTRA</p><p>👕s28 HELMET</p><p>👕s28 BAGPACK</p><p>👕PONY HAIR DAWN</p><p>👕HUNTREST SET</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">GLACIER MAXX + 63 COLLECTION + XSUITE
+♥️106 MYTHIC
+♥️79 ID LEVEL ( H )
+♥️63 COLLECTION
+♥️ANNIVERSARY BAG
+♥️WNADERER OUTFIT
+♥️PHONIXTRA XSUITE
+                      🌟
+🔫22x GUNLAB
+🔫M416 GLACIER LVL 7
+🔫UMP EVOLUTION 3/KILL
+🔫UZI SPIRIT LVL 3/KILL
+🔫s1897 ASSAULT 3/KILL
+🔫MACHETE DARK 3/KILL
+🔫M762 UNICORN LVL 1
+🔫M24 SEVENSEAS LVL 1
+🔫GROZA PUMPKIN LVL 1
+🔫2x MINI MATERIAL
+🔫OTHER BASIC
+👕EXTRA
+👕s28 HELMET
+👕s28 BAGPACK
+👕PONY HAIR DAWN
+👕HUNTREST SET</div></div>
       </div>
     </div>
     
@@ -482,7 +505,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "🔥9xUpgraded Guns +15 Mythics🥶",
  "sku": "9xupgraded-guns-15-mythics",
  "category": "PUBG Mobile Account",
- "description": "9xUpgraded Guns +15 Mythics. See the inventory details for this PUBG Mobile account. The offer lists 15 Mythic items. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Player Level: 62 Evo Level: 45 Collection Level: 39 10 Titles MYTHIC INVENTORY 15 Mythic Items Kaiju No 9 Set Feral Witchdoctor Set 157 Legendary Items 211 Epic Items GUN & GEAR 67 Gun Skins 10Helmet Skins 11 Backpack Skins 9Mythic Emotes CHARACTERS Victor SARA 395 character voucher UPGRADE MATERIALS 3Mini Materials 1Mythic Emblems 9 Upgraded Guns Sacred Witherbloom -Honey badger (Lvl 2) Rebel Rougefox-DP 28 (Lvl MAX) Winter Patrol-VSS (Lvl ,MAX) Midnight Rose - Vector (lvl 3) Panthera Prime -DBMS (Lvl MAX ) VEHICLES — 8 TOTAL 1 Upgraded UAZ 3 Buggy 1 Bus 1 bike LOGIN DETAILS 3rd Gmail Login Full Email Access Other Login Methods Empty Please make sure you understand the login method before purchasing.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-9xupgraded-guns-15-mythics-60c39a17a1ec.jpg"
  ],
@@ -318,7 +318,52 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>9xUpgraded Guns +15 Mythics. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 15 Mythic items.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🏆 **Player Level:** 62
+⚡ **Evo Level:**45
+🎖️ **Collection Level:** 39
+🏅 **10 Titles**
+
+👑 **MYTHIC INVENTORY**
+🔷 15 Mythic Items
+⭐Kaiju No 9 Set
+⭐ Feral Witchdoctor Set
+🔷 157 Legendary Items
+🔷 211 Epic Items
+
+🔫 **GUN &amp; GEAR**
+🔷 67 Gun Skins
+
+🔷10Helmet Skins
+🔷 11 Backpack Skins
+🔷 9Mythic Emotes
+👤 **CHARACTERS**
+🔷 Victor
+🔷 SARA
+395 character voucher   
+  
+💎 **UPGRADE MATERIALS**
+🔷 3Mini Materials 
+🔷 1Mythic Emblems
+🔷 9 Upgraded Guns
+🔫Sacred Witherbloom -Honey badger (Lvl 2)
+🔫 Rebel Rougefox-DP 28 (Lvl MAX)
+🔫 Winter Patrol-VSS   (Lvl ,MAX)
+🔫 Midnight Rose - Vector (lvl 3)
+🔫 Panthera Prime -DBMS  (Lvl MAX )
+
+🚗 **VEHICLES — 8 TOTAL*
+🔷 1 Upgraded UAZ
+🔷 3 Buggy
+🔷 1  Bus 
+🔷1  bike
+
+
+📧 **LOGIN DETAILS**
+🔷  3rd Gmail Login
+🔷 Full Email Access
+🔷 Other Login Methods Empty
+
+⚠️ **Please make sure you understand the login method before purchasing.**</div></div>
       </div>
     </div>
     
@@ -482,7 +527,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

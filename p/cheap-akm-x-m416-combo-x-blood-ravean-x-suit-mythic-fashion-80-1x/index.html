@@ -32,7 +32,7 @@
  "name": "CHEAP AKM x M416 COMBO x BLOOD RAVEAN X - SUIT - MYTHIC FASHION 80 - 1x ULTIMATE FASHION - KILLING MACHINE SET - WEDDING TEXUDO SET - 30x GUN LAB -  GROZA MYTHIC GUN - M416 ROARING LV6 - AKM CODE KILL MSG x AKM BUNNY KILL MSG",
  "sku": "cheap-akm-x-m416-combo-x-blood-ravean-x-suit-mythic-fashion-80-1x",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring X-Suit cosmetics and Gun Lab skins. CHEAP AKM x M416 COMBO x BLOOD RAVEAN X - SUIT - MYTHIC FASHION 80 - 1x ULTIMATE FASHION - KILLING MACHINE. Account Lvl 80 Collection Lvl 58 Total Mythic 80 1x Ultimate Headgear Blood Raven X-Suit Lvl 1 M416 Roring 6 + AKM Sandspring 4 Combo MYTHIC GROZA Mythic Lobby Mythic Helmet/Bagpak 4x Demanded Mythic Glider 3.54x GUNLAB MATERIAL EXTRA MYTHIC 30x GUNLAB (7x Kill Msg) Groza Mythic Gun M416 Roring Lvl 6 (3.5x Material) AKM Sandspring Lvl 4 AKM Bunny Lvl 4 UMP45 8-But Lvl 4 M762 8-Bit Lvl 4 PP-19 Kill MSG S1897 Kill Msg AKM Code Lvl 2 Scar-L Soulbound Lvl 2 Scar-L Phoenix Lvl 1 + OTHER GUNLAB",
+ "description": "PUBG Mobile Account. Account Lvl 80 Collection Lvl 58 Total Mythic 80 1x Ultimate Headgear Blood Raven X-Suit Lvl 1 M416 Roring 6 + AKM Sandspring 4 Combo MYTHIC GROZA Mythic Lobby Mythic Helmet/Bagpak 4x Demanded Mythic Glider 3.54x GUNLAB MATERIAL EXTRA MYTHIC 30x GUNLAB (7x Kill Msg) Groza Mythic Gun M416 Roring Lvl 6 (3.5x Material) AKM Sandspring Lvl 4 AKM Bunny Lvl 4 UMP45 8-But Lvl 4 M762 8-Bit Lvl 4 PP-19 Kill MSG S1897 Kill Msg AKM Code Lvl 2 Scar-L Soulbound Lvl 2 Scar-L Phoenix Lvl 1 + OTHER GUNLAB",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-cheap-akm-x-m416-combo-x-blood-ravean-x-suit-c6190eed6a32.webp"
  ],
@@ -318,7 +318,31 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring X-Suit cosmetics and Gun Lab skins. CHEAP AKM x M416 COMBO x BLOOD RAVEAN X - SUIT - MYTHIC FASHION 80 - 1x ULTIMATE FASHION - KILLING MACHINE.</p><p>Account Lvl 80</p><p>Collection Lvl 58</p><p>Total Mythic 80</p><p>1x Ultimate Headgear</p><p>Blood Raven X-Suit Lvl 1 ⭐</p><p>M416 Roring 6 + AKM Sandspring 4 Combo</p><p>MYTHIC GROZA</p><p>Mythic Lobby</p><p>Mythic Helmet/Bagpak</p><p>4x Demanded Mythic Glider</p><p>3.54x GUNLAB MATERIAL</p><p>EXTRA MYTHIC</p><p>30x GUNLAB (7x Kill Msg)</p><p>Groza Mythic Gun</p><p>M416 Roring Lvl 6  (3.5x Material)</p><p>AKM Sandspring Lvl 4</p><p>AKM Bunny Lvl 4</p><p>UMP45 8-But Lvl 4</p><p>M762 8-Bit Lvl 4</p><p>PP-19 Kill MSG</p><p>S1897 Kill Msg</p><p>AKM Code Lvl 2</p><p>Scar-L Soulbound Lvl 2</p><p>Scar-L Phoenix Lvl 1</p><p>+ OTHER GUNLAB</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Account Lvl 80 
+Collection Lvl 58 
+Total Mythic 80
+1x Ultimate Headgear 
+Blood Raven X-Suit Lvl 1 ⭐ 
+M416 Roring 6 + AKM Sandspring 4 Combo
+MYTHIC GROZA 
+Mythic Lobby
+Mythic Helmet/Bagpak
+4x Demanded Mythic Glider
+3.54x GUNLAB MATERIAL 
+EXTRA MYTHIC
+30x GUNLAB (7x Kill Msg)
+Groza Mythic Gun
+M416 Roring Lvl 6  (3.5x Material)
+AKM Sandspring Lvl 4
+AKM Bunny Lvl 4
+UMP45 8-But Lvl 4
+M762 8-Bit Lvl 4
+PP-19 Kill MSG
+S1897 Kill Msg
+AKM Code Lvl 2
+Scar-L Soulbound Lvl 2
+Scar-L Phoenix Lvl 1
++ OTHER GUNLAB</div></div>
       </div>
     </div>
     
@@ -482,7 +506,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

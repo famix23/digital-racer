@@ -32,7 +32,7 @@
  "name": "LVL 80 | Glacier 6 + ROARING 4 + AUG 4 | S7 GIRLISH STUFF | 93+ MYTHICS | COLLECTION 62",
  "sku": "lvl-80-glacier-6-roaring-4-aug-4-s7-girlish-stuff-93-mythics",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Gun Lab skins. LVL 80 Glacier 6 + ROARING 4 + AUG 4 S7 GIRLISH STUFF 93+ MYTHICS COLLECTION 62. ACCOUNT LEVEL 80 COLLECTION LEVEL 62 93+ MYTHICS S7 OLD GIRLISH STUFF LOADED INVENTORY 28× HEAVY GUN LABS M4 GLACIER LEVEL 6 M4 ROARING LEVEL 4 AUG LEVEL 4 GROZA LEVEL 4 AKM LEVEL 1 MANY OTHER KILL MESSAGES HIGH COLLECTION + OLD & RARE STUFF",
+ "description": "PUBG Mobile Account. ACCOUNT LEVEL 80 COLLECTION LEVEL 62 93+ MYTHICS S7 OLD GIRLISH STUFF LOADED INVENTORY 28× HEAVY GUN LABS M4 GLACIER LEVEL 6 M4 ROARING LEVEL 4 AUG LEVEL 4 GROZA LEVEL 4 AKM LEVEL 1 MANY OTHER KILL MESSAGES HIGH COLLECTION + OLD & RARE STUFF",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lvl-80-glacier-6-roaring-4-aug-4-s7-girlish-s-8fbb22af907b.jpg"
  ],
@@ -318,7 +318,21 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Gun Lab skins. LVL 80 Glacier 6 + ROARING 4 + AUG 4 S7 GIRLISH STUFF 93+ MYTHICS COLLECTION 62.</p><p>👤 ACCOUNT LEVEL 80</p><p>🍁 COLLECTION LEVEL 62</p><p>🍁 93+ MYTHICS</p><p>🍁 S7 OLD GIRLISH STUFF</p><p>🍁 LOADED INVENTORY</p><p>🔫 28× HEAVY GUN LABS</p><p>🔥 M4 GLACIER LEVEL 6</p><p>🔥 M4 ROARING LEVEL 4</p><p>🔥 AUG LEVEL 4</p><p>🔥 GROZA LEVEL 4</p><p>🔥 AKM LEVEL 1</p><p>💥 MANY OTHER KILL MESSAGES</p><p>🎃 HIGH COLLECTION + OLD &amp; RARE STUFF</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">👤 ACCOUNT LEVEL 80
+🍁 COLLECTION LEVEL 62
+🍁 93+ MYTHICS
+🍁 S7 OLD GIRLISH STUFF
+🍁 LOADED INVENTORY
+🔫 28× HEAVY GUN LABS
+
+🔥 M4 GLACIER LEVEL 6
+🔥 M4 ROARING LEVEL 4
+🔥 AUG LEVEL 4
+🔥 GROZA LEVEL 4
+🔥 AKM LEVEL 1
+💥 MANY OTHER KILL MESSAGES
+
+🎃 HIGH COLLECTION + OLD &amp; RARE STUFF</div></div>
       </div>
     </div>
     
@@ -482,7 +496,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

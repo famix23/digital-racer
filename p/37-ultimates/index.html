@@ -32,7 +32,7 @@
  "name": "37 ULTIMATES",
  "sku": "37-ultimates",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring X-Suit cosmetics and Gun Lab skins. 37 ULTIMATES. 3 MAX X-SUITS | 37 ULTIMATES COLLECTION LEVEL 79 • 290 TOTAL MYTHICS • 37X ULTIMATE FASHION • 3X MAX X-SUITS • 1X X-SUIT LVL 5 • 4X DEMANDING MYTHIC LOBBIES • 78X BEAST GUN LABS • 78X KILL COUNTERS • 16X LOOT CRATES • 8X SPORTS CARS • 1X DROP CAR • LOADED BEAST INVENTORY EXTRAS • PERSONAL STOCK ACCOUNT • HIGH-END COLLECTOR ACCOUNT • PREMIUM GAMEPLAY ACCOUNT • PERSONAL ASSISTANT INCLUDED • ALL LOGIN CLEAR CHECK PHOTOS FOR COMPLETE INVENTORY LOGINS • MAIL + NUMBER Glacier Mission Impossible Bape Car M416 Inferno Helmet X Suit Fool Mummy Conqueror Max Glacier Mission Impossible Bape Car M416 Inferno Helmet X Suit Fool Mummy Conqueror Max Glacier Mission Impossible Bape Car M416 Inferno Helmet X Suit Fool Mummy Conqueror Max",
+ "description": "PUBG Mobile Account. 3 MAX X-SUITS | 37 ULTIMATES COLLECTION LEVEL 79 • 290 TOTAL MYTHICS • 37X ULTIMATE FASHION • 3X MAX X-SUITS • 1X X-SUIT LVL 5 • 4X DEMANDING MYTHIC LOBBIES • 78X BEAST GUN LABS • 78X KILL COUNTERS • 16X LOOT CRATES • 8X SPORTS CARS • 1X DROP CAR • LOADED BEAST INVENTORY EXTRAS • PERSONAL STOCK ACCOUNT • HIGH-END COLLECTOR ACCOUNT • PREMIUM GAMEPLAY ACCOUNT • PERSONAL ASSISTANT INCLUDED • ALL LOGIN CLEAR CHECK PHOTOS FOR COMPLETE INVENTORY LOGINS • MAIL + NUMBER",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-37-ultimates-44f9fdd4c293.jpg"
  ],
@@ -318,7 +318,34 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring X-Suit cosmetics and Gun Lab skins. 37 ULTIMATES.</p><p>3 MAX X-SUITS | 37 ULTIMATES</p><p>COLLECTION LEVEL 79</p><p>• 290 TOTAL MYTHICS</p><p>• 37X ULTIMATE FASHION</p><p>• 3X MAX X-SUITS</p><p>• 1X X-SUIT LVL 5</p><p>• 4X DEMANDING MYTHIC LOBBIES</p><p>• 78X BEAST GUN LABS</p><p>• 78X KILL COUNTERS</p><p>• 16X LOOT CRATES</p><p>• 8X SPORTS CARS</p><p>• 1X DROP CAR</p><p>• LOADED BEAST INVENTORY</p><p>EXTRAS</p><p>• PERSONAL STOCK ACCOUNT</p><p>• HIGH-END COLLECTOR ACCOUNT</p><p>• PREMIUM GAMEPLAY ACCOUNT</p><p>• PERSONAL ASSISTANT INCLUDED</p><p>• ALL LOGIN CLEAR</p><p>📹 CHECK PHOTOS FOR COMPLETE INVENTORY</p><p>🔑 LOGINS</p><p>• MAIL + NUMBER</p><p>Glacier</p><p>Mission Impossible</p><p>Bape</p><p>Car</p><p>M416</p><p>Inferno Helmet</p><p>X Suit</p><p>Fool</p><p>Mummy</p><p>Conqueror</p><p>Max</p><p>Glacier</p><p>Mission Impossible</p><p>Bape</p><p>Car</p><p>M416</p><p>Inferno Helmet</p><p>X Suit</p><p>Fool</p><p>Mummy</p><p>Conqueror</p><p>Max</p><p>Glacier</p><p>Mission Impossible</p><p>Bape</p><p>Car</p><p>M416</p><p>Inferno Helmet</p><p>X Suit</p><p>Fool</p><p>Mummy</p><p>Conqueror</p><p>Max</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">3 MAX X-SUITS | 37 ULTIMATES
+
+COLLECTION LEVEL 79
+• 290 TOTAL MYTHICS
+• 37X ULTIMATE FASHION
+• 3X MAX X-SUITS
+• 1X X-SUIT LVL 5
+• 4X DEMANDING MYTHIC LOBBIES
+• 78X BEAST GUN LABS
+• 78X KILL COUNTERS
+• 16X LOOT CRATES
+• 8X SPORTS CARS
+• 1X DROP CAR
+• LOADED BEAST INVENTORY
+
+EXTRAS
+
+• PERSONAL STOCK ACCOUNT
+• HIGH-END COLLECTOR ACCOUNT
+• PREMIUM GAMEPLAY ACCOUNT
+• PERSONAL ASSISTANT INCLUDED
+• ALL LOGIN CLEAR
+
+📹 CHECK PHOTOS FOR COMPLETE INVENTORY
+
+🔑 LOGINS
+
+• MAIL + NUMBER</div></div>
       </div>
     </div>
     
@@ -482,7 +509,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

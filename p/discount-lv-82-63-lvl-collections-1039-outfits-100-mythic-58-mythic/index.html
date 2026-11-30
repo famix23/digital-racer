@@ -32,7 +32,7 @@
  "name": "🔷Discount🔷 Lv 82 / 63 LVL COLLECTIONS / 1039 OUTFITS (100 MYTHIC) / 58 MYTHIC SET ( 3 X-Suit), Sale, 82 level, Rank: Gold, 100+ Mythic skins, 30+ upgradeable weapons, No Kill chats, No Sport cars",
  "sku": "discount-lv-82-63-lvl-collections-1039-outfits-100-mythic-58-mythic",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Pharaoh. Discount Lv 82 / 63 LVL COLLECTIONS / 1039 OUTFITS 100 MYTHIC / 58 MYTHIC SET 3 X-Suit , Sale, 82 level. Linked only mail (changeable) X-Suit: Golden Pharaoh (3 star), Dravion (1 star), Anukhra (1 star) Mythic Costumes: Fiend Huntress, Warrior of Ra, Deep Sea Cyscout, Midnight Enigma, 2 Godzilla set, Keenhorn Sentry, 3 Kaiju Gun Lab: M416 - Glacier LV.6 | DBS - Sandsinger LV.5 | S12K - Atomic Trigger LV.5 | UMP45 - Carnival Waves LV.4 |AUG - Wandering Circus LV.4 | SLR - Nautical Expert LV.3 | S1897 - Splendid Assault LV.3 | SCAR-L - Chow Blaster LV.3 | Burning Godzilla Tomahawk LV.3 | UZI - Spirit Sentry LV.3",
+ "description": "PUBG Mobile Account. Linked only mail (changeable) X-Suit: Golden Pharaoh (3 star), Dravion (1 star), Anukhra (1 star) Mythic Costumes: Fiend Huntress, Warrior of Ra, Deep Sea Cyscout, Midnight Enigma, 2 Godzilla set, Keenhorn Sentry, 3 Kaiju Gun Lab: M416 - Glacier LV.6 | DBS - Sandsinger LV.5 | S12K - Atomic Trigger LV.5 | UMP45 - Carnival Waves LV.4 |AUG - Wandering Circus LV.4 | SLR - Nautical Expert LV.3 | S1897 - Splendid Assault LV.3 | SCAR-L - Chow Blaster LV.3 | Burning Godzilla Tomahawk LV.3 | UZI - Spirit Sentry LV.3",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-discount-lv-82-63-lvl-collections-1039-outfit-8eb2fc0f1d0c.webp"
  ],
@@ -318,7 +318,10 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Pharaoh. Discount Lv 82 / 63 LVL COLLECTIONS / 1039 OUTFITS 100 MYTHIC / 58 MYTHIC SET 3 X-Suit , Sale, 82 level.</p><p>Linked only mail (changeable)</p><p>X-Suit: Golden Pharaoh (3 star), Dravion (1 star), Anukhra (1 star)</p><p>Mythic Costumes: Fiend Huntress, Warrior of Ra, Deep Sea Cyscout, Midnight Enigma, 2 Godzilla set, Keenhorn Sentry, 3 Kaiju</p><p>Gun Lab: M416 - Glacier LV.6 | DBS - Sandsinger LV.5 | S12K - Atomic Trigger LV.5 | UMP45 - Carnival Waves LV.4 |AUG - Wandering Circus LV.4 | SLR - Nautical Expert LV.3 | S1897 - Splendid Assault LV.3 | SCAR-L - Chow Blaster LV.3 | Burning Godzilla Tomahawk LV.3 | UZI - Spirit Sentry LV.3 &quot;&quot;</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Linked only mail (changeable)
+X-Suit: Golden Pharaoh (3 star), Dravion (1 star), Anukhra (1 star)
+Mythic Costumes: Fiend Huntress, Warrior of Ra, Deep Sea Cyscout, Midnight Enigma, 2 Godzilla set, Keenhorn Sentry, 3 Kaiju
+Gun Lab: M416 - Glacier LV.6 | DBS - Sandsinger LV.5 | S12K - Atomic Trigger LV.5 | UMP45 - Carnival Waves LV.4 |AUG - Wandering Circus LV.4 | SLR - Nautical Expert LV.3 | S1897 - Splendid Assault LV.3 | SCAR-L - Chow Blaster LV.3 | Burning Godzilla Tomahawk LV.3 | UZI - Spirit Sentry LV.3 &quot;&quot;</div></div>
       </div>
     </div>
     
@@ -482,7 +485,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

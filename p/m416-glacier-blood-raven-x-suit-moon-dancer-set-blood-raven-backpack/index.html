@@ -32,7 +32,7 @@
  "name": "🔥 M416 GLACIER | BLOOD RAVEN X-SUIT | MOON DANCER SET | BLOOD RAVEN BACKPACK 🔥",
  "sku": "m416-glacier-blood-raven-x-suit-moon-dancer-set-blood-raven-backpack",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and X-Suit cosmetics. M416 GLACIER BLOOD RAVEN X-SUIT MOON DANCER SET BLOOD RAVEN BACKPACK. ACCOUNT DETAILS Account Level: 55 MYTHICS & RARE OUTFITS Moon Dancer Set Season Series Set Miss Sunshine Set Hypernova Fission Set X-SUIT Blood Raven X-Suit Level 1 RARE BACKPACK Blood Raven Backpack 10X GUNLABS UMP45 Rainbow Stinger Level 3 S1897 Splendid Assault Level 3 MAX SLR Nautical Expert Level 3 MAX M416 Glacier Level 2 Other Basic GunLabs EXTRA ITEMS 2X Materials 2X Mythic Emblems Instant Access | Rare Collection | Ready to Play",
+ "description": "PUBG Mobile Account. ACCOUNT DETAILS Account Level: 55 MYTHICS & RARE OUTFITS Moon Dancer Set Season Series Set Miss Sunshine Set Hypernova Fission Set X-SUIT Blood Raven X-Suit Level 1 RARE BACKPACK Blood Raven Backpack 10X GUNLABS UMP45 Rainbow Stinger Level 3 S1897 Splendid Assault Level 3 MAX SLR Nautical Expert Level 3 MAX M416 Glacier Level 2 Other Basic GunLabs EXTRA ITEMS 2X Materials 2X Mythic Emblems Instant Access | Rare Collection | Ready to Play",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m416-glacier-blood-raven-x-suit-moon-dancer-s-a4dac8d8d712.png"
  ],
@@ -318,7 +318,27 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and X-Suit cosmetics. M416 GLACIER BLOOD RAVEN X-SUIT MOON DANCER SET BLOOD RAVEN BACKPACK.</p><p>📊 ACCOUNT DETAILS</p><p>🏆 Account Level: 55</p><p>👑 MYTHICS &amp; RARE OUTFITS</p><p>🌙 Moon Dancer Set</p><p>✨ Season Series Set</p><p>🌸 Miss Sunshine Set</p><p>💫 Hypernova Fission Set</p><p>⚡ X-SUIT</p><p>🩸 Blood Raven X-Suit Level 1</p><p>🎒 RARE BACKPACK</p><p>🩸 Blood Raven Backpack</p><p>💥 10X GUNLABS</p><p>🌈 UMP45 Rainbow Stinger Level 3</p><p>💫 S1897 Splendid Assault Level 3 MAX</p><p>🌊 SLR Nautical Expert Level 3 MAX</p><p>❄️ M416 Glacier Level 2</p><p>🔫 Other Basic GunLabs</p><p>💎 EXTRA ITEMS</p><p>💠 2X Materials</p><p>👑 2X Mythic Emblems</p><p>⚡ Instant Access | Rare Collection | Ready to Play</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">📊 ACCOUNT DETAILS
+🏆 Account Level: 55
+👑 MYTHICS &amp; RARE OUTFITS
+🌙 Moon Dancer Set
+✨ Season Series Set
+🌸 Miss Sunshine Set
+💫 Hypernova Fission Set
+⚡ X-SUIT
+🩸 Blood Raven X-Suit Level 1
+🎒 RARE BACKPACK
+🩸 Blood Raven Backpack
+💥 10X GUNLABS
+🌈 UMP45 Rainbow Stinger Level 3
+💫 S1897 Splendid Assault Level 3 MAX
+🌊 SLR Nautical Expert Level 3 MAX
+❄️ M416 Glacier Level 2
+🔫 Other Basic GunLabs
+💎 EXTRA ITEMS
+💠 2X Materials
+👑 2X Mythic Emblems
+⚡ Instant Access | Rare Collection | Ready to Play</div></div>
       </div>
     </div>
     
@@ -482,7 +502,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

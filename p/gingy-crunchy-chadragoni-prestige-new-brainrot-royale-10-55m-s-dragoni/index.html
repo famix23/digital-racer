@@ -32,7 +32,7 @@
  "name": "Gingy crunchy chadragoni 🦁 prestige 🐉New🦁 ( 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋𝐄 🔫) 10.55M/s 🦁 dragoni",
  "sku": "gingy-crunchy-chadragoni-prestige-new-brainrot-royale-10-55m-s-dragoni",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. Gingy crunchy chadragoni prestige New BRAINROT ROYALE 10.55M/s dragoni. 1-2-3 star send possible Delivery 5-10 Minutes Max Confirm That I am online so your order Fullfill on time Any per-second earnings shown are in-game resources.",
+ "description": "Gingy crunchy chadragoni prestige New ( 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋𝐄 ) 10.55M/s dragoni 1-2-3 star send possible Delivery 5-10 Minutes Max",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-gingy-crunchy-chadragoni-prestige-new-brainro-5263090d1d0e.jpg"
  ],
@@ -318,7 +318,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. Gingy crunchy chadragoni prestige New BRAINROT ROYALE 10.55M/s dragoni.</p><p>1-2-3 star send possible</p><p>Delivery 🦁 5-10 Minutes Max</p><p>Confirm That I am online so your order Fullfill on time</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Gingy crunchy chadragoni 🦁 prestige 🐉New🦁 ( 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋𝐄 🔫) 10.55M/s 🦁 dragoni
+
+1-2-3 star send possible
+
+
+
+Delivery 🦁 5-10 Minutes Max</div></div>
       </div>
     </div>
     
@@ -482,7 +488,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

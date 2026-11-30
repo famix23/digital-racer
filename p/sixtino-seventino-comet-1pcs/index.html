@@ -32,7 +32,7 @@
  "name": "Sixtino Seventino (COMET☄️) (1pcs)",
  "sku": "sixtino-seventino-comet-1pcs",
  "category": "PUBG Mobile In-Game Item",
- "description": "Sixtino Seventino (COMET ) (1pcs). Shop this PUBG Mobile in-game item at Digital Racer. Check the collectible variant, star tier and in-game resource rate shown in the product image.",
+ "description": "Sixtino Seventino (COMET ) (1pcs) I’m selling brainrots from the Ghost Ship (Brainrot Royale) event in PUBG Mobile! Rare and popular characters are available — from regular to prismatic versions. I have Sixtino Seventino (“6-7”), Ghostshipeira Crocoplaneira, and others. All characters come with confirmed star rating — no scams, 100% legit.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-sixtino-seventino-comet-1pcs-e2855fa5e200.jpg"
  ],
@@ -318,7 +318,11 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Sixtino Seventino (COMET ) (1pcs). Shop this PUBG Mobile in-game item at Digital Racer.</p><p>Check the collectible variant, star tier and in-game resource rate shown in the product image.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Sixtino Seventino (COMET☄️) (1pcs)
+
+I’m selling brainrots from the Ghost Ship (Brainrot Royale) event in PUBG Mobile! 🔥
+
+Rare and popular characters are available — from regular to prismatic versions. I have Sixtino Seventino (“6-7”), Ghostshipeira Crocoplaneira, and others. All characters come with confirmed star rating — no scams, 100% legit.</div></div>
       </div>
     </div>
     
@@ -482,7 +486,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "CHEAP GC1 ACCOUNT | GLACIER M416 LV.1 | 3 MYTHIC SETS | LEVEL 45 | LOADED INVENTORY",
  "sku": "cheap-gc1-account-glacier-m416-lv-1-3-mythic-sets-level-45-loaded",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Mythic items. CHEAP GC1 ACCOUNT GLACIER M416 LV.1 3 MYTHIC SETS LEVEL 45 LOADED INVENTORY. GC 1 IN A CHEAP AccounT levl 45 Collection 16 Sesson Rp on/Maxx Skip Loaded Inventry Boxing Manger Set Nauty Christmas Set Plague Carriar Set Glacier-M416(Lv.1) 1-Rename Card LOGIN DEATILS SINGLE MAIL",
+ "description": "PUBG Mobile Account. GC 1 IN A CHEAP AccounT levl 45 Collection 16 Sesson Rp on/Maxx Skip Loaded Inventry Boxing Manger Set Nauty Christmas Set Plague Carriar Set Glacier-M416(Lv.1) 1-Rename Card LOGIN DEATILS SINGLE MAIL",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-cheap-gc1-account-glacier-m416-lv-1-3-mythic-4cf3279483c5.webp"
  ],
@@ -318,7 +318,19 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Mythic items. CHEAP GC1 ACCOUNT GLACIER M416 LV.1 3 MYTHIC SETS LEVEL 45 LOADED INVENTORY.</p><p>GC 1 IN A CHEAP</p><p>AccounT levl 45</p><p>Collection 16</p><p>Sesson Rp on/Maxx Skip</p><p>Loaded Inventry</p><p>Boxing Manger Set</p><p>Nauty Christmas Set</p><p>Plague Carriar Set</p><p>Glacier-M416(Lv.1)</p><p>1-Rename Card</p><p>LOGIN DEATILS</p><p>SINGLE MAIL</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">GC 1 IN A CHEAP
+AccounT levl 45
+Collection 16
+Sesson Rp on/Maxx Skip
+Loaded Inventry
+Boxing Manger Set
+Nauty Christmas Set
+Plague Carriar Set
+
+Glacier-M416(Lv.1)
+1-Rename Card
+LOGIN DEATILS
+ SINGLE MAIL</div></div>
       </div>
     </div>
     
@@ -482,7 +494,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

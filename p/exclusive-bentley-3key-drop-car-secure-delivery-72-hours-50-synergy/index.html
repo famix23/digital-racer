@@ -32,7 +32,7 @@
  "name": "EXCLUSIVE BENTLEY 3Key Drop Car | Secure Delivery | 72 Hours | 50 Synergy",
  "sku": "exclusive-bentley-3key-drop-car-secure-delivery-72-hours-50-synergy",
  "category": "PUBG Mobile Car Skin Card",
- "description": "One PUBG Mobile Bentley 3-Key Drop Car skin for sale as an in-game gift. Ask which three-key Bentley finish is available before ordering. This offer requires 50 in-game synergy. The listed 72-hour delivery window starts after that requirement is met.",
+ "description": "Bentley 3-Key Drop Car Get the exclusive Bentley 3-Key Drop Car delivered directly to your PUBG Mobile account. - Delivery within 72 hours - Requires 50 Synergy (PUBG Mobile requirement) - Confirm your Car, which one you want Account Information Requirements - Your account must have 50 Synergy with my account before delivery. - Once the Synergy requirement is met, the car will be delivered within 72 hours. Important",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-exclusive-bentley-3key-drop-car-secur-898ea055abe4.webp"
  ],
@@ -318,7 +318,35 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>One PUBG Mobile Bentley 3-Key Drop Car skin for sale as an in-game gift. Ask which three-key Bentley finish is available before ordering.</p><p>This offer requires 50 in-game synergy. The listed 72-hour delivery window starts after that requirement is met.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap"><strong>Bentley 3-Key Drop Car</strong>
+
+Get the exclusive <strong>Bentley 3-Key Drop Car</strong> delivered directly to your PUBG Mobile account.
+
+
+- Delivery within <strong>72 hours</strong>
+
+- Requires <strong>50 Synergy</strong> (PUBG Mobile requirement)
+
+
+
+- Confirm your Car, which one you want
+
+
+<strong>Account Information</strong>
+
+
+
+
+
+<strong>Requirements</strong>
+
+
+- Your account must have <strong>50 Synergy</strong> with my account before delivery.
+
+- Once the Synergy requirement is met, the car will be delivered within <strong>72 hours</strong>.
+
+
+<strong>Important</strong></div></div>
       </div>
     </div>
     
@@ -482,7 +510,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

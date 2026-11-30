@@ -32,7 +32,7 @@
  "name": "BLOOD RAVEN",
  "sku": "blood-raven",
  "category": "PUBG Mobile Account",
- "description": "BLOOD RAVEN. See the inventory details for this PUBG Mobile account. The offer lists collection level 1, 119 Mythic items, 26 Gun Lab skins, M416 Glacier and Blood Raven X-Suit. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. M416 GLACIER MAX + BLOOD RAVEN X SUIT + 64 COLLECTION LEVEL + 82 ACCOUNT LEVEL 119 MYTHICS 81 ACC LEVEL 64 COLLECTION BLOODD RAVEN X SUIT 1 CHACTER UNLOCK ( CARLO ..SARA .ANDY.. ANNA ..EMILA..RILEY.. LORENZO ) GOOD EMOTES 26x GUNLAB M416 GC LVL 7 MAX MARINE EVOLUTION Ump MAX NAUTICAL SLR MAX CHOW BLASTER SCAR L MAX SPLENDID S1897 MAx THOMPSON SMG MAX UNICORN M762 LVL 4 GRAFFITI STREET M249 LVL 3 ETHEREAL EMBLEM UZI LVL 3 REBEL ROGUEFOX DP 28 LVL 2 FLAME DANCE PAN LVL 2 STRIDER NS2000 LvL 2 TRIGGER S12k LVL 2 GLADIATOR PP 19 BIZON LVL 2 SKELETAL CORE M16A4 LVL 2 M24 SEVN SEAS LVL 1 DBS PRIME LVL 1 OTHER LVL 1 MYTHICS / OUTFITS BLOODD RAVEN X SUIT 1 DRACOCNAIN CHAMPION SET S9 FROZEN DRAGON SET HIGH ELF SET WUKONG PRIME SET RARE",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-blood-raven-20eed715b65d.jpg"
  ],
@@ -318,7 +318,48 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>BLOOD RAVEN. See the inventory details for this PUBG Mobile account.</p><p>The offer lists collection level 1, 119 Mythic items, 26 Gun Lab skins, M416 Glacier and Blood Raven X-Suit.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">M416 GLACIER MAX + BLOOD RAVEN X SUIT + 64 COLLECTION LEVEL + 82 ACCOUNT LEVEL
+
+*♥️119 MYTHICS*
+*♥️81 ACC LEVEL*
+*♥️64 COLLECTION*
+  ♥️ *BLOODD RAVEN* 
+ *X SUIT* 1🌟
+
+*♥️ CHACTER UNLOCK* 
+       ( *CARLO ..SARA .ANDY..* 
+ *ANNA ..EMILA..RILEY..* *LORENZO* )
+*♥️GOOD EMOTES*
+
+     *🔫26x GUNLAB*
+         
+
+*🔫 M416 GC  LVL 7 MAX* 
+🔫 *MARINE EVOLUTION Ump MAX*
+🔫 *NAUTICAL SLR MAX* 
+🔫 *CHOW BLASTER SCAR L MAX* 
+🔫 *SPLENDID S1897 MAx* 
+🔫 *THOMPSON SMG* *MAX* 
+🔫 *UNICORN M762 LVL 4* 
+🔫 *GRAFFITI STREET* *M249 LVL 3* 
+🔫 *ETHEREAL EMBLEM* *UZI LVL 3* 
+🔫 *REBEL ROGUEFOX* 
+ *DP 28 LVL 2* 
+🔫 *FLAME DANCE PAN* *LVL* 2
+🔫 *STRIDER NS2000 LvL 2* 
+🔫 *TRIGGER S12k LVL 2* 
+🔫 *GLADIATOR PP 19* *BIZON LVL 2* 
+🔫 *SKELETAL CORE* *M16A4 LVL 2* 
+🔫 *M24 SEVN SEAS LVL 1* 
+*🔫DBS PRIME LVL 1*
+ *OTHER LVL 1* 
+
+*👕MYTHICS / OUTFITS*
+  👕 *BLOODD RAVEN X* *SUIT* 1🌟
+  👕 *DRACOCNAIN* *CHAMPION SET* *S9* 
+  👕 *FROZEN DRAGON* *SET* 
+  👕 *HIGH ELF SET* 
+*👕 WUKONG PRIME SET RARE*</div></div>
       </div>
     </div>
     
@@ -482,7 +523,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

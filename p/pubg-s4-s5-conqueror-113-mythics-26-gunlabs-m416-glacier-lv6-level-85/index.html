@@ -32,7 +32,7 @@
  "name": "💫 PUBG | S4+S5 Conqueror 🏆 | 113 Mythics 🔥 | 26 Gunlabs 🔫 | M416 Glacier Lv6 ❄️ | Level 85 👑",
  "sku": "pubg-s4-s5-conqueror-113-mythics-26-gunlabs-m416-glacier-lv6-level-85",
  "category": "PUBG Mobile Account",
- "description": "S4+S5 Conqueror 113 Mythics 26 Gunlabs M416 Glacier Lv6 Level 85. See the inventory details for this PUBG Mobile account. The offer lists account level 85, 113 Mythic items and 26 Gun Lab skins. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. SMALL RARE PIECE WITH S4 S5 CONQROR ALL TDM STUFF TOTAL MYTHICS 113 ACCOUNT LEVEL 85 COLLCTION LEVEL 64 ALL FACES HAIR PONY S4 14X CONQROR FRAME +T S4 S5 SINGLE DIGIT CONQ TIME TRVALER BAGPACK S2 S3 OLD EMOTES PINK POPLRTY LV 5 RARE ITEMS CITY DEFENDER JACKET SWEET PINEAPPLE SET CREW UNIFORM WHITE COMMNDER SET ALAN WALKER JACKET ALAN WALKER HOODIE BLACK JERSY SHORT URBAN WALKER PENT SLEVLES BIKER JACKET TRENC COAT RIDER LEATHER JACKET GENTLE MAN SUIT RACER TOP SILVER RED-ORNGE- SLVR T S2 CLOWN MASK DEVIL HORNS GODZILA + PILOT CAP WANDRER + FIELD CMND BAG GUN LABS 26X M416 GLACIER LVL 6 UZI SAVERGY LVL 4 MG3 SOARING LVL 4 MORE RPS KILL MSG + 1/2 LVL LOGIN CLEAR",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-pubg-s4-s5-conqueror-113-mythics-26-gunlabs-m-84cf692c8068.jpg"
  ],
@@ -318,7 +318,45 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>S4+S5 Conqueror 113 Mythics 26 Gunlabs M416 Glacier Lv6 Level 85. See the inventory details for this PUBG Mobile account.</p><p>The offer lists account level 85, 113 Mythic items and 26 Gun Lab skins.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">💫SMALL RARE PIECE WITH S4 S5 CONQROR ALL TDM STUFF💫
+
+💫TOTAL MYTHICS 113
+💫ACCOUNT LEVEL 85
+💫COLLCTION LEVEL 64
+💫ALL FACES HAIR PONY S4
+💫14X CONQROR FRAME +T
+💫S4 S5 SINGLE DIGIT CONQ
+💫TIME TRVALER BAGPACK
+💫S2 S3 OLD EMOTES
+💫PINK POPLRTY LV 5
+
+RARE ITEMS
+💫CITY DEFENDER JACKET
+💫SWEET PINEAPPLE SET
+💫CREW UNIFORM
+💫WHITE COMMNDER SET
+💫ALAN WALKER JACKET
+💫ALAN WALKER HOODIE
+💫BLACK JERSY SHORT
+💫URBAN WALKER PENT
+💫SLEVLES BIKER JACKET
+💫TRENC COAT
+💫RIDER LEATHER JACKET
+💫GENTLE MAN SUIT
+💫RACER TOP SILVER
+💫RED-ORNGE- SLVR T
+💫S2 CLOWN MASK
+💫DEVIL HORNS
+💫GODZILA + PILOT CAP
+WANDRER + FIELD CMND BAG
+
+GUN LABS 26X
+M416 GLACIER LVL 6
+UZI SAVERGY LVL 4
+MG3 SOARING LVL 4
+MORE RPS KILL MSG + 1/2 LVL
+
+LOGIN CLEAR</div></div>
       </div>
     </div>
     
@@ -484,7 +522,7 @@ Glacier M416 LVL 4 | Gunlab 32x</div><div class="rel-price">$169.99 USD</div></d
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

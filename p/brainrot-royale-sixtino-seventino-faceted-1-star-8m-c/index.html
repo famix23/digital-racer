@@ -32,7 +32,7 @@
  "name": "💠 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 ROYALE - 🌟Sixtino Seventino (Faceted) 1 star 8m/c🌟 💠",
  "sku": "brainrot-royale-sixtino-seventino-faceted-1-star-8m-c",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. BRAINROT ROYALE - Sixtino Seventino Faceted 1 star 8m/c. 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 ROYALE - Sixtino Seventino (Faceted) 1 star 8m/c Please read carefully: Price is for 1 Brainrot. How does the deal work? You pay for this item. You give me your player ID. I send you a friend request. We load into the WOW map 𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 ROYALE. I deliver your purchased item. You confirm the payment and optionally leave a review. Any per-second earnings shown are in-game resources.",
+ "description": "𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 ROYALE - Sixtino Seventino (Faceted) 1 star 8m/c Please read carefully: Price is for 1 Brainrot. How does the deal work? You pay for this item. You give me your player ID. I send you a friend request. We load into the WOW map 𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 ROYALE. I deliver your purchased item.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-brainrot-royale-sixtino-seventino-faceted-1-s-0e83ead7196c.jpg"
  ],
@@ -318,7 +318,52 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. BRAINROT ROYALE - Sixtino Seventino Faceted 1 star 8m/c.</p><p>💠 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 ROYALE - 🌟Sixtino Seventino (Faceted) 1 star 8m/c🌟 💠</p><p>💠━━━━━━━━━━━━━━━━━━━━💠</p><p>📌 Please read carefully:</p><p>⛔ Price is for 1 Brainrot.</p><p>💠━━━━━━━━━━━━━━━━━━━━💠</p><p>📌 How does the deal work?</p><p>🔻 You pay for this item.</p><p>🔻 You give me your player ID.</p><p>🔻 I send you a friend request.</p><p>🔻 We load into the WOW map 𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 ROYALE.</p><p>🔻 I deliver your purchased item.</p><p>🔻 You confirm the payment and optionally leave a review.</p><p>💠━━━━━━━━━━━━━━━━━━━━💠</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">💠 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 ROYALE - 🌟Sixtino Seventino (Faceted) 1 star 8m/c🌟 💠
+
+💠━━━━━━━━━━━━━━━━━━━━💠
+
+
+
+📌 Please read carefully:
+
+
+
+⛔ Price is for 1 Brainrot.
+
+
+
+💠━━━━━━━━━━━━━━━━━━━━💠
+
+
+
+📌 How does the deal work?
+
+
+
+🔻 You pay for this item.
+
+
+
+🔻 You give me your player ID.
+
+
+
+🔻 I send you a friend request.
+
+
+
+🔻 We load into the WOW map 𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 ROYALE.
+
+
+
+🔻 I deliver your purchased item.
+
+
+
+
+
+
+💠━━━━━━━━━━━━━━━━━━━━💠</div></div>
       </div>
     </div>
     
@@ -482,7 +527,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

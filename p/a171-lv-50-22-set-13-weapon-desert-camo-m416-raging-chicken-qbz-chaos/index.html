@@ -32,7 +32,7 @@
  "name": "A171|LV 50|22 SET|13 WEAPON|DESERT CAMO-M416|RAGING CHICKEN-QBZ|CHAOS ACADEMY-VSS|HYPERNOVA FISSION-SKS|C8S22-M24|DRAGON WRATH-KAR98K|15 EMOTE|7 PARACHUTE|",
  "sku": "a171-lv-50-22-set-13-weapon-desert-camo-m416-raging-chicken-qbz-chaos",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Mythic items. A171 LV 50 22 SET 13 WEAPON DESERT CAMO-M416 RAGING CHICKEN-QBZ CHAOS ACADEMY-VSS HYPERNOVA FISSION-SKS. [PUBG GLOBAL] MAIL LINK LOGIN Android & iOS Device - 50 ACC LV - MERIT 100 - GOLD ASIA C9S31 - 22 SET - 2 HELMET - 11 HAIRCAP (1 MYTHIC) - 2 BACKPACK - 13 WEAPON DESERT CAMO-M416 RAGING CHICKEN-QBZ DRAGON WRATH-KAR98K C8S22-M24 CHAOS ACADEMY-VSS HYPERNOVA FISSION-SKS WOLFHEART-UMP45 VIOLET FLOURISH-P90 - 15 EMOTE - 7 PARACHUTE - 2 RENAME CARD ------------------------------------- PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON'T WANT TO TAKE THE RISK, THEN DON'T BUY IT!!! #Best Quality, Affordable Price DreamChaser88",
+ "description": "PUBG Mobile Account. [PUBG GLOBAL] MAIL LINK LOGIN Android & iOS Device - 50 ACC LV - MERIT 100 - GOLD ASIA C9S31 - 22 SET - 2 HELMET - 11 HAIRCAP (1 MYTHIC) - 2 BACKPACK - 13 WEAPON DESERT CAMO-M416 RAGING CHICKEN-QBZ DRAGON WRATH-KAR98K C8S22-M24 CHAOS ACADEMY-VSS HYPERNOVA FISSION-SKS WOLFHEART-UMP45 VIOLET FLOURISH-P90 - 15 EMOTE - 7 PARACHUTE - 2 RENAME CARD ------------------------------------- PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON'T WANT TO TAKE THE RISK, THEN DON'T BUY IT!!! DreamChaser88",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-a171-lv-50-22-set-13-weapon-desert-camo-m416-02b236e70a22.webp"
  ],
@@ -318,7 +318,31 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Mythic items. A171 LV 50 22 SET 13 WEAPON DESERT CAMO-M416 RAGING CHICKEN-QBZ CHAOS ACADEMY-VSS HYPERNOVA FISSION-SKS.</p><p>[PUBG GLOBAL]</p><p>MAIL LINK LOGIN</p><p>Android &amp; iOS Device</p><ul><li>50 ACC LV</li><li>MERIT 100</li><li>GOLD ASIA C9S31</li><li>22 SET</li><li>2 HELMET</li><li>11 HAIRCAP (1 MYTHIC)</li><li>2 BACKPACK</li><li>13 WEAPON</li></ul><p>DESERT CAMO-M416</p><p>RAGING CHICKEN-QBZ</p><p>DRAGON WRATH-KAR98K</p><p>C8S22-M24</p><p>CHAOS ACADEMY-VSS</p><p>HYPERNOVA FISSION-SKS</p><p>WOLFHEART-UMP45</p><p>VIOLET FLOURISH-P90</p><ul><li>15 EMOTE</li><li>7 PARACHUTE</li><li>2 RENAME CARD</li><li>------------------------------------</li></ul><p>PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON&#x27;T WANT TO TAKE THE RISK, THEN DON&#x27;T BUY IT!!!</p><p>#Best Quality, Affordable Price</p><p>DreamChaser88</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">[PUBG GLOBAL]
+MAIL LINK LOGIN
+Android &amp; iOS Device
+- 50 ACC LV
+- MERIT 100
+- GOLD ASIA C9S31
+- 22 SET 
+- 2 HELMET 
+- 11 HAIRCAP (1 MYTHIC)
+- 2 BACKPACK 
+- 13 WEAPON
+DESERT CAMO-M416
+RAGING CHICKEN-QBZ
+DRAGON WRATH-KAR98K
+C8S22-M24
+CHAOS ACADEMY-VSS
+HYPERNOVA FISSION-SKS
+WOLFHEART-UMP45
+VIOLET FLOURISH-P90
+- 15 EMOTE 
+- 7 PARACHUTE
+- 2 RENAME CARD
+-------------------------------------
+PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON&#x27;T WANT TO TAKE THE RISK, THEN DON&#x27;T BUY IT!!!
+DreamChaser88</div></div>
       </div>
     </div>
     
@@ -482,7 +506,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

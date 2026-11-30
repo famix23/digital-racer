@@ -32,7 +32,7 @@
  "name": "🔥 66 COLLECTION | 2 X-SUITS | 51 GUN LABS | 4 SPORTS CARS | BLACK JERSEY",
  "sku": "66-collection-2-x-suits-51-gun-labs-4-sports-cars-black-jersey",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Account level 84, Collection level 66, 51 Gun Lab skins, 2 X-Suits and Pagani. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "66 COLLECTION LVL | 2X X-SUIT | BLACK JERSEY | 51X GUN LAB | 4X SPORT CAR | PAGANI + BENTLEY Loaded PUBG Mobile account with 2 X-Suits, the Black Jersey, a demanding 51-gun lab and 4 sports cars including Pagani and Bentley skins. All login clear! ACCOUNT OVERVIEW • Collection Level 66 • Account Level 84 • Ultimate Royale Legend title • Loaded inventory • All login clear – full access OUTFITS & X-SUITS • 2x X-Suits • Black Jersey • Godzilla collab backpack • Couple pose / interactive emotes • Many Mythic & Legendary outfits GUN LAB (DEMANDING) • 51 upgradable guns • 1x Level 7 gun • 10+ Kill Messages • Upgradable skins in every slot VEHICLES • 4x Sports cars • Pagani supercar skin • Bentley skins (multiple colors) • Full Auto Showroom garage EXTRAS • Companion pet • Good emote collection • Collection Showroom setup DELIVERY • All login clear • Full access – login details provided after purchase • Fast delivery Check the screenshots for full proof of items!",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-66-collection-2-x-suits-51-gun-labs-4-31ddc3bef673.jpg"
  ],
@@ -318,7 +318,47 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Account level 84, Collection level 66, 51 Gun Lab skins, 2 X-Suits and Pagani.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥 66 COLLECTION LVL | 2X X-SUIT | BLACK JERSEY | 51X GUN LAB | 4X SPORT CAR | PAGANI + BENTLEY 🔥
+
+Loaded PUBG Mobile account with 2 X-Suits, the Black Jersey, a demanding 51-gun lab and 4 sports cars including Pagani and Bentley skins. All login clear!
+
+✅ ACCOUNT OVERVIEW
+• Collection Level 66
+• Account Level 84
+• Ultimate Royale Legend title
+• Loaded inventory
+• All login clear – full access
+
+👑 OUTFITS &amp; X-SUITS
+• 2x X-Suits
+• Black Jersey
+• Godzilla collab backpack
+• Couple pose / interactive emotes
+• Many Mythic &amp; Legendary outfits
+
+🔫 GUN LAB (DEMANDING)
+• 51 upgradable guns
+• 1x Level 7 gun
+• 10+ Kill Messages
+• Upgradable skins in every slot
+
+🚗 VEHICLES
+• 4x Sports cars
+• Pagani supercar skin
+• Bentley skins (multiple colors)
+• Full Auto Showroom garage
+
+🐺 EXTRAS
+• Companion pet
+• Good emote collection
+• Collection Showroom setup
+
+📦 DELIVERY
+• All login clear
+• Full access – login details provided after purchase
+• Fast delivery
+
+📸 Check the screenshots for full proof of items!</div></div>
       </div>
     </div>
     
@@ -482,7 +522,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

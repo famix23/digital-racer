@@ -32,7 +32,7 @@
  "name": "ACCOUNT & COLLECTION STATS | ID #4009",
  "sku": "account-collection-stats-id-4009",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Gun Lab skins and Mythic items. ACCOUNT & COLLECTION STATS ID 4009. PREMIUM PUBG MOBILE ACCOUNT 60+ Mythics | 17 GunLabs | Collection 55 ACCOUNT OVERVIEW Account Level: 81 Mythic Fashion: 60+ Collection Level: 55 GunLabs: 17× Inventory: Old / Rare 17× GUNLAB COLLECTION M762 — Level 4 Kill Message Plus 16 more lab weapons 17 GunLabs in Total SPECIAL ACCOUNT HIGHLIGHTS M762 Level 4 17× GunLabs 60+ Mythic Fashion Items Collection Level 55 Account Level 81 Old / Rare Inventory LOGIN INFORMATION Delivery within 1 day Seller replies within 30 minutes Each account is verified before listing.",
+ "description": "PREMIUM PUBG MOBILE ACCOUNT 60+ Mythics | 17 GunLabs | Collection 55 ACCOUNT OVERVIEW Account Level: 81 Mythic Fashion: 60+ Collection Level: 55 GunLabs: 17× Inventory: Old / Rare 17× GUNLAB COLLECTION M762 — Level 4 Kill Message Plus 16 more lab weapons 17 GunLabs in Total SPECIAL ACCOUNT HIGHLIGHTS M762 Level 4 17× GunLabs 60+ Mythic Fashion Items Collection Level 55 Account Level 81 Old / Rare Inventory LOGIN INFORMATION Delivery Delivery within 1 day 5-day warranty included Each account is verified before listing.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-account-collection-stats-id-4009-0bb4e4e84d45.jpg"
  ],
@@ -318,7 +318,39 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Gun Lab skins and Mythic items. ACCOUNT &amp; COLLECTION STATS ID 4009.</p><p>🎮 PREMIUM PUBG MOBILE ACCOUNT 🎮</p><p>━━━━━━━━━━━━━━━━━━━━━━━━━━</p><p>💎 60+ Mythics | 🔫 17 GunLabs | 🏆 Collection 55</p><p>📊 ACCOUNT OVERVIEW</p><p>╭──────────────────────</p><p>├ 🎮 Account Level: 81</p><p>├ 💎 Mythic Fashion: 60+</p><p>├ 🏆 Collection Level: 55</p><p>├ 🔫 GunLabs: 17×</p><p>├ 🎒 Inventory: Old / Rare</p><p>╰──────────────────────</p><p>🔫 17× GUNLAB COLLECTION</p><p>━━━━━━━━━━━━━━━━━━━━━━━━━━</p><p>🔫 M762 — Level 4 Kill Message</p><p>🔫 Plus 16 more lab weapons</p><p>💎 17 GunLabs in Total</p><p>❤️ SPECIAL ACCOUNT HIGHLIGHTS</p><p>━━━━━━━━━━━━━━━━━━━━━━━━━━</p><p>🔫 M762 Level 4</p><p>🔫 17× GunLabs</p><p>💎 60+ Mythic Fashion Items</p><p>🏆 Collection Level 55</p><p>🎮 Account Level 81</p><p>🎒 Old / Rare Inventory</p><p>🔐 LOGIN INFORMATION</p><p>⏱️ Delivery within 1 day</p><p>⚡ Seller replies within 30 minutes</p><p>✅ Each account is verified before listing.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🎮 PREMIUM PUBG MOBILE ACCOUNT 🎮
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+💎 60+ Mythics | 🔫 17 GunLabs | 🏆 Collection 55
+
+📊 ACCOUNT OVERVIEW
+╭──────────────────────
+├ 🎮 Account Level: 81
+├ 💎 Mythic Fashion: 60+
+├ 🏆 Collection Level: 55
+├ 🔫 GunLabs: 17×
+├ 🎒 Inventory: Old / Rare
+╰──────────────────────
+
+🔫 17× GUNLAB COLLECTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔫 M762 — Level 4 Kill Message
+🔫 Plus 16 more lab weapons
+💎 17 GunLabs in Total
+
+❤️ SPECIAL ACCOUNT HIGHLIGHTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔫 M762 Level 4
+🔫 17× GunLabs
+💎 60+ Mythic Fashion Items
+🏆 Collection Level 55
+🎮 Account Level 81
+🎒 Old / Rare Inventory
+
+🔐 LOGIN INFORMATION
+💬 Delivery
+⏱️ Delivery within 1 day
+🛡️ 5-day warranty included
+✅ Each account is verified before listing.</div></div>
       </div>
     </div>
     
@@ -492,7 +524,7 @@ More lvl 2</div><div class="rel-price">$420.00 USD</div></div></a><a href="/p/gc
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

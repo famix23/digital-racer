@@ -32,7 +32,7 @@
  "name": "🔥 M416 GLACIER LVL 5 HIT EFFECT • BLUE ULTIMATE MUMMY SET • 36 MYTHICS",
  "sku": "m416-glacier-lvl-5-hit-effect-blue-ultimate-mummy-set-36-mythics",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Gun Lab skins. M416 GLACIER LVL 5 HIT EFFECT BLUE ULTIMATE MUMMY SET 36 MYTHICS. MYTHIC FASHION 36/300 BLUE ULTIMATE MUMMY SET (RARE) M416 GLACIER LVL 5 (KILL MSG + HIT EFFECT) Level: 73 Collection Level: 49 GUN-LAB (18x Total — Hit Effect Unlocked) M416 The Glacier Lv.5 (Kill Msg + Hit Effect) M762 8-Bit Unicorn Lv.2 AKM The Seven Seas Lv.1 UMP45 8-Bit Blast Lv.1 + 14x More Gun-Lab Weapons (Lv. 3, 2 & 1 Included) ULTIMATE & MYTHIC OUTFITS Blue Ultimate Mummy Set (Ultimate) 36x Total Mythic Fashion Items & Sets EXTRA ITEMS 1x Big Gun-Lab Material Loaded Rare Inventory LOGINS & SECURITY Single Email Linked (Full Access Included) Clean & Secure Logins DELIVERY",
+ "description": "PUBG Mobile Account. MYTHIC FASHION 36/300 BLUE ULTIMATE MUMMY SET (RARE) M416 GLACIER LVL 5 (KILL MSG + HIT EFFECT) Level: 73 Collection Level: 49 GUN-LAB (18x Total — Hit Effect Unlocked) M416 The Glacier Lv.5 (Kill Msg + Hit Effect) M762 8-Bit Unicorn Lv.2 AKM The Seven Seas Lv.1 UMP45 8-Bit Blast Lv.1 + 14x More Gun-Lab Weapons (Lv. 3, 2 & 1 Included) ULTIMATE & MYTHIC OUTFITS Blue Ultimate Mummy Set (Ultimate) 36x Total Mythic Fashion Items & Sets EXTRA ITEMS 1x Big Gun-Lab Material Loaded Rare Inventory LOGINS & SECURITY Single Email Linked (Full Access Included) Clean & Secure Logins DELIVERY",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m416-glacier-lvl-5-hit-effect-blue-ultimate-m-433c94435aa4.jpg"
  ],
@@ -318,7 +318,33 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Gun Lab skins. M416 GLACIER LVL 5 HIT EFFECT BLUE ULTIMATE MUMMY SET 36 MYTHICS.</p><p>🔆 MYTHIC FASHION 36/300</p><p>🔆 BLUE ULTIMATE MUMMY SET (RARE)</p><p>🔆 M416 GLACIER LVL 5 (KILL MSG + HIT EFFECT)</p><p>♠️ Level: 73</p><p>♠️ Collection Level: 49</p><p>🔫 GUN-LAB (18x Total — Hit Effect Unlocked)</p><p>🔫 M416 The Glacier Lv.5 (Kill Msg + Hit Effect)</p><p>🔫 M762 8-Bit Unicorn Lv.2</p><p>🔫 AKM The Seven Seas Lv.1</p><p>🔫 UMP45 8-Bit Blast Lv.1</p><p>🔫 + 14x More Gun-Lab Weapons (Lv. 3, 2 &amp; 1 Included)</p><p>🥋 ULTIMATE &amp; MYTHIC OUTFITS</p><p>🥋 Blue Ultimate Mummy Set (Ultimate)</p><p>🥋 36x Total Mythic Fashion Items &amp; Sets</p><p>💎 EXTRA ITEMS</p><p>💎 1x Big Gun-Lab Material</p><p>💎 Loaded Rare Inventory</p><p>🔐 LOGINS &amp; SECURITY</p><p>🔐 Single Email Linked (Full Access Included)</p><p>🔐 Clean &amp; Secure Logins</p><p>🚀 DELIVERY</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔆 MYTHIC FASHION 36/300
+🔆 BLUE ULTIMATE MUMMY SET (RARE)
+🔆 M416 GLACIER LVL 5 (KILL MSG + HIT EFFECT)
+
+♠️ Level: 73
+♠️ Collection Level: 49
+
+🔫 GUN-LAB (18x Total — Hit Effect Unlocked)
+🔫 M416 The Glacier Lv.5 (Kill Msg + Hit Effect)
+🔫 M762 8-Bit Unicorn Lv.2
+🔫 AKM The Seven Seas Lv.1
+🔫 UMP45 8-Bit Blast Lv.1
+🔫 + 14x More Gun-Lab Weapons (Lv. 3, 2 &amp; 1 Included)
+
+🥋 ULTIMATE &amp; MYTHIC OUTFITS
+🥋 Blue Ultimate Mummy Set (Ultimate)
+🥋 36x Total Mythic Fashion Items &amp; Sets
+
+💎 EXTRA ITEMS
+💎 1x Big Gun-Lab Material
+💎 Loaded Rare Inventory
+
+🔐 LOGINS &amp; SECURITY
+🔐 Single Email Linked (Full Access Included)
+🔐 Clean &amp; Secure Logins
+
+🚀 DELIVERY</div></div>
       </div>
     </div>
     
@@ -484,7 +510,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

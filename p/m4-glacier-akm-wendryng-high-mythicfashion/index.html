@@ -32,7 +32,7 @@
  "name": "M4 GLACIER + AKM WENDRYNG + HIGH MYTHICFASHION",
  "sku": "m4-glacier-akm-wendryng-high-mythicfashion",
  "category": "PUBG Mobile Account",
- "description": "M4 GLACIER + AKM WENDRYNG + HIGH MYTHICFASHION. See the inventory details for this PUBG Mobile account. The offer lists account level 77, 71 Mythic items, 26 Gun Lab skins, M416 Glacier and AKM Glacier. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. ACC LEVEL 77 | M416 GLACIER LVL 7 | WANDERING TYRANT AKM LVL 3 | 71 MYTHICS | 1X MYTHIC LOBBY | 58 COLLECTION | ACC LEVEL 77 RP A4 TO A19 MAX 71 MYTHIC FASHION 58 COLLECTION HIGH 1X GUN SLOT OPEN 1X CAR SLOT OPEN 1X COMPANION TDM SHIRT + PANTS 7+ MYTHIC SETS 26X GUN LABS M416 GLACIER LVL 7 WANDERING TYRANT AKM LVL 3 ATOMIC SKS LVL 4 BLASTER SCAR-L LVL 3 LILAC THOMPSON LVL 3 NIGHTSCAPE PP-19 LVL 3 19X MINI MYTHIC EMBLEMS 1X MYTHIC EMBLEM 4X MINI MATERIALS LOGIN METHODS 1st: EMPTY 2nd: EMPTY 3rd: MAIL LINKED 4th: NUMBER LINKED",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m4-glacier-akm-wendryng-high-mythicfashion-8db5d10e5c40.webp"
  ],
@@ -318,7 +318,45 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>M4 GLACIER + AKM WENDRYNG + HIGH MYTHICFASHION. See the inventory details for this PUBG Mobile account.</p><p>The offer lists account level 77, 71 Mythic items, 26 Gun Lab skins, M416 Glacier and AKM Glacier.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap"><em>| ACC LEVEL 77 | M416 GLACIER LVL 7 | WANDERING TYRANT AKM LVL 3 | 71 MYTHICS | 1X MYTHIC LOBBY | 58 COLLECTION |</em>
+
+ 
+ACC LEVEL 77
+RP A4 TO A19 MAX
+
+ 
+71 MYTHIC FASHION
+58 COLLECTION HIGH
+1X GUN SLOT OPEN
+1X CAR SLOT OPEN
+1X COMPANION
+TDM SHIRT + PANTS
+
+ 
+7+ MYTHIC SETS
+26X GUN LABS
+
+ 
+M416 GLACIER LVL 7
+WANDERING TYRANT AKM LVL 3
+ATOMIC SKS LVL 4
+BLASTER SCAR-L LVL 3
+LILAC THOMPSON LVL 3
+NIGHTSCAPE PP-19 LVL 3
+
+ 
+19X MINI MYTHIC EMBLEMS
+1X MYTHIC EMBLEM
+4X MINI MATERIALS
+
+ 
+LOGIN METHODS
+
+ 
+1st: EMPTY
+2nd: EMPTY
+3rd: MAIL LINKED
+4th: NUMBER LINKED</div></div>
       </div>
     </div>
     
@@ -482,7 +520,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

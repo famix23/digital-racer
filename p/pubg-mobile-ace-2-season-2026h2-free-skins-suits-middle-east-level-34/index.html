@@ -32,7 +32,7 @@
  "name": "🎮PUBG Mobile | ACE 2 ♠️ (Season 2026H2) |Free skins+Suits |Middle East 🌍| Level 34✨| Handmade 🛠️| Original Mail | Full Access 🔐| Instant Delivery ⚡|",
  "sku": "pubg-mobile-ace-2-season-2026h2-free-skins-suits-middle-east-level-34",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale. ACE 2 Season 2026H2 Free skins+Suits Middle East Level 34 Handmade Original Mail Full Access Instant. PUBG MOBILE | PLATINUM IV ACCOUNT( Free skins & permanent Suits) Account Specifications Rank: Ace 2 – Season 2026 H2 Region: Middle East (ME) Account Level: 34 Account Type: Handmade Email: Original Mail Included Access: Full Account Access",
+ "description": "PUBG MOBILE | PLATINUM IV ACCOUNT( Free skins & permanent Suits) Account Specifications Rank: Ace 2 – Season 2026 H2 Region: Middle East (ME) Account Level: 34 Account Type: Handmade Email: Original Mail Included Access: Full Account Access Delivery: Instant Delivery",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-ace-2-season-2026h2-free-skins-suits-middle-e-0c89b1e6ce61.jpg"
  ],
@@ -318,7 +318,23 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale. ACE 2 Season 2026H2 Free skins+Suits Middle East Level 34 Handmade Original Mail Full Access Instant.</p><p>🎮 PUBG MOBILE | PLATINUM IV ACCOUNT( Free skins &amp; permanent Suits)</p><p>📋 Account Specifications</p><p>🏆 Rank: Ace 2 – Season 2026 H2</p><p>🌍 Region: Middle East (ME)</p><p>📊 Account Level: 34</p><p>🛠️ Account Type: Handmade</p><p>📧 Email: Original Mail Included</p><p>🔐 Access: Full Account Access</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🎮 PUBG MOBILE | PLATINUM IV ACCOUNT( Free skins &amp; permanent Suits)
+
+📋 Account Specifications
+
+🏆 Rank: Ace 2 – Season 2026 H2
+
+🌍 Region: Middle East (ME)
+
+📊 Account Level: 34
+
+🛠️ Account Type: Handmade
+
+📧 Email: Original Mail Included
+
+🔐 Access: Full Account Access
+
+⚡ Delivery: Instant Delivery</div></div>
       </div>
     </div>
     
@@ -482,7 +498,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

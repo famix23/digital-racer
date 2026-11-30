@@ -32,7 +32,7 @@
  "name": "🔥 Lv74 Loaded ID | 4× X-Suits (Pharaoh/Igni/Gala/Anu) | Macabre Ultimate 🎭 | 32 GunLabs ⚙️ | Glacier M416 Lv6 | Fresh Mail+Num 🔐",
  "sku": "lv74-loaded-id-4-x-suits-pharaoh-igni-gala-anu-macabre-ultimate-32",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Pharaoh. Lv74 Loaded ID 4 X-Suits Pharaoh/Igni/Gala/Anu Macabre Ultimate 32 GunLabs Glacier M416 Lv6 Fresh Mail+Num. ULTIMATE SET + 4 X SUIT + CAMBO LAB IN CHEAP Lvl 74 (High) 80 Myhtic Fashion 57 Collection Loaded Inventory 4 X-Suit G-Pharaoh Ignis Galadria Anukhra Macabre Ultimate FireHawk Malang Modern Lord Set Red Commander Set Killing Machine Set Jin Kazama Set Night Phantasma Set Goldensands Set 32x Gun Lab M416 Glacier Lvl 6 Ump Souleater Lvl 5 Akm Bunny Lvl 4 M762 8-Bit Uni Lvl 4 P90 Golden Talon Lvl 4 M24 Industry Lvl 4 Uzi Spirit Sentry Lvl 3 Scarl Ch-Blaster Lvl 3 More 3,2,1 Login Email+Number Fresh",
+ "description": "PUBG Mobile Account. ULTIMATE SET + 4 X SUIT + CAMBO LAB IN CHEAP Lvl 74 (High) 80 Myhtic Fashion 57 Collection Loaded Inventory 4 X-Suit G-Pharaoh Ignis Galadria Anukhra Macabre Ultimate FireHawk Malang Modern Lord Set Red Commander Set Killing Machine Set Jin Kazama Set Night Phantasma Set Goldensands Set 32x Gun Lab M416 Glacier Lvl 6 Ump Souleater Lvl 5 Akm Bunny Lvl 4 M762 8-Bit Uni Lvl 4 P90 Golden Talon Lvl 4 M24 Industry Lvl 4 Uzi Spirit Sentry Lvl 3 Scarl Ch-Blaster Lvl 3 More 3,2,1 Login Email+Number Fresh",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lv74-loaded-id-4-x-suits-pharaoh-igni-gala-an-e436cfd40787.jpg"
  ],
@@ -318,7 +318,44 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Pharaoh. Lv74 Loaded ID 4 X-Suits Pharaoh/Igni/Gala/Anu Macabre Ultimate 32 GunLabs Glacier M416 Lv6 Fresh Mail+Num.</p><p>ULTIMATE SET + 4 X SUIT + CAMBO LAB IN CHEAP ❤</p><p>Lvl 74 (High)</p><p>80 Myhtic Fashion</p><p>57 Collection</p><p>Loaded Inventory</p><p>4 X-Suit</p><p>G-Pharaoh ⭐⭐</p><p>Ignis ⭐⭐</p><p>Galadria ⭐</p><p>Anukhra ⭐</p><p>Macabre Ultimate</p><p>FireHawk Malang</p><p>Modern Lord Set</p><p>Red Commander Set</p><p>Killing Machine Set</p><p>Jin Kazama Set</p><p>Night Phantasma Set</p><p>Goldensands Set</p><p>32x Gun Lab</p><p>M416 Glacier Lvl 6</p><p>Ump Souleater Lvl 5</p><p>Akm Bunny Lvl 4</p><p>M762 8-Bit Uni Lvl 4</p><p>P90 Golden Talon Lvl 4</p><p>M24 Industry Lvl 4</p><p>Uzi Spirit Sentry Lvl 3</p><p>Scarl Ch-Blaster Lvl 3</p><p>More 3,2,1</p><p>Login</p><p>Email+Number Fresh</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">ULTIMATE SET + 4 X SUIT + CAMBO LAB IN CHEAP ❤
+
+Lvl 74 (High)
+80 Myhtic Fashion
+57 Collection
+Loaded Inventory
+
+4 X-Suit
+
+G-Pharaoh ⭐⭐
+Ignis ⭐⭐
+Galadria ⭐
+Anukhra ⭐
+
+Macabre Ultimate
+
+FireHawk Malang 
+Modern Lord Set
+Red Commander Set
+Killing Machine Set
+Jin Kazama Set
+Night Phantasma Set
+Goldensands Set
+
+32x Gun Lab
+
+M416 Glacier Lvl 6
+Ump Souleater Lvl 5
+Akm Bunny Lvl 4
+M762 8-Bit Uni Lvl 4
+P90 Golden Talon Lvl 4
+M24 Industry Lvl 4
+Uzi Spirit Sentry Lvl 3
+Scarl Ch-Blaster Lvl 3
+More 3,2,1
+
+Login
+Email+Number Fresh</div></div>
       </div>
     </div>
     
@@ -482,7 +519,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

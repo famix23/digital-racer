@@ -32,7 +32,7 @@
  "name": "🧿Radiant Brainrot🧿Jimmy Cheezini☂️Gold efficiency: 120k/sec🌌Rarity: Flashing🧶(Golden Mouse) 🧶",
  "sku": "radiant-brainrot-jimmy-cheezini-gold-efficiency-120k-sec-rarity",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. Radiant Brainrot Jimmy Cheezini Gold efficiency 120k/sec Rarity Flashing Golden Mouse. Golden Shining Mouse Very rare brainrot Will issue quickly and without delays Any per-second earnings shown are in-game resources.",
+ "description": "Radiant Brainrot Jimmy Cheezini Gold efficiency: 120k/sec Rarity: Flashing (Golden Mouse) Golden Shining Mouse Very rare brainrot Will issue quickly and without delays",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-radiant-brainrot-jimmy-cheezini-gold-efficien-d0c80619dff7.jpg"
  ],
@@ -318,7 +318,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. Radiant Brainrot Jimmy Cheezini Gold efficiency 120k/sec Rarity Flashing Golden Mouse.</p><p>Golden Shining Mouse 🪬</p><p>👚Very rare brainrot👚</p><p>🌂Will issue quickly and without delays 🌂</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🧿Radiant Brainrot🧿Jimmy Cheezini☂️Gold efficiency: 120k/sec🌌Rarity: Flashing🧶(Golden Mouse) 🧶
+
+Golden Shining Mouse 🪬
+
+👚Very rare brainrot👚
+
+🌂Will issue quickly and without delays 🌂</div></div>
       </div>
     </div>
     
@@ -482,7 +488,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "🎃 Pumpkin Brainrots 4⭐ | PUBG Mobile",
  "sku": "pumpkin-brainrots-4-pubg-mobile",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. Pumpkin Brainrots 4 PUBG Mobile. Any per-second earnings shown are in-game resources.",
+ "description": "Pumpkin Brainrots 4 | PUBG Mobile Selling 4 Pumpkin Brainrots from the Pumpkin Gallery in Brainrot Royale, PUBG Mobile! Perfect for collectors and completing your gallery. Please message me to check which characters are currently available. You can also order Pumpkin Brainrots with any number of stars . Prices and delivery times depend on the character and upgrade level. Send me a private message for details!",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-pumpkin-brainrots-4-pubg-mobile-193247f4d14f.jpg"
  ],
@@ -318,7 +318,9 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. Pumpkin Brainrots 4 PUBG Mobile.</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🎃 Pumpkin Brainrots 4⭐ | PUBG Mobile
+
+🎃 Selling 4⭐ Pumpkin Brainrots from the Pumpkin Gallery in Brainrot Royale, PUBG Mobile! Perfect for collectors and completing your gallery. Please message me to check which characters are currently available. You can also order Pumpkin Brainrots with any number of stars ⭐. Prices and delivery times depend on the character and upgrade level. Send me a private message for details! 🎃</div></div>
       </div>
     </div>
     
@@ -482,7 +484,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

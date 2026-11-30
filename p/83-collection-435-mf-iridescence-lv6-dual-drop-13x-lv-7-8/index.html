@@ -32,7 +32,7 @@
  "name": "🔥 83 COLLECTION | 435 MF | IRIDESCENCE LV6 | DUAL DROP | 13X LV 7/8 🔥",
  "sku": "83-collection-435-mf-iridescence-lv6-dual-drop-13x-lv-7-8",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring X-Suit cosmetics and Gun Lab skins. 83 COLLECTION 435 MF IRIDESCENCE LV6 DUAL DROP 13X LV 7/8. STUFF U NEED FOR UR BABE – 83 COLLECTION + ALL GIRLISH STUFF COLLECTION • 83 Collection • Ultimate Fashion Title • 435 Total Mythic Fashion • S18 Conqueror • Battle Winner Stuff • Many Partner Poses GIRLISH STUFF • All-to-All Girlish Outfits & Items X-SUITS • Iridescence X-Suit – Lv 6 • Marmoris X-Suit – Lv 5 VEHICLES • Dual Drop Cars GUN LAB • 13X Guns Lv 7/8 LOBBIES • 17X Rare Lobbies ACCOUNT • 62 Top 10s | 24 Wins | 89 Matches Full girlish wardrobe, two high-level X-Suits, dual drop cars and 17 rare lobbies – the perfect gift account. Message for more screenshots or a video before buying. Fast & safe delivery",
+ "description": "PUBG Mobile Account. STUFF U NEED FOR UR BABE – 83 COLLECTION + ALL GIRLISH STUFF COLLECTION • 83 Collection • Ultimate Fashion Title • 435 Total Mythic Fashion • S18 Conqueror • Battle Winner Stuff • Many Partner Poses GIRLISH STUFF • All-to-All Girlish Outfits & Items X-SUITS • Iridescence X-Suit – Lv 6 • Marmoris X-Suit – Lv 5 VEHICLES • Dual Drop Cars GUN LAB • 13X Guns Lv 7/8 LOBBIES • 17X Rare Lobbies ACCOUNT • 62 Top 10s | 24 Wins | 89 Matches Full girlish wardrobe, two high-level X-Suits, dual drop cars and 17 rare lobbies – the perfect gift account. Fast & safe delivery",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-83-collection-435-mf-iridescence-lv6-dual-dro-668993742582.jpg"
  ],
@@ -318,7 +318,38 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring X-Suit cosmetics and Gun Lab skins. 83 COLLECTION 435 MF IRIDESCENCE LV6 DUAL DROP 13X LV 7/8.</p><p>🔥 STUFF U NEED FOR UR BABE – 83 COLLECTION + ALL GIRLISH STUFF 🔥</p><p>🏆 COLLECTION</p><p>• 83 Collection</p><p>• Ultimate Fashion Title</p><p>• 435 Total Mythic Fashion</p><p>• S18 Conqueror</p><p>• Battle Winner Stuff</p><p>• Many Partner Poses</p><p>👗 GIRLISH STUFF</p><p>• All-to-All Girlish Outfits &amp; Items</p><p>👑 X-SUITS</p><p>• Iridescence X-Suit – Lv 6</p><p>• Marmoris X-Suit – Lv 5</p><p>🚗 VEHICLES</p><p>• Dual Drop Cars</p><p>🔫 GUN LAB</p><p>• 13X Guns Lv 7/8</p><p>🏠 LOBBIES</p><p>• 17X Rare Lobbies</p><p>📊 ACCOUNT</p><p>• 62 Top 10s | 24 Wins | 89 Matches</p><p>⚡ Full girlish wardrobe, two high-level X-Suits, dual drop cars and 17 rare lobbies – the perfect gift account.</p><p>📩 Message for more screenshots or a video before buying.</p><p>✅ Fast &amp; safe delivery</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥 STUFF U NEED FOR UR BABE – 83 COLLECTION + ALL GIRLISH STUFF 🔥
+
+🏆 COLLECTION
+• 83 Collection
+• Ultimate Fashion Title
+• 435 Total Mythic Fashion
+• S18 Conqueror
+• Battle Winner Stuff
+• Many Partner Poses
+
+👗 GIRLISH STUFF
+• All-to-All Girlish Outfits &amp; Items
+
+👑 X-SUITS
+• Iridescence X-Suit – Lv 6
+• Marmoris X-Suit – Lv 5
+
+🚗 VEHICLES
+• Dual Drop Cars
+
+🔫 GUN LAB
+• 13X Guns Lv 7/8
+
+🏠 LOBBIES
+• 17X Rare Lobbies
+
+📊 ACCOUNT
+• 62 Top 10s | 24 Wins | 89 Matches
+
+⚡ Full girlish wardrobe, two high-level X-Suits, dual drop cars and 17 rare lobbies – the perfect gift account.
+
+✅ Fast &amp; safe delivery</div></div>
       </div>
     </div>
     
@@ -494,7 +525,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

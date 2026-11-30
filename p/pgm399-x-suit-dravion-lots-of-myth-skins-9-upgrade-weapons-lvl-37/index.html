@@ -32,7 +32,7 @@
  "name": "PGM399 👑 X-SUIT DRAVION 👑 💖 LOTS OF MYTH SKINS 💖 9+ Upgrade. weapons🤍LVL 37 COLLECTIONS🤍WALKER 🔥 REBINDING 💚",
  "sku": "pgm399-x-suit-dravion-lots-of-myth-skins-9-upgrade-weapons-lvl-37",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring X-Suit cosmetics. PGM399 X-SUIT DRAVION LOTS OF MYTH SKINS 9+ Upgrade. weapons LVL 37 COLLECTIONS WALKER REBINDING. MAIN ACHIEVEMENTS AND RANK: • Account level: 65 LVL • Collection: 37 LVL TOP SKINS AND COSTUMES: • Number of Mythics: 18+ • Lots of rare backpacks, helmets and parachutes! UPGRADABLE WEAPONS (Lvl-Up Laboratory): 8-bit pony - M762 (Lv. 3) Rainbow Sting - UMP45 (Lv. 1) Charge of taste - SCAR-L (Lv. 3) Fan dance—Frying pan (Lv. 2) Stainless tramp - NS2000 (Lv. 3) • Total pumpable guns: 9 MANY TOP CARS",
+ "description": "PUBG Mobile Account. MAIN ACHIEVEMENTS AND RANK: • Account level: 65 LVL • Collection: 37 LVL TOP SKINS AND COSTUMES: • Number of Mythics: 18+ • Lots of rare backpacks, helmets and parachutes! UPGRADABLE WEAPONS (Lvl-Up Laboratory): 8-bit pony - M762 (Lv. 3) Rainbow Sting - UMP45 (Lv. 1) Charge of taste - SCAR-L (Lv. 3) Fan dance—Frying pan (Lv. 2) Stainless tramp - NS2000 (Lv. 3) • Total pumpable guns: 9 MANY TOP CARS",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-pgm399-x-suit-dravion-lots-of-myth-skins-9-up-e2ee835690c3.jpg"
  ],
@@ -318,7 +318,20 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring X-Suit cosmetics. PGM399 X-SUIT DRAVION LOTS OF MYTH SKINS 9+ Upgrade. weapons LVL 37 COLLECTIONS WALKER REBINDING.</p><p>👑 MAIN ACHIEVEMENTS AND RANK:</p><p>• 📈 Account level: 65 LVL</p><p>• 🌟 Collection: 37 LVL</p><p>👕TOP SKINS AND COSTUMES:</p><p>• 👗 Number of Mythics: 18+</p><p>• 🎒 Lots of rare backpacks, helmets and parachutes!</p><p>🔫UPGRADABLE WEAPONS (Lvl-Up Laboratory):</p><p>🔹 8-bit pony - M762 (Lv. 3)</p><p>🔹 Rainbow Sting - UMP45 (Lv. 1)</p><p>🔹 Charge of taste - SCAR-L (Lv. 3)</p><p>🔹 Fan dance—Frying pan (Lv. 2)</p><p>🔹 Stainless tramp - NS2000 (Lv. 3)</p><p>• 🔫 Total pumpable guns: 9</p><p>🚗 MANY TOP CARS</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">👑 MAIN ACHIEVEMENTS AND RANK:
+• 📈 Account level: 65 LVL
+• 🌟 Collection: 37 LVL
+👕TOP SKINS AND COSTUMES:
+• 👗 Number of Mythics: 18+
+• 🎒 Lots of rare backpacks, helmets and parachutes!
+🔫UPGRADABLE WEAPONS (Lvl-Up Laboratory):
+🔹 8-bit pony - M762 (Lv. 3)
+🔹 Rainbow Sting - UMP45 (Lv. 1)
+🔹 Charge of taste - SCAR-L (Lv. 3)
+🔹 Fan dance—Frying pan (Lv. 2)
+🔹 Stainless tramp - NS2000 (Lv. 3)
+• 🔫 Total pumpable guns: 9
+🚗 MANY TOP CARS</div></div>
       </div>
     </div>
     
@@ -482,7 +495,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

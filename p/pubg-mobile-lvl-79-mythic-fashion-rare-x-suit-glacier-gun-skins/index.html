@@ -32,7 +32,7 @@
  "name": "🔥 PUBG MOBILE LVL 79 | MYTHIC FASHION 👑 | RARE X-SUIT + GLACIER GUN SKINS 🔫 | PREMIUM OUTFITS 💎 | 5.0 K/D ⚡ | EXCLUSIVE CARS & COMPANIONS 🚘 | LOADED INVENT",
  "sku": "pubg-mobile-lvl-79-mythic-fashion-rare-x-suit-glacier-gun-skins",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Collection level 65.9 and M416 Glacier. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. 4X M416 + AKM 6 + FACE PONY + ULTIMATE + RAVEN + BENTLEY + HEAVY LAB INVENTORY LVL 79 MF 126 COLLECTION LVL 65.9 FACE PONY OPEN WARDEN ULTIMATE SET WEDDING TUXEDO RAVEN X SUIT 43X HEAVY GUNLAB M416 GLACIER MAX ( SOME PAINT NEED ) UMP ANNIVERSARY MAX AKM PULSING LVL 6 M416 FIRE LVL 4 M762 8 BIT LVL 4 JS9 HEART LVL 4 UMP MARINE MAX SLR EXPERT MAX S1897 MAX SCAR L CHOW MAX M416 TIDAL LVL 1 M416 ROARING LVL 1 OTHER 2-3 HALLOWEEN BAG COMMANDER SET BENTLEY SPORTS CAR LOGIN MAIL NUM INSTANT CHANGE",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-pubg-mobile-lvl-79-mythic-fashion-rar-b538bef48202.webp"
  ],
@@ -318,7 +318,41 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Collection level 65.9 and M416 Glacier.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">*4X M416 + AKM 6 + FACE PONY + ULTIMATE + RAVEN + BENTLEY + HEAVY LAB INVENTORY*
+
+LVL 79
+MF 126
+
+COLLECTION LVL 65.9
+
+*FACE PONY OPEN* 
+*WARDEN ULTIMATE SET*
+*WEDDING TUXEDO* 
+RAVEN X SUIT ⭐⭐ 
+
+*43X HEAVY GUNLAB*
+M416 GLACIER MAX 
+( SOME PAINT NEED ) 
+UMP ANNIVERSARY MAX
+AKM PULSING LVL 6
+M416 FIRE LVL 4
+M762 8 BIT LVL 4
+JS9 HEART LVL 4
+UMP MARINE MAX
+SLR EXPERT MAX
+S1897 MAX
+SCAR L CHOW MAX
+M416 TIDAL LVL 1
+M416 ROARING LVL 1
+OTHER 2-3
+
+*HALLOWEEN BAG* 
+*COMMANDER SET* 
+
+*BENTLEY SPORTS CAR*
+
+LOGIN MAIL NUM 
+INSTANT CHANGE</div></div>
       </div>
     </div>
     
@@ -502,7 +536,7 @@ Ran...</div><div class="rel-price">$1223.04 USD</div></div></a><a href="/p/390-c
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

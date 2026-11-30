@@ -32,7 +32,7 @@
  "name": "PGM447 🎗 ️ 🍷 Level 5 🎗 ️ 🍷 8.700 BP 🎗 ️ 🍷 850 G 🎗 ️ 🍷 Skins 🎗 ️ 🍷 + Email 🎗 ️ 🍷 Full Access 🎗 ️ 🍷",
  "sku": "pgm447-level-5-8-700-bp-850-g-skins-email-full-access",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale. PGM447 Level 5 8.700 BP 850 G Skins + Email Full Access. Level 5 8.700 BP 850 G Skins + Email Full Access",
+ "description": "PUBG Mobile Account. Level 5 8.700 BP 850 G Skins + Email Full Access",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-pgm447-level-5-8-700-bp-850-g-skins-email-ful-8648ac9ea4a5.jpg"
  ],
@@ -318,7 +318,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale. PGM447 Level 5 8.700 BP 850 G Skins + Email Full Access.</p><p>🎗️🍷 Level 5 🎗️🍷 8.700 BP 🎗️🍷 850 G 🎗️🍷 Skins 🎗️🍷 + Email 🎗️🍷 Full Access 🎗️🍷</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🎗️🍷 Level 5 🎗️🍷 8.700 BP 🎗️🍷 850 G 🎗️🍷 Skins 🎗️🍷 + Email 🎗️🍷 Full Access 🎗️🍷</div><section class="dr-buyer-verification" aria-label="Listing verification questions"><h3>Before buying this listing</h3><p><strong>Listed item:</strong> PGM447 🎗 ️ 🍷 Level 5 🎗 ️ 🍷 8.700 BP 🎗 ️ 🍷 850 G 🎗 ️ 🍷 Skins 🎗 ️ 🍷 + Email 🎗 ️ 🍷 Full Access 🎗 ️ 🍷 · <strong>Listed price:</strong> $10.00 USD. This is supplier-provided listing information, not verified current stock.</p><ul><li>Request current inventory screenshots showing the named cosmetics, weapon stages and account level.</li><li>Review linked-login, recovery and publisher account-transfer restrictions before paying.</li></ul><p>Review product photographs and confirm availability, region and delivery terms with Digital Racer before payment.</p></section></div>
       </div>
     </div>
     
@@ -482,7 +482,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

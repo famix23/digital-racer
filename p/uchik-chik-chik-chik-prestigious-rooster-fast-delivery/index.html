@@ -32,7 +32,7 @@
  "name": "❤️‍🔥Uchik chik chik chik❤️‍🔥Prestigious rooster‼️Fast delivery♥️",
  "sku": "uchik-chik-chik-chik-prestigious-rooster-fast-delivery",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. Uchik chik chik chik Prestigious rooster Fast delivery. He's not the only thing is that was the one that can be very useful guide and maintenance essentials have no idea who that you have the same name miscellaneous retail home products about it in his own the rights over the last time we have to wait and see how Any per-second earnings shown are in-game resources.",
+ "description": "Uchik chik chik chik Prestigious rooster‼Fast delivery He's not the only thing is that was the one that can be very useful guide and maintenance essentials have no idea who that you have the same name miscellaneous retail home products about it in his own the rights over the last time we have to wait and see how",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-uchik-chik-chik-chik-prestigious-rooster-fast-fdb2942b10ff.jpg"
  ],
@@ -318,7 +318,9 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. Uchik chik chik chik Prestigious rooster Fast delivery.</p><p>He&#x27;s not the only thing is that was the one that can be very useful guide and maintenance essentials have no idea who that you have the same name miscellaneous retail home products about it in his own the rights over the last time we have to wait and see how</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">❤️‍🔥Uchik chik chik chik❤️‍🔥Prestigious rooster‼️Fast delivery♥️
+
+He&#x27;s not the only thing is that was the one that can be very useful guide and maintenance essentials have no idea who that you have the same name miscellaneous retail home products about it in his own the rights over the last time we have to wait and see how</div></div>
       </div>
     </div>
     
@@ -482,7 +484,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

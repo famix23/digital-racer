@@ -32,7 +32,7 @@
  "name": "S4 All Faces/Hair/Beard On\"M416 Roaring Lvl 4 (KillMsg)Ump Lvl 4 (KillMsg)S2 Account\"MF 34\"Lvl 76\"Victoria/Offloading/Boldline Uza\"Foul Daica\"Europe Diamond",
  "sku": "s4-all-faces-hair-beard-on-m416-roaring-lvl-4-killmsg-ump-lvl-4",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Mythic items. S4 All Faces/Hair/Beard On M416 Roaring Lvl 4 KillMsg Ump Lvl 4 KillMsg S2 Account MF 34 Lvl 76. Account All Pictures S4 All Faces/Hair/Beard On M416 Roaring Lvl 4 (KillMsg) Ump Lvl 4 (KillMsg) S2 To Play Account Mythic Fashion 34, Lvl 76 Victoria/Offloading/Boldline Uza Best Foul/S6 Daica, Sara Andy 1 Material, Europe Rann Diamond Sever/Region Changed Possible Login Single Email/Number",
+ "description": "PUBG Mobile Account. Account All Pictures S4 All Faces/Hair/Beard On M416 Roaring Lvl 4 (KillMsg) Ump Lvl 4 (KillMsg) S2 To Play Account Mythic Fashion 34, Lvl 76 Victoria/Offloading/Boldline Uza Best Foul/S6 Daica, Sara Andy 1 Material, Europe Rann Diamond Sever/Region Changed Possible Login Single Email/Number",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-s4-all-faces-hair-beard-on-m416-roaring-lvl-4-4d7489426e15.jpg"
  ],
@@ -318,7 +318,28 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Mythic items. S4 All Faces/Hair/Beard On M416 Roaring Lvl 4 KillMsg Ump Lvl 4 KillMsg S2 Account MF 34 Lvl 76.</p><p>Account All Pictures</p><p>S4 All Faces/Hair/Beard On</p><p>M416 Roaring Lvl 4 (KillMsg)</p><p>Ump Lvl 4 (KillMsg)</p><p>S2 To Play Account</p><p>Mythic Fashion 34&quot;Lvl 76</p><p>Victoria/Offloading/Boldline Uza</p><p>Best Foul/S6 Daica&quot;Sara Andy</p><p>1 Material&quot;Europe Rann Diamond</p><p>Sever/Region Changed Possible</p><p>Login Single Email/Number</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Account All Pictures 
+
+
+S4 All Faces/Hair/Beard On
+
+M416 Roaring Lvl 4 (KillMsg)
+
+Ump Lvl 4 (KillMsg)
+
+S2 To Play Account
+
+Mythic Fashion 34&quot;Lvl 76
+
+Victoria/Offloading/Boldline Uza
+
+Best Foul/S6 Daica&quot;Sara Andy
+
+1 Material&quot;Europe Rann Diamond
+
+Sever/Region Changed Possible 
+
+Login Single Email/Number</div></div>
       </div>
     </div>
     
@@ -482,7 +503,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

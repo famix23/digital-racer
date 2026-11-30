@@ -32,7 +32,7 @@
  "name": "🔴⭐【 LASER GALLERY 】【 CHİCLETEIRA BİCİCLETEİRA IN 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐁𝐀𝐓𝐓𝐋𝐄 】⭐🔴",
  "sku": "laser-gallery-chicleteira-bicicleteira-in-brainrot-battle",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. LASER GALLERY CHİCLETEIRA BİCİCLETEİRA IN BRAINROT BATTLE. ONLINE DOESN'T MEAN I'M HERE - Before paying, be sure to write to me to clarify whether I am ready to give you the goods! Any per-second earnings shown are in-game resources.",
+ "description": "【 LASER GALLERY 】【 CHİCLETEIRA BİCİCLETEİRA IN 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐁𝐀𝐓𝐓𝐋𝐄 】 ONLINE DOESN'T MEAN I'M HERE",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-laser-gallery-chi-cleteira-bi-ci-cletei-ra-in-5a309eaded5a.jpg"
  ],
@@ -318,7 +318,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. LASER GALLERY CHİCLETEIRA BİCİCLETEİRA IN BRAINROT BATTLE.</p><p>⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️</p><p>⚠️ONLINE DOESN&#x27;T MEAN I&#x27;M HERE ⚠️</p><p>⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️</p><ul><li>Before paying, be sure to write to me to clarify whether I am ready to give you the goods!</li></ul><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔴⭐【 LASER GALLERY 】【 CHİCLETEIRA BİCİCLETEİRA IN 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐁𝐀𝐓𝐓𝐋𝐄 】⭐🔴
+
+⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️
+
+⚠️ONLINE DOESN&#x27;T MEAN I&#x27;M HERE ⚠️
+
+⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️</div></div>
       </div>
     </div>
     
@@ -482,7 +488,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

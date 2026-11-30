@@ -32,7 +32,7 @@
  "name": "❗️SUPER FAT ACCOUNT❗️  \n|🌟3 M416 FULL  \n| 🧊ICE FULL  \n| 🤡CLOWN FULL  \n| ✍️PRINT FULL  \n| 🏆 IGNIS 4 STAR  \n| 🚘 SPORTS CARS,  \n\nSelling,  \nLevel 76,  \nRan...",
  "sku": "super-fat-account-3-m416-full-ice-full-clown-full-print-full-ignis-4",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Lamborghini. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. PERSONAL ACCOUNT, NOT FOR RESALE NO TRADES, DON'T OFFER YOUR PRICES LINKED EMAIL AND PHONE NUMBER, WILL REASSIGN TO YOU Full overview – THREE FULL M416s (7-8 LVL): SHUT, ICEBERG, INFERNAL SEAL! Kill chats guaranteed! – LUXURY SUPERCARS: LAMBORGHINI URUS, BENTLEY, LOTUS! – EXCLUSIVES: X-SUIT , IGNIS, (4 STAR!), YELLOW MUMMY, INFERNO HELMET, PHARAOH BACKPACK. – AND MUCH MORE: Tons of kill chats, sets, and top-tier loot! Full Access",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-super-fat-account-3-m416-full-ice-ful-7b31ffad37da.webp"
  ],
@@ -338,7 +338,22 @@ Ran..." role="button" tabindex="0" aria-label="Enlarge product image" onkeydown=
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Lamborghini.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">❗️❗️PERSONAL ACCOUNT, NOT FOR RESALE❗️❗️  
+❗️NO TRADES, DON&#x27;T OFFER YOUR PRICES❗️  
+
+✅LINKED EMAIL AND PHONE NUMBER, WILL REASSIGN TO YOU✅  
+
+Full overview –  
+💣 THREE FULL M416s (7-8 LVL): SHUT, ICEBERG, INFERNAL SEAL! Kill chats guaranteed!  
+
+– 🏎️ LUXURY SUPERCARS: LAMBORGHINI URUS, BENTLEY, LOTUS!  
+
+– 👑 EXCLUSIVES: X-SUIT &quot;IGNIS&quot; (4 STAR!), YELLOW MUMMY, INFERNO HELMET, PHARAOH BACKPACK.  
+
+– AND MUCH MORE: Tons of kill chats, sets, and top-tier loot!  
+
+
+Full Access</div></div>
       </div>
     </div>
     
@@ -502,7 +517,7 @@ Ran..." role="button" tabindex="0" aria-label="Enlarge product image" onkeydown=
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

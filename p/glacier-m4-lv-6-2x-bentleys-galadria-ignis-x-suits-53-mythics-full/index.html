@@ -32,7 +32,7 @@
  "name": "GLACIER M4 (Lv. 6) + 2x BENTLEYS + GALADRIA/IGNIS X-SUITS | 53 MYTHICS | FULL ACCESS ⚡",
  "sku": "glacier-m4-lv-6-2x-bentleys-galadria-ignis-x-suits-53-mythics-full",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley Continental GTC Mulliner and Bentley Flying Spur Mulliner vehicle skins. Listed inventory includes Account level 59, Collection level 49, 53 Mythic items and M416 Glacier. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. HIGHLIGHTS AT A GLANCE Account Level: 59 Collection Level: 49 Mythic Fashion Items: 53 Mythic Lobby Skins: 2 EXCLUSIVE MYTHIC VEHICLES Drive in style with double Bentley luxury: Bentley Continental GTC Mulliner (Tanzanite Purple) Bentley Flying Spur Mulliner (Damson Over Silver Storm) ULTIMATE, X-SUITS & RARE SETS Loaded with high-demand outfits and collab characters: X-Suits: Galadria X-Suit | Ignis X-Suit Ultimate Sets: The Lover's Grace Set | Spectral Admiral Cover Collab & Rare Outfits: Kaiju No.8 Complete Character Set Mai Shiranui Character Set Armed Maid Suit | Spectral Duskbride Set | Seraphic Diva Set Charming Reindeer Set | Bunny Munchkin Set | Feeling Fighter Set | Eerie Doll Set | Dream Idol Set | Sweet Songbird Set 19 UPGRADABLE GUN LABS Dominate every match with max-tier and high-level firepower: M416 Glacier (Lv. 6) – Near Max! MG3 Soaring Dragon (Lv. 3) SCAR-L Drop The Bass (Lv. 2) M762 Concerto of Love UMP45 Rainbow Full Access",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-glacier-m4-lv-6-2x-bentleys-galadria--5ee0abfdac06.webp"
  ],
@@ -318,7 +318,53 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley Continental GTC Mulliner and Bentley Flying Spur Mulliner vehicle skins. Listed inventory includes Account level 59, Collection level 49, 53 Mythic items and M416 Glacier.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥 HIGHLIGHTS AT A GLANCE
+Account Level: 59
+
+Collection Level: 49
+
+Mythic Fashion Items: 53
+
+Mythic Lobby Skins: 2
+
+🏎️ EXCLUSIVE MYTHIC VEHICLES
+Drive in style with double Bentley luxury:
+
+🟣 Bentley Continental GTC Mulliner (Tanzanite Purple)
+
+🩶 Bentley Flying Spur Mulliner (Damson Over Silver Storm)
+
+👑 ULTIMATE, X-SUITS &amp; RARE SETS
+Loaded with high-demand outfits and collab characters:
+
+X-Suits: Galadria X-Suit | Ignis X-Suit
+
+Ultimate Sets: The Lover&#x27;s Grace Set | Spectral Admiral Cover
+
+Collab &amp; Rare Outfits:
+
+Kaiju No.8 Complete Character Set
+
+Mai Shiranui Character Set
+
+Armed Maid Suit | Spectral Duskbride Set | Seraphic Diva Set
+
+Charming Reindeer Set | Bunny Munchkin Set | Feeling Fighter Set | Eerie Doll Set | Dream Idol Set | Sweet Songbird Set
+
+🔫 19 UPGRADABLE GUN LABS
+Dominate every match with max-tier and high-level firepower:
+
+🔥 M416 Glacier (Lv. 6) – Near Max!
+
+💥 MG3 Soaring Dragon (Lv. 3)
+
+🎯 SCAR-L Drop The Bass (Lv. 2)
+
+💖 M762 Concerto of Love
+
+🌈 UMP45 Rainbow
+
+Full Access</div></div>
       </div>
     </div>
     
@@ -482,7 +528,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "👑🔥 LOADED ACCOUNT | TRIO MAXX GLACIER M416 + AUG + UMP45 | 5X SUPERCARS + 2X DROP CARS | POSIDON X-SUIT LV5 | S4 FACE + HAIRS | MUCH MORE 🔥👑",
  "sku": "loaded-account-trio-maxx-glacier-m416-aug-ump45-5x-supercars-2x-drop",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley Continental GTC Mulliner vehicle skins. Listed inventory includes Account level 69, Collection level 61, 35 Gun Lab skins, 5 X-Suits, M416 Glacier and Avalanche X-Suit. The listed Bentley finish is Holocrystal. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. Account Lv69 | Collection Lv61 Mythic Fashion 103/300 5X X-SUITS Ignis X-Suit Lv1 Silvanus X-Suit Lv1 Avalanche X-Suit Lv1 Fiore X-Suit Lv2 Poseidon X-Suit Lv5 MYTHICS & OUTFITS Noctus Sovereign Set Poseidon Ironguard Set Poseidon Herald Set Frost Order Set Arctic Ruler Set Infernal Ruler Set Alfheim Wonder Set Enigmatic Nomad Set Eternal Guardian Set Wild West Leather Jacket (Rare) HELMETS & BACKPACKS Aurora Diva Helmet Glacier Helmet Brimstone Demise Backpack Ignis Backpack Pharaoh Backpack FACES & HAIRS S4 Face S4 Hairs 35X GUN LAB M416 Glacier Lv7 MAXX AUG Forsaken Glace Lv7 MAXX UMP45 Cyrofrost Lv7 MAXX UZI Glacier Hammer Lv6 M762 8Bit Lv4 4X RP Guns MAXX Lv3 Rest Basic 7X SUPERCARS Bentley Continental GTC Mulliner Holocrystal (Drop Car) McLaren Formula 1 Team Race Car Digital (Drop Car) Pagani Imola Grigio Montecarlo Pagani Zonda R Bianco Benny Ghost Rosa Dodge Hornet Suburst Dodge Challenger SRT Hellcat Fuchsia 1X Material | 3X Mythic Emblems FRAME C5S15 Conqueror Frame",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-loaded-account-trio-maxx-glacier-m416-2145e5769fbe.webp"
  ],
@@ -318,7 +318,53 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley Continental GTC Mulliner vehicle skins. Listed inventory includes Account level 69, Collection level 61, 35 Gun Lab skins, 5 X-Suits, M416 Glacier and Avalanche X-Suit. The listed Bentley finish is Holocrystal.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🎮 Account Lv69 | 📊 Collection Lv61
+👕 Mythic Fashion 103/300
+👑 5X X-SUITS
+Ignis X-Suit Lv1
+Silvanus X-Suit Lv1
+Avalanche X-Suit Lv1
+Fiore X-Suit Lv2
+Poseidon X-Suit Lv5
+✨ MYTHICS &amp; OUTFITS
+Noctus Sovereign Set
+Poseidon Ironguard Set
+Poseidon Herald Set
+Frost Order Set
+Arctic Ruler Set
+Infernal Ruler Set
+Alfheim Wonder Set
+Enigmatic Nomad Set
+Eternal Guardian Set
+Wild West Leather Jacket (Rare)
+🎒 HELMETS &amp; BACKPACKS
+Aurora Diva Helmet
+Glacier Helmet
+Brimstone Demise Backpack
+Ignis Backpack
+Pharaoh Backpack
+👤 FACES &amp; HAIRS
+S4 Face
+S4 Hairs
+🔫 35X GUN LAB
+M416 Glacier Lv7 MAXX
+AUG Forsaken Glace Lv7 MAXX
+UMP45 Cyrofrost Lv7 MAXX
+UZI Glacier Hammer Lv6
+M762 8Bit Lv4
+4X RP Guns MAXX Lv3
+Rest Basic
+🏎️ 7X SUPERCARS
+Bentley Continental GTC Mulliner Holocrystal (Drop Car)
+McLaren Formula 1 Team Race Car Digital (Drop Car)
+Pagani Imola Grigio Montecarlo
+Pagani Zonda R Bianco Benny
+Ghost Rosa
+Dodge Hornet Suburst
+Dodge Challenger SRT Hellcat Fuchsia
+🧩 1X Material | ✨ 3X Mythic Emblems
+🖼️ FRAME
+C5S15 Conqueror Frame</div></div>
       </div>
     </div>
     
@@ -482,7 +528,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

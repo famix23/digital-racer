@@ -19,6 +19,7 @@ no diff. Everything inside p/ is owned by this script and is deleted and rebuilt
 every run. Use `--check` to exit non-zero if any file would change (handy in CI).
 """
 from collections import Counter
+from reseller_descriptions import HASH_FILE, render_source, verify_description
 import html
 import json
 import os
@@ -225,6 +226,9 @@ js = replace_block(js, "/* PRODUCT_TITLE_OVERRIDES:BEGIN */",
 write("assets/storefront.js", js)
 data = json.loads(read("inventory.json"))
 items = data if isinstance(data, list) else (data.get("items") or data.get("products") or data.get("inventory") or [])
+reviewed_descriptions = json.loads(HASH_FILE.read_text(encoding="utf-8"))
+for item in items:
+    verify_description(item, reviewed_descriptions)
 
 # Display-only legacy-prefix corrections use a frozen, explicit mapping rather than
 # changing inventory identities or stripping titles from future imports.
@@ -255,7 +259,8 @@ for it in items:
     # Do not incorrectly label unrelated game merchandise as PUBG Mobile.
     # Use an explicitly supported game attribution from the listing itself.
     category_label = CATEGORY_LABELS.get(category, f"PUBG Mobile {category}")
-    if category == "In-Game Items" and "pubg mobile" not in (title + " " + desc_raw).casefold():
+    category_context = (it.get("source_game") or "") + " " + desc_raw
+    if category == "In-Game Items" and "pubg mobile" not in (title + " " + category_context).casefold():
         category_label = "In-Game Item"
     # Prefer the exact, supplied reseller title for all categories. The original
     # inventory title remains the immutable listing identity and URL slug source.
@@ -313,7 +318,7 @@ def original_product_meta(p):
     return truncate(lead + summary, 158)
 
 
-META_BASES = {p["url"]: original_product_meta(p) for p in products}
+META_BASES = {p["url"]: p["raw"].get("seo_description") or original_product_meta(p) for p in products}
 META_COUNTS = Counter(META_BASES.values())
 
 IMAGE_MAP = json.loads(read("assets/image-map.json")) if os.path.exists(path("assets/image-map.json")) else {}
@@ -692,6 +697,7 @@ def product_page(p, others):
             f"{distinctive}{edition} – {price_txt}. "
             f"{keyword_safe_description(p)}", 158
         )
+    meta_desc = it.get("seo_description") or meta_desc
     canonical = SITE_URL + p["url"]
     image = p["images"][0] if p["images"] else None
 
@@ -745,7 +751,15 @@ def product_page(p, others):
                    "method via WhatsApp +923454342911 before payment.</strong></p><br>"
                    if it.get("availability_unverified") is True
                    else "<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>")
-    desc_html = ("" if reference_only else desc_prefix) + parse_description(p["desc_raw"]) + buyer_verification_notes(p)
+    if it.get("supplier_listing_id") in reviewed_descriptions:
+        body_html = render_source(p["desc_raw"], it.get("description_formatting", []))
+        # Canonical pages already contain the complete formatted listing. The
+        # legacy item query still renders the product selected by that query.
+        assignment = "document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText);"
+        s = s.replace(assignment, "if (urlParams.has('item')) " + assignment, 1)
+    else:
+        body_html = parse_description(p["desc_raw"])
+    desc_html = ("" if reference_only else desc_prefix) + body_html + buyer_verification_notes(p)
     s = replace_one(s, r'(<div class="desc-content" id="prod-desc">)(</div>)',
                     lambda m: m.group(1) + desc_html + m.group(2), f, "description")
     if image:

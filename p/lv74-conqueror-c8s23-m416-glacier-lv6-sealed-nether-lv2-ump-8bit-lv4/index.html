@@ -32,7 +32,7 @@
  "name": "Lv74 | Conqueror C8S23 | M416 Glacier Lv6 + Sealed Nether Lv2 | UMP 8bit Lv4 | UZI Juicer Lv4 | P90 Golden Talon Lv4 | Mythic 41/50 | 126 Gun Skins | WL20 | Kill Msg 10 | 123 Sets (Mummy, Assassin Gothic, Elysian Bloom, Cycle",
  "sku": "lv74-conqueror-c8s23-m416-glacier-lv6-sealed-nether-lv2-ump-8bit-lv4",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Mythic items. Lv74 Conqueror C8S23 M416 Glacier Lv6 + Sealed Nether Lv2 UMP 8bit Lv4 UZI Juicer Lv4 P90 Golden Talon Lv4. Level 74 Cumgoeror C8S23 Mytic 41/50 M416 : Glacier level 6 M416 : Sealed Nether level 2 Ump : 8 bit last level 4 Juicer : uzi level 4 P90 : Golden Talon level 4 Weapon lab 20 Kill message 10 Skin weapon 126 Outfit set : 123 Mummy blue Asasin gothic Friend Hunters Red and white Elysian bloom Golden sand Noble Cycle 5 Cycle 6 Cycle 9 Helm : 15 Glacier 1st helmet Urban assassin Bags : 16 S28 bag Moon Bunny Bento love Glider mummy ice Emote : 77 Small material 1 Login Email",
+ "description": "PUBG Mobile Account. Level 74 Cumgoeror C8S23 Mytic 41/50 M416 : Glacier level 6 M416 : Sealed Nether level 2 Ump : 8 bit last level 4 Juicer : uzi level 4 P90 : Golden Talon level 4 Weapon lab 20 Kill message 10 Skin weapon 126 Outfit set : 123 Mummy blue Asasin gothic Friend Hunters Red and white Elysian bloom Golden sand Noble Cycle 5 Cycle 6 Cycle 9 Helm : 15 Glacier 1st helmet Urban assassin Bags : 16 S28 bag Moon Bunny Bento love Glider mummy ice Emote : 77 Small material 1 Login Email",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lv74-conqueror-c8s23-m416-glacier-lv6-sealed-c23fe0941c33.webp"
  ],
@@ -318,7 +318,50 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Mythic items. Lv74 Conqueror C8S23 M416 Glacier Lv6 + Sealed Nether Lv2 UMP 8bit Lv4 UZI Juicer Lv4 P90 Golden Talon Lv4.</p><p>Level 74</p><p>Cumgoeror C8S23</p><p>Mytic 41/50</p><p>M416 : Glacier level 6</p><p>M416 : Sealed Nether level 2</p><p>Ump : 8 bit last level 4</p><p>Juicer : uzi level 4</p><p>P90 : Golden Talon level 4</p><p>Weapon lab 20</p><p>Kill message 10</p><p>Skin weapon 126</p><p>Outfit set : 123</p><p>Mummy blue</p><p>Asasin gothic</p><p>Friend Hunters</p><p>Red and white</p><p>Elysian bloom</p><p>Golden sand Noble</p><p>Cycle 5</p><p>Cycle 6</p><p>Cycle 9</p><p>Helm : 15</p><p>Glacier</p><p>1st helmet</p><p>Urban assassin</p><p>Bags : 16</p><p>S28 bag</p><p>Moon Bunny</p><p>Bento love</p><p>Glider mummy ice</p><p>Emote : 77</p><p>Small material 1</p><p>Login Email</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Level 74 
+
+Cumgoeror C8S23 
+
+Mytic 41/50 
+
+M416 : Glacier level 6 
+M416 : Sealed Nether level 2
+Ump : 8 bit last level 4
+Juicer : uzi level 4
+P90 : Golden Talon level 4 
+
+Weapon lab 20 
+Kill message 10 
+
+Skin weapon 126 
+
+Outfit set : 123
+Mummy blue
+Asasin gothic
+Friend Hunters 
+Red and white 
+Elysian bloom
+Golden sand Noble 
+Cycle 5 
+Cycle 6
+Cycle 9 
+
+Helm : 15 
+Glacier
+1st helmet 
+Urban assassin 
+
+Bags : 16 
+S28 bag
+Moon Bunny
+Bento love 
+
+Glider mummy ice 
+
+Emote : 77
+Small material 1 
+
+Login Email</div></div>
       </div>
     </div>
     
@@ -482,7 +525,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

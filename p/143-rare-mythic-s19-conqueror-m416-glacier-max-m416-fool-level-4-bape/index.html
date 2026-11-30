@@ -32,7 +32,7 @@
  "name": "143 RARE MYTHIC 🌟 S19 CONQUEROR 🌟 M416 GLACIER MAX 🌟 M416 FOOL LEVEL 4 🌟 BAPE CAMO SHIRT 🌟 RYAN X APEACH 🌟 WESTERN OUTLAW SET 🌟 FOREST ELF 🌟 WINTER GUAR",
  "sku": "143-rare-mythic-s19-conqueror-m416-glacier-max-m416-fool-level-4-bape",
  "category": "PUBG Mobile Account",
- "description": "143 RARE MYTHIC S19 CONQUEROR M416 GLACIER MAX M416 FOOL LEVEL 4 BAPE CAMO SHIRT RYAN X APEACH. See the inventory details for this PUBG Mobile account. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. RARE IN LOW BUDGET BAPE CAMO SHIRT RYAN x APEACH WESTERN OUT LAW SET FOREST ELF WINTER GUARDIAN CREW x PINEAPPLE x COMMANDER 143 MF x S19 CONQ GC MAX FOOL4 10 MORE LVL 4",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-143-rare-mythic-s19-conqueror-m416-glacier-ma-19698e6f36cf.jpg"
  ],
@@ -318,7 +318,16 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>143 RARE MYTHIC S19 CONQUEROR M416 GLACIER MAX M416 FOOL LEVEL 4 BAPE CAMO SHIRT RYAN X APEACH. See the inventory details for this PUBG Mobile account.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">RARE IN LOW BUDGET 
+BAPE CAMO SHIRT 
+RYAN x APEACH 
+WESTERN OUT LAW SET
+FOREST ELF 
+WINTER GUARDIAN
+CREW x PINEAPPLE x COMMANDER 
+143 MF x S19 CONQ 
+GC MAX FOOL4 
+10 MORE LVL 4</div></div>
       </div>
     </div>
     
@@ -482,7 +491,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

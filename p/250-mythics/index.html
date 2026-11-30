@@ -32,7 +32,7 @@
  "name": "250 MYTHICS",
  "sku": "250-mythics",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Collection level 97.7, 250 Mythic items, 221 Gun Lab skins, 14 X-Suits and Poseidon X Suit. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. Official title: 1250 MYTHICS 1250 MYTHICS + 14X X SUITS LVL 7 | 221 GUNLABS | 75X SPORTS CARS | 97.7 COLLECTION | 90 LVL ACC TOTAL MYTHICS 1250 NEAR 98 LAODED COLLECTION SNOW CONQUERER 2023 M 2024 COLLECTION OVERLORD INVESTIGATION MAJOR TITLE BENTLEY PRO COLLECTERR MCLAREN PRO COLLECTERR LAMBORGHINI PRO COLLECTER BUGATTI PRO COLLECTER TRANSFORMER COLLECTERR 97.7 COLLECTION LEVEL 90 ACCOUNT LEVEL HIGH 40+ MYTHIC LOBBIES UNLOCK 30 LEVEL PREMIUM HOME 79 MILLION YELLOW POP ULTIMATE FASHION 100/100 SNOW CONQ red TAG RARE GOOD MYTHICS CHECK IN VIDEO 14 X SUITS UNLOCK PHAROH X SUIT LVL 7 DRAVION X SUIT LVL 7 SILVANUS X SUIT LVL 7 POSEIDON X SUIT LVL 7 FIORE X SUIT LVL 7 AVALANCHE X SUIT LVL 7 RAVEN X SUIT LVL 6 IREDENCE X SUIT LVL 5 STYGIAN X AUIT LVL 5 JESTER X SUIT LVL 5 ANUKHRA X SUIT LVL 4 GlADRIA X SUIT LVL 4 MARMORIS X SUIT LVL 4 IGNUS X SUIT LVL 4 221 X GUNLAB 125X GUNS MAX MANY KILL MSGS 1700 PAINTS AVAIL FOR GUNS 75X SPORTS CARS 7X MASTERPIECES 28X DROP CARS MANY OLD UPGRADED CARS ALSO MANY GOOD THINGS IN VIDEO LOGINS: INSTANT",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-250-mythics-216c7d4603ea.webp"
  ],
@@ -318,7 +318,66 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Collection level 97.7, 250 Mythic items, 221 Gun Lab skins, 14 X-Suits and Poseidon X Suit.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Official title:
+1250 MYTHICS
+
+1250 MYTHICS + 14X X SUITS LVL 7 | 221 GUNLABS | 75X SPORTS CARS | 97.7 COLLECTION | 90 LVL ACC
+
+TOTAL MYTHICS 1250
+NEAR 98 LAODED COLLECTION
+SNOW CONQUERER 2023 M
+2024 COLLECTION OVERLORD
+INVESTIGATION MAJOR TITLE
+BENTLEY PRO COLLECTERR
+MCLAREN PRO COLLECTERR
+LAMBORGHINI PRO COLLECTER
+BUGATTI PRO COLLECTER
+TRANSFORMER COLLECTERR
+97.7 COLLECTION LEVEL
+90 ACCOUNT LEVEL HIGH
+40+ MYTHIC LOBBIES UNLOCK
+30 LEVEL PREMIUM HOME
+79 MILLION YELLOW POP
+ULTIMATE FASHION 100/100
+
+SNOW CONQ red TAG RARE
+
+GOOD MYTHICS CHECK 
+IN VIDEO
+
+14 X SUITS UNLOCK
+PHAROH X SUIT LVL 7
+DRAVION X SUIT LVL 7
+SILVANUS X SUIT LVL 7
+POSEIDON X SUIT LVL 7
+FIORE X SUIT LVL 7
+AVALANCHE X SUIT LVL 7
+RAVEN X SUIT LVL 6
+
+IREDENCE X SUIT LVL 5
+STYGIAN X AUIT LVL 5
+JESTER X SUIT LVL 5
+ANUKHRA X SUIT LVL 4
+GlADRIA X SUIT LVL 4
+MARMORIS X SUIT LVL 4
+IGNUS X SUIT LVL 4
+
+221 X GUNLAB
+125X GUNS MAX
+MANY KILL MSGS
+1700 PAINTS AVAIL 
+FOR GUNS
+
+75X SPORTS CARS
+7X MASTERPIECES
+28X DROP CARS
+MANY OLD UPGRADED 
+CARS ALSO
+
+MANY GOOD THINGS
+IN VIDEO
+
+LOGINS: INSTANT</div></div>
       </div>
     </div>
     
@@ -482,7 +541,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

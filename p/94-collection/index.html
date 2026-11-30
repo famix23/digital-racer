@@ -32,7 +32,7 @@
  "name": "94 COLLECTION",
  "sku": "94-collection",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley Masterpiece vehicle skins. Listed inventory includes Collection level 94, 16 X-Suits and Stygian Xsuit. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. Official title: 94 COLLECTION 94 COLLECTION - 3 MASTERPIECE - 40 RED GUNS - ALL BASIC EMOTES 840 TOTAL MYHTICS 36 MYHTICS LOBBIES 3 PK-10 BATTLE WINNER 100 ULTIMATES 16 XSUIT UNLOCKED PHAROH XSUIT LEVEL 7 RAVEN XSUIT LEVEL 7 ANUKHRA XSUIT LVL 6 PHOINEXTRA LEVEL 4 GLADRIA XSUIT LVL 4 STYGIAN XSUIT LVL 4 9 XSUIT LEVEL 2- 3 193 GUNS LAB 40 LOOT CRATES 40 GUNS LVL 4 - 5 RARE EXTRA MYTHICS ALL BASIC EMOTES SHUFFLING HANDS TROPHY EMOTE INFECTED PATEINT WEDDING TEXEDO RETRO DANCER LETHAL ANIMAL SPORTS CAR 50 SPORTS CAR 6 DROP CARS BUGGATI MASTERPIECE BENTLEY MASTERPIECE APPOLO MASTERPIECE LOGIN CLEAR",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-94-collection-c683d350d2d1.webp"
  ],
@@ -318,7 +318,51 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley Masterpiece vehicle skins. Listed inventory includes Collection level 94, 16 X-Suits and Stygian Xsuit.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Official title:
+94 COLLECTION
+
+94 COLLECTION - 3 MASTERPIECE - 40 RED GUNS - ALL BASIC EMOTES
+
+840 TOTAL MYHTICS 
+
+36 MYHTICS LOBBIES 
+3 PK-10 BATTLE WINNER 
+100 ULTIMATES 
+
+16 XSUIT UNLOCKED 
+
+PHAROH XSUIT LEVEL 7
+RAVEN XSUIT LEVEL 7
+ANUKHRA XSUIT LVL 6
+PHOINEXTRA LEVEL 4
+GLADRIA XSUIT LVL 4
+STYGIAN XSUIT LVL 4
+9 XSUIT LEVEL 2- 3
+
+193 GUNS LAB 
+
+40 LOOT CRATES❗️ 
+40 GUNS LVL 4 - 5
+
+RARE EXTRA MYTHICS
+
+ALL BASIC EMOTES 
+SHUFFLING HANDS 
+TROPHY EMOTE 
+INFECTED PATEINT 
+WEDDING TEXEDO 
+RETRO DANCER 
+LETHAL ANIMAL 
+
+SPORTS CAR
+
+50 SPORTS CAR 
+6 DROP CARS
+BUGGATI MASTERPIECE
+BENTLEY MASTERPIECE 
+APPOLO MASTERPIECE
+
+LOGIN CLEAR</div></div>
       </div>
     </div>
     
@@ -482,7 +526,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

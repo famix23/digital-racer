@@ -32,7 +32,7 @@
  "name": "🔥 PUBG | 3 X-Suits ⭐ 2× Lv4 💎 | Polar Mummy Ultimate 🥶 | 3 Sports Cars 🏎️ | 31+ Gunlabs 🔫 | Lv80 👑",
  "sku": "pubg-3-x-suits-2-lv4-polar-mummy-ultimate-3-sports-cars-31-gunlabs",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Account level 80, 2 Mythic items, 31+ Gun Lab skins, 3 X-Suits and Phoenixtra Xsuit. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. CHEAP DUAL XSUIT LVL- 4 + 3x SPORTS CARS + POLAR MUMMY + HAIR BEARD OPEN 120/300 COLLECTION MYTHIC - 110/300 SINGLE MYTHICS - ULTIMATE FASHION 2/10 - 64.5 COLLECTION LEVEL - ACCOUNT LEVEL 80 - HOME LEVEL 30 - LVL-4 POPULARITY - HAIR BEARD OPEN - RPS S3 TO A21 MAX - 2x COMPANION OPEN - MASKED PHYSIC HELMET - PHAROW RAVEN BAGPACK - 2x MYTHIC LOBBIES - HAIR BEARD OPEN < X-SUIT UNLOCK > PHOENIXTRA XSUIT LVL 4 - VERDENT XSUIT LVL 4 - RAVEN XSUITE LVL-2 < RARE MYTHICS > POLAR MUMMY ULT MULTIVERSE DETECTIVE ULT INVADER SET FIEND HUNTERS NIGHTSCAPE SET AZURE BATTLECAT AURIC GUARDIAN < 31+ TOTAL GUNLAB > TOTAL 9x GUNS MAX M416 SHINONBI MAX ASM RAVEN LVL- 5 AKM JACK LVL- 4 NEW AUG LVL- 4 5x GUNS LVL 4/5 < SPORTS CARS > BENTLEY SILVER DODGE SRT RED GTD FORD WHITE LOGINS: MAIL + NUM",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-pubg-3-x-suits-2-lv4-polar-mummy-ulti-7be49e30306d.jpg"
  ],
@@ -318,7 +318,57 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Account level 80, 2 Mythic items, 31+ Gun Lab skins, 3 X-Suits and Phoenixtra Xsuit.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">CHEAP DUAL XSUIT LVL- 4 + 3x SPORTS CARS + POLAR MUMMY + HAIR BEARD OPEN
+
+* 120/300 COLLECTION MYTHIC
+- 110/300 SINGLE MYTHICS
+- ULTIMATE FASHION 2/10
+- 64.5 COLLECTION LEVEL
+- ACCOUNT LEVEL 80
+- HOME LEVEL 30
+- LVL-4 POPULARITY
+- HAIR BEARD OPEN
+
+- RPS S3 TO A21 MAX
+- 2x COMPANION OPEN 
+- MASKED PHYSIC HELMET
+- PHAROW RAVEN BAGPACK
+- 2x MYTHIC LOBBIES
+- HAIR BEARD OPEN
+
+      &lt; X-SUIT UNLOCK  &gt;
+
+* PHOENIXTRA XSUIT LVL 4
+- VERDENT XSUIT LVL 4
+- RAVEN XSUITE LVL-2
+
+   &lt; RARE MYTHICS &gt;
+
+* POLAR MUMMY ULT
+* MULTIVERSE DETECTIVE ULT
+* INVADER SET
+* FIEND HUNTERS
+* NIGHTSCAPE SET
+* AZURE BATTLECAT 
+* AURIC GUARDIAN
+
+
+    &lt; 31+ TOTAL GUNLAB &gt;
+
+* TOTAL 9x GUNS MAX
+* M416 SHINONBI MAX 
+* ASM RAVEN LVL- 5
+* AKM JACK LVL- 4
+* NEW AUG LVL- 4
+* 5x GUNS LVL 4/5
+
+   &lt; SPORTS CARS &gt;
+
+* BENTLEY SILVER 
+* DODGE SRT RED
+* GTD FORD WHITE
+
+LOGINS:   MAIL + NUM</div></div>
       </div>
     </div>
     
@@ -482,7 +532,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

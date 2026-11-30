@@ -32,7 +32,7 @@
  "name": "Level 68 | Mythic 14/20 | M416 Roaring Immolation Lv3 | M416 Glacier Lv1 | 63 Weapon Skin | Weapon Lab 6 | 66 Outfit Set | Cycle 2 &amp; 4 | Glacier Helm | Helm S28",
  "sku": "level-68-mythic-14-20-m416-roaring-immolation-lv3-m416-glacier-lv1-63",
  "category": "PUBG Mobile Account",
- "description": "Level 68 Mythic 14/20 M416 Roaring Immolation Lv3 M416 Glacier Lv1 63 Weapon Skin Weapon Lab 6 66. See the inventory details for this PUBG Mobile account. The offer lists 63 Gun Lab skins. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Level : 68 MYTIC 14/20 M416 : Roaring immolation level 3 M416 : glacier level 1 Skin weapon : 63 Weapon lab : 6 Outfit sett : 66 Cycle 2 Cycle 4 Helm : 10 Glacier S28 Tas : 9 Deep nocturne S28 Emot : 33 Material Small 3 Login Email (Email Can change to buyer email (",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-level-68-mythic-14-20-m416-roaring-immolation-7ab0a04d8caa.webp"
  ],
@@ -318,7 +318,34 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Level 68 Mythic 14/20 M416 Roaring Immolation Lv3 M416 Glacier Lv1 63 Weapon Skin Weapon Lab 6 66. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 63 Gun Lab skins.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Level : 68 
+
+MYTIC 14/20 
+
+M416 : Roaring immolation level 3 
+M416 : glacier level 1 
+
+Skin weapon : 63 
+
+Weapon lab : 6 
+
+Outfit sett : 66
+Cycle 2
+Cycle 4 
+
+Helm : 10
+Glacier 
+S28 
+
+Tas : 9
+Deep nocturne 
+S28 
+
+Emot : 33 
+
+Material Small 3 
+
+Login Email (Email Can change to buyer email (</div></div>
       </div>
     </div>
     
@@ -482,7 +509,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

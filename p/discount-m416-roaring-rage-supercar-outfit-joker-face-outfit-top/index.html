@@ -32,7 +32,7 @@
  "name": "🔷Discount🔷 M416 ROARING RAGE 🔷 + 🔷️ SUPERCAR OUTFIT 🔷 JOKER FACE OUTFIT 🔷 + 🔷 TOP ITEMS 🔷, Sale, 74 level, Rank: Gold, 30+ Mythic skins, 10+ upgradeable weapons, 5+ Kill chats, 1-5 Sport cars",
  "sku": "discount-m416-roaring-rage-supercar-outfit-joker-face-outfit-top",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Mythic items. Discount M416 ROARING RAGE + SUPERCAR OUTFIT JOKER FACE OUTFIT + TOP ITEMS , Sale, 74 level, Rank Gold. ACCOUNT REVIEW Screenshots — above Bindings: Email + Phone Full rebind to the buyer's details Confirmation after changing the bindings IMPORTANT: No account access before purchase No exchanges I don't buy accounts AFTER PAYMENT AND STARTING THE REBIND PROCESS, NO REFUND IS POSSIBLE",
+ "description": "PUBG Mobile Account. ACCOUNT REVIEW Screenshots — above Bindings: Email + Phone Full rebind to the buyer's details Confirmation after changing the bindings IMPORTANT: No account access before purchase No exchanges AFTER PAYMENT AND STARTING THE REBIND PROCESS, NO REFUND IS POSSIBLE",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-discount-m416-roaring-rage-supercar-outfit-jo-fdca2f3d7376.webp"
  ],
@@ -318,7 +318,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Mythic items. Discount M416 ROARING RAGE + SUPERCAR OUTFIT JOKER FACE OUTFIT + TOP ITEMS , Sale, 74 level, Rank Gold.</p><p>🇬🇧 ACCOUNT REVIEW</p><p>📸 Screenshots — above</p><p>🔗 Bindings: Email + Phone</p><p>🔄 Full rebind to the buyer&#x27;s details</p><p>✅ Confirmation after changing the bindings</p><p>⚠️ IMPORTANT:</p><p>❌ No account access before purchase</p><p>❌ No exchanges</p><p>❌ I don&#x27;t buy accounts</p><p>🚫 AFTER PAYMENT AND STARTING THE REBIND PROCESS, NO REFUND IS POSSIBLE</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🇬🇧 ACCOUNT REVIEW
+📸 Screenshots — above
+🔗 Bindings: Email + Phone
+🔄 Full rebind to the buyer&#x27;s details
+✅ Confirmation after changing the bindings
+⚠️ IMPORTANT:
+❌ No account access before purchase
+❌ No exchanges
+🚫 AFTER PAYMENT AND STARTING THE REBIND PROCESS, NO REFUND IS POSSIBLE</div></div>
       </div>
     </div>
     
@@ -482,7 +490,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

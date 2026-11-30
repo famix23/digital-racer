@@ -32,7 +32,7 @@
  "name": "⚡ Rhino Toasterino | Laser Gallery | 900K/s | Braint Royal 🔥",
  "sku": "rhino-toasterino-laser-gallery-900k-s-braint-royal",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. Rhino Toasterino Laser Gallery 900K/s Braint Royal. Rhino Toasterino — Laser Gallery ($900K/s) | Brainrot Royale Custom Requests: Need any Brainrot from Prestige, Bell, or Laser gallery? Send name/photo and we'll try to get it ASAP! Any per-second earnings shown are in-game resources.",
+ "description": "Rhino Toasterino | Laser Gallery | 900K/s | Braint Royal Rhino Toasterino — Laser Gallery ($900K/s) | Brainrot Royale How to Buy: Order & send your Game ID (UID) → Fast delivery (1–5 mins) Online / Offline: Online = fast delivery | Offline = reply & deliver ASAP",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-rhino-toasterino-laser-gallery-900k-s-braint-c5e6032d9e4f.jpg"
  ],
@@ -318,7 +318,17 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. Rhino Toasterino Laser Gallery 900K/s Braint Royal.</p><p>Rhino Toasterino — Laser Gallery ($900K/s) | Brainrot Royale</p><p>Custom Requests: Need any Brainrot from Prestige, Bell, or Laser gallery? Send name/photo and we&#x27;ll try to get it ASAP!</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">⚡ Rhino Toasterino | Laser Gallery | 900K/s | Braint Royal 🔥
+
+Rhino Toasterino — Laser Gallery ($900K/s) | Brainrot Royale
+
+
+
+How to Buy: Order &amp; send your Game ID (UID) → Fast delivery (1–5 mins)
+
+
+
+Online / Offline: Online = fast delivery | Offline = reply &amp; deliver ASAP</div></div>
       </div>
     </div>
     
@@ -482,7 +492,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

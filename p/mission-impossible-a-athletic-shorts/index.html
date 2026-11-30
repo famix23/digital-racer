@@ -32,7 +32,7 @@
  "name": "Mission Impossible A 🔥 Athletic Shorts",
  "sku": "mission-impossible-a-athletic-shorts",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale. Mission Impossible A Athletic Shorts. Mission Impossible A Athletic Shorts Account Level 70 Full Access Global Account – all regions playable SEE PICTURES – every item is shown",
+ "description": "PUBG Mobile Account. Mission Impossible A Athletic Shorts Account Level 70 Full Access Global Account – all regions playable Instant Delivery SEE PICTURES – every item is shown",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-mission-impossible-a-athletic-shorts-f922c7fd8ef4.jpg"
  ],
@@ -318,7 +318,14 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale. Mission Impossible A Athletic Shorts.</p><p>Mission Impossible A</p><p>Athletic Shorts</p><p>🎯 Account Level 70</p><p>🔐 Full Access</p><p>🌍 Global Account – all regions playable</p><p>📸 SEE PICTURES – every item is shown</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Mission Impossible A
+Athletic Shorts
+
+🎯 Account Level 70
+🔐 Full Access
+🌍 Global Account – all regions playable
+⚡ Instant Delivery
+📸 SEE PICTURES – every item is shown</div></div>
       </div>
     </div>
     
@@ -482,7 +489,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

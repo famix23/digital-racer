@@ -32,7 +32,7 @@
  "name": "GC MAX ACCOUNT | 34 MYTHICS | 17 GUNLABS | MAX GLACIER M416 + MAX SCAR-L | MAX S1897 | LEVEL 63 | COLLECTION 44 | LOADED INVENTORY",
  "sku": "gc-max-account-34-mythics-17-gunlabs-max-glacier-m416-max-scar-l-max",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Gun Lab skins. GC MAX ACCOUNT 34 MYTHICS 17 GUNLABS MAX GLACIER M416 + MAX SCAR-L MAX S1897 LEVEL 63 COLLECTION 44 LOADED. GC MAX ACCOUNT IN A CHEAP Account Level 63 (High) Collection Level 44 34x Mythic Fashion Season RP On/Maxed Loaded Inventory Black Shirt Green Shirt Esports Passion Set Dying Light Set Miss Marionette Set Sunkissed Holiday Set Yellow Jacket Mech Set Dawn Academy Set Dune Prince Set More Sets 17x Gunlabs Glacier-M416 (Max) Chow Blaster-SCAR-L (Max) Splendid Assault-S1897 (Max) Mecha Drake-Vector (Lv.1) Rainbow Stinger-UMP45 (Lv.1) More 3, 2, 1 2x Mythic Emblems LOGIN DETAILS Mail + Number",
+ "description": "PUBG Mobile Account. GC MAX ACCOUNT IN A CHEAP Account Level 63 (High) Collection Level 44 34x Mythic Fashion Season RP On/Maxed Loaded Inventory Black Shirt Green Shirt Esports Passion Set Dying Light Set Miss Marionette Set Sunkissed Holiday Set Yellow Jacket Mech Set Dawn Academy Set Dune Prince Set More Sets 17x Gunlabs Glacier-M416 (Max) Chow Blaster-SCAR-L (Max) Splendid Assault-S1897 (Max) Mecha Drake-Vector (Lv.1) Rainbow Stinger-UMP45 (Lv.1) More 3, 2, 1 2x Mythic Emblems LOGIN DETAILS Mail + Number",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-gc-max-account-34-mythics-17-gunlabs-max-glac-f04f8c6b9bb1.webp"
  ],
@@ -318,7 +318,32 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Gun Lab skins. GC MAX ACCOUNT 34 MYTHICS 17 GUNLABS MAX GLACIER M416 + MAX SCAR-L MAX S1897 LEVEL 63 COLLECTION 44 LOADED.</p><p>GC MAX ACCOUNT IN A CHEAP</p><p>Account Level 63 (High)</p><p>Collection Level 44</p><p>34x Mythic Fashion</p><p>Season RP On/Maxed</p><p>Loaded Inventory</p><p>Black Shirt</p><p>Green Shirt</p><p>Esports Passion Set</p><p>Dying Light Set</p><p>Miss Marionette Set</p><p>Sunkissed Holiday Set</p><p>Yellow Jacket Mech Set</p><p>Dawn Academy Set</p><p>Dune Prince Set</p><p>More Sets</p><p>17x Gunlabs</p><p>Glacier-M416 (Max)</p><p>Chow Blaster-SCAR-L (Max)</p><p>Splendid Assault-S1897 (Max)</p><p>Mecha Drake-Vector (Lv.1)</p><p>Rainbow Stinger-UMP45 (Lv.1)</p><p>More 3, 2, 1</p><p>2x Mythic Emblems</p><p>LOGIN DETAILS</p><p>Mail + Number</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">GC MAX ACCOUNT IN A CHEAP
+Account Level 63 (High)
+Collection Level 44
+34x Mythic Fashion
+Season RP On/Maxed
+Loaded Inventory
+Black Shirt
+Green Shirt
+Esports Passion Set
+Dying Light Set
+Miss Marionette Set
+Sunkissed Holiday Set
+Yellow Jacket Mech Set
+Dawn Academy Set
+Dune Prince Set
+More Sets
+17x Gunlabs
+Glacier-M416 (Max)
+Chow Blaster-SCAR-L (Max)
+Splendid Assault-S1897 (Max)
+Mecha Drake-Vector (Lv.1)
+Rainbow Stinger-UMP45 (Lv.1)
+More 3, 2, 1
+2x Mythic Emblems
+LOGIN DETAILS
+Mail + Number</div></div>
       </div>
     </div>
     
@@ -482,7 +507,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

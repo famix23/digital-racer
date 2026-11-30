@@ -32,7 +32,7 @@
  "name": "Lv69 | M416 Glacier Lv4 + Roaring Immolation Lv2 | AKM Bunny Munchkin Lv2 | Avatar Mythic 27/50 | 96 Gun Skins | WL20 | 108 Sets",
  "sku": "lv69-m416-glacier-lv4-roaring-immolation-lv2-akm-bunny-munchkin-lv2",
  "category": "PUBG Mobile Account",
- "description": "Lv69 M416 Glacier Lv4 + Roaring Immolation Lv2 AKM Bunny Munchkin Lv2 Avatar Mythic 27/50 96 Gun. See the inventory details for this PUBG Mobile account. The offer lists 96 Gun Lab skins. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Level : 69 Avatar mythic fashion 27/50 M416 : glacier level 4 M416 : Roaring immolation level 2 Akm : bunny Munchkin level 2 Skin weapon : 96 Weapon lab : 20 Outfit sett : 108 Ratu penyihir Underworld aristocrat Cycle 9 Helm : 12 Manic buny Bags : 10 S28 Emot : 55 Material Big 2 Material Small 1 Login email (ready change to buyer data)",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lv69-m416-glacier-lv4-roaring-immolation-lv2-4f99e9a818d7.webp"
  ],
@@ -318,7 +318,37 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Lv69 M416 Glacier Lv4 + Roaring Immolation Lv2 AKM Bunny Munchkin Lv2 Avatar Mythic 27/50 96 Gun. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 96 Gun Lab skins.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Level : 69 
+
+Avatar mythic fashion 27/50 
+
+M416 : glacier level 4 
+
+M416 : Roaring immolation level 2 
+
+Akm : bunny Munchkin level 2  
+
+Skin weapon : 96 
+
+Weapon lab : 20 
+
+Outfit sett : 108
+Ratu penyihir 
+Underworld aristocrat 
+Cycle 9 
+
+Helm : 12
+Manic buny 
+
+Bags : 10
+S28 
+
+Emot : 55 
+
+Material Big 2 
+Material Small 1 
+
+Login email (ready change to buyer data)</div></div>
       </div>
     </div>
     
@@ -482,7 +512,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

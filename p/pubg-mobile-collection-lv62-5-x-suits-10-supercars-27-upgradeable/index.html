@@ -32,7 +32,7 @@
  "name": "PUBG Mobile | Collection Lv62 | 5 X-Suits | 10 |Supercars | 27 Upgradeable Guns | 1 Max M416 + M416 Lv7/Lv6/Lv5",
  "sku": "pubg-mobile-collection-lv62-5-x-suits-10-supercars-27-upgradeable",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley Continental GTC Mulliner, Bentley Flying Spur and Bentley Bentayga Azure vehicle skins. Listed inventory includes Collection level 62, 5 X-Suits, Crimson Skyblade and UMP45. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": "PUBG Mobile | Collection Lv62 | 10 Supercars | 5 X-Suits | 27 Upgradable Guns | Max M416 Description Selling my PUBG Mobile account. Looking for a quick sale. Account highlights • Collection Level 62 • 10 supercars • 5 X-Suits • 27 upgradeable weapon skins • 3 Gilt items X-Suits • Avalanche — 5-star • Anukhra — 2-star • Marmoris — 2-star • Iridescence — 2-star • Silvanus — 2-star M416 skins • Sealed Nether — Lv8/8, fully maxed • Roaring Immolation — Lv7 • Imperial Splendor — Lv6 • Crimson Skyblade — Lv5 Other upgraded weapons • Cryofrost Shard UMP45 — Lv5 • Spectral Byte PP-19 Bizon — Lv5 • Codebreaker AKM — Lv4 • Nyxen Rose AUG — Lv3 Vehicle highlights • Bentley Continental GTC Mulliner — Verdant • Bentley Flying Spur • Bentley Bentayga Azure — Magnetic • Bugatti Bolide — Spiderlily • Lamborghini • 2 Koenigsegg skins • McLaren Formula 1 Team vehicle • Transformers Megatron Convertible • Transformers Optimus Prime Monster Truck",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-pubg-mobile-collection-lv62-5-x-suits-ca7bcec3f048.webp"
  ],
@@ -318,7 +318,41 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley Continental GTC Mulliner, Bentley Flying Spur and Bentley Bentayga Azure vehicle skins. Listed inventory includes Collection level 62, 5 X-Suits, Crimson Skyblade and UMP45.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">PUBG Mobile | Collection Lv62 | 10 Supercars | 5 X-Suits | 27 Upgradable Guns | Max M416
+Description
+Selling my PUBG Mobile account. Looking for a quick sale.
+Account highlights
+•	Collection Level 62
+•	10 supercars
+•	5 X-Suits
+•	27 upgradeable weapon skins
+•	3 Gilt items
+X-Suits
+•	Avalanche — 5-star
+•	Anukhra — 2-star
+•	Marmoris — 2-star
+•	Iridescence — 2-star
+•	Silvanus — 2-star
+M416 skins
+•	Sealed Nether — Lv8/8, fully maxed
+•	Roaring Immolation — Lv7
+•	Imperial Splendor — Lv6
+•	Crimson Skyblade — Lv5
+Other upgraded weapons
+•	Cryofrost Shard UMP45 — Lv5
+•	Spectral Byte PP-19 Bizon — Lv5
+•	Codebreaker AKM — Lv4
+•	Nyxen Rose AUG — Lv3
+Vehicle highlights
+•	Bentley Continental GTC Mulliner — Verdant
+•	Bentley Flying Spur
+•	Bentley Bentayga Azure — Magnetic
+•	Bugatti Bolide — Spiderlily
+•	Lamborghini
+•	2 Koenigsegg skins
+•	McLaren Formula 1 Team vehicle
+•	Transformers Megatron Convertible
+•	Transformers Optimus Prime Monster Truck</div></div>
       </div>
     </div>
     
@@ -482,7 +516,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

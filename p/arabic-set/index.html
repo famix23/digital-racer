@@ -32,7 +32,7 @@
  "name": "ARABIC SET",
  "sku": "arabic-set",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley Continental GTC vehicle skins. Listed inventory includes 5 Mythic items, 1 X-Suits and M416 Glacier. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. Official title: ARABIC SET CLOAKED ARABIC SET & 3x MUMMY SETS & INFERNO RIDER HELMET GAMEPLAY LOVER ACCOUNT - DROP CAR - INFERNO RIDER HELMET - ALMOST 75 COLLECTION - 1X X SUIT KILL MSG - 6X LOOT CREATES GUN 203 SINGLE MYTHIC'S 13 ULTIMATE FASHION 74.9 COLLECTION LVL 85 ACCOUNT LEVEL INFERNO RIDER HELMET 3X MUMMY SET'S 5X MYTHIC LOBBIES 3.5X BIG MATERIALS S5 PONY S7 BEARD 10X MYTHIC BAGPACK 3X XSUITS UNLOCK ANUKHRA X SUIT LVL-4 DRAVION X SUIT LVL-1 PHAROH X SUIT LVL-1 RARE MYTHIC'S ARABIC SET RARE BLUE MUMMY ULTIMATE SET LAWA MUMMY ULTIMATE SET YELLOW MUMMY SET FIRE HAWK MALANG SET ARMOURED HUNTER SET WRAITH LORD SET ARCTIC WITCH SET VAMPIRE MYTHIC SET KILLING MACHINE SET WHITE HITMAN SET DARK WIDOW SET SWEET PINEAPPLE SET MANY MORE .... 74 strong GUNLAB 6X GUNS RED MAX M416 Glacier max M416 Sealed Nether MAX M416 Roaring Immolation MAX AUG Abyssal Howl lvl 7 UZI Glacier Lvl 4 1X AKM HELLFIRE AUTO MAX 24X GUNS KILL MSG 2X GUNS LVL-5 HIT EFFECT 05X SPORTS CAR BENTLEY CONTINENTAL GTC (DROP CAR) PAGANI IMOLA GRIGIO CYSTAL (SPORT CAR) GHOST VIOLET PURPLE (SPORT CAR) SST TUATARA BLACK (SPORT CAR) ROBUST WILD (SPORT CAR) MANY MORE......",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-arabic-set-160665b38f7a.png"
  ],
@@ -318,7 +318,69 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley Continental GTC vehicle skins. Listed inventory includes 5 Mythic items, 1 X-Suits and M416 Glacier.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Official title:
+ARABIC SET
+
+CLOAKED ARABIC SET &amp; 3x MUMMY SETS &amp; INFERNO RIDER HELMET
+
+👑GAMEPLAY LOVER ACCOUNT - DROP CAR - INFERNO RIDER HELMET - ALMOST 75 COLLECTION - 1X X SUIT KILL MSG - 6X LOOT CREATES GUN
+
+✨203 SINGLE MYTHIC&#x27;S 
+✨13 ULTIMATE FASHION 
+✨74.9 COLLECTION LVL  
+✨85 ACCOUNT LEVEL
+
+🥀 INFERNO RIDER HELMET ⛑️ 
+🥀 3X MUMMY SET&#x27;S 
+🥀 5X MYTHIC LOBBIES 
+🥀 3.5X BIG MATERIALS 
+🥀 S5 PONY S7 BEARD
+🥀 10X MYTHIC BAGPACK 
+
+
+✨3X XSUITS UNLOCK✨
+ANUKHRA X SUIT LVL-4
+DRAVION X SUIT LVL-1
+PHAROH X SUIT LVL-1
+
+
+✨RARE MYTHIC&#x27;S✨
+
+ARABIC SET RARE 
+BLUE MUMMY ULTIMATE SET 
+LAWA MUMMY ULTIMATE SET 
+YELLOW MUMMY SET 
+FIRE HAWK MALANG SET 
+ARMOURED HUNTER SET 
+WRAITH LORD SET
+ARCTIC WITCH SET 
+VAMPIRE MYTHIC SET 
+KILLING MACHINE SET 
+WHITE HITMAN SET
+DARK WIDOW SET 
+SWEET PINEAPPLE SET 
+  MANY MORE ....
+
+
+✨74 strong GUNLAB✨
+6X GUNS RED MAX
+M416 Glacier max
+M416 Sealed Nether MAX
+M416 Roaring Immolation MAX
+AUG Abyssal Howl lvl 7
+UZI Glacier Lvl 4🧊
+1X AKM HELLFIRE AUTO MAX
+24X GUNS KILL MSG
+2X GUNS LVL-5 HIT EFFECT
+
+
+✨05X SPORTS CAR✨
+BENTLEY CONTINENTAL GTC (DROP CAR)
+PAGANI IMOLA GRIGIO CYSTAL (SPORT CAR)
+GHOST VIOLET PURPLE (SPORT CAR)
+SST TUATARA BLACK (SPORT CAR)
+ROBUST WILD (SPORT CAR)
+MANY MORE......</div></div>
       </div>
     </div>
     
@@ -482,7 +544,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

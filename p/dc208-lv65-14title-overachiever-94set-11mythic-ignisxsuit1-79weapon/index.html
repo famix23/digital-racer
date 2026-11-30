@@ -32,7 +32,7 @@
  "name": "DC208|LV65|14TITLE|OVERACHIEVER|94SET(11MYTHIC)|IGNISXSUIT1|79WEAPON(8LAB)|M762LV4|KAR98MAX|THOMPSONMAX|38EMOTE(9MYTHIC)|4RPMAX",
  "sku": "dc208-lv65-14title-overachiever-94set-11mythic-ignisxsuit1-79weapon",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring X-Suit cosmetics and Mythic items. DC208 LV65 14TITLE OVERACHIEVER 94SET 11MYTHIC IGNISXSUIT1 79WEAPON 8LAB M762LV4 KAR98MAX THOMPSONMAX. [PUBG GLOBAL] GOOGLE PLAY LOG IN -FB NONACTIVATED PERMANENT. SAFE PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON'T WANT TO TAKE THE RISK, THEN DON'T BUY IT!!! Android & iOS Device - ACC LV 65 - AMF - 14 TITLE - OVERACHIEVER - LION LV MAX - VICTOR - PLATINUM I ASIA C9S26 - 94 SET (11 MYTHIC) - IGNIS X-SUIT 1 STAR - 11 HELMET - 10 BACKPACK - 79 WEAPON (8 LAB) - 8 BIT UNICORN M762 LV 4 KILLMESS - KITTY KADENCE KAR98 LV MAX - LILAC FINESSE THOMPSON SMG LV MAX - 4 VEHCLE - STEAMCLAD RACER UAZ - 38 EMOTE (9 MYTHIC) - 4 RP MAX A6 A7 A9 A13 #Best Quality, Affordable Price DreamChaser88",
+ "description": "PUBG Mobile Account. [PUBG GLOBAL] GOOGLE PLAY LOG IN -FB NONACTIVATED PERMANENT. SAFE PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON'T WANT TO TAKE THE RISK, THEN DON'T BUY IT!!! Android & iOS Device - ACC LV 65 - AMF - 14 TITLE - OVERACHIEVER - LION LV MAX - VICTOR - PLATINUM I ASIA C9S26 - 94 SET (11 MYTHIC) - IGNIS X-SUIT 1 STAR - 11 HELMET - 10 BACKPACK - 79 WEAPON (8 LAB) - 8 BIT UNICORN M762 LV 4 KILLMESS - KITTY KADENCE KAR98 LV MAX - LILAC FINESSE THOMPSON SMG LV MAX - 4 VEHCLE - STEAMCLAD RACER UAZ - 38 EMOTE (9 MYTHIC) - 4 RP MAX A6 A7 A9 A13 DreamChaser88",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-dc208-lv65-14title-overachiever-94set-11mythi-01eef9c941ee.webp"
  ],
@@ -318,7 +318,31 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring X-Suit cosmetics and Mythic items. DC208 LV65 14TITLE OVERACHIEVER 94SET 11MYTHIC IGNISXSUIT1 79WEAPON 8LAB M762LV4 KAR98MAX THOMPSONMAX.</p><p>[PUBG GLOBAL]</p><p>GOOGLE PLAY LOG IN</p><ul><li>FB NONACTIVATED PERMANENT. SAFE</li></ul><p>PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON&#x27;T WANT TO TAKE THE RISK, THEN DON&#x27;T BUY IT!!!</p><p>Android &amp; iOS Device</p><ul><li>ACC LV 65</li><li>AMF</li><li>14 TITLE</li><li>OVERACHIEVER</li><li>LION LV MAX</li><li>VICTOR</li><li>PLATINUM I ASIA C9S26</li><li>94 SET (11 MYTHIC)</li><li>IGNIS X-SUIT 1 STAR</li><li>11 HELMET</li><li>10 BACKPACK</li><li>79 WEAPON (8 LAB)</li><li>8 BIT UNICORN M762 LV 4 KILLMESS</li><li>KITTY KADENCE KAR98 LV MAX</li><li>LILAC FINESSE THOMPSON SMG LV MAX</li><li>4 VEHCLE</li><li>STEAMCLAD RACER UAZ</li><li>38 EMOTE (9 MYTHIC)</li><li>4 RP MAX A6 A7 A9 A13</li></ul><p>#Best Quality, Affordable Price</p><p>DreamChaser88</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">[PUBG GLOBAL]
+GOOGLE PLAY LOG IN 
+-FB NONACTIVATED PERMANENT. SAFE
+PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON&#x27;T WANT TO TAKE THE RISK, THEN DON&#x27;T BUY IT!!!
+Android &amp; iOS Device
+- ACC LV 65
+- AMF
+- 14 TITLE 
+- OVERACHIEVER
+- LION LV MAX
+- VICTOR
+- PLATINUM I ASIA C9S26
+- 94 SET (11 MYTHIC)
+- IGNIS X-SUIT 1 STAR
+- 11 HELMET
+- 10 BACKPACK
+- 79 WEAPON (8 LAB)
+- 8 BIT UNICORN M762 LV 4 KILLMESS
+- KITTY KADENCE KAR98 LV MAX
+- LILAC FINESSE THOMPSON SMG LV MAX
+- 4 VEHCLE
+- STEAMCLAD RACER UAZ
+- 38 EMOTE (9 MYTHIC)
+- 4 RP MAX A6 A7 A9 A13
+DreamChaser88</div></div>
       </div>
     </div>
     
@@ -482,7 +506,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "4x SPORTS CAR⭐BUGATI VERYN ⭐5xULTIMATE ITEMS⭐X-SUIT POSEIDON (3-STAR)⭐AUTO-SHOWROM LOBY⭐GODZILA BURNING SET⭐FIEND HUNTRES SET⭐43 GUNLAB⭐M416 GLACIERxFOOLxROARNG",
  "sku": "4x-sports-car-bugati-veryn-5xultimate-items-x-suit-poseidon-3-star",
  "category": "PUBG Mobile Account",
- "description": "4x SPORTS CAR BUGATI VERYN 5xULTIMATE ITEMS X-SUIT POSEIDON (3-STAR) AUTO-SHOWROM LOBY GODZILA. See the inventory details for this PUBG Mobile account. The offer lists account level 64, 112 Mythic items, 43 Gun Lab skins, 06 X-Suits, UMP45 and Bugatti. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. 4 SPORT CAR || 4 LOOT CREATE || AUTOSHOWROOM || s19 CONQ || 112 MYTHIC || 05 ULTIMATE || 76 ACCOUNT LEVEL 64 COLLECTION LEVEL 112 MYTHICS FASHION 05 ULTIMATE FASHION 43 DEMNADED GUNLAB 06 X-SUIT RARE OPENS X-SUIT RARE X-SUIT POSEIDON LVL (3) X-SUIT ANUKHRA LVL (2) OTHER BASIC 1/2 43 GUNLABS M4 KILL COUNTER ON M416 THE GLACIER LVL (7) M416 THE FOOOOOL LV (7) M416 THE ROARING LV (7) UMP45 ANNIVERSARY LV (7) M416 THE MUMMMY LV (4) UMP-45 THE GLACE LVL (5) AWM SERPENGLEAM LV (4) S12K ATOMIC TRGGR LV (4) AKM SANDSPRING LVL (4) KAR-98 VIOLET VOLT LV (4) SHOTGUN TWILIGHTS LV (3) KAR-98 NBULA HNTR LV (3) AUG ABYSSAL HOWL LV (2) OTHER BASIC 2/1 RARE EXTRA MYTHICS UNTAMED ULTIMATE SET JADEFANG AUROR ULTIMATE SANDSYLPH ULTIMATE SET VI CHARACTER SET RARE FIEND HUNTRESS SET RARE JAYCE CHARACTER SET SCARLET GRACE SET RARE GODZILLA BURNING SET GODZILLA CUSTOM SET RR EXTRAS 2 LOBBIE AUTOSHOWROOM 03 MYTHIC HELMAT OPEN 6 MYTHIC BACKPACK OPEN MYTHICS DISPLY ACCOUNT SPORTS CARS BUGATTI VEYRN SPORT CAR BUGATTI BOLIDE SPORT CAR BUGATTI VOITURE SPORTS ANNIVERSARY MIRADO CAR DODGE HORNET SPORT CAR",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-4x-sports-car-bugati-veryn-5xultimate-items-x-b97b04280f5f.jpg"
  ],
@@ -318,7 +318,65 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>4x SPORTS CAR BUGATI VERYN 5xULTIMATE ITEMS X-SUIT POSEIDON (3-STAR) AUTO-SHOWROM LOBY GODZILA. See the inventory details for this PUBG Mobile account.</p><p>The offer lists account level 64, 112 Mythic items, 43 Gun Lab skins, 06 X-Suits, UMP45 and Bugatti.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">|| 4 SPORT CAR || 4 LOOT CREATE || AUTOSHOWROOM || s19 CONQ || 112 MYTHIC || 05 ULTIMATE ||
+
+76 ACCOUNT LEVEL
+64 COLLECTION LEVEL
+112 MYTHICS FASHION
+05 ULTIMATE FASHION
+43 DEMNADED GUNLAB
+06 X-SUIT RARE OPENS
+
+X-SUIT RARE
+
+X-SUIT POSEIDON LVL (3)
+X-SUIT ANUKHRA LVL (2)
+OTHER BASIC 1/2
+
+43 GUNLABS
+M4 KILL COUNTER ON
+
+M416 THE GLACIER LVL (7)
+M416 THE FOOOOOL LV (7)
+M416 THE ROARING LV (7)
+UMP45 ANNIVERSARY LV (7)
+M416 THE MUMMMY LV (4)
+UMP-45 THE GLACE LVL (5)
+AWM SERPENGLEAM LV (4)
+S12K ATOMIC TRGGR LV (4)
+AKM SANDSPRING LVL (4)
+KAR-98 VIOLET VOLT LV (4)
+SHOTGUN TWILIGHTS LV (3)
+KAR-98 NBULA HNTR LV (3)
+AUG ABYSSAL HOWL LV (2)
+OTHER BASIC 2/1
+
+RARE EXTRA MYTHICS
+
+UNTAMED ULTIMATE SET
+JADEFANG AUROR ULTIMATE
+SANDSYLPH ULTIMATE SET
+VI CHARACTER SET RARE
+FIEND HUNTRESS SET RARE
+JAYCE CHARACTER SET
+SCARLET GRACE SET RARE
+GODZILLA BURNING SET
+GODZILLA CUSTOM SET RR
+
+EXTRAS
+
+2 LOBBIE AUTOSHOWROOM
+03 MYTHIC HELMAT OPEN
+6 MYTHIC BACKPACK OPEN
+MYTHICS DISPLY ACCOUNT
+
+SPORTS CARS
+
+BUGATTI VEYRN SPORT CAR
+BUGATTI BOLIDE SPORT CAR
+BUGATTI VOITURE SPORTS
+ANNIVERSARY MIRADO CAR
+DODGE HORNET SPORT CAR</div></div>
       </div>
     </div>
     
@@ -482,7 +540,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

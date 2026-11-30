@@ -32,7 +32,7 @@
  "name": "DRAVION X SUIT LV 5 | M416 SEALED NETHERLV 7 + AKM GLACIER LV 4 + M762 LV 4 | 42 UPGRADABLE GUNS- 18 KILL MESSAGE  | 120 MYTHIC",
  "sku": "dravion-x-suit-lv-5-m416-sealed-netherlv-7-akm-glacier-lv-4-m762-lv-4",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring X-Suit cosmetics and Mythic items. DRAVION X SUIT LV 5 M416 SEALED NETHERLV 7 + AKM GLACIER LV 4 + M762 LV 4 42 UPGRADABLE GUNS- 18 KILL. MYTHIC FASHION 121/300 DRAVION X-SUIT LEVEL 5 AVALANCHE X-SUIT LVL 2 42 LAB GUNS | 18 KILL MSG M416 SEALED NETHER LEVEL 7 M416 - TECHNOCORE LEVEL 4 AKM - GLACIER KILL MSG LVL 4 M762 DEADLY PRECISION LV 4 GROZA - FOREST RAIDER LVL 4 AWM - MAUVE AVENGER LVL 4 AWM VALOR'S REQUIEM LVL 4 M24 LADY BUTTERFLY LEVEL 4 DP GILDED JADE DRAGON LV 4 P90 - GOLDEN PEGASUS LVL 4 UMP THE EMP KILL MSG LVL 4 VECTOR - BLOOD TOOTH LVL 4 LOGIN: MAIL+NUMBER (CLEAR LOGINS) R2",
+ "description": "PUBG Mobile Account. CHECK VIDEO FOR MORE INFORMATION MYTHIC FASHION 121/300 DRAVION X-SUIT LEVEL 5 AVALANCHE X-SUIT LVL 2 42 LAB GUNS | 18 KILL MSG M416 SEALED NETHER LEVEL 7 M416 - TECHNOCORE LEVEL 4 AKM - GLACIER KILL MSG LVL 4 M762 DEADLY PRECISION LV 4 GROZA - FOREST RAIDER LVL 4 AWM - MAUVE AVENGER LVL 4 AWM VALOR'S REQUIEM LVL 4 M24 LADY BUTTERFLY LEVEL 4 DP GILDED JADE DRAGON LV 4 P90 - GOLDEN PEGASUS LVL 4 UMP THE EMP KILL MSG LVL 4 VECTOR - BLOOD TOOTH LVL 4 LOGIN: MAIL+NUMBER (CLEAR LOGINS) R2",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-dravion-x-suit-lv-5-m416-sealed-netherlv-7-ak-618f10691c0b.jpg"
  ],
@@ -318,7 +318,32 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring X-Suit cosmetics and Mythic items. DRAVION X SUIT LV 5 M416 SEALED NETHERLV 7 + AKM GLACIER LV 4 + M762 LV 4 42 UPGRADABLE GUNS- 18 KILL.</p><p>MYTHIC FASHION 121/300</p><p>DRAVION X-SUIT LEVEL 5</p><p>AVALANCHE X-SUIT LVL 2</p><p>42 LAB GUNS | 18 KILL MSG</p><p>M416 SEALED NETHER LEVEL 7</p><p>M416 - TECHNOCORE LEVEL 4</p><p>AKM - GLACIER KILL MSG LVL 4</p><p>M762 DEADLY PRECISION LV 4</p><p>GROZA - FOREST RAIDER LVL 4</p><p>AWM - MAUVE AVENGER LVL 4</p><p>AWM VALOR&#x27;S REQUIEM LVL 4</p><p>M24 LADY BUTTERFLY LEVEL 4</p><p>DP GILDED JADE DRAGON LV 4</p><p>P90 - GOLDEN PEGASUS LVL 4</p><p>UMP THE EMP KILL MSG LVL 4</p><p>VECTOR - BLOOD TOOTH LVL 4</p><p>LOGIN: MAIL+NUMBER</p><p>(CLEAR LOGINS)</p><p>R2</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">CHECK VIDEO FOR MORE INFORMATION 
+
+MYTHIC FASHION 121/300
+
+DRAVION X-SUIT LEVEL 5
+AVALANCHE X-SUIT LVL 2
+
+42 LAB GUNS | 18 KILL MSG
+
+M416 SEALED NETHER LEVEL 7
+M416 - TECHNOCORE LEVEL 4
+AKM - GLACIER KILL MSG LVL 4
+M762 DEADLY PRECISION LV 4
+GROZA - FOREST RAIDER LVL 4
+AWM - MAUVE AVENGER LVL 4
+AWM VALOR&#x27;S REQUIEM LVL 4
+M24 LADY BUTTERFLY LEVEL 4
+DP GILDED JADE DRAGON LV 4
+P90 - GOLDEN PEGASUS LVL 4
+UMP THE EMP KILL MSG LVL 4
+VECTOR - BLOOD TOOTH LVL 4
+
+LOGIN: MAIL+NUMBER
+(CLEAR LOGINS)
+
+R2</div></div>
       </div>
     </div>
     
@@ -482,7 +507,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

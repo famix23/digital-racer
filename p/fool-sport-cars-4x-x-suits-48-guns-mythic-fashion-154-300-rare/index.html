@@ -32,7 +32,7 @@
  "name": "🥈 FOOL | SPORT CARS 🚗 | 4X X-SUITS 🎭 | 48+ GUNS 🔫 | MYTHIC FASHION 154/300 👕 | RARE HELMETS & OUTFITS 🛡 | RP S15-A15 ✨",
  "sku": "fool-sport-cars-4x-x-suits-48-guns-mythic-fashion-154-300-rare",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Mythic items. FOOL SPORT CARS 4X X-SUITS 48+ GUNS MYTHIC FASHION 154/300 RARE HELMETS & OUTFITS RP S15-A15. 84 ACC LVL 68 MYTHICS 56 COLLECTION S4 TO MAXX RPS S4 ALL FACES HAIRS S5 PONY S7 BEARD S7 URBAN SET OLD RARE EMOTES 18x DEMANDING LAB M4 GLACIER LVL 4 SKS GRACEFULL LVL 4 SCAR-L BLAST KILL MSG BIZON GLADIATOR KILL MSG TOMMY FINESSES KILL MSG SLR MELODY KILL MSG DBS PRIME LVL 1 UZI SENTRY LVL 1 P90 GOLDEN LVL 1 MANY MORE BASICS EXTRA MYTHICS GOLDEN STEEL SET GOLDEN SANDS SET LUMARICH WATCHER SET SPECTRAL DUSCRIBE SET LOGIN SINGLE MAIL ONLY NUMBER EMPTY ALL EMPTY",
+ "description": "PUBG Mobile Account. 84 ACC LVL 68 MYTHICS 56 COLLECTION S4 TO MAXX RPS S4 ALL FACES HAIRS S5 PONY S7 BEARD S7 URBAN SET OLD RARE EMOTES 18x DEMANDING LAB M4 GLACIER LVL 4 SKS GRACEFULL LVL 4 SCAR-L BLAST KILL MSG BIZON GLADIATOR KILL MSG TOMMY FINESSES KILL MSG SLR MELODY KILL MSG DBS PRIME LVL 1 UZI SENTRY LVL 1 P90 GOLDEN LVL 1 MANY MORE BASICS EXTRA MYTHICS GOLDEN STEEL SET GOLDEN SANDS SET LUMARICH WATCHER SET SPECTRAL DUSCRIBE SET LOGIN SINGLE MAIL ONLY NUMBER EMPTY ALL EMPTY",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-fool-sport-cars-4x-x-suits-48-guns-mythic-fas-cee61a9b8734.jpg"
  ],
@@ -318,7 +318,39 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Mythic items. FOOL SPORT CARS 4X X-SUITS 48+ GUNS MYTHIC FASHION 154/300 RARE HELMETS &amp; OUTFITS RP S15-A15.</p><p>84 ACC LVL</p><p>68 MYTHICS</p><p>56 COLLECTION</p><p>S4 TO MAXX RPS</p><p>S4 ALL FACES HAIRS</p><p>S5 PONY</p><p>S7 BEARD</p><p>S7 URBAN SET</p><p>OLD RARE EMOTES</p><p>18x DEMANDING LAB</p><p>M4 GLACIER LVL 4</p><p>SKS GRACEFULL LVL 4</p><p>SCAR-L BLAST KILL MSG</p><p>BIZON GLADIATOR KILL MSG</p><p>TOMMY FINESSES KILL MSG</p><p>SLR MELODY KILL MSG</p><p>DBS PRIME LVL 1</p><p>UZI SENTRY LVL 1</p><p>P90 GOLDEN LVL 1</p><p>MANY MORE BASICS</p><p>EXTRA MYTHICS</p><p>GOLDEN STEEL SET</p><p>GOLDEN SANDS SET</p><p>LUMARICH WATCHER SET</p><p>SPECTRAL DUSCRIBE SET</p><p>LOGIN</p><p>SINGLE MAIL ONLY</p><p>NUMBER EMPTY</p><p>ALL EMPTY</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">84 ACC LVL 
+68 MYTHICS 
+56 COLLECTION 
+
+S4 TO MAXX RPS 
+S4 ALL FACES HAIRS
+S5 PONY 
+S7 BEARD 
+S7 URBAN SET 
+OLD RARE EMOTES 
+
+18x DEMANDING LAB
+M4 GLACIER LVL 4 
+SKS GRACEFULL LVL 4
+SCAR-L BLAST KILL MSG 
+BIZON GLADIATOR KILL MSG
+TOMMY FINESSES KILL MSG
+SLR MELODY KILL MSG
+DBS PRIME LVL 1
+UZI SENTRY LVL 1
+P90 GOLDEN LVL 1
+MANY MORE BASICS
+
+EXTRA MYTHICS
+GOLDEN STEEL SET 
+GOLDEN SANDS SET 
+LUMARICH WATCHER SET
+SPECTRAL DUSCRIBE SET
+
+LOGIN
+SINGLE MAIL ONLY 
+NUMBER EMPTY 
+ALL EMPTY</div></div>
       </div>
     </div>
     
@@ -482,7 +514,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

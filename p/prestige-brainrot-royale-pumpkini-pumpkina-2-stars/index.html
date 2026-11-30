@@ -32,7 +32,7 @@
  "name": "❤️【PRESTIGE】❤️BRAINROT ROYALE💥Pumpkini Pumpkina💥2 stars🌟",
  "sku": "prestige-brainrot-royale-pumpkini-pumpkina-2-stars",
  "category": "PUBG Mobile In-Game Item",
- "description": "PRESTIGE BRAINROT ROYALE Pumpkini Pumpkina 2 stars. Shop this PUBG Mobile in-game item at Digital Racer. Check the collectible variant, star tier and in-game resource rate shown in the product image.",
+ "description": "【PRESTIGE】 BRAINROT ROYALE Pumpkini Pumpkina 2 stars Read carefully: Price for 1 Brainrot motocycle PRESTIGE | BRAINROT ROYAL Prestige motorcycle for sale with 2 stars Prompt delivery Transaction via FanPay I answer within 5-10 minutes Don't miss the opportunity to replenish your BRAINROT ROYAL collection!",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-prestige-brainrot-royale-pumpkini-pumpkina-2-0028738a0451.jpg"
  ],
@@ -318,7 +318,43 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PRESTIGE BRAINROT ROYALE Pumpkini Pumpkina 2 stars. Shop this PUBG Mobile in-game item at Digital Racer.</p><p>Check the collectible variant, star tier and in-game resource rate shown in the product image.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">❤️【PRESTIGE】❤️BRAINROT ROYALE💥Pumpkini Pumpkina💥2 stars🌟
+
+📌 Read carefully:
+
+
+
+⛔Price for 1 Brainrot
+
+
+
+
+
+
+🧸motocycle PRESTIGE ⭐⭐️| BRAINROT ROYAL
+
+
+
+💎 Prestige motorcycle for sale with 2 stars 🌟
+
+
+
+
+
+
+⚡ Prompt delivery
+
+
+
+🤝 Transaction via FanPay
+
+
+
+💬 I answer within 5-10 minutes
+
+
+
+🔥 Don&#x27;t miss the opportunity to replenish your BRAINROT ROYAL collection!</div></div>
       </div>
     </div>
     
@@ -482,7 +518,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "PHARAOH POSEIDON",
  "sku": "pharaoh-poseidon",
  "category": "PUBG Mobile Account",
- "description": "PHARAOH POSEIDON. See the inventory details for this PUBG Mobile account. The offer lists M416 Glacier, AKM Glacier and Lamborghini. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PHARAOH + POSEIDON | GLACIER M416 Description PUBG MOBILE PREMIUM ACCOUNT – FULL X-COSTUMES & RARE VEHICLES X-Costumes & X-Suits Pharaoh X-Costume – FULL Poseidon X-Costume – Level 6 Avalanche X-Costume – Level 2 Multicolor X-Costume – Level 2 Sylvan X-Suit – Level 1 Flora X-Suit – Level 1 Luxury & Rare Vehicles Lamborghini Aventador (Green) Pagani Imola (Ash Gray) Koenigsegg Jesko (Dawn) Dodge Charger SRT (Tuscan Turbo) Tesla Roadster (Amethyst) MAXED WEAPONS M416 Glacier – FULL M416 Lizard Roar – FULL M416 Jester – FULL AKM Glacier – FULL AWM Godzilla – FULL SLR Melody of Sea Dreams – FULL DBS Daring Leopard – FULL DP-28 Jade Dragon – FULL PP-19 Night Gladiator – FULL ACE32 Ice Growth – FULL UMP45 Sea Evolution – FULL SCAR-L Powerful Bass – Level 6 Experience: Years of expertise in gaming, providing high-quality, verified accounts",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-pharaoh-poseidon-464e54ee2465.png"
  ],
@@ -318,7 +318,64 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PHARAOH POSEIDON. See the inventory details for this PUBG Mobile account.</p><p>The offer lists M416 Glacier, AKM Glacier and Lamborghini.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">PHARAOH + POSEIDON | GLACIER M416
+
+Description
+🔥 PUBG MOBILE PREMIUM ACCOUNT – FULL X-COSTUMES &amp; RARE VEHICLES 🔥
+👑 X-Costumes &amp; X-Suits
+
+Pharaoh X-Costume – FULL
+
+Poseidon X-Costume – Level 6
+
+Avalanche X-Costume – Level 2
+
+Multicolor X-Costume – Level 2
+
+Sylvan X-Suit – Level 1
+
+Flora X-Suit – Level 1
+
+🚗 Luxury &amp; Rare Vehicles
+
+Lamborghini Aventador (Green)
+
+Pagani Imola (Ash Gray)
+
+Koenigsegg Jesko (Dawn)
+
+Dodge Charger SRT (Tuscan Turbo)
+
+Tesla Roadster (Amethyst)
+
+🔫 MAXED WEAPONS
+
+M416 Glacier – FULL
+
+M416 Lizard Roar – FULL
+
+M416 Jester – FULL
+
+AKM Glacier – FULL
+
+AWM Godzilla – FULL
+
+SLR Melody of Sea Dreams – FULL
+
+DBS Daring Leopard – FULL
+
+DP-28 Jade Dragon – FULL
+
+PP-19 Night Gladiator – FULL
+
+ACE32 Ice Growth – FULL
+
+UMP45 Sea Evolution – FULL
+
+SCAR-L Powerful Bass – Level 6
+
+
+Experience: Years of expertise in gaming, providing high-quality, verified accounts</div></div>
       </div>
     </div>
     
@@ -482,7 +539,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

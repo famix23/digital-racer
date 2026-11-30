@@ -32,7 +32,7 @@
  "name": "POSEIDON X-SUIT",
  "sku": "poseidon-x-suit",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley Continental GTC vehicle skins. Listed inventory includes Collection level 64.8, 300 Mythic items, 35 Gun Lab skins, 4 X-Suits, Poseidon X-Suit and M762. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. Official title: POSEIDON X-SUIT TOTAL 116/300 MYTHICS 4/10 ULTIMATE SET TOTAL 4 XSUIT M4 FOOL LVL-3 INFERNO RIDER HELMET TOTAL 4 X SUITS X SUIT POSEIDON MAX X SUIT SILVANUS LVL-1 X SUIT FIORE LEVEL 1 X SUIT IGNIS LVL-1 DANDY GROOVSTER ULTIMATE SET WRATHFUL NEPTUNE ULTIMATE SET SHINOBI SPIRIT ULTIMATE SET YELLOW MUMMY SET WHITE SMOOTH HITMAN SET THE FOOL SET NIGHT PHANTASMA SET GUNSLINGER SET DYSTOPIAN SET KILLING MACHINE SET BONDS OF BLOOD SET FIEND HUNTRESS SET MASKED PSYCHIC SET MOONLIT FANTASY SET 64.8 COLLECTION LEVEL LION COMPANION UNLOCK SEASON 4 FACE UNLOCK SEASON 5 PONY UNLOCK SEASON 4 HAIR UNLOCK TOTAL 35 GUN LAB TOTAL 7 GUN MAX 15 GUN KILL MSG M416 TIDAL LVL-8 MAX TKAR98 TITANIUM SHARK GROZA FOREST RIDER LVL-4 M762 8 BIT UNICORN LVL-4 GROZA EVENTIDE LVL-4 DP GILDED JADE LVL-4 MG3 SOARING DRAGON LVL-4 UMP45 RAINBOW LVL-4 M24 CADENCE LVL-4 ACE32 LCICLE SPIKE LVL-4 TOTAL 5 SPORTS CARS ASTON MARTIN DBS BENTLEY CONTINENTAL GTC BUGGATI VEYRON BUGATTI LAW VOITURE ASTON MARTIN DBX707 LOGINS : INSTANT CHANGR ALL",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-poseidon-x-suit-e2eaeeb1b470.webp"
  ],
@@ -318,7 +318,68 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley Continental GTC vehicle skins. Listed inventory includes Collection level 64.8, 300 Mythic items, 35 Gun Lab skins, 4 X-Suits, Poseidon X-Suit and M762.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Official title:
+POSEIDON X-SUIT
+
+💛 TOTAL 116/300 MYTHICS
+💛 4/10 ULTIMATE SET
+💛 TOTAL 4 XSUIT
+💛 M4 FOOL LVL-3
+💛 INFERNO RIDER HELMET
+
+
+⭐ TOTAL 4 X SUITS
+⭐ X SUIT POSEIDON MAX
+⭐ X SUIT SILVANUS LVL-1
+⭐ X SUIT FIORE LEVEL 1
+⭐ X SUIT IGNIS LVL-1
+
+
+🥋 DANDY GROOVSTER ULTIMATE SET
+🥋 WRATHFUL NEPTUNE ULTIMATE SET
+🥋 SHINOBI SPIRIT ULTIMATE SET
+🥋 YELLOW MUMMY SET
+🥋 WHITE SMOOTH HITMAN SET
+🥋 THE FOOL SET
+🥋 NIGHT PHANTASMA SET
+🥋 GUNSLINGER SET
+🥋 DYSTOPIAN SET
+🥋 KILLING MACHINE SET
+🥋 BONDS OF BLOOD SET
+🥋 FIEND HUNTRESS SET
+🥋 MASKED PSYCHIC SET
+🥋 MOONLIT FANTASY SET
+
+💛 64.8 COLLECTION LEVEL
+💛 LION COMPANION UNLOCK
+💛 SEASON 4 FACE UNLOCK
+💛 SEASON 5 PONY UNLOCK
+💛 SEASON 4 HAIR UNLOCK
+
+🔫 TOTAL 35 GUN LAB
+🔫 TOTAL 7 GUN MAX
+🔫 15 GUN KILL MSG
+
+🔫 M416 TIDAL LVL-8 MAX
+🔫 TKAR98 TITANIUM SHARK
+🔫 GROZA FOREST RIDER LVL-4
+🔫 M762 8 BIT UNICORN LVL-4
+🔫 GROZA EVENTIDE LVL-4
+🔫 DP GILDED JADE LVL-4
+🔫 MG3 SOARING DRAGON LVL-4
+🔫 UMP45 RAINBOW LVL-4
+🔫 M24 CADENCE LVL-4
+🔫 ACE32 LCICLE SPIKE LVL-4
+
+
+🚕 TOTAL 5 SPORTS CARS
+🚕 ASTON MARTIN DBS 
+🚕 BENTLEY CONTINENTAL GTC
+🚕 BUGGATI VEYRON
+🚕 BUGATTI LAW VOITURE
+🚕 ASTON MARTIN DBX707
+
+LOGINS : INSTANT CHANGR ALL</div></div>
       </div>
     </div>
     
@@ -482,7 +543,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

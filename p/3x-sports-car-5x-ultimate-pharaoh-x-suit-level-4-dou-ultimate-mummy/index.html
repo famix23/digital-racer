@@ -32,7 +32,7 @@
  "name": "3X SPORTS CAR 🌟 5X ULTIMATE 🌟 PHARAOH X-SUIT LEVEL 4 🌟 DOU ULTIMATE MUMMY SET 🌟 S4 HAIR 🌟 PINEAPPLE COMMANDER CREW SET 🌟 RARE GUN LAB 🌟M416 FOOL MAX 🌟",
  "sku": "3x-sports-car-5x-ultimate-pharaoh-x-suit-level-4-dou-ultimate-mummy",
  "category": "PUBG Mobile Account",
- "description": "3X SPORTS CAR 5X ULTIMATE PHARAOH X-SUIT LEVEL 4 DOU ULTIMATE MUMMY SET S4 HAIR PINEAPPLE COMMANDER. See the inventory details for this PUBG Mobile account. The offer lists account level 75, 75 Mythic items, 3 X-Suits and M762. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. 3 x SPORTS CAR | 5 x ULTIMATE | PAHAROH XSUIT LVL 4 | DOU ULTIMATE MUMMY SET | S4 HAIR | PINEAPPLE COMMNDER CREW SET | RARE GUN LAB |• ACCOUNT LEVEL 75 MYTHIC FASHION 68 ULTIMATE FASHION 05 3 x XSUIT OPEN PAHAROH LEVEL 4 ANUKHRA LEVEL 1 LADY PAHAROH 1 5 x ULTIMATE FIRE MUMMY UL GLACIER MUMMY SAND ULTIMATE UL WINTER BLOOD UL AURORA ULTIMATE 3 x SPORTS CAR DODGE CHALLENGER ANNIVERSARY MIRADO SHELBY 427 COBRA BLUE GODZILLA KING UAZ RR GODZILLA MOTORCYCLE • RARE GUN LAB M416 FOOL LEVEL 7 UMP ANNIVERSARY 7 AKM SAND LEVEL 5 M416 SEALED LVL 4 GROZA GODZILLA 4 M24 SEVEN SEAS 4 UZI SAVAGERY LVL 4 GROZA FORESET 4 S12K TRIGGER LVL 4 M762 UNICORN LV 4 P90 GOLDEN LEVL 4 PAN CHICKEN LVL 3 SCARL DROP BASS 3 M16A4 DAWN LVL 3 SCARL CHOW LVL 3 LMG DRAGON LVL 2 OTHER BASIC • EXTRA S4 HAIRS OPEN FOOL MASK RARE 1 x BIG MATERIAL EXTRA RARE MYTH PAHAROH BAG RR C8S23 CONQUEST • LOGIN NUB MAIL LINKED",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-3x-sports-car-5x-ultimate-pharaoh-x-suit-leve-80d0e400086a.jpg"
  ],
@@ -318,7 +318,66 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>3X SPORTS CAR 5X ULTIMATE PHARAOH X-SUIT LEVEL 4 DOU ULTIMATE MUMMY SET S4 HAIR PINEAPPLE COMMANDER. See the inventory details for this PUBG Mobile account.</p><p>The offer lists account level 75, 75 Mythic items, 3 X-Suits and M762.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">* 3 x SPORTS CAR | 5 x ULTIMATE | PAHAROH XSUIT LVL 4 | DOU ULTIMATE MUMMY SET | S4 HAIR | PINEAPPLE COMMNDER CREW SET | RARE GUN LAB |•
+
+
+ACCOUNT LEVEL 75
+MYTHIC FASHION 68
+ULTIMATE FASHION 05
+
+* 3 x XSUIT OPEN
+PAHAROH LEVEL 4
+ANUKHRA LEVEL 1
+LADY PAHAROH 1
+
+* 5 x ULTIMATE
+FIRE MUMMY UL
+GLACIER MUMMY 
+SAND ULTIMATE UL
+WINTER BLOOD UL
+AURORA ULTIMATE 
+
+* 3 x SPORTS CAR
+DODGE CHALLENGER 
+ANNIVERSARY MIRADO
+SHELBY 427 COBRA BLUE
+
+GODZILLA KING UAZ RR
+GODZILLA MOTORCYCLE 
+
+•            RARE GUN LAB
+
+M416 FOOL LEVEL  7
+UMP ANNIVERSARY 7
+AKM SAND LEVEL 5
+M416 SEALED LVL 4
+GROZA GODZILLA 4
+
+M24 SEVEN SEAS  4
+UZI SAVAGERY LVL 4
+GROZA FORESET   4
+S12K TRIGGER LVL 4
+M762 UNICORN LV 4
+P90 GOLDEN LEVL 4
+PAN CHICKEN LVL 3
+SCARL DROP BASS 3
+M16A4 DAWN LVL 3
+SCARL CHOW LVL 3
+LMG DRAGON LVL 2
+OTHER BASIC 
+ 
+•                EXTRA
+
+S4 HAIRS OPEN
+FOOL MASK RARE 
+1 x BIG MATERIAL 
+EXTRA RARE MYTH
+PAHAROH BAG RR
+C8S23 CONQUEST 
+
+•                   LOGIN
+
+NUB MAIL LINKED</div></div>
       </div>
     </div>
     
@@ -482,7 +541,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

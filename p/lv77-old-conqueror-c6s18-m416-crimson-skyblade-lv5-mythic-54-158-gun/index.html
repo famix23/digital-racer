@@ -32,7 +32,7 @@
  "name": "Lv77 OLD | Conqueror C6S18 | M416 Crimson Skyblade Lv5 | Mythic 54 | 158 Gun Skins | WL20 | 183 Sets (SPYxFAMILY, Queen Witch, Anniversary, Dark Assassin, Dawn Goddess)",
  "sku": "lv77-old-conqueror-c6s18-m416-crimson-skyblade-lv5-mythic-54-158-gun",
  "category": "PUBG Mobile Account",
- "description": "Lv77 OLD Conqueror C6S18 M416 Crimson Skyblade Lv5 Mythic 54 158 Gun Skins WL20 183 Sets. See the inventory details for this PUBG Mobile account. The offer lists 158 Gun Lab skins. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Level : 77 Congqoeror C6S18 Mythic fashion 54/300 M416 : Crimson skyblade level 5 Ump : anniversary Skin weapon : 158 Weapon lab : 20 Gilt suit wildsoul warden Outfit sett : 183 Anniversary Ratu penyihir Enigmatic Hunter Dark assassin Dawn goddes SPYxFAMILY Helm : 27 S28 Bags : 33 S28 Emot : 90 Material Vehicle 2 Material Small 2 Login Email (Ready change to buyer email)",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lv77-old-conqueror-c6s18-m416-crimson-skyblad-f532087930f9.webp"
  ],
@@ -318,7 +318,42 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Lv77 OLD Conqueror C6S18 M416 Crimson Skyblade Lv5 Mythic 54 158 Gun Skins WL20 183 Sets. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 158 Gun Lab skins.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Level : 77 
+
+Congqoeror C6S18 
+
+Mythic fashion 54/300 
+
+M416 : Crimson skyblade level 5 
+
+Ump : anniversary  
+
+Skin weapon : 158 
+
+Weapon lab : 20 
+
+Gilt suit wildsoul warden 
+
+Outfit sett : 183
+Anniversary 
+Ratu penyihir 
+Enigmatic Hunter
+Dark assassin 
+Dawn goddes
+SPYxFAMILY 
+
+Helm : 27
+S28 
+
+Bags : 33
+S28 
+
+Emot : 90 
+
+Material Vehicle 2 
+Material Small 2 
+
+Login Email (Ready change to buyer email)</div></div>
       </div>
     </div>
     
@@ -482,7 +517,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

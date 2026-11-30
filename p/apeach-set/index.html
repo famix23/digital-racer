@@ -32,7 +32,7 @@
  "name": "APEACH SET",
  "sku": "apeach-set",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Collection level 85, 122 Gun Lab skins, 07 X-Suits and Poseidon X Suit. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. Official title: APEACH SET APEACH SET & DOUBLE GLOVES GLACIER / SAND COLLECTION LVL 85 BENTLEY FLYING (DROP CAR) GAME PLAY LOVER | STRONG GUN LAB | 20 RED GUN MAX | EMOTE LOVER | DROP CAR | APEACH SET R| ALMOST 85 COLL COLL MITHIC : 458 SINGLE MITHIC : 354/300 ULTIMATE FATION: 39/60 COLLECTION LEVEL ALMOST : 85 15x MITHIC LOBBIES DOUBLE GLOVES GC/SAND ALL FACE HAIR INFERNO HELMET SETS APEACH SET (R) QUEEN OF RICH AET (KURSI EMOTE) ENVOY OF DEATH SET (DROP EMOTE) GODZILLA SET (R) OPERATION TOMORROW SET REGAL OVERLOAD SET FOREST ELF SET RED BOWTIE SET FOOL SET DEMIGOD GLADIATOR SET DEVIL WINGS SET MUMMY SET VAMPIRE SET QUEEN OF WARTH SET ANGEL WINGS SET MANY MORE 07 X SUITS POSEIDON X SUIT -4 STAR FIORE X SUIT -3 STAR LGNIS X SUIT -3 STAR ANUKHRA X SUIT -3 STAR MORE LV 1 122 X GUN LAB 20 RED GUNS MAX 25+ GUNS LEVEL 4-5 10X SPORTS CARS BENTLEY FLYING (DROP CAR) LOGINS ALL CLEAR",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-apeach-set-7bd9b3d967d4.png"
  ],
@@ -318,7 +318,71 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Collection level 85, 122 Gun Lab skins, 07 X-Suits and Poseidon X Suit.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Official title:
+APEACH SET
+
+APEACH SET &amp; DOUBLE GLOVES GLACIER / SAND COLLECTION LVL 85 BENTLEY FLYING (DROP CAR)
+
+GAME PLAY LOVER | STRONG GUN LAB | 20 RED GUN MAX | EMOTE LOVER | DROP CAR | APEACH SET R| ALMOST 85 COLL
+
+COLL MITHIC : 458
+SINGLE MITHIC : 354/300
+ULTIMATE FATION: 39/60
+COLLECTION LEVEL ALMOST : 85
+15x MITHIC LOBBIES
+DOUBLE GLOVES GC/SAND
+ALL FACE HAIR 
+INFERNO HELMET 
+
+
+
+
+SETS
+
+APEACH SET (R)
+QUEEN OF RICH AET (KURSI EMOTE)
+ENVOY OF DEATH SET  (DROP EMOTE) 
+GODZILLA SET (R)
+OPERATION TOMORROW SET
+REGAL OVERLOAD SET
+FOREST ELF SET
+RED BOWTIE SET
+FOOL SET
+DEMIGOD GLADIATOR SET
+DEVIL WINGS SET
+MUMMY SET
+VAMPIRE SET
+QUEEN OF WARTH SET
+ANGEL WINGS  SET 
+
+
+MANY MORE
+
+07 X SUITS
+
+ POSEIDON X SUIT -4 STAR
+FIORE X SUIT -3 STAR
+LGNIS   X SUIT -3 STAR
+ANUKHRA  X SUIT -3 STAR
+MORE LV 1
+
+
+
+
+122 X GUN LAB
+
+20 RED GUNS  MAX
+
+25+ GUNS LEVEL 4-5
+
+10X SPORTS CARS
+
+BENTLEY FLYING (DROP CAR)
+
+
+
+LOGINS
+ALL CLEAR</div></div>
       </div>
     </div>
     
@@ -482,7 +546,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

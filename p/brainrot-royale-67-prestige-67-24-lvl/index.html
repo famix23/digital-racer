@@ -32,7 +32,7 @@
  "name": "𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋𝐄 - 💎♦️ 67 PRESTIGE 67 ♦️💎 24 LVL",
  "sku": "brainrot-royale-67-prestige-67-24-lvl",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. BRAINROT ROYALE - 67 PRESTIGE 67 24 LVL. Welcome How the transaction works: 2⃣ Pay for the order 3⃣ Send your ID and in-game nickname to be added. Any per-second earnings shown are in-game resources.",
+ "description": "𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋𝐄 - 67 PRESTIGE 67 24 LVL Fast delivery Welcome How the transaction works: 3⃣ Send your ID and in-game nickname to be added.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-brainrot-royale-67-prestige-67-24-lvl-03ca192efe01.jpg"
  ],
@@ -318,7 +318,19 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. BRAINROT ROYALE - 67 PRESTIGE 67 24 LVL.</p><p>Welcome ⭐️</p><p>How the transaction works:</p><p>2️⃣ Pay for the order</p><p>3️⃣ Send your ID and in-game nickname to be added.</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋𝐄 - 💎♦️ 67 PRESTIGE 67 ♦️💎 24 LVL
+
+Fast delivery
+
+
+
+Welcome ⭐️
+
+How the transaction works:
+
+
+
+3️⃣ Send your ID and in-game nickname to be added.</div></div>
       </div>
     </div>
     
@@ -482,7 +494,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

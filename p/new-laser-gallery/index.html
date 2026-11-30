@@ -32,7 +32,7 @@
  "name": "⚡️NEW⚡️ 🪅LASER GALLERY🪅",
  "sku": "new-laser-gallery",
  "category": "PUBG Mobile In-Game Item",
- "description": "NEW LASER GALLERY. Shop this PUBG Mobile in-game item at Digital Racer. Check the collectible variant, star tier and in-game resource rate shown in the product image.",
+ "description": "NEW LASER GALLERY Available in the photo The price for each Brainrot may vary. Brainrot transfer instructions: 1. After paying for your order, send us your ID. 2. I send you a friend request. 3. I invite you to the lobby. 4. I transfer the Brainrot to your account as a gift. Fast delivery A great option to add to your collection! ‼ BATTLE BRAINROT ‼ The price is for 1 piece.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-new-laser-gallery-bba103cf12fc.jpg"
  ],
@@ -318,7 +318,37 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>NEW LASER GALLERY. Shop this PUBG Mobile in-game item at Digital Racer.</p><p>Check the collectible variant, star tier and in-game resource rate shown in the product image.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">⚡️NEW⚡️ 🪅LASER GALLERY🪅
+
+⭐️ Available in the photo ⭐️
+
+The price for each Brainrot may vary.
+
+Brainrot transfer instructions:
+
+1. After paying for your order, send us your ID.
+
+2. I send you a friend request.
+
+3. I invite you to the lobby.
+
+4. I transfer the Brainrot to your account as a gift.
+
+
+
+
+⚡ Fast delivery
+
+
+🔥 A great option to add to your collection!
+
+
+
+‼️ BATTLE BRAINROT ‼️
+
+
+
+❗️ The price is for 1 piece.</div></div>
       </div>
     </div>
     
@@ -482,7 +512,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "U Din Din Dun ⭐ Prestige Din Din 💵 8.7M/s 💵 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋𝐄 🔥🔫",
  "sku": "u-din-din-dun-prestige-din-din-8-7m-s-brainrot-royale",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. U Din Din Dun Prestige Din Din 8.7M/s BRAINROT ROYALE. We Have BrainRot All Kind of BrainRot Royal Cards Official PUBG Mobile BrainRot Royal Mode Items Available Din Din Prestige 8.7M/s Earning Available in Affordable Price. Note : You Have to Place Order and send your Player id I'll You the Selected Card you Pay for Send you in Game make Sure I am Online Then Place Order Thanks. Any per-second earnings shown are in-game resources.",
+ "description": "U Din Din Dun Prestige Din Din 8.7M/s 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋𝐄 We Have BrainRot All Kind of BrainRot Royal Cards Official PUBG Mobile BrainRot Royal Mode Items Available Din Din Prestige 8.7M/s Earning Note : You Have to Place Order and send your Player id I'll You the Selected Card you Pay for Send you in Game make Sure I am Online Then Place Order Thanks.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-u-din-din-dun-prestige-din-din-8-7m-s-brainro-c6cddb143c37.jpg"
  ],
@@ -318,7 +318,16 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. U Din Din Dun Prestige Din Din 8.7M/s BRAINROT ROYALE.</p><p>We Have BrainRot All Kind of BrainRot Royal Cards</p><p>Official PUBG Mobile BrainRot Royal Mode Items Available Din Din Prestige 8.7M/s Earning ⭐</p><p>Available in Affordable Price.</p><p>Note : You Have to Place Order and send your Player id I&#x27;ll You the Selected Card you Pay for Send you in Game make Sure I am Online Then Place Order Thanks.</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">U Din Din Dun ⭐ Prestige Din Din 💵 8.7M/s 💵 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋𝐄 🔥🔫
+
+We Have BrainRot All Kind of BrainRot Royal Cards
+
+Official PUBG Mobile BrainRot Royal Mode Items Available Din Din Prestige 8.7M/s Earning ⭐
+
+
+
+
+Note : You Have to Place Order and send your Player id I&#x27;ll You the Selected Card you Pay for Send you in Game make Sure I am Online Then Place Order Thanks.</div></div>
       </div>
     </div>
     
@@ -482,7 +491,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

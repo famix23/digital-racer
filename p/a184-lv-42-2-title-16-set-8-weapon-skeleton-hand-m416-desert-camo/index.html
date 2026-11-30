@@ -32,7 +32,7 @@
  "name": "A184|LV 42|2 TITLE|16 SET|8 WEAPON|SKELETON HAND-M416|DESERT CAMO-M416|SWORDSMAN-SCAR-L|S30-VSS|MIRAGE PHANTOM-UZI|PLATINUM ASIA C9S31|10 EMOTE|7 PARACHUTE|",
  "sku": "a184-lv-42-2-title-16-set-8-weapon-skeleton-hand-m416-desert-camo",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Mythic items. A184 LV 42 2 TITLE 16 SET 8 WEAPON SKELETON HAND-M416 DESERT CAMO-M416 SWORDSMAN-SCAR-L S30-VSS MIRAGE. [PUBG GLOBAL] MAIL LINK LOGIN Android & iOS Device - 42 ACC LV - 2 TITLE - MERIT 100 - PLATINUM ASIA C9S31 - 16 SET - 2 HELMET - 12 HAIRCAP - 4 BACKPACK (1 MYTHIC) - VICTOR,SARA - 8 WEAPON SKELETON HAND-M416 DESERT CAMO-M416 SWORDSMAN-SCAR-L S30-VSS MIRAGE PHANTOM-UZI S29-UMP45 WOLFHEART-UMP45 GUNCRAFT FIREARM-S12K - 1 VEHICLE LIFESAVER-BUGGY - 10 EMOTE - 7 PARACHUTE - 2 RENAME CARD ------------------------------------- PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON'T WANT TO TAKE THE RISK, THEN DON'T BUY IT!!! #Best Quality, Affordable Price DreamChaser88",
+ "description": "PUBG Mobile Account. [PUBG GLOBAL] MAIL LINK LOGIN Android & iOS Device - 42 ACC LV - 2 TITLE - MERIT 100 - PLATINUM ASIA C9S31 - 16 SET - 2 HELMET - 12 HAIRCAP - 4 BACKPACK (1 MYTHIC) - VICTOR,SARA - 8 WEAPON SKELETON HAND-M416 DESERT CAMO-M416 SWORDSMAN-SCAR-L S30-VSS MIRAGE PHANTOM-UZI S29-UMP45 WOLFHEART-UMP45 GUNCRAFT FIREARM-S12K - 1 VEHICLE LIFESAVER-BUGGY - 10 EMOTE - 7 PARACHUTE - 2 RENAME CARD ------------------------------------- PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON'T WANT TO TAKE THE RISK, THEN DON'T BUY IT!!! DreamChaser88",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-a184-lv-42-2-title-16-set-8-weapon-skeleton-h-df61cf831569.webp"
  ],
@@ -318,7 +318,35 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Mythic items. A184 LV 42 2 TITLE 16 SET 8 WEAPON SKELETON HAND-M416 DESERT CAMO-M416 SWORDSMAN-SCAR-L S30-VSS MIRAGE.</p><p>[PUBG GLOBAL]</p><p>MAIL LINK LOGIN</p><p>Android &amp; iOS Device</p><ul><li>42 ACC LV</li><li>2 TITLE</li><li>MERIT 100</li><li>PLATINUM ASIA C9S31</li><li>16 SET</li><li>2 HELMET</li><li>12 HAIRCAP</li><li>4 BACKPACK (1 MYTHIC)</li><li>VICTOR,SARA</li><li>8 WEAPON</li></ul><p>SKELETON HAND-M416</p><p>DESERT CAMO-M416</p><p>SWORDSMAN-SCAR-L</p><p>S30-VSS</p><p>MIRAGE PHANTOM-UZI</p><p>S29-UMP45</p><p>WOLFHEART-UMP45</p><p>GUNCRAFT FIREARM-S12K</p><ul><li>1 VEHICLE</li></ul><p>LIFESAVER-BUGGY</p><ul><li>10 EMOTE</li><li>7 PARACHUTE</li><li>2 RENAME CARD</li><li>------------------------------------</li></ul><p>PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON&#x27;T WANT TO TAKE THE RISK, THEN DON&#x27;T BUY IT!!!</p><p>#Best Quality, Affordable Price</p><p>DreamChaser88</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">[PUBG GLOBAL]
+MAIL LINK LOGIN
+Android &amp; iOS Device
+- 42 ACC LV
+- 2 TITLE
+- MERIT 100
+- PLATINUM ASIA C9S31
+- 16 SET 
+- 2 HELMET 
+- 12 HAIRCAP 
+- 4 BACKPACK (1 MYTHIC)
+- VICTOR,SARA
+- 8 WEAPON
+SKELETON HAND-M416
+DESERT CAMO-M416
+SWORDSMAN-SCAR-L
+S30-VSS
+MIRAGE PHANTOM-UZI
+S29-UMP45
+WOLFHEART-UMP45
+GUNCRAFT FIREARM-S12K
+- 1 VEHICLE
+LIFESAVER-BUGGY
+- 10 EMOTE 
+- 7 PARACHUTE
+- 2 RENAME CARD
+-------------------------------------
+PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON&#x27;T WANT TO TAKE THE RISK, THEN DON&#x27;T BUY IT!!!
+DreamChaser88</div></div>
       </div>
     </div>
     
@@ -482,7 +510,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

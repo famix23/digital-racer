@@ -32,7 +32,7 @@
  "name": "UChik Chik Chik Chik Chun ⭐️⭐️⭐️⭐️ flashing Battle",
  "sku": "uchik-chik-chik-chik-chun-flashing-battle",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. UChik Chik Chik Chik Chun flashing Battle. How the transaction works: You pay for the item. You give me your identifier. I send you a friend request. We’re loading onto the VOV map 푩푹푨푰푵푹푶푻 푩푨푻푻푳푬 / 푹푶풀푨푳푬 푳푬 / 푹푶풀푨푳푬𝒀𝑨𝑳𝑬 I am sending you the purchased item. Any per-second earnings shown are in-game resources.",
+ "description": "UChik Chik Chik Chik Chun flashing Battle How the transaction works: You pay for the item. You give me your identifier. I send you a friend request. We’re loading onto the VOV map 푩푹푨푰푵푹푶푻 푩푨푻푻푳푬 / 푹푶풀푨푳푬 푳푬 / 푹푶풀푨푳푬𝒀𝑨𝑳𝑬 I am sending you the purchased item.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-uchik-chik-chik-chik-chun-flashing-battle-a94187a9de68.jpg"
  ],
@@ -318,7 +318,21 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. UChik Chik Chik Chik Chun flashing Battle.</p><p>📌 How the transaction works:</p><p>🔻You pay for the item.</p><p>🔻You give me your identifier.</p><p>🔻I send you a friend request.</p><p>We’re loading onto the VOV map 푩푹푨푰푵푹푶푻 푩푨푻푻푳푬 / 푹푶풀푨푳푬�푳푬 / 푹푶풀푨푳푬𝒀𝑨𝑳𝑬</p><p>🔻I am sending you the purchased item.</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">UChik Chik Chik Chik Chun ⭐️⭐️⭐️⭐️ flashing Battle
+
+📌 How the transaction works:
+
+
+
+🔻You pay for the item.
+
+🔻You give me your identifier.
+
+🔻I send you a friend request.
+
+We’re loading onto the VOV map 푩푹푨푰푵푹푶푻 푩푨푻푻푳푬 / 푹푶풀푨푳푬�푳푬 / 푹푶풀푨푳푬𝒀𝑨𝑳𝑬
+
+🔻I am sending you the purchased item.</div></div>
       </div>
     </div>
     
@@ -482,7 +496,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

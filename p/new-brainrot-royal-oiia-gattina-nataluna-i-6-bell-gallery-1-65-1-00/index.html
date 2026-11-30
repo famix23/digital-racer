@@ -32,7 +32,7 @@
  "name": "🎄NEW| BRAINROT ROYAL|🐈OIIA-Gattina-Nataluna🐈 I 6- 🌟🌟🌟 🌟🌟🌟|Bell Gallery | 💘 1.65 million/second",
  "sku": "new-brainrot-royal-oiia-gattina-nataluna-i-6-bell-gallery-1-65-1-00",
  "category": "PUBG Mobile In-Game Item",
- "description": "NEW BRAINROT ROYAL OIIA-Gattina-Nataluna I 6- Bell Gallery 1.65 million/second. Shop this PUBG Mobile in-game item at Digital Racer. The offer lists Brainrot Royale. Check the collectible variant, star tier and in-game resource rate shown in the product image.",
+ "description": "NEW| 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋| OIIA-Gattina-Nataluna I 6- |Bell Gallery | 1.65 million/second Please clarify the availability and transfer time before making the purchase. How the transaction works: 2. You send the game ID. 3. I send a friend request. 4. We go to the WOT map Brainrot Royale. 5. I transfer the brainrot.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-new-brainrot-royal-oiia-gattina-nataluna-i-6-c2960ce9156c.jpg"
  ],
@@ -318,7 +318,22 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>NEW BRAINROT ROYAL OIIA-Gattina-Nataluna I 6- Bell Gallery 1.65 million/second. Shop this PUBG Mobile in-game item at Digital Racer.</p><p>The offer lists Brainrot Royale.</p><p>Check the collectible variant, star tier and in-game resource rate shown in the product image.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🎄NEW| 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋|🐈OIIA-Gattina-Nataluna🐈 I 6- 🌟🌟🌟 🌟🌟🌟|Bell Gallery | 💘 1.65 million/second
+
+Please clarify the availability and transfer time before making the purchase.
+
+
+
+How the transaction works:
+
+
+2. You send the game ID.
+
+3. I send a friend request.
+
+4. We go to the WOT map Brainrot Royale.
+
+5. I transfer the brainrot.</div></div>
       </div>
     </div>
     
@@ -482,7 +497,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

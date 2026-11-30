@@ -32,7 +32,7 @@
  "name": "LVL 20 // GOLD RANK 🥇",
  "sku": "lvl-20-gold-rank",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale. LVL 20 // GOLD RANK. Level: 20 Old Account Login: Single Link If there is no issue with the product, refunds/replacement are not available For any issues, contact via order chat (24x7 support)",
+ "description": "PUBG Mobile Account. Level: 20 Old Account Login: Single Link If there is no issue with the product, refunds/replacement are not available",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lvl-20-gold-rank-725174e7a6a1.jpg"
  ],
@@ -318,7 +318,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale. LVL 20 // GOLD RANK.</p><p>🎖️Level: 20</p><p>📅Old Account</p><p>🔗Login: Single Link</p><p>If there is no issue with the product, refunds/replacement are not available</p><p>For any issues, contact via order chat (24x7 support)</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🎖️Level: 20
+
+📅Old Account
+
+🔗Login: Single Link
+
+If there is no issue with the product, refunds/replacement are not available</div></div>
       </div>
     </div>
     
@@ -482,7 +488,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

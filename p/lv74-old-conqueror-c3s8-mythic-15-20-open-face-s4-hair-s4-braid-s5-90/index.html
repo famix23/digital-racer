@@ -32,7 +32,7 @@
  "name": "Lv74 OLD | Conqueror C3S8 | Mythic 15/20 | Open Face S4 + Hair S4 + Braid S5 | 90 Gun Skins | 127 Sets (Queen Witch) | Weapon Lab 1",
  "sku": "lv74-old-conqueror-c3s8-mythic-15-20-open-face-s4-hair-s4-braid-s5-90",
  "category": "PUBG Mobile Account",
- "description": "Lv74 OLD Conqueror C3S8 Mythic 15/20 Open Face S4 + Hair S4 + Braid S5 90 Gun Skins 127 Sets (Queen. See the inventory details for this PUBG Mobile account. The offer lists 90 Gun Lab skins. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Level : 74 Congqoeror C3S8 Mythic 15/20 Open face S4 Open hair all S4 Open braid s5 Skin weapon : 90 Weapon lab : 1 Outfit sett : 127 Quen Witch Helm : 15 S28 Tas : 21 S28 Emot : 71 Material kecil 4 Material besar 1 Login Email",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lv74-old-conqueror-c3s8-mythic-15-20-open-fac-06864c0c2825.webp"
  ],
@@ -318,7 +318,35 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Lv74 OLD Conqueror C3S8 Mythic 15/20 Open Face S4 + Hair S4 + Braid S5 90 Gun Skins 127 Sets (Queen. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 90 Gun Lab skins.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Level : 74 
+
+Congqoeror C3S8 
+
+Mythic 15/20 
+
+Open face S4
+Open hair all S4
+Open braid s5 
+
+Skin weapon : 90 
+
+Weapon lab : 1 
+
+Outfit sett : 127
+Quen Witch 
+
+Helm : 15
+S28 
+
+Tas : 21
+S28 
+
+Emot : 71 
+
+Material kecil 4 
+Material besar 1 
+
+Login Email</div></div>
       </div>
     </div>
     
@@ -482,7 +510,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

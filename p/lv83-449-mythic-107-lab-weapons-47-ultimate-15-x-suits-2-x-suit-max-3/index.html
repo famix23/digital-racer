@@ -32,7 +32,7 @@
  "name": "⨂ Lv83 | 449 Mythic | 107 Lab Weapons | 47 Ultimate | 15 X-Suits | 2 X-Suit Max | 3 Conq Seasons | #MP9077",
  "sku": "lv83-449-mythic-107-lab-weapons-47-ultimate-15-x-suits-2-x-suit-max-3",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley Continental GTC Mulliner vehicle skins. Listed inventory includes Collection level 84 and Lamborghini. The listed Bentley finish is Tanzanite Purple. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. Account Details Level: 83 Collection Level: 84 449 Mythic Items 374 Single Mythic Items 47 Ultimate Items 107 Upgradeable Guns 20 Guns Max 3 Guns Lv6 15 Guns with Kill Effects More Lv1, Lv2 and Lv3 Guns Mythic / Rare Outfits 15 X-Suits 2 X-Suits Max 1 X-Suit with Kill Effect 1 X-Suit Lv3 More X-Suits Lv2 Inferno Mythic Gloves Mythic Shoes 20 Mythic Gliders 8 Mythic Lobbies Full Emote Collection All Characters Collected 14 Pets, including 4 Mythic Pets Face Hair / Facial Hair Weapon Skins 107 Upgradeable Guns 20 Guns Max 3 Guns Lv6 15 Guns with Kill Effects UMP Vehicle Skins Lamborghini Urus Giallo Inti Bentley Continental GTC Mulliner — Tanzanite Purple McLaren 570S — Glory White Maserati MC20 — Bianco Audace Bugatti La Voiture Noire — Alloy Dodge Hornet GLH Concept — Redline Dodge Charger SRT Hellcat — Violet Venom Dodge Challenger SRT Hellcat Jailbreak — Hellfire Tesla Roadster — Digital Water Rank C1S1 Conqueror C1S2 Conqueror S14 Conqueror S15 Conqueror S16 Conqueror S17 Conqueror S18 Conqueror S19 Conqueror S29 Conqueror S30 Conqueror S31 Conqueror Frame Season Elite Seasons: S7 through current season, with some seasons missing Elite Plus Additional Info Honor Items: Horse, Motorcycle, Buggy, Monster Truck, 2 Wingman, Airplane, Glider, Parachute and more #MP9077 Full access with the original email. Fast manual delivery after payment.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-lv83-449-mythic-107-lab-weapons-47-ul-4d6ccf9ada56.webp"
  ],
@@ -318,7 +318,78 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley Continental GTC Mulliner vehicle skins. Listed inventory includes Collection level 84 and Lamborghini. The listed Bentley finish is Tanzanite Purple.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Account Details
+Level: 83
+Collection Level: 84
+449 Mythic Items
+374 Single Mythic Items
+47 Ultimate Items
+107 Upgradeable Guns
+20 Guns Max
+3 Guns Lv6
+15 Guns with Kill Effects
+More Lv1, Lv2 and Lv3 Guns
+
+Mythic / Rare Outfits
+15 X-Suits
+2 X-Suits Max
+1 X-Suit with Kill Effect
+1 X-Suit Lv3
+More X-Suits Lv2
+Inferno
+Mythic Gloves
+Mythic Shoes
+20 Mythic Gliders
+8 Mythic Lobbies
+Full Emote Collection
+All Characters Collected
+14 Pets, including 4 Mythic Pets
+Face Hair / Facial Hair
+
+Weapon Skins
+107 Upgradeable Guns
+20 Guns Max
+3 Guns Lv6
+15 Guns with Kill Effects
+UMP
+
+Vehicle Skins
+Lamborghini Urus Giallo Inti
+Bentley Continental GTC Mulliner — Tanzanite Purple
+McLaren 570S — Glory White
+Maserati MC20 — Bianco Audace
+Bugatti La Voiture Noire — Alloy
+Dodge Hornet GLH Concept — Redline
+Dodge Charger SRT Hellcat — Violet Venom
+Dodge Challenger SRT Hellcat Jailbreak — Hellfire
+Tesla Roadster — Digital Water
+
+Rank
+C1S1 Conqueror
+C1S2 Conqueror
+S14 Conqueror
+S15 Conqueror
+S16 Conqueror
+S17 Conqueror
+S18 Conqueror
+S19 Conqueror
+S29 Conqueror
+S30 Conqueror
+S31 Conqueror
+Frame
+
+Season
+Elite Seasons: S7 through current season, with some seasons missing
+Elite Plus
+
+Additional Info
+Honor Items: Horse, Motorcycle, Buggy, Monster Truck, 2 Wingman, Airplane, Glider, Parachute and more
+
+
+#MP9077
+
+Full access with the original email.
+Fast manual delivery after payment.</div></div>
       </div>
     </div>
     
@@ -482,7 +553,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

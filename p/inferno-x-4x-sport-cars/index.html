@@ -32,7 +32,7 @@
  "name": "INFERNO x 4x SPORT CARS",
  "sku": "inferno-x-4x-sport-cars",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Pharaoh. INFERNO x 4x SPORT CARS. COMING INFERNO x 4x SPORT CARS - 66 COLL - 3x X-SUITS 1x LV3 - 128 MF - 44x LAB - FOOL MAX - M4 FIRE LV4 - AUG ABYSSAL LV3 - 8,9 KILL MSG - FACES HAIR - PHAROH BAG ~ FOOL BAG TIME TRAVLER BAG - s9 TO RP,S - OVER’LL PROPER GAMEPLAY ACC IN CHEAP‼",
+ "description": "PUBG Mobile Account. COMING INFERNO x 4x SPORT CARS - 66 COLL - 3x X-SUITS 1x LV3 - 128 MF - 44x LAB - FOOL MAX - M4 FIRE LV4 - AUG ABYSSAL LV3 - 8,9 KILL MSG - FACES HAIR - PHAROH BAG ~ FOOL BAG TIME TRAVLER BAG - s9 TO RP,S - OVER’LL PROPER GAMEPLAY ACC IN CHEAP‼",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-inferno-x-4x-sport-cars-b792b921836d.jpg"
  ],
@@ -318,7 +318,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Pharaoh. INFERNO x 4x SPORT CARS.</p><p>COMING 🔜 INFERNO x 4x SPORT CARS - 66 COLL - 3x X-SUITS 1x LV3 - 128 MF - 44x LAB - FOOL MAX - M4 FIRE LV4 - AUG ABYSSAL LV3 - 8,9 KILL MSG - FACES HAIR - PHAROH BAG ~ FOOL BAG TIME TRAVLER BAG - s9 TO RP,S - OVER’LL PROPER GAMEPLAY ACC IN CHEAP‼️</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">COMING 🔜 INFERNO x 4x SPORT CARS - 66 COLL - 3x X-SUITS 1x LV3 - 128 MF - 44x LAB - FOOL MAX - M4 FIRE LV4 - AUG ABYSSAL LV3 - 8,9 KILL MSG - FACES HAIR - PHAROH BAG ~ FOOL BAG TIME TRAVLER BAG - s9 TO RP,S - OVER’LL PROPER GAMEPLAY ACC IN CHEAP‼️</div></div>
       </div>
     </div>
     
@@ -482,7 +482,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

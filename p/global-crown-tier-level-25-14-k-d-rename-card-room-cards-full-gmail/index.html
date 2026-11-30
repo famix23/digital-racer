@@ -32,7 +32,7 @@
  "name": "[Global] Crown Tier | Level 25+ | 14+ K/D | Rename Card & Room Cards | Full Gmail Access (iOS & Android)",
  "sku": "global-crown-tier-level-25-14-k-d-rename-card-room-cards-full-gmail",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale. Global Crown Tier Level 25+ 14+ K/D Rename Card & Room Cards Full Gmail Access iOS & Android. Rank: Crown Tier Account Level: Level 25+ Stats: High 14+ K/D Ratio Platform Compatibility: Works smoothly on both iOS & Android Inventory & Extras: Rename Card Available (Change the in-game name immediately) Room Cards Available (7-Day / 1-Day / Single-use cards included) Crate Coupons & Vouchers: Supply Crate Coupons, Classic/Premium scraps, and UC discount vouchers (10 UC & 30 UC) Outfits & Skins: Multiple Epic & Legendary outfits, headgear, and weapon/vehicle finishes included Currency: 114,000+ BP | 1,700+ Silver | 1,800+ AG Delivery & Security: Full Gmail credentials will be handed over so you can change the password and recovery details immediately for complete ownership.",
+ "description": "PUBG Mobile Account. Rank: Crown Tier Account Level: Level 25+ Stats: High 14+ K/D Ratio Login Method: Gmail Login (Full email access provided — 100% safe & secure) Platform Compatibility: Works smoothly on both iOS & Android Inventory & Extras: Rename Card Available (Change the in-game name immediately) Room Cards Available (7-Day / 1-Day / Single-use cards included) Crate Coupons & Vouchers: Supply Crate Coupons, Classic/Premium scraps, and UC discount vouchers (10 UC & 30 UC) Outfits & Skins: Multiple Epic & Legendary outfits, headgear, and weapon/vehicle finishes included Currency: 114,000+ BP | 1,700+ Silver | 1,800+ AG Delivery & Security: Instant / Fast Delivery upon purchase Full Gmail credentials will be handed over so you can change the password and recovery details immediately for complete ownership.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-global-crown-tier-level-25-14-k-d-rename-card-05b598171328.jpg"
  ],
@@ -318,7 +318,33 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale. Global Crown Tier Level 25+ 14+ K/D Rename Card &amp; Room Cards Full Gmail Access iOS &amp; Android.</p><p>Rank: Crown Tier</p><p>Account Level: Level 25+</p><p>Stats: High 14+ K/D Ratio</p><p>Platform Compatibility: Works smoothly on both iOS &amp; Android</p><p>Inventory &amp; Extras:</p><p>Rename Card Available (Change the in-game name immediately)</p><p>Room Cards Available (7-Day / 1-Day / Single-use cards included)</p><p>Crate Coupons &amp; Vouchers: Supply Crate Coupons, Classic/Premium scraps, and UC discount vouchers (10 UC &amp; 30 UC)</p><p>Outfits &amp; Skins: Multiple Epic &amp; Legendary outfits, headgear, and weapon/vehicle finishes included</p><p>Currency: 114,000+ BP | 1,700+ Silver | 1,800+ AG</p><p>Delivery &amp; Security:</p><p>Full Gmail credentials will be handed over so you can change the password and recovery details immediately for complete ownership.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Rank: Crown Tier
+
+Account Level: Level 25+
+
+Stats: High 14+ K/D Ratio
+
+Login Method: Gmail Login (Full email access provided — 100% safe &amp; secure)
+
+Platform Compatibility: Works smoothly on both iOS &amp; Android
+
+Inventory &amp; Extras:
+
+Rename Card Available (Change the in-game name immediately)
+
+Room Cards Available (7-Day / 1-Day / Single-use cards included)
+
+Crate Coupons &amp; Vouchers: Supply Crate Coupons, Classic/Premium scraps, and UC discount vouchers (10 UC &amp; 30 UC)
+
+Outfits &amp; Skins: Multiple Epic &amp; Legendary outfits, headgear, and weapon/vehicle finishes included
+
+Currency: 114,000+ BP | 1,700+ Silver | 1,800+ AG
+
+Delivery &amp; Security:
+
+Instant / Fast Delivery upon purchase
+
+Full Gmail credentials will be handed over so you can change the password and recovery details immediately for complete ownership.</div></div>
       </div>
     </div>
     
@@ -482,7 +508,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

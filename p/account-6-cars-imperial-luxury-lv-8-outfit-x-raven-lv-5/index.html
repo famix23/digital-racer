@@ -32,7 +32,7 @@
  "name": "🌸ACCOUNT 🌸 6 Cars ♥️ Imperial Luxury Lv 8 🌸 Outfit X Raven Lv 5♥️",
  "sku": "account-6-cars-imperial-luxury-lv-8-outfit-x-raven-lv-5",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley Continental GTC Mulliner vehicle skins. Listed inventory includes Golden Pharaoh, UMP45 and Lamborghini. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. On the fence? I ship most orders in minutes; rarely it can take 6+ hours. Email + Phone linked, can be changed Rebind available in 6 days Outfit X Raven — Lv 5 Golden Pharaoh? Flora, Ignis, Avalanche, Poseidon UAZ Maserati Luce Arancione Lamborghini Invencible Bentley Continental GTC Mulliner Dacha Ghostly Violet RB Green Leap McLaren F1 Mythical Buggy Feathered Odyssey M416 Imperial Luxury — Lv 8 AKM Hellfire — Lv 7 M416 Seal of Netherworld — Lv 4 UMP45 Forbidden Fantasy — Lv 4 And many more",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-account-6-cars-imperial-luxury-lv-8-o-3abfbaacfc5e.webp"
  ],
@@ -318,7 +318,25 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley Continental GTC Mulliner vehicle skins. Listed inventory includes Golden Pharaoh, UMP45 and Lamborghini.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">⚡ On the fence?
+⏰ I ship most orders in minutes; rarely it can take 6+ hours.
+
+🌸 Email + Phone linked, can be changed
+♥️ Rebind available in 6 days
+♥️ Outfit X Raven — Lv 5
+🌸 Golden Pharaoh? Flora, Ignis, Avalanche, Poseidon
+♥️ UAZ Maserati Luce Arancione
+🌸 Lamborghini Invencible
+♥️ Bentley Continental GTC Mulliner
+🌸 Dacha Ghostly Violet
+♥️ RB Green Leap
+🌸 McLaren F1
+♥️ Mythical Buggy Feathered Odyssey
+🌸 M416 Imperial Luxury — Lv 8
+♥️ AKM Hellfire — Lv 7
+🌸 M416 Seal of Netherworld — Lv 4
+♥️ UMP45 Forbidden Fantasy — Lv 4
+🌸 And many more</div></div>
       </div>
     </div>
     
@@ -482,7 +500,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

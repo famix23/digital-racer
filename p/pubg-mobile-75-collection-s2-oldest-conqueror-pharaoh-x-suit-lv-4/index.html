@@ -32,7 +32,7 @@
  "name": "👑 PUBG MOBILE | 75 COLLECTION | S2 OLDEST CONQUEROR | PHARAOH X-SUIT LV.4 | MISSION IMPOSSIBLE B | 65 GUNLABS | BUGATTI DROP CAR 🔥",
  "sku": "pubg-mobile-75-collection-s2-oldest-conqueror-pharaoh-x-suit-lv-4",
  "category": "PUBG Mobile Account",
- "description": "75 COLLECTION S2 OLDEST CONQUEROR PHARAOH X-SUIT LV.4 MISSION IMPOSSIBLE B 65 GUNLABS BUGATTI DROP. See the inventory details for this PUBG Mobile account. The offer lists 500 Mythic items, 65 Gun Lab skins and Resident Evil. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG MOBILE | RAREST S2 CONQUEROR ACCOUNT | 75 COLLECTION ACCOUNT HIGHLIGHTS • 75 Pro Collection Level • 206/500 Mythic Fashion • S2 Oldest Conqueror – Extremely Rare • Pharaoh X-Suit Lv.4 • S4 All Faces & Hair • Mythic Lush Display • 65x GunLabs • 8x Red Loot Crates • 5x Sports Cars • Loaded Rare Inventory RARE & EXCLUSIVE OUTFITS • Mission Impossible Set (B) • Original Crew Blue Outfit • Wedding Dress • Caption Bones Hoodie • S2 White Commander Set • Blue & Black Jersey • Infected Patient Set • Forest Elf Set • Resident Evil 2 Set • Many more rare outfits and collectibles PREMIUM COLLECTION • Pharaoh X-Suit – Lv.4 • S4 Face & Hair Collection • Rare Mythic Fashion • Exclusive S2 Conqueror Legacy GUNLAB COLLECTION • 65x GunLabs • 8x Red Loot Crates SPORTS CARS & VEHICLES • Bugatti Boldie Chrome – Drop Car • Ferrari – Grey • Lamborghini – Green • Ferrari – White • Dodge • 5x Sports Cars in Total LOGIN DETAILS • All Links Instantly Changeable • Buyer Can Change Linked Details Rare Collection | Full Access",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-pubg-mobile-75-collection-s2-oldest-conqueror-dd35c4b74451.jpg"
  ],
@@ -318,7 +318,75 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>75 COLLECTION S2 OLDEST CONQUEROR PHARAOH X-SUIT LV.4 MISSION IMPOSSIBLE B 65 GUNLABS BUGATTI DROP. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 500 Mythic items, 65 Gun Lab skins and Resident Evil.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">👑 PUBG MOBILE | RAREST S2 CONQUEROR ACCOUNT | 75 COLLECTION 👑
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+💎 ACCOUNT HIGHLIGHTS
+
+• 75 Pro Collection Level
+• 206/500 Mythic Fashion
+• S2 Oldest Conqueror – Extremely Rare
+• Pharaoh X-Suit Lv.4
+• S4 All Faces &amp; Hair
+• Mythic Lush Display
+• 65x GunLabs
+• 8x Red Loot Crates
+• 5x Sports Cars
+• Loaded Rare Inventory
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+🔥 RARE &amp; EXCLUSIVE OUTFITS
+
+• Mission Impossible Set (B)
+• Original Crew Blue Outfit
+• Wedding Dress
+• Caption Bones Hoodie
+• S2 White Commander Set
+• Blue &amp; Black Jersey
+• Infected Patient Set
+• Forest Elf Set
+• Resident Evil 2 Set
+• Many more rare outfits and collectibles
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+🥋 PREMIUM COLLECTION
+
+• Pharaoh X-Suit – Lv.4
+• S4 Face &amp; Hair Collection
+• Rare Mythic Fashion
+• Exclusive S2 Conqueror Legacy
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+🔫 GUNLAB COLLECTION
+
+• 65x GunLabs
+• 8x Red Loot Crates
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+🏎️ SPORTS CARS &amp; VEHICLES
+
+• Bugatti Boldie Chrome – Drop Car
+• Ferrari – Grey
+• Lamborghini – Green
+• Ferrari – White
+• Dodge
+• 5x Sports Cars in Total
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+🔐 LOGIN DETAILS
+
+• All Links Instantly Changeable
+• Buyer Can Change Linked Details
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+💎 Rare Collection | Full Access</div></div>
       </div>
     </div>
     
@@ -482,7 +550,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

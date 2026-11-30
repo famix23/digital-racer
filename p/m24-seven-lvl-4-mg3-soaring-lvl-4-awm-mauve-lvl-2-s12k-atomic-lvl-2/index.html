@@ -32,7 +32,7 @@
  "name": "M24 SEVEN LVL 4 🐉 MG3 SOARING LVL 4 🌸 AWM MAUVE LVL 2 ⚛️ S12K ATOMIC LVL 2 💥 12 LAB 👕 SET 140 🎖️ RP M22 A1 A2 A3 A4 A6 A7 A16 A17 MAX",
  "sku": "m24-seven-lvl-4-mg3-soaring-lvl-4-awm-mauve-lvl-2-s12k-atomic-lvl-2",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale. M24 SEVEN LVL 4 MG3 SOARING LVL 4 AWM MAUVE LVL 2 S12K ATOMIC LVL 2 12 LAB SET 140 RP M22 A1 A2 A3 A4 A6. 𝐀𝐜𝐜𝐨𝐮𝐧𝐭 𝐒𝐩𝐞𝐜𝐭𝐢𝐟𝐢𝐜𝐚𝐭𝐢𝐨𝐧 : Login Email Linked + Phone Number Other Login : Empty 𝐖𝐡𝐚𝐭 𝐘𝐨𝐮’𝐥𝐥 𝐆𝐞𝐭: Email Linked & Email Access No Recovery Risk – Original Owner Cannot Recover The Account. Affordable & Reliable",
+ "description": "PUBG Mobile Account. 𝐀𝐜𝐜𝐨𝐮𝐧𝐭 𝐒𝐩𝐞𝐜𝐭𝐢𝐟𝐢𝐜𝐚𝐭𝐢𝐨𝐧 : Login Email Linked + Phone Number Other Login : Empty 𝐖𝐡𝐚𝐭 𝐘𝐨𝐮’𝐥𝐥 𝐆𝐞𝐭: Email Linked & Email Access Full Ownership Control. Instant Delivery – Get Your Account Immediately After Purchase. No Recovery Risk – Original Owner Cannot Recover The Account. Affordable & Reliable",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m24-seven-lvl-4-mg3-soaring-lvl-4-awm-mauve-l-636c28b80887.webp"
  ],
@@ -318,7 +318,22 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale. M24 SEVEN LVL 4 MG3 SOARING LVL 4 AWM MAUVE LVL 2 S12K ATOMIC LVL 2 12 LAB SET 140 RP M22 A1 A2 A3 A4 A6.</p><p>𝐀𝐜𝐜𝐨𝐮𝐧𝐭 𝐒𝐩𝐞𝐜𝐭𝐢𝐟𝐢𝐜𝐚𝐭𝐢𝐨𝐧 :</p><p>✧ Login Email Linked + Phone Number</p><p>✧ Other Login : Empty</p><p>──────────────────────</p><p>✱ 𝐖𝐡𝐚𝐭 𝐘𝐨𝐮’𝐥𝐥 𝐆𝐞𝐭:</p><p>➤ Email Linked &amp; Email Access</p><p>➤ No Recovery Risk  – Original Owner Cannot Recover The Account.</p><p>➤ Affordable &amp; Reliable</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap"><strong>𝐀𝐜𝐜𝐨𝐮𝐧𝐭 𝐒𝐩𝐞𝐜𝐭𝐢𝐟𝐢𝐜𝐚𝐭𝐢𝐨𝐧 :</strong>
+ 
+<strong>✧ Login Email Linked + Phone Number</strong>
+<strong>✧ Other Login : Empty</strong>
+ 
+<strong>──────────────────────</strong>
+ 
+<strong>✱ 𝐖𝐡𝐚𝐭 𝐘𝐨𝐮’𝐥𝐥 𝐆𝐞𝐭:</strong>
+ 
+<strong>➤ Email Linked &amp; Email Access  </strong>
+<strong>➤ Full Ownership Control.</strong>
+<strong>➤ Instant Delivery – Get Your Account Immediately After Purchase.</strong>
+<strong>➤ No Recovery Risk  – Original Owner Cannot Recover The Account.</strong>
+ 
+
+<strong>➤ Affordable &amp; Reliable</strong></div></div>
       </div>
     </div>
     
@@ -482,7 +497,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "Pubg mobile account lvl 71 \nUmp lvl 3 akm lvl 2 and m416 lvl 5 glacier \n4 x super cars + 1 dodge charger hellcat \n1 Xsuit  fiora 1 star \nMytich suits +80",
  "sku": "pubg-mobile-account-lvl-71-ump-lvl-3-akm-lvl-2-and-m416-lvl-5-glacier",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Account level 71, 1 X-Suit, M416 Glacier and AKM Glacier. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. M416 glacier lvl 5 Ump level 3 Akm glacier lvl 2 4 x supercars 2 x Bentley 1 x pagani hauyra 1 dodge charger hell cat",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-pubg-mobile-account-lvl-71-ump-lvl-3--704a3ea9b3a6.webp"
  ],
@@ -326,7 +326,13 @@ Mytich suits +80" role="button" tabindex="0" aria-label="Enlarge product image" 
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Account level 71, 1 X-Suit, M416 Glacier and AKM Glacier.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">M416 glacier lvl 5
+Ump level 3
+Akm glacier lvl 2
+4 x supercars
+2 x Bentley 
+1 x pagani hauyra 
+1 dodge charger hell cat</div></div>
       </div>
     </div>
     
@@ -490,7 +496,7 @@ Mytich suits +80" role="button" tabindex="0" aria-label="Enlarge product image" 
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

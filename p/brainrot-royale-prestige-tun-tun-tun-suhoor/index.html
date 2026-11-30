@@ -32,7 +32,7 @@
  "name": "⚜️BRAINROT ROYALE⚜️ ❗PRESTIGE❗ Tun Tun Tun Suhoor✨",
  "sku": "brainrot-royale-prestige-tun-tun-tun-suhoor",
  "category": "PUBG Mobile In-Game Item",
- "description": "BRAINROT ROYALE PRESTIGE Tun Tun Tun Suhoor. Shop this PUBG Mobile in-game item at Digital Racer. Check the collectible variant, star tier and in-game resource rate shown in the product image.",
+ "description": "BRAINROT ROYALE PRESTIGE Tun Tun Tun Suhoor All you need to do is: To fulfill your order, send me your game ID, then wait for it to be completed.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-brainrot-royale-prestige-tun-tun-tun-suhoor-0f723d32818e.jpg"
  ],
@@ -318,7 +318,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>BRAINROT ROYALE PRESTIGE Tun Tun Tun Suhoor. Shop this PUBG Mobile in-game item at Digital Racer.</p><p>Check the collectible variant, star tier and in-game resource rate shown in the product image.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">⚜️BRAINROT ROYALE⚜️ ❗PRESTIGE❗ Tun Tun Tun Suhoor✨
+
+📋 All you need to do is:
+
+
+
+🏷️To fulfill your order, send me your game ID, then wait for it to be completed.</div></div>
       </div>
     </div>
     
@@ -482,7 +488,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

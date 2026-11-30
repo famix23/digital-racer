@@ -32,7 +32,7 @@
  "name": "Level 67 | Mythic Fashion 63/300 | M416 Sealed Nether Lv5 | AKM Decisive Day Lv4 | UMP 8-Bit Blast Lv4 | M762 Little Pony Lv4 | 186 Weapon Skin | Weapon Lab 23 | X-Suit Galadria",
  "sku": "level-67-mythic-fashion-63-300-m416-sealed-nether-lv5-akm-decisive",
  "category": "PUBG Mobile Account",
- "description": "Level 67 Mythic Fashion 63/300 M416 Sealed Nether Lv5 AKM Decisive Day Lv4 UMP 8-Bit Blast Lv4 M762. See the inventory details for this PUBG Mobile account. The offer lists 67 Mythic items, 186 Gun Lab skins and 23 X-Suits. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Level : 67 Mythic fashion 63/300 M416 : Sealed nether level 5 Akm : decisive day level 4 UMP : 8 bit blast level 4 M762 : little pony level 4 Skin weapon : 186 Weapon lab : 23 Xsuit galadria Star 1 Outfit set : 196 ARMORED Hunter Witch coven Ultimate Gohan Whiteout Apex SPYxFAMILY Nocturne diva Helm : 27 Tide sentimel Tas : 32 Ignis Emot : 101 Material Vehicle 7 Material Small 2 Login Email and number (All ready change to buyer data)",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-level-67-mythic-fashion-63-300-m416-sealed-ne-9b7fcf615d7b.webp"
  ],
@@ -318,7 +318,41 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Level 67 Mythic Fashion 63/300 M416 Sealed Nether Lv5 AKM Decisive Day Lv4 UMP 8-Bit Blast Lv4 M762. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 67 Mythic items, 186 Gun Lab skins and 23 X-Suits.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Level : 67 
+
+Mythic fashion 63/300 
+
+M416 : Sealed nether level 5 
+Akm : decisive day level 4 
+UMP : 8 bit blast level 4  
+M762 : little pony level 4  
+
+Skin weapon : 186 
+
+Weapon lab : 23 
+
+Xsuit galadria Star 1 
+
+Outfit set : 196
+ARMORED Hunter 
+Witch coven
+Ultimate Gohan 
+Whiteout Apex 
+SPYxFAMILY 
+Nocturne diva 
+
+Helm : 27
+Tide sentimel 
+
+Tas : 32
+Ignis 
+
+Emot : 101 
+
+Material Vehicle 7
+Material Small 2 
+
+Login Email and number (All ready change to buyer data)</div></div>
       </div>
     </div>
     
@@ -482,7 +516,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

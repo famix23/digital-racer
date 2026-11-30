@@ -32,7 +32,7 @@
  "name": "⚡ M416 GLACIER MAX ⚡ YELLOW MUMMY ⚡ INFERNO MUMMY ⚡ XSUIT ⚡ ULTIMATES ⚡ DRAVION XSUIT 3 STAR ⚡ 28x GUNLAB ⚡ CONQUEROR ⚡",
  "sku": "m416-glacier-max-yellow-mummy-inferno-mummy-xsuit-ultimates-dravion",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and X-Suit cosmetics. M416 GLACIER MAX YELLOW MUMMY INFERNO MUMMY XSUIT ULTIMATES DRAVION XSUIT 3 STAR 28x GUNLAB CONQUEROR. Full email access included – You receive complete ownership and full control of the account after purchase. Works on both Android and iOS devices. Please review the attached screenshots/photos for complete account details, including skins, resources, and other important information. Full email access for maximum security Instant auto-delivery 24/7 – no waiting Fast, friendly, and reliable customer support Transparent pricing with no hidden fees After-sales assistance if you need help Buy with confidence. Customer satisfaction is our top priority, and we're committed to providing a smooth, secure, and hassle-free experience.",
+ "description": "PUBG Mobile Account. Premium Account – Instant Delivery Full email access included – You receive complete ownership and full control of the account after purchase. Works on both Android and iOS devices. Please review the attached screenshots/photos for complete account details, including skins, resources, and other important information. 100% safe and secure accounts Full email access for maximum security Instant auto-delivery 24/7 – no waiting Transparent pricing with no hidden fees Available 24/7! Our automated delivery system sends your account details immediately after payment, so there's no need to ask about stock availability.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m416-glacier-max-yellow-mummy-inferno-mummy-x-de0d1cf823f7.jpg"
  ],
@@ -318,7 +318,21 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and X-Suit cosmetics. M416 GLACIER MAX YELLOW MUMMY INFERNO MUMMY XSUIT ULTIMATES DRAVION XSUIT 3 STAR 28x GUNLAB CONQUEROR.</p><p>✅ Full email access included – You receive complete ownership and full control of the account after purchase.</p><p>📱 Works on both Android and iOS devices.</p><p>🖼️ Please review the attached screenshots/photos for complete account details, including skins, resources, and other important information.</p><p>✅ Full email access for maximum security</p><p>✅ Instant auto-delivery 24/7 – no waiting</p><p>✅ Fast, friendly, and reliable customer support</p><p>✅ Transparent pricing with no hidden fees</p><p>✅ After-sales assistance if you need help</p><p>💖 Buy with confidence. Customer satisfaction is our top priority, and we&#x27;re committed to providing a smooth, secure, and hassle-free experience.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥 Premium Account – Instant Delivery 🔥
+
+✅ Full email access included – You receive complete ownership and full control of the account after purchase.
+
+📱 Works on both Android and iOS devices.
+
+🖼️ Please review the attached screenshots/photos for complete account details, including skins, resources, and other important information.
+
+
+✅ 100% safe and secure accounts
+✅ Full email access for maximum security
+✅ Instant auto-delivery 24/7 – no waiting
+✅ Transparent pricing with no hidden fees
+
+⚡ Available 24/7! Our automated delivery system sends your account details immediately after payment, so there&#x27;s no need to ask about stock availability.</div></div>
       </div>
     </div>
     
@@ -482,7 +496,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

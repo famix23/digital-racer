@@ -32,7 +32,7 @@
  "name": "🔥Druvaen X-Suit Lv.4  | 9 Mythics | Ace Dominator",
  "sku": "druvaen-x-suit-lv-4-9-mythics-ace-dominator",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring X-Suit cosmetics and Gun Lab skins. Druvaen X-Suit Lv.4 9 Mythics Ace Dominator. ACCOUNT DETAILS Account Level: 45 Collection Level: 27 Total Mythics: 9 Current Rank: S Dominator GUN-LABS SLR Lv.3 – Kill Message Kar98k Lv.3 – Kill Message X-SUIT Druvaen X-Suit Lv.4 MYTHIC & RARE OUTFITS Naruto Set Navratri Outfit Set 1 Mythic Helmet 1 Mythic Hair 1 Mythic Backpack EXTRA INVENTORY 1 Gun Material 2 × 7-Day Room Cards 2 × 1-Day Room Cards 2 WOW Room Cards LOGIN Email Login Only 3rd Email Link Full Acces SAFE MODE NOTICE: PUBG Mobile may temporarily activate Safe Mode after an account login due to a new device, IP address, or region. It may last up to 7 days and is a normal security process.",
+ "description": "ACCOUNT DETAILS Account Level: 45 Collection Level: 27 Total Mythics: 9 Current Rank: S Dominator GUN-LABS SLR Lv.3 – Kill Message Kar98k Lv.3 – Kill Message X-SUIT Druvaen X-Suit Lv.4 MYTHIC & RARE OUTFITS Naruto Set Navratri Outfit Set 1 Mythic Helmet 1 Mythic Hair 1 Mythic Backpack EXTRA INVENTORY 1 Gun Material 2 × 7-Day Room Cards 2 × 1-Day Room Cards 2 WOW Room Cards LOGIN Email Login Only 3rd Email Link Full Acces SAFE MODE NOTICE: PUBG Mobile may temporarily activate Safe Mode after an account login due to a new device, IP address, or region. It may last up to 7 days and is a normal security process.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-druvaen-x-suit-lv-4-9-mythics-ace-dominator-857abedff3d8.jpg"
  ],
@@ -318,7 +318,43 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring X-Suit cosmetics and Gun Lab skins. Druvaen X-Suit Lv.4 9 Mythics Ace Dominator.</p><p>🎮 ACCOUNT DETAILS</p><p>* Account Level: 45</p><p>* Collection Level: 27</p><p>* Total Mythics: 9</p><p>* Current Rank: S Dominator</p><p>🔫 GUN-LABS</p><p>* SLR Lv.3 – Kill Message</p><p>* Kar98k Lv.3 – Kill Message</p><p>👑 X-SUIT</p><p>* Druvaen X-Suit Lv.4</p><p>👕 MYTHIC &amp; RARE OUTFITS</p><p>* Naruto Set</p><p>* Navratri Outfit Set</p><p>* 1 Mythic Helmet</p><p>* 1 Mythic Hair</p><p>* 1 Mythic Backpack</p><p>🎒 EXTRA INVENTORY</p><p>* 1 Gun Material</p><p>* 2 × 7-Day Room Cards</p><p>* 2 × 1-Day Room Cards</p><p>* 2 WOW Room Cards</p><p>🔐 LOGIN</p><p>* Email Login Only</p><p>* 3rd Email Link Full Acces</p><p>🚨 SAFE MODE NOTICE: PUBG Mobile may temporarily activate Safe Mode after an account login due to a new device, IP address, or region. It may last up to 7 days and is a normal security process.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🎮 ACCOUNT DETAILS
+
+* Account Level: 45
+* Collection Level: 27
+* Total Mythics: 9
+* Current Rank: S Dominator
+
+🔫 GUN-LABS
+
+* SLR Lv.3 – Kill Message
+* Kar98k Lv.3 – Kill Message
+
+👑 X-SUIT
+
+* Druvaen X-Suit Lv.4
+
+👕 MYTHIC &amp; RARE OUTFITS
+
+* Naruto Set
+* Navratri Outfit Set
+* 1 Mythic Helmet
+* 1 Mythic Hair
+* 1 Mythic Backpack
+
+🎒 EXTRA INVENTORY
+
+* 1 Gun Material
+* 2 × 7-Day Room Cards
+* 2 × 1-Day Room Cards
+* 2 WOW Room Cards
+
+🔐 LOGIN
+
+* Email Login Only
+* 3rd Email Link Full Acces
+
+🚨 SAFE MODE NOTICE: PUBG Mobile may temporarily activate Safe Mode after an account login due to a new device, IP address, or region. It may last up to 7 days and is a normal security process.</div></div>
       </div>
     </div>
     
@@ -482,7 +518,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "Lv72 | Conqueror S7S21 | M416 Glacier Lv7 + Sealed Nether Lv4 | AKM Bunny Munchkin Lv4 | Mythic 74 | 162 Gun Skins | WL31 | 207 Sets (Transformers, Kaiju No.8, Queen Witch, Levi, Night Phantasma, Spectral Duskbride)",
  "sku": "lv72-conqueror-s7s21-m416-glacier-lv7-sealed-nether-lv4-akm-bunny",
  "category": "PUBG Mobile Account",
- "description": "Lv72 Conqueror S7S21 M416 Glacier Lv7 + Sealed Nether Lv4 AKM Bunny Munchkin Lv4 Mythic 74 162 Gun. See the inventory details for this PUBG Mobile account. The offer lists 162 Gun Lab skins. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Level : 72 Congqoeror S7S21 Mythic fashion 74/300 M416 : Glacier level 7 M416 : Sealed nether level 4 Akm : bunny Munchkin level 4 Skin weapon : 162 Weapon lab : 31 Outfit sett : 207 Quen Witch Kaiju no 8 ARMORED Hunter Bodybuilder Arctic witch Bloodhawk warrior Lady of blood Thorn trooper Night phantasma Levi Optimus prime Bumblebee Goldhorn Steward blightfall arbiter Kafka hibino Kikoru shinomiya Spectral duskbride Whiteout Apex Lori Yagami Helm : 30 Vampir misterius S28 Bags : 31 Bling bling Magical charm S28 Specter Shrine Well of souls Emot : 91 Material Vehicle 6 Material Small 1 Login Email",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lv72-conqueror-s7s21-m416-glacier-lv7-sealed-beccccd6ba07.webp"
  ],
@@ -318,7 +318,58 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Lv72 Conqueror S7S21 M416 Glacier Lv7 + Sealed Nether Lv4 AKM Bunny Munchkin Lv4 Mythic 74 162 Gun. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 162 Gun Lab skins.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Level : 72 
+
+Congqoeror S7S21 
+
+Mythic fashion 74/300 
+
+M416 : Glacier level 7  
+M416 : Sealed nether level 4 
+Akm : bunny Munchkin level 4 
+
+Skin weapon : 162 
+
+Weapon lab : 31 
+
+Outfit sett : 207
+Quen Witch 
+Kaiju no 8 
+ARMORED Hunter 
+Bodybuilder 
+Arctic witch 
+Bloodhawk warrior 
+Lady of blood 
+Thorn trooper 
+Night phantasma 
+Levi 
+Optimus prime 
+Bumblebee 
+Goldhorn Steward 
+blightfall arbiter 
+Kafka hibino 
+Kikoru shinomiya 
+Spectral duskbride 
+Whiteout Apex 
+Lori Yagami 
+
+Helm : 30
+Vampir misterius 
+S28 
+
+Bags : 31
+Bling bling 
+Magical charm
+S28
+Specter Shrine
+Well of souls 
+
+Emot : 91 
+
+Material Vehicle 6
+Material Small 1 
+
+Login Email</div></div>
       </div>
     </div>
     
@@ -482,7 +533,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

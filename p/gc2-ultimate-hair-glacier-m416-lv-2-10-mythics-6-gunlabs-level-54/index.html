@@ -32,7 +32,7 @@
  "name": "GC2 + ULTIMATE HAIR 🔥 | GLACIER M416 LV.2 | 10 MYTHICS | 6 GUNLABS | LEVEL 54",
  "sku": "gc2-ultimate-hair-glacier-m416-lv-2-10-mythics-6-gunlabs-level-54",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Gun Lab skins. GC2 + ULTIMATE HAIR GLACIER M416 LV.2 10 MYTHICS 6 GUNLABS LEVEL 54. Account levl 54(high) Collection levl 31 10X Mathic Fashion Sesson Rp on/Maxx Fake Ponni Loaded Inventry Madara Uchiha Character Set Lady Redrose Set Twirling Sands Set Sesson Series (2026H1) More Set, 6x Gunlabs Glacier-M416(Lv.2) Champion's Heart Jsp(Lv.2) Nautical Expert-SLR(Maxx) More 3,2,1 5-Mini Material 4-Mythic Emblem LOGINS DEATILS SINGLE MAIL",
+ "description": "PUBG Mobile Account. Account levl 54(high) Collection levl 31 10X Mathic Fashion Sesson Rp on/Maxx Fake Ponni Loaded Inventry Madara Uchiha Character Set Lady Redrose Set Twirling Sands Set Sesson Series (2026H1) More Set, 6x Gunlabs Glacier-M416(Lv.2) Champion's Heart Jsp(Lv.2) Nautical Expert-SLR(Maxx) More 3,2,1 5-Mini Material 4-Mythic Emblem LOGINS DEATILS SINGLE MAIL",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-gc2-ultimate-hair-glacier-m416-lv-2-10-mythic-f77ef7a4e69d.webp"
  ],
@@ -318,7 +318,26 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Gun Lab skins. GC2 + ULTIMATE HAIR GLACIER M416 LV.2 10 MYTHICS 6 GUNLABS LEVEL 54.</p><p>Account levl 54(high)</p><p>Collection levl 31</p><p>10X Mathic Fashion</p><p>Sesson Rp on/Maxx</p><p>Fake Ponni</p><p>Loaded Inventry</p><p>Madara Uchiha Character Set</p><p>Lady Redrose Set</p><p>Twirling Sands Set</p><p>Sesson Series (2026H1)</p><p>More Set,</p><p>6x Gunlabs</p><p>Glacier-M416(Lv.2)</p><p>Champion&#x27;s Heart Jsp(Lv.2)</p><p>Nautical Expert-SLR(Maxx)</p><p>More 3,2,1</p><p>5-Mini Material</p><p>4-Mythic Emblem</p><p>LOGINS DEATILS</p><p>SINGLE MAIL</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Account levl 54(high)
+Collection levl 31
+10X Mathic Fashion
+Sesson Rp on/Maxx
+Fake Ponni
+Loaded Inventry
+Madara Uchiha Character Set
+Lady Redrose Set
+Twirling Sands Set
+Sesson Series (2026H1)
+More Set,
+6x Gunlabs
+Glacier-M416(Lv.2)
+Champion&#x27;s Heart Jsp(Lv.2)
+Nautical Expert-SLR(Maxx)
+More 3,2,1
+5-Mini Material
+4-Mythic Emblem
+LOGINS DEATILS
+ SINGLE MAIL</div></div>
       </div>
     </div>
     
@@ -482,7 +501,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

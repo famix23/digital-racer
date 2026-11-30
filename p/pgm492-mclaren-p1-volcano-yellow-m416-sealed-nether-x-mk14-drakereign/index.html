@@ -32,7 +32,7 @@
  "name": "PGM492 🔥 🏎 ️ McLaren P1 Volcano Yellow | 🌀 M416 Sealed Nether X 🔫 MK14 Drakereign Level - 4",
  "sku": "pgm492-mclaren-p1-volcano-yellow-m416-sealed-nether-x-mk14-drakereign",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Gun Lab skins and Mythic items. PGM492 McLaren P1 Volcano Yellow M416 Sealed Nether X MK14 Drakereign Level - 4. MF 65/300 Account Level 72 | Collection Level 53 SUPERCAR McLaren P1 Volcano Yellow MYTHICS & OUTFITS Smooth Hitman Set Primordial Set Super Saiyan Son Goku Set Nightfall Blossom Set Attack Titan Set HELMETS & BACKPACKS Nebulight Helmet Glacier Helmet 18X GUN LAB MK14 Drakereign (Lvl 4) M416 Sealed Nether (Lvl 4) MG3 Soaring Dragon (Lvl 3) MK14 Gilded Galaxy (Lvl 2) Rest basic EXTRAS 1x Mythic Lobby 2x Mythic Gliders",
+ "description": "PUBG Mobile Account. MF 65/300 Account Level 72 | Collection Level 53 SUPERCAR McLaren P1 Volcano Yellow MYTHICS & OUTFITS Smooth Hitman Set Primordial Set Super Saiyan Son Goku Set Nightfall Blossom Set Attack Titan Set HELMETS & BACKPACKS Nebulight Helmet Glacier Helmet 18X GUN LAB MK14 Drakereign (Lvl 4) M416 Sealed Nether (Lvl 4) MG3 Soaring Dragon (Lvl 3) MK14 Gilded Galaxy (Lvl 2) Rest basic EXTRAS 1x Mythic Lobby 2x Mythic Gliders",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-pgm492-mclaren-p1-volcano-yellow-m416-sealed-d5e7af8e0d6c.jpg"
  ],
@@ -318,7 +318,28 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Gun Lab skins and Mythic items. PGM492 McLaren P1 Volcano Yellow M416 Sealed Nether X MK14 Drakereign Level - 4.</p><p>📊 MF 65/300</p><p>⭐ Account Level 72 | Collection Level 53</p><p>🏎️ SUPERCAR</p><p>🏁 McLaren P1 Volcano Yellow</p><p>💎 MYTHICS &amp; OUTFITS</p><p>🕴️ Smooth Hitman Set</p><p>🧬 Primordial Set</p><p>💛 Super Saiyan Son Goku Set</p><p>🌸 Nightfall Blossom Set</p><p>🦍 Attack Titan Set</p><p>🪖 HELMETS &amp; BACKPACKS</p><p>🌌 Nebulight Helmet</p><p>❄️ Glacier Helmet</p><p>🔫 18X GUN LAB</p><p>🐉 MK14 Drakereign (Lvl 4)</p><p>🌀 M416 Sealed Nether (Lvl 4)</p><p>🐲 MG3 Soaring Dragon (Lvl 3)</p><p>🌌 MK14 Gilded Galaxy (Lvl 2)</p><p>✅ Rest basic</p><p>✨ EXTRAS</p><p>🏠 1x Mythic Lobby</p><p>🪂 2x Mythic Gliders</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">📊 MF 65/300
+⭐ Account Level 72 | Collection Level 53
+🏎️ SUPERCAR
+🏁 McLaren P1 Volcano Yellow
+💎 MYTHICS &amp; OUTFITS
+🕴️ Smooth Hitman Set
+🧬 Primordial Set
+💛 Super Saiyan Son Goku Set
+🌸 Nightfall Blossom Set
+🦍 Attack Titan Set
+🪖 HELMETS &amp; BACKPACKS
+🌌 Nebulight Helmet
+❄️ Glacier Helmet
+🔫 18X GUN LAB
+🐉 MK14 Drakereign (Lvl 4)
+🌀 M416 Sealed Nether (Lvl 4)
+🐲 MG3 Soaring Dragon (Lvl 3)
+🌌 MK14 Gilded Galaxy (Lvl 2)
+✅ Rest basic
+✨ EXTRAS
+🏠 1x Mythic Lobby
+🪂 2x Mythic Gliders</div></div>
       </div>
     </div>
     
@@ -482,7 +503,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

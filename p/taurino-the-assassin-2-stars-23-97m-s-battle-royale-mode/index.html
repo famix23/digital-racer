@@ -32,7 +32,7 @@
  "name": "🖤🗡️Taurino the Assassin🔪🖤2 STARS⭐️⭐️🖤23.97M/s🖤Battle Royale Mode🖤",
  "sku": "taurino-the-assassin-2-stars-23-97m-s-battle-royale-mode",
  "category": "PUBG Mobile In-Game Item",
- "description": "Taurino the Assassin 2 STARS 23.97M/s Battle Royale Mode. Shop this PUBG Mobile in-game item at Digital Racer. Check the quantity and transfer requirements before ordering.",
+ "description": "Taurino the Assassin 2 STARS 23.97M/s Battle Royale Mode How is the deal going: Pay for the goods, send your in-game ID. I transfer the goods through a gift. Screen recording will be carried out during the broadcast",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-taurino-the-assassin-2-stars-23-97m-s-battle-9b8f7033bc1e.jpg"
  ],
@@ -318,7 +318,21 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Taurino the Assassin 2 STARS 23.97M/s Battle Royale Mode. Shop this PUBG Mobile in-game item at Digital Racer.</p><p>Check the quantity and transfer requirements before ordering.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🖤🗡️Taurino the Assassin🔪🖤2 STARS⭐️⭐️🖤23.97M/s🖤Battle Royale Mode🖤
+
+💌How is the deal going:
+
+
+
+Pay for the goods, send your in-game ID.
+
+
+
+I transfer the goods through a gift.
+
+
+
+Screen recording will be carried out during the broadcast</div></div>
       </div>
     </div>
     
@@ -482,7 +496,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

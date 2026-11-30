@@ -32,7 +32,7 @@
  "name": "🔥 M416 GLACIER (LV.2) • 5 MYTHICS • ACE MASTER",
  "sku": "m416-glacier-lv-2-5-mythics-ace-master",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Mythic items. M416 GLACIER LV.2 5 MYTHICS ACE MASTER. ACCOUNT OVERVIEW • Account Level: 54 • Collection Level: 30 • Total Mythics: 5 • Current Rank: Ace Master • Maxed Elite RPs: 20 RP Max • Account Origin: Started from Season A13 UPGRADEABLE WEAPONS & GEAR • M416 Glacier: Level 2 • Kar98K: Level 3 • Kar98K: Level 1 • SLR: Level 3 VEHICLES & SKINS • Dacia: Standard Dacia Skin • Mirado: Beach Pool Mirado ADDITIONAL ITEMS & SKINS • Mythic Emblems: 2 • Room Cards: 2x Seven-Day Room Cards 6x WOW Room Cards 2x One-Day Room Cards • Extra inventory items LOGIN & ACCESS • Linked via: Link 3rd Change in 1 to 5 days & Google Unlink Grunty",
+ "description": "PUBG Mobile Account. ACCOUNT OVERVIEW • Account Level: 54 • Collection Level: 30 • Total Mythics: 5 • Current Rank: Ace Master • Maxed Elite RPs: 20 RP Max • Account Origin: Started from Season A13 UPGRADEABLE WEAPONS & GEAR • M416 Glacier: Level 2 • Kar98K: Level 3 • Kar98K: Level 1 • SLR: Level 3 VEHICLES & SKINS • Dacia: Standard Dacia Skin • Mirado: Beach Pool Mirado ADDITIONAL ITEMS & SKINS • Mythic Emblems: 2 • Room Cards: 2x Seven-Day Room Cards 6x WOW Room Cards 2x One-Day Room Cards • Extra inventory items LOGIN & ACCESS • Linked via: Link 3rd Change in 1 to 5 days & Google Unlink Grunty",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m416-glacier-lv-2-5-mythics-ace-master-039ac8f2f2e3.jpg"
  ],
@@ -318,7 +318,36 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Mythic items. M416 GLACIER LV.2 5 MYTHICS ACE MASTER.</p><p>✨ ACCOUNT OVERVIEW</p><p>• Account Level: 54</p><p>• Collection Level: 30</p><p>• Total Mythics: 5</p><p>• Current Rank: Ace Master</p><p>• Maxed Elite RPs: 20 RP Max</p><p>• Account Origin: Started from Season A13</p><p>⚔️ UPGRADEABLE WEAPONS &amp; GEAR</p><p>• M416 Glacier: Level 2</p><p>• Kar98K: Level 3</p><p>• Kar98K: Level 1</p><p>• SLR: Level 3</p><p>🚗 VEHICLES &amp; SKINS</p><p>• Dacia:</p><p>* Standard Dacia Skin</p><p>• Mirado:</p><p>* Beach Pool Mirado</p><p>✨ ADDITIONAL ITEMS &amp; SKINS</p><p>• Mythic Emblems: 2</p><p>• Room Cards:</p><p>* 2x Seven-Day Room Cards</p><p>* 6x WOW Room Cards</p><p>* 2x One-Day Room Cards</p><p>• Extra inventory items</p><p>🔐 LOGIN &amp; ACCESS</p><p>• Linked via: Link 3rd Change in 1 to 5 days &amp; Google Unlink Grunty</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">✨ ACCOUNT OVERVIEW
+• Account Level: 54
+• Collection Level: 30
+• Total Mythics: 5
+• Current Rank: Ace Master
+• Maxed Elite RPs: 20 RP Max
+• Account Origin: Started from Season A13
+
+⚔️ UPGRADEABLE WEAPONS &amp; GEAR
+• M416 Glacier: Level 2
+• Kar98K: Level 3
+• Kar98K: Level 1
+• SLR: Level 3
+
+🚗 VEHICLES &amp; SKINS
+• Dacia:
+ * Standard Dacia Skin
+   • Mirado:
+ * Beach Pool Mirado
+
+✨ ADDITIONAL ITEMS &amp; SKINS
+• Mythic Emblems: 2
+• Room Cards:
+ * 2x Seven-Day Room Cards
+ * 6x WOW Room Cards
+ * 2x One-Day Room Cards
+   • Extra inventory items 
+
+🔐 LOGIN &amp; ACCESS
+• Linked via: Link 3rd Change in 1 to 5 days &amp; Google Unlink Grunty</div></div>
       </div>
     </div>
     
@@ -482,7 +511,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

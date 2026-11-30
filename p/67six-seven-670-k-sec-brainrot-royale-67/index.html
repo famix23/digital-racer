@@ -32,7 +32,7 @@
  "name": "6️⃣7️⃣Six Seven - 670 K./sec 💵 | Brainrot Royale 6️⃣7️⃣",
  "sku": "67six-seven-670-k-sec-brainrot-royale-67",
  "category": "PUBG Mobile In-Game Item",
- "description": "6 7 Six Seven - 670 K./sec Brainrot Royale 6 7. Shop this PUBG Mobile in-game item at Digital Racer. Check the collectible variant, star tier and in-game resource rate shown in the product image.",
+ "description": "6⃣7⃣Six Seven - 670 K./sec | Brainrot Royale 6⃣7⃣ Currently available - 42 pieces. The price for one brainroot is 5 rubles. The transfer takes place instantly. All you need is your ID and a couple of minutes of free time to receive a brainwash.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-6-7-six-seven-670-k-sec-brainrot-royale-6-7-a8a021591d22.jpg"
  ],
@@ -318,7 +318,19 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>6 7 Six Seven - 670 K./sec Brainrot Royale 6 7. Shop this PUBG Mobile in-game item at Digital Racer.</p><p>Check the collectible variant, star tier and in-game resource rate shown in the product image.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">6️⃣7️⃣Six Seven - 670 K./sec 💵 | Brainrot Royale 6️⃣7️⃣
+
+Currently available - 42 pieces.
+
+
+
+The price for one brainroot is 5 rubles. 💱
+
+
+
+The transfer takes place instantly.⚡
+
+All you need is your ID and a couple of minutes of free time to receive a brainwash.🕊️</div></div>
       </div>
     </div>
     
@@ -482,7 +494,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

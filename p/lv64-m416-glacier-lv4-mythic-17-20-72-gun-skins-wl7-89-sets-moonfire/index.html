@@ -32,7 +32,7 @@
  "name": "Lv64 | M416 Glacier Lv4 | Mythic 17/20 | 72 Gun Skins | WL7 | 89 Sets (Moonfire Waltz, Rebel Roguefox, Cycle 4) | Helm/Bags S28 | 50 Emotes | Vehicle Material 2",
  "sku": "lv64-m416-glacier-lv4-mythic-17-20-72-gun-skins-wl7-89-sets-moonfire",
  "category": "PUBG Mobile Account",
- "description": "Lv64 M416 Glacier Lv4 Mythic 17/20 72 Gun Skins WL7 89 Sets (Moonfire Waltz, Rebel Roguefox, Cycle. See the inventory details for this PUBG Mobile account. The offer lists 64 Mythic items and 72 Gun Lab skins. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Level : 64 Mythic 17/20 M416 : Glacier level 4 Skin weapon : 72 Weapon lab : 7 Outfit sett : 89 Moonfire waltz Rebel roguefox Cycle 4 Helm : 7 S28 Bags : 8 S28 Emot : 50 Material Small 9 Material Vehicle 2 Login Email and number (Ready change to buyer data)",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lv64-m416-glacier-lv4-mythic-17-20-72-gun-ski-890b47508d17.webp"
  ],
@@ -318,7 +318,33 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Lv64 M416 Glacier Lv4 Mythic 17/20 72 Gun Skins WL7 89 Sets (Moonfire Waltz, Rebel Roguefox, Cycle. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 64 Mythic items and 72 Gun Lab skins.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Level : 64 
+
+Mythic 17/20 
+
+M416 : Glacier level 4 
+
+Skin weapon : 72 
+
+Weapon lab : 7 
+
+Outfit sett : 89
+Moonfire waltz
+Rebel roguefox
+Cycle 4 
+
+Helm : 7
+S28 
+
+Bags : 8
+S28 
+
+Emot : 50 
+
+Material Small 9
+Material Vehicle 2 
+
+Login Email and number (Ready change to buyer data)</div></div>
       </div>
     </div>
     
@@ -482,7 +508,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

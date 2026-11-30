@@ -32,7 +32,7 @@
  "name": "🔥 M416 GLACIER LVL 3 | 15 MYTHICS",
  "sku": "m416-glacier-lvl-3-15-mythics",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Mythic items. M416 GLACIER LVL 3 15 MYTHICS. ACCOUNT OVERVIEW • Account Level: 58 • Collection Level: 36 • Total Mythics: 15 • UC Balance: 290 UC • Conqueror Rank: None • Popularity / Chicken: 174 • Elite Passes: A19, A20, A21 • Maxed Elite RPs: A19, A20 UPGRADEABLE WEAPONS & GEAR • M416: Level 3 (Glacier) • SLR: Level 3 • AKM: Level 1 • Skorpion: Level 2 • Kar98K: Level 1 • Honey Badger: Level 1 ADDITIONAL ITEMS & SKINS • Glacier Helmet • 1x Mythic Forge Gem, 9x Mini Gems & 7x Mini Materials • Collection level close to upgrading for an extra gem reward LOGIN & ACCESS • Third Link Only • Email Access",
+ "description": "PUBG Mobile Account. ACCOUNT OVERVIEW • Account Level: 58 • Collection Level: 36 • Total Mythics: 15 • UC Balance: 290 UC • Conqueror Rank: None • Popularity / Chicken: 174 • Elite Passes: A19, A20, A21 • Maxed Elite RPs: A19, A20 UPGRADEABLE WEAPONS & GEAR • M416: Level 3 (Glacier) • SLR: Level 3 • AKM: Level 1 • Skorpion: Level 2 • Kar98K: Level 1 • Honey Badger: Level 1 ADDITIONAL ITEMS & SKINS • Glacier Helmet • 1x Mythic Forge Gem, 9x Mini Gems & 7x Mini Materials • Collection level close to upgrading for an extra gem reward LOGIN & ACCESS • Third Link Only • Email Access",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m416-glacier-lvl-3-15-mythics-1efd54bb4373.jpg"
  ],
@@ -318,7 +318,33 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Mythic items. M416 GLACIER LVL 3 15 MYTHICS.</p><p>✨ ACCOUNT OVERVIEW</p><p>• Account Level: 58</p><p>• Collection Level: 36</p><p>• Total Mythics: 15</p><p>• UC Balance: 290 UC</p><p>• Conqueror Rank: None</p><p>• Popularity / Chicken: 174</p><p>• 🎟️ Elite Passes: A19, A20, A21</p><p>• Maxed Elite RPs: A19, A20</p><p>⚔️ UPGRADEABLE WEAPONS &amp; GEAR</p><p>• M416: Level 3 (Glacier)</p><p>• SLR: Level 3</p><p>• AKM: Level 1</p><p>• Skorpion: Level 2</p><p>• Kar98K: Level 1</p><p>• Honey Badger: Level 1</p><p>✨ ADDITIONAL ITEMS &amp; SKINS</p><p>• Glacier Helmet</p><p>• 1x Mythic Forge Gem, 9x Mini Gems &amp; 7x Mini Materials</p><p>• Collection level close to upgrading for an extra gem reward</p><p>🔐 LOGIN &amp; ACCESS</p><p>• Third Link Only</p><p>• Email Access</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">✨ ACCOUNT OVERVIEW
+
+• Account Level: 58
+• Collection Level: 36
+• Total Mythics: 15
+• UC Balance: 290 UC
+• Conqueror Rank: None
+• Popularity / Chicken: 174
+• 🎟️ Elite Passes: A19, A20, A21
+• Maxed Elite RPs: A19, A20
+
+⚔️ UPGRADEABLE WEAPONS &amp; GEAR
+• M416: Level 3 (Glacier)
+• SLR: Level 3
+• AKM: Level 1
+• Skorpion: Level 2
+• Kar98K: Level 1
+• Honey Badger: Level 1
+
+✨ ADDITIONAL ITEMS &amp; SKINS
+• Glacier Helmet
+• 1x Mythic Forge Gem, 9x Mini Gems &amp; 7x Mini Materials
+• Collection level close to upgrading for an extra gem reward
+
+🔐 LOGIN &amp; ACCESS
+• Third Link Only 
+• Email Access</div></div>
       </div>
     </div>
     
@@ -482,7 +508,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

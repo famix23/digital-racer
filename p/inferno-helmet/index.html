@@ -32,7 +32,7 @@
  "name": "INFERNO HELMET",
  "sku": "inferno-helmet",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring X-Suit cosmetics and Conqueror details. INFERNO HELMET. INFERNO HELMET | 111 MYTHICS 111 MYTHICS | INFERNO HELMET | ALL FACES & BEARED & HAIR OPEN | PINAPPLE SET | COMANDER SET | URBAN WALKER SHIRTS AND PENT | 3X LOOT CREATE | 14x KILL MSGS | 2x MYTHICS SPORTS CAR | RARE & LOADED ACOUNT | Glacier Mission Impossible Bape Car M416 Inferno Helmet X Suit Fool Mummy Conqueror Max Glacier Mission Impossible Bape Car M416 Inferno Helmet X Suit Fool Mummy Conqueror Max Glacier Mission Impossible Bape Car M416 Inferno Helmet X Suit Fool Mummy Conqueror Max",
+ "description": "PUBG Mobile Account. INFERNO HELMET | 111 MYTHICS 111 MYTHICS | INFERNO HELMET | ALL FACES & BEARED & HAIR OPEN | PINAPPLE SET | COMANDER SET | URBAN WALKER SHIRTS AND PENT | 3X LOOT CREATE | 14x KILL MSGS | 2x MYTHICS SPORTS CAR | RARE & LOADED ACOUNT",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-inferno-helmet-4a0c56615f81.jpg"
  ],
@@ -318,7 +318,9 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring X-Suit cosmetics and Conqueror details. INFERNO HELMET.</p><p>INFERNO HELMET | 111 MYTHICS</p><p>*111 MYTHICS | INFERNO HELMET | ALL FACES &amp; BEARED &amp; HAIR OPEN | PINAPPLE SET | COMANDER SET | URBAN WALKER SHIRTS AND PENT | 3X LOOT CREATE | 14x KILL MSGS | 2x MYTHICS SPORTS CAR | RARE &amp; LOADED ACOUNT |🔜🔜*</p><p>Glacier</p><p>Mission Impossible</p><p>Bape</p><p>Car</p><p>M416</p><p>Inferno Helmet</p><p>X Suit</p><p>Fool</p><p>Mummy</p><p>Conqueror</p><p>Max</p><p>Glacier</p><p>Mission Impossible</p><p>Bape</p><p>Car</p><p>M416</p><p>Inferno Helmet</p><p>X Suit</p><p>Fool</p><p>Mummy</p><p>Conqueror</p><p>Max</p><p>Glacier</p><p>Mission Impossible</p><p>Bape</p><p>Car</p><p>M416</p><p>Inferno Helmet</p><p>X Suit</p><p>Fool</p><p>Mummy</p><p>Conqueror</p><p>Max</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">INFERNO HELMET | 111 MYTHICS
+
+*111 MYTHICS | INFERNO HELMET | ALL FACES &amp; BEARED &amp; HAIR OPEN | PINAPPLE SET | COMANDER SET | URBAN WALKER SHIRTS AND PENT | 3X LOOT CREATE | 14x KILL MSGS | 2x MYTHICS SPORTS CAR | RARE &amp; LOADED ACOUNT |🔜🔜*</div></div>
       </div>
     </div>
     
@@ -482,7 +484,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

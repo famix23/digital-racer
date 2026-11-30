@@ -32,7 +32,7 @@
  "name": "⨂ Lv86 | 300 Mythics | 8x Conqueror | MAX X Suit | 15 MAX Guns | 25 Kill Message Guns | Col82 #S111929",
  "sku": "lv86-300-mythics-8x-conqueror-max-x-suit-15-max-guns-25-kill-message",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Account level 86, Collection level 82, 300 Mythic items, Resident Evil and Mclaren. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. ACCOUNT OVERVIEW Account Level: 86 Collection Level: 82 UC: 200 Maxed RP Seasons: All Elite Seasons: S3–Current | M All | A All Conqueror Seasons: S4, S10, S11, S12, S13, S14, S17, S19 Popularity: Lv.6 X-SUITS & OUTFITS MAX X-Suit 300 Mythic Fashion 19 Ultimate Items 13 Ultimate Outfits Resident Evil 2 Leon Set Resident Evil 2 Police Dacia Set Inferno Rider Helmet Firefighter Uniform 2 Rare Godzilla Sets 5 Godzilla T-Shirts Metro Pants Red Basketball Set White Basketball Set World Worker Set All Faces Unlocked All Hairstyles Unlocked Rare Blonde & White Hair 8 Mythic Lobbies MAX / KILL MESSAGE 15 MAX Guns 25 Kill Message Guns UPGRADABLE WEAPONS Full Gun Lab Collection (Details Available) VEHICLES & SUPERCARS McLaren x5 Koenigsegg x2 Maserati x2 Aston Martin x1 Bentley UAZ Bentley Dacia Bentley Mirado Tesla Dacia Resident Evil 2 Police Dacia Yellow Buggy INVENTORY & MATERIALS 300 Mythics Metro Pants Rare OG Cosmetics Premium Vehicle Collection",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-lv86-300-mythics-8x-conqueror-max-x-s-09fe27591b66.webp"
  ],
@@ -318,7 +318,59 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Account level 86, Collection level 82, 300 Mythic items, Resident Evil and Mclaren.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">ACCOUNT OVERVIEW
+ Account Level: 86
+ Collection Level: 82
+ UC: 200
+ Maxed RP Seasons: All
+ Elite Seasons: S3–Current | M All | A All
+ Conqueror Seasons: S4, S10, S11, S12, S13, S14, S17, S19
+ Popularity: Lv.6
+
+ X-SUITS &amp; OUTFITS
+ MAX X-Suit
+ 300 Mythic Fashion
+ 19 Ultimate Items
+ 13 Ultimate Outfits
+ Resident Evil 2 Leon Set
+ Resident Evil 2 Police Dacia Set
+ Inferno Rider Helmet
+ Firefighter Uniform
+ 2 Rare Godzilla Sets
+ 5 Godzilla T-Shirts
+ Metro Pants
+ Red Basketball Set
+ White Basketball Set
+ World Worker Set
+ All Faces Unlocked
+ All Hairstyles Unlocked
+ Rare Blonde &amp; White Hair
+ 8 Mythic Lobbies
+
+ MAX / KILL MESSAGE
+ 15 MAX Guns
+ 25 Kill Message Guns
+
+ UPGRADABLE WEAPONS
+ Full Gun Lab Collection (Details Available)
+
+ VEHICLES &amp; SUPERCARS
+ McLaren x5
+ Koenigsegg x2
+ Maserati x2
+ Aston Martin x1
+ Bentley UAZ
+ Bentley Dacia
+ Bentley Mirado
+ Tesla Dacia
+ Resident Evil 2 Police Dacia
+ Yellow Buggy
+
+ INVENTORY &amp; MATERIALS
+ 300 Mythics
+ Metro Pants
+ Rare OG Cosmetics
+ Premium Vehicle Collection</div></div>
       </div>
     </div>
     
@@ -482,7 +534,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

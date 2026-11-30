@@ -32,7 +32,7 @@
  "name": "GTJ LEVEL 68 | RP M3 M4 MAX | CHANGE NAME ON | GOLD V EUROPE |",
  "sku": "gtj-level-68-rp-m3-m4-max-change-name-on-gold-v-europe",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale. GTJ LEVEL 68 RP M3 M4 MAX CHANGE NAME ON GOLD V EUROPE. PUBG MOBILE (GLOBAL VERSION) Login Linked / 3rd | Mail In Tele Others Free / Not Connected #Your Security Is Our Priority",
+ "description": "PUBG MOBILE (GLOBAL VERSION) Login Linked / 3rd | Mail In Tele Others Free / Not Connected",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-gtj-level-68-rp-m3-m4-max-change-name-on-gold-c4b8b5c269c0.webp"
  ],
@@ -318,7 +318,10 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale. GTJ LEVEL 68 RP M3 M4 MAX CHANGE NAME ON GOLD V EUROPE.</p><p>PUBG MOBILE (GLOBAL VERSION)</p><p>Login Linked / 3rd | Mail In Tele</p><p>Others Free / Not Connected</p><p>#Your Security Is Our Priority</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">PUBG MOBILE (GLOBAL VERSION) 
+ 
+Login Linked / 3rd | Mail In Tele
+Others Free / Not Connected</div><section class="dr-buyer-verification" aria-label="Listing verification questions"><h3>Before buying this listing</h3><p><strong>Listed item:</strong> GTJ LEVEL 68 | RP M3 M4 MAX | CHANGE NAME ON | GOLD V EUROPE | · <strong>Listed price:</strong> $14.00 USD. This is supplier-provided listing information, not verified current stock.</p><ul><li>Request current inventory screenshots showing the named cosmetics, weapon stages and account level.</li><li>Review linked-login, recovery and publisher account-transfer restrictions before paying.</li></ul><p>Review product photographs and confirm availability, region and delivery terms with Digital Racer before payment.</p></section></div>
       </div>
     </div>
     
@@ -482,7 +485,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

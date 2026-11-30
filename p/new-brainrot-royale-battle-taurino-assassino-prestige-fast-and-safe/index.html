@@ -32,7 +32,7 @@
  "name": "⚡New | BRAINROT ROYALE/BATTLE | Taurino Assassino✨Prestige |Fast and Safe⚡",
  "sku": "new-brainrot-royale-battle-taurino-assassino-prestige-fast-and-safe",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. New BRAINROT ROYALE/BATTLE Taurino Assassino Prestige Fast and Safe. Send Me The ID How to Order: Send your UID after payment Accept friend request Receive your item within 10 minutes Any per-second earnings shown are in-game resources.",
+ "description": "New | BRAINROT ROYALE/BATTLE | Taurino Assassino Prestige |Fast and Safe Instant Delivery (Fast & Safe) Send Me The ID Send your UID after payment Accept friend request Receive your item within 10 minutes",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-new-brainrot-royale-battle-taurino-assassino-7397b0fbc865.jpg"
  ],
@@ -318,7 +318,20 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. New BRAINROT ROYALE/BATTLE Taurino Assassino Prestige Fast and Safe.</p><p>✅ Send Me The ID</p><p>📩 How to Order:</p><p>Send your UID after payment</p><p>Accept friend request</p><p>Receive your item within 10 minutes</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">⚡New | BRAINROT ROYALE/BATTLE | Taurino Assassino✨Prestige |Fast and Safe⚡
+
+✅ Instant Delivery (Fast &amp; Safe)
+
+
+✅ Send Me The ID
+
+
+
+Send your UID after payment
+
+Accept friend request
+
+Receive your item within 10 minutes</div></div>
       </div>
     </div>
     
@@ -482,7 +495,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

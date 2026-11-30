@@ -32,7 +32,7 @@
  "name": "⨂ Lv.91 | 257 Mythic | 90 Guns | 12 Max Guns | Silvanus MAX | 15 Sport Cars | #S117295",
  "sku": "lv-91-257-mythic-90-guns-12-max-guns-silvanus-max-15-sport-cars",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley Continental GTC Mulliner, Bentley Flying Spur Mulliner and Bentley Batur vehicle skins. Listed inventory includes 257 Mythic items, 13 X-Suits, Fiore X-Suit, MG3 and Ferrari. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. Account Details Level: 91 Mythic / Rare Outfits: 257 Mythic, 28 Ultimate, 13 X-Suits, Pyre Druvaen X-Suit with Kill Message, Silvanus X-Suit MAX, Galadria X-Suit Lv.5, Fiore X-Suit with Kill Message, Inferno Helmet, Full OG TDM Collection Weapon Skins: 90 guns, 12 Max guns, M416 Lv.8, M416 Lv.8, AKM Lv.8, 3 M416 Max, AWM Max, 2 UMP Max, MG3 Max, M762 Max, GROZA Max, Vector Lv.6, AUG Lv.6, Naruto AUG Lv.6, 7 guns Lv.5 On-Hit, 30 guns with Kill level Vehicle Skins: 15 Sport Cars, Ferrari Roma Starry Night Backy 3-Card, Ferrari SF90 XX Spider Metallic White 1-Card, Ferrari LaFerrari Rosso Corsa 1-Card, Lamborghini Estoque Metal Grey 1-Card, Lamborghini Invencible Rosso Efesto 1-Card, Bentley Flying Spur Mulliner 1-Card, Bentley Continental GTC Mulliner Tanzanite Purple 1-Card, Bentley Batur Bonneville Pearlescent Silver 1-Card, Warp Dawn 1-Card, Robust Night City 1-Card, Dodge Charger SR, Dodge Hornet Sun, McLaren Formula 1 Team Race Car Victory Rank: Old Conqueror Season: Old Elite and Elite Max seasons Achievements: Collection Level 91, Collection Level 79/80 Additional Info: Linked 3/4 Full access with the original email. Fast manual delivery after payment.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-lv-91-257-mythic-90-guns-12-max-guns--beceda7c8149.webp"
  ],
@@ -318,7 +318,18 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley Continental GTC Mulliner, Bentley Flying Spur Mulliner and Bentley Batur vehicle skins. Listed inventory includes 257 Mythic items, 13 X-Suits, Fiore X-Suit, MG3 and Ferrari.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Account Details
+Level: 91
+Mythic / Rare Outfits: 257 Mythic, 28 Ultimate, 13 X-Suits, Pyre Druvaen X-Suit with Kill Message, Silvanus X-Suit MAX, Galadria X-Suit Lv.5, Fiore X-Suit with Kill Message, Inferno Helmet, Full OG TDM Collection
+Weapon Skins: 90 guns, 12 Max guns, M416 Lv.8, M416 Lv.8, AKM Lv.8, 3 M416 Max, AWM Max, 2 UMP Max, MG3 Max, M762 Max, GROZA Max, Vector Lv.6, AUG Lv.6, Naruto AUG Lv.6, 7 guns Lv.5 On-Hit, 30 guns with Kill level
+Vehicle Skins: 15 Sport Cars, Ferrari Roma Starry Night Backy 3-Card, Ferrari SF90 XX Spider Metallic White 1-Card, Ferrari LaFerrari Rosso Corsa 1-Card, Lamborghini Estoque Metal Grey 1-Card, Lamborghini Invencible Rosso Efesto 1-Card, Bentley Flying Spur Mulliner 1-Card, Bentley Continental GTC Mulliner Tanzanite Purple 1-Card, Bentley Batur Bonneville Pearlescent Silver 1-Card, Warp Dawn 1-Card, Robust Night City 1-Card, Dodge Charger SR, Dodge Hornet Sun, McLaren Formula 1 Team Race Car Victory
+Rank: Old Conqueror
+Season: Old Elite and Elite Max seasons
+Achievements: Collection Level 91, Collection Level 79/80
+Additional Info: Linked 3/4
+
+Full access with the original email.
+Fast manual delivery after payment.</div></div>
       </div>
     </div>
     
@@ -482,7 +493,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

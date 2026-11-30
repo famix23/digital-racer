@@ -32,7 +32,7 @@
  "name": "300 MIF 💎 |3 X-Suits Lvl 4 🔥 |Inferno Helmet ⭐️ |11 Gold Costumes 👑 |3 Full M416 🎯 |10 Full Guns 🔫",
  "sku": "300-mif-3-x-suits-lvl-4-inferno-helmet-11-gold-costumes-3-full-m416",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley Continental GTC Mulliner vehicle skins. Listed inventory includes M416 Glacier and AKM Glacier. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. ACCOUNT OVERVIEW MIF CURRENCY: 300 X-SUIT IGNIS: LEVEL 4 X-SUIT ENCHANTING FLORA: LEVEL 4 X-SUIT POSEIDON: LEVEL 4 GOLD COSTUMES: CRIMSON TORMENTOR, PRIMORDIAL LIGHT, ARCTIC CONQUEROR, WITHERING CHILD, THUNDERBREAKER, JESTER'S DELIGHT, HELLSPAWN, STEPPING DEATH, TIRELESS EXILE, LIGHT OF THE MOON, SHINING BLIZZARD (11 TOTAL) MYTHIC COSTUMES: JESTER, DARK ASSASSIN, SHELBY BUSINESSMAN, INVASION, BLACK SHARK MYTHIC HELMET: INFERNO RACER FULL SET: SWEET PINEAPPLE UAZ: DODGE HORNET GLH CONCEPT DACIA: LOTUS EMEYA, DODGE CHARGER SRT HELLCAT MIRADO: BENTLEY CONTINENTAL GTC MULLINER RB VEHICLES: PAGANI IMOLA, DODGE CHALLENGER SRT HELLCAT MOTORCYCLE: WILL-O'-THE-WISP OF HELL M416 GLACIER: FULL M416 TEARING ROAR: FULL M416 SEAL OF THE UNDERWORLD: LEVEL 7 UMP45 FROSTY FROST: FULL AKM GLACIER: LEVEL 7 UZI GLACIAL HAMMER: LEVEL 7 AUG ROSE OF SIN: LEVEL 6 ADDITIONAL GUNS: 20 WEAPONS AT LEVEL 4-5",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-300-mif-3-x-suits-lvl-4-inferno-helme-790779b2096b.webp"
  ],
@@ -318,7 +318,28 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley Continental GTC Mulliner vehicle skins. Listed inventory includes M416 Glacier and AKM Glacier.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">▶ ACCOUNT OVERVIEW
+💎 MIF CURRENCY: 300
+🔥 X-SUIT IGNIS: LEVEL 4
+🔥 X-SUIT ENCHANTING FLORA: LEVEL 4
+🔥 X-SUIT POSEIDON: LEVEL 4
+👑 GOLD COSTUMES: CRIMSON TORMENTOR, PRIMORDIAL LIGHT, ARCTIC CONQUEROR, WITHERING CHILD, THUNDERBREAKER, JESTER&#x27;S DELIGHT, HELLSPAWN, STEPPING DEATH, TIRELESS EXILE, LIGHT OF THE MOON, SHINING BLIZZARD (11 TOTAL)
+⭐️ MYTHIC COSTUMES: JESTER, DARK ASSASSIN, SHELBY BUSINESSMAN, INVASION, BLACK SHARK
+🏍 MYTHIC HELMET: INFERNO RACER
+🎨 FULL SET: SWEET PINEAPPLE
+🚗 UAZ: DODGE HORNET GLH CONCEPT
+🚙 DACIA: LOTUS EMEYA, DODGE CHARGER SRT HELLCAT
+🏎 MIRADO: BENTLEY CONTINENTAL GTC MULLINER
+🏁 RB VEHICLES: PAGANI IMOLA, DODGE CHALLENGER SRT HELLCAT
+🏍 MOTORCYCLE: WILL-O&#x27;-THE-WISP OF HELL
+🎯 M416 GLACIER: FULL
+🎯 M416 TEARING ROAR: FULL
+🎯 M416 SEAL OF THE UNDERWORLD: LEVEL 7
+🔫 UMP45 FROSTY FROST: FULL
+🔫 AKM GLACIER: LEVEL 7
+🔫 UZI GLACIAL HAMMER: LEVEL 7
+🔫 AUG ROSE OF SIN: LEVEL 6
+🔫 ADDITIONAL GUNS: 20 WEAPONS AT LEVEL 4-5</div></div>
       </div>
     </div>
     
@@ -502,7 +523,7 @@ Ran...</div><div class="rel-price">$1223.04 USD</div></div></a><a href="/p/390-c
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

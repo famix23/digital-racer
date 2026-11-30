@@ -32,7 +32,7 @@
  "name": "Lvl 68 Account 🏆 | M416 Glacier w/ Kill Effect ❄️ | 9x Gun Lab Upgrades 🔫 | 4.8K Materials 💎 | My",
  "sku": "lvl-68-account-m416-glacier-w-kill-effect-9x-gun-lab-upgrades-4-8k",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Gun Lab skins. Lvl 68 Account M416 Glacier w/ Kill Effect 9x Gun Lab Upgrades 4.8K Materials My. • Player Level: 68 • Supported Platforms: iOS, Android & PC • Login Setup: Gameplay login + third-party email • No additional links attached — clean & secure Upgradeable Weapon Skins • Total Gun Labs: 9 • M416 Glacier — Level 4 • Includes 4.8 Large Materials for future upgrades • Other Lab weapons at Level 1 Mythic Collection • Mythic Outfits: 28 / 50 • Extra Mythic Emotes unlocked • Mythic Hoverboard included Resources & Extras • UC Balance: 10 • Red Mythic Crystals: 3.23 • Room Cards: – 13 Permanent Room Cards – 5 × 7-Day Room Cards – 8 × 1-Day Room Cards Glacier Lv.4 | 9 Labs | Heavy Mythic Setup Emotes • Hoverboard • Upgrade Materials Secure Login | Safe Transfer | Great Value",
+ "description": "PUBG Mobile Account. • Player Level: 68 • Supported Platforms: iOS, Android & PC • Login Setup: Gameplay login + third-party email • No additional links attached — clean & secure Upgradeable Weapon Skins • Total Gun Labs: 9 • M416 Glacier — Level 4 • Includes 4.8 Large Materials for future upgrades • Other Lab weapons at Level 1 Mythic Collection • Mythic Outfits: 28 / 50 • Extra Mythic Emotes unlocked • Mythic Hoverboard included Resources & Extras • UC Balance: 10 • Red Mythic Crystals: 3.23 • Room Cards: – 13 Permanent Room Cards – 5 × 7-Day Room Cards – 8 × 1-Day Room Cards Glacier Lv.4 | 9 Labs | Heavy Mythic Setup Emotes • Hoverboard • Upgrade Materials Secure Login | Safe Transfer | Great Value",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lvl-68-account-m416-glacier-w-kill-effect-9x-1bbfa83a3306.webp"
  ],
@@ -318,7 +318,31 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Gun Lab skins. Lvl 68 Account M416 Glacier w/ Kill Effect 9x Gun Lab Upgrades 4.8K Materials My.</p><p>• Player Level: 68</p><p>• Supported Platforms: iOS, Android &amp; PC</p><p>• Login Setup: Gameplay login + third-party email</p><p>• No additional links attached — clean &amp; secure</p><p>🔫 Upgradeable Weapon Skins</p><p>• Total Gun Labs: 9</p><p>• M416 Glacier — Level 4</p><p>• Includes 4.8 Large Materials for future upgrades</p><p>• Other Lab weapons at Level 1</p><p>👗 Mythic Collection</p><p>• Mythic Outfits: 28 / 50</p><p>• Extra Mythic Emotes unlocked</p><p>• Mythic Hoverboard included</p><p>🎁 Resources &amp; Extras</p><p>• UC Balance: 10</p><p>• Red Mythic Crystals: 3.23</p><p>• Room Cards:</p><p>– 13 Permanent Room Cards</p><p>– 5 × 7-Day Room Cards</p><p>– 8 × 1-Day Room Cards</p><p>━━━━━━━━━━━━━━━━━━━━━━━</p><p>🔥 Glacier Lv.4 | 9 Labs | Heavy Mythic Setup</p><p>⚡ Emotes • Hoverboard • Upgrade Materials</p><p>✅ Secure Login | Safe Transfer | Great Value</p><p>━━━━━━━━━━━━━━━━━━━━━━━</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">• Player Level: 68
+• Supported Platforms: iOS, Android &amp; PC
+• Login Setup: Gameplay login + third-party email
+• No additional links attached — clean &amp; secure
+🔫 Upgradeable Weapon Skins
+• Total Gun Labs: 9
+• M416 Glacier — Level 4
+• Includes 4.8 Large Materials for future upgrades
+• Other Lab weapons at Level 1
+👗 Mythic Collection
+• Mythic Outfits: 28 / 50
+• Extra Mythic Emotes unlocked
+• Mythic Hoverboard included
+🎁 Resources &amp; Extras
+• UC Balance: 10
+• Red Mythic Crystals: 3.23
+• Room Cards:
+ – 13 Permanent Room Cards
+ – 5 × 7-Day Room Cards
+ – 8 × 1-Day Room Cards
+━━━━━━━━━━━━━━━━━━━━━━━
+🔥 Glacier Lv.4 | 9 Labs | Heavy Mythic Setup
+⚡ Emotes • Hoverboard • Upgrade Materials
+✅ Secure Login | Safe Transfer | Great Value
+━━━━━━━━━━━━━━━━━━━━━━━</div></div>
       </div>
     </div>
     
@@ -482,7 +506,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

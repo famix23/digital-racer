@@ -32,7 +32,7 @@
  "name": "⚡RARE OG ACCOUNT 🎯 MISSION IMPOSSIBLE A+B 👑 60 MYTHICS ✨ 19 GUNLABS 🏆 TIDAL M416",
  "sku": "rare-og-account-mission-impossible-a-b-60-mythics-19-gunlabs-tidal",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Gun Lab skins and Mythic items. RARE OG ACCOUNT MISSION IMPOSSIBLE A+B 60 MYTHICS 19 GUNLABS TIDAL M416. RARE OG ACCOUNT • MISSION IMPOSSIBLE A+B • 60 MYTHICS • 19 GUNLABS • TIDAL M416 No refunds if you change your mind or buy the wrong item. Please check everything before purchase Account details: Rare Old PUBG Mobile Account Mission Impossible A + B Blue + Black Jersey 60 Mythic Fashion M416 Tidal Embrace Lv.4 Naruto AUG Lv.2 5 Mythic Backpacks + Many Rare Items All Socials Empty Additional information Ace Level 80 10+ Mythic Skins Sports Cars: No 1-4 Kill Chats 1-9 Upgradable Weapons",
+ "description": "RARE OG ACCOUNT • MISSION IMPOSSIBLE A+B • 60 MYTHICS • 19 GUNLABS • TIDAL M416 INSTANT DELIVERY - login is sent automatically right after payment Full access: account + linked email, you are the sole owner No refunds if you change your mind or buy the wrong item. Please check everything before purchase Account details: Rare Old PUBG Mobile Account Mission Impossible A + B Blue + Black Jersey 60 Mythic Fashion M416 Tidal Embrace Lv.4 Naruto AUG Lv.2 5 Mythic Backpacks + Many Rare Items All Socials Empty Additional information Ace Level 80 10+ Mythic Skins Sports Cars: No 1-4 Kill Chats 1-9 Upgradable Weapons",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-rare-og-account-mission-impossible-a-b-60-myt-cab9f91194f9.jpg"
  ],
@@ -318,7 +318,29 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Gun Lab skins and Mythic items. RARE OG ACCOUNT MISSION IMPOSSIBLE A+B 60 MYTHICS 19 GUNLABS TIDAL M416.</p><p>RARE OG ACCOUNT • MISSION IMPOSSIBLE A+B • 60 MYTHICS • 19 GUNLABS • TIDAL M416</p><p>✅ No refunds if you change your mind or buy the wrong item. Please check everything before purchase</p><p>📋 Account details:</p><p>Rare Old PUBG Mobile Account</p><p>Mission Impossible A + B</p><p>Blue + Black Jersey</p><p>60 Mythic Fashion</p><p>M416 Tidal Embrace Lv.4</p><p>Naruto AUG Lv.2</p><p>5 Mythic Backpacks + Many Rare Items</p><p>All Socials Empty</p><p>📋 Additional information</p><p>Ace</p><p>Level 80</p><p>10+ Mythic Skins</p><p>Sports Cars: No</p><p>1-4 Kill Chats</p><p>1-9 Upgradable Weapons</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">RARE OG ACCOUNT • MISSION IMPOSSIBLE A+B • 60 MYTHICS • 19 GUNLABS • TIDAL M416
+
+✅ INSTANT DELIVERY - login is sent automatically right after payment
+✅ Full access: account + linked email, you are the sole owner
+✅ No refunds if you change your mind or buy the wrong item. Please check everything before purchase
+
+📋 Account details:
+Rare Old PUBG Mobile Account
+Mission Impossible A + B
+Blue + Black Jersey
+60 Mythic Fashion
+M416 Tidal Embrace Lv.4
+Naruto AUG Lv.2
+5 Mythic Backpacks + Many Rare Items
+All Socials Empty
+
+📋 Additional information
+Ace
+Level 80
+10+ Mythic Skins
+Sports Cars: No
+1-4 Kill Chats
+1-9 Upgradable Weapons</div></div>
       </div>
     </div>
     
@@ -482,7 +504,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

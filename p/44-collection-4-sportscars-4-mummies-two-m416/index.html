@@ -32,7 +32,7 @@
  "name": "🟢44 collection 🟢 4 sportscars 💚 4 Mummies 🟢 two M416💚",
  "sku": "44-collection-4-sportscars-4-mummies-two-m416",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley Continental GTC Mulliner, Bentley Flying Spur Mulliner and Bentley Bentayga Azure vehicle skins. Listed inventory includes Collection level 44, M416 Glacier and Lamborghini. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. Still comparing options? Most deliveries are near-instant; occasionally they can take 6+ hours. 44 collection Sportscars: Lamborghini Aventador SVJ Verde Alceo Bentley Bentayga Azure (Magnetic) Bentley Flying Spur Mulliner (Damson/Silver Storm) Bentley Continental GTC Mulliner (Tanzanite Purple) 5 Golden suits 4 Mummies: 2 Golden (red and blue) 2 Default (yellow and white) M416 Glacier level 6 M416 Water skin level 4 with attachments M762 Shining Ace level 5 SCAR-L Blood Deton level 4 Email and number available Rebind possible from 23:00 19,11",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-44-collection-4-sportscars-4-mummies--9a4ad0ab789b.webp"
  ],
@@ -318,7 +318,19 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley Continental GTC Mulliner, Bentley Flying Spur Mulliner and Bentley Bentayga Azure vehicle skins. Listed inventory includes Collection level 44, M416 Glacier and Lamborghini.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🛰️ Still comparing options?
+⏱️ Most deliveries are near-instant; occasionally they can take 6+ hours.
+
+💚 44 collection
+🟢 Sportscars: Lamborghini Aventador SVJ Verde Alceo 💚 Bentley Bentayga Azure (Magnetic) 🟢 Bentley Flying Spur Mulliner (Damson/Silver Storm) 💚 Bentley Continental GTC Mulliner (Tanzanite Purple)
+🟢 5 Golden suits
+💚 4 Mummies: 2 Golden (red and blue) 🟢 2 Default (yellow and white)
+💚 M416 Glacier level 6
+🟢 M416 Water skin level 4 with attachments
+💚 M762 Shining Ace level 5
+🟢 SCAR-L Blood Deton level 4
+🟢 Email and number available
+💚 Rebind possible from 23:00 19,11</div></div>
       </div>
     </div>
     
@@ -482,7 +494,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

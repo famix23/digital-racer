@@ -32,7 +32,7 @@
  "name": "PHARAOH MAX 🔥 | 212 MYTHICS | 76 COLLECTION | 7 X-SUITS | 78 GUN LABS",
  "sku": "pharaoh-max-212-mythics-76-collection-7-x-suits-78-gun-labs",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Collection level 76, 212 Mythic items, 78 Gun Lab skins, 7 X-Suits and Golden Pharaoh. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "PHARAOH MAX + OLD STUFF + RARE GUN LAB | 76 COLLECTION | 212 MYTHICS | 7X X-SUITS | 78X LAB Old-stuff PUBG Mobile account with a maxed Golden Pharaoh X-Suit, 7 X-Suits, 212 Mythics, the Inferno Helmet, rare old sets and a strong 78-gun lab! ACCOUNT OVERVIEW • Collection Level 76 • Pro Collector title • 212 Mythics + 5 Ultimate sets • Loaded inventory • All login clear – full access X-SUITS (7X) • Golden Pharaoh X-Suit – MAX level • 6x other X-Suits (Level 1/2/3) • 5x Ultimate (GILT) sets incl. couple sets • White Mummy set OLD & RARE STUFF • Pineapple set • Crew set • Commander set • Inferno Helmet • All face & hair options + beard unlocked • Clown nose accessory GUN LAB (RARE & STRONG) • 78 upgradable guns • 7x guns with Loot Crate • 15x guns at Level 4/5/6 • Glacier skins & many top-tier guns • Effects & kill messages VEHICLES • 4x Sports cars • Bentley & Aston Martin skins • Full Auto Showroom garage EXTRAS • Panda companion pet • Good emote collection • Collection Showroom setup DELIVERY • All login clear • Full access – login details provided after purchase • Fast delivery Check the screenshots for full proof of items!",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-pharaoh-max-212-mythics-76-collection-72ba4fd2fd8b.jpg"
  ],
@@ -318,7 +318,54 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Collection level 76, 212 Mythic items, 78 Gun Lab skins, 7 X-Suits and Golden Pharaoh.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥 PHARAOH MAX + OLD STUFF + RARE GUN LAB | 76 COLLECTION | 212 MYTHICS | 7X X-SUITS | 78X LAB 🔥
+
+Old-stuff PUBG Mobile account with a maxed Golden Pharaoh X-Suit, 7 X-Suits, 212 Mythics, the Inferno Helmet, rare old sets and a strong 78-gun lab!
+
+✅ ACCOUNT OVERVIEW
+• Collection Level 76
+• Pro Collector title
+• 212 Mythics + 5 Ultimate sets
+• Loaded inventory
+• All login clear – full access
+
+👑 X-SUITS (7X)
+• Golden Pharaoh X-Suit – MAX level
+• 6x other X-Suits (Level 1/2/3)
+• 5x Ultimate (GILT) sets incl. couple sets
+• White Mummy set
+
+🎖️ OLD &amp; RARE STUFF
+• Pineapple set
+• Crew set
+• Commander set
+• Inferno Helmet
+• All face &amp; hair options + beard unlocked
+• Clown nose accessory
+
+🔫 GUN LAB (RARE &amp; STRONG)
+• 78 upgradable guns
+• 7x guns with Loot Crate
+• 15x guns at Level 4/5/6
+• Glacier skins &amp; many top-tier guns
+• Effects &amp; kill messages
+
+🚗 VEHICLES
+• 4x Sports cars
+• Bentley &amp; Aston Martin skins
+• Full Auto Showroom garage
+
+🐼 EXTRAS
+• Panda companion pet
+• Good emote collection
+• Collection Showroom setup
+
+📦 DELIVERY
+• All login clear
+• Full access – login details provided after purchase
+• Fast delivery
+
+📸 Check the screenshots for full proof of items!</div></div>
       </div>
     </div>
     
@@ -482,7 +529,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

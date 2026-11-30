@@ -32,7 +32,7 @@
  "name": "❗𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 ROYALE❗🐓Uchik Chik Chun/Uchik Chik Chan/Chicken🐓(🌟4 Stars)❗Flashing✨",
  "sku": "brainrot-royale-uchik-chik-chun-uchik-chik-chan-chicken-4-stars",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. BRAINROT ROYALE Uchik Chik Chun/Uchik Chik Chan/Chicken 4 Stars Flashing. The in-game transfer requires a player ID. Any per-second earnings shown are in-game resources.",
+ "description": "𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 ROYALE Uchik Chik Chun/Uchik Chik Chan/Chicken ( 4 Stars) Flashing All you need to do is: To fulfill your order, send me your game ID, then wait for it to be completed.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-brainrot-royale-uchik-chik-chun-uchik-chik-ch-f487545d7a02.jpg"
  ],
@@ -318,7 +318,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. BRAINROT ROYALE Uchik Chik Chun/Uchik Chik Chan/Chicken 4 Stars Flashing.</p><p>The in-game transfer requires a player ID.</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">❗𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 ROYALE❗🐓Uchik Chik Chun/Uchik Chik Chan/Chicken🐓(🌟4 Stars)❗Flashing✨
+
+📋 All you need to do is:
+
+
+
+🏷️To fulfill your order, send me your game ID, then wait for it to be completed.</div></div>
       </div>
     </div>
     
@@ -482,7 +488,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

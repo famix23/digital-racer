@@ -32,7 +32,7 @@
  "name": "⚡ M762 8-BIT UNICORN LVL 3 • MASTER OF SEA & DEMIGOD • 24 MYTHICS",
  "sku": "m762-8-bit-unicorn-lvl-3-master-of-sea-demigod-24-mythics",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Gun Lab skins and Mythic items. M762 8-BIT UNICORN LVL 3 MASTER OF SEA & DEMIGOD 24 MYTHICS. MYTHIC FASHION 24/300 TITLES: MASTER OF SEA | DEMIGOD GLADIATOR COLLECTION LEVEL: 41 Level: 67 Collection Level: 41 GUN-LAB (12x Total — Advanced Form Unlocked) M762 8-Bit Unicorn Lv.3 (Advanced Form) MG3 Soaring Dragon Lv.1 M24 Industrial Revolution Lv.1 + 9x More Gun-Lab Weapons (Lv. 3, 2 & 1 Included) MYTHIC & RARE OUTFITS 24x Total Mythic Fashion Items & Sets EXTRA ITEMS & CURRENCY 1x Big Gun-Lab Material Loaded Rare Inventory LOGINS & SECURITY Single Email Linked (Full Access Included) Clean & Secure Logins DELIVERY",
+ "description": "PUBG Mobile Account. MYTHIC FASHION 24/300 TITLES: MASTER OF SEA | DEMIGOD GLADIATOR COLLECTION LEVEL: 41 Level: 67 Collection Level: 41 GUN-LAB (12x Total — Advanced Form Unlocked) M762 8-Bit Unicorn Lv.3 (Advanced Form) MG3 Soaring Dragon Lv.1 M24 Industrial Revolution Lv.1 + 9x More Gun-Lab Weapons (Lv. 3, 2 & 1 Included) MYTHIC & RARE OUTFITS 24x Total Mythic Fashion Items & Sets EXTRA ITEMS & CURRENCY 1x Big Gun-Lab Material Loaded Rare Inventory LOGINS & SECURITY Single Email Linked (Full Access Included) Clean & Secure Logins DELIVERY",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m762-8-bit-unicorn-lvl-3-master-of-sea-demigo-6ca315cd527f.jpg"
  ],
@@ -318,7 +318,31 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Gun Lab skins and Mythic items. M762 8-BIT UNICORN LVL 3 MASTER OF SEA &amp; DEMIGOD 24 MYTHICS.</p><p>🔆 MYTHIC FASHION 24/300</p><p>🔆 TITLES: MASTER OF SEA | DEMIGOD GLADIATOR</p><p>🔆 COLLECTION LEVEL: 41</p><p>♠️ Level: 67</p><p>♠️ Collection Level: 41</p><p>🔫 GUN-LAB (12x Total — Advanced Form Unlocked)</p><p>🔫 M762 8-Bit Unicorn Lv.3 (Advanced Form)</p><p>🔫 MG3 Soaring Dragon Lv.1</p><p>🔫 M24 Industrial Revolution Lv.1</p><p>🔫 + 9x More Gun-Lab Weapons (Lv. 3, 2 &amp; 1 Included)</p><p>🥋 MYTHIC &amp; RARE OUTFITS</p><p>🥋 24x Total Mythic Fashion Items &amp; Sets</p><p>💎 EXTRA ITEMS &amp; CURRENCY</p><p>💎 1x Big Gun-Lab Material</p><p>💎 Loaded Rare Inventory</p><p>🔐 LOGINS &amp; SECURITY</p><p>🔐 Single Email Linked (Full Access Included)</p><p>🔐 Clean &amp; Secure Logins</p><p>🚀 DELIVERY</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔆 MYTHIC FASHION 24/300
+🔆 TITLES: MASTER OF SEA | DEMIGOD GLADIATOR
+🔆 COLLECTION LEVEL: 41
+
+♠️ Level: 67
+♠️ Collection Level: 41
+
+🔫 GUN-LAB (12x Total — Advanced Form Unlocked)
+🔫 M762 8-Bit Unicorn Lv.3 (Advanced Form)
+🔫 MG3 Soaring Dragon Lv.1
+🔫 M24 Industrial Revolution Lv.1
+🔫 + 9x More Gun-Lab Weapons (Lv. 3, 2 &amp; 1 Included)
+
+🥋 MYTHIC &amp; RARE OUTFITS
+🥋 24x Total Mythic Fashion Items &amp; Sets
+
+💎 EXTRA ITEMS &amp; CURRENCY
+💎 1x Big Gun-Lab Material
+💎 Loaded Rare Inventory
+
+🔐 LOGINS &amp; SECURITY
+🔐 Single Email Linked (Full Access Included)
+🔐 Clean &amp; Secure Logins
+
+🚀 DELIVERY</div></div>
       </div>
     </div>
     
@@ -482,7 +506,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

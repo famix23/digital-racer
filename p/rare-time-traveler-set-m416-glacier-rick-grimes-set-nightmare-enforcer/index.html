@@ -32,7 +32,7 @@
  "name": "🔥 RARE TIME TRAVELER SET | M416 GLACIER | RICK GRIMES SET | NIGHTMARE ENFORCER 🔥",
  "sku": "rare-time-traveler-set-m416-glacier-rick-grimes-set-nightmare-enforcer",
  "category": "PUBG Mobile Account",
- "description": "RARE TIME TRAVELER SET M416 GLACIER RICK GRIMES SET NIGHTMARE ENFORCER. See the inventory details for this PUBG Mobile account. The offer lists account level 75, collection level 41, 1 Mythic items and 3 Gun Lab skins. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. ACCOUNT DETAILS Account Level: 75 Collection Level: 41 Mythic Fashion: 10/50 RARE OUTFITS Time Traveler Set Nightmare Enforcer Set Rick Grimes Set Skeletal Rider Set S5 Pony Hairs Mythic Cloth Bandana RARE HELMETS & BACKPACKS Angry Pumpkin Helmet Savage Totem Backpack 3X GUNLABS M416 Glacier Level 2 VSS Winter Level 1 UMP45 8Bit Blast Level 1 EXTRA ITEMS 1X Mythic Emblem Instant Access | Rare Collection | Ready to Play",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-rare-time-traveler-set-m416-glacier-rick-grim-2c942ff0cd10.png"
  ],
@@ -318,7 +318,32 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>RARE TIME TRAVELER SET M416 GLACIER RICK GRIMES SET NIGHTMARE ENFORCER. See the inventory details for this PUBG Mobile account.</p><p>The offer lists account level 75, collection level 41, 1 Mythic items and 3 Gun Lab skins.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">📊 ACCOUNT DETAILS
+🏆 Account Level: 75
+💎 Collection Level: 41
+👑 Mythic Fashion: 10/50
+
+💀 RARE OUTFITS
+⏳ Time Traveler Set
+💀 Nightmare Enforcer Set
+🧟 Rick Grimes Set
+🏍️ Skeletal Rider Set
+💇 S5 Pony Hairs
+👑 Mythic Cloth Bandana
+
+🪖 RARE HELMETS &amp; BACKPACKS
+🎃 Angry Pumpkin Helmet
+🎒 Savage Totem Backpack
+
+💥 3X GUNLABS
+❄️ M416 Glacier Level 2
+🌨️ VSS Winter Level 1
+🎮 UMP45 8Bit Blast Level 1
+
+✨ EXTRA ITEMS
+👑 1X Mythic Emblem
+
+⚡ Instant Access | Rare Collection | Ready to Play</div></div>
       </div>
     </div>
     
@@ -484,7 +509,7 @@ Glacier M416 LVL 4 | Gunlab 32x</div><div class="rel-price">$169.99 USD</div></d
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

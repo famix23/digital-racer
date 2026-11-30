@@ -32,7 +32,7 @@
  "name": "M416 SEALED LVL 7 + M416 FIRE LVL 5 COMBO | 25X GUN LABS | 12+ KILL MESSAGES | WHITE MUMMY SET | LEVEL 73 | RARE MYTHIC SETS & EMOTES |",
  "sku": "m416-sealed-lvl-7-m416-fire-lvl-5-combo-25x-gun-labs-12-kill-messages",
  "category": "PUBG Mobile Account",
- "description": "M416 SEALED LVL 7 + M416 FIRE LVL 5 COMBO 25X GUN LABS 12+ KILL MESSAGES WHITE MUMMY SET LEVEL 73. See the inventory details for this PUBG Mobile account. The offer lists 25 Gun Lab skins. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. M416 THE SEALED LVL 7 + M416 THE FIRE LVL 5 COMBO / 25x GUBLAB (12+ KILL MSG) / WHITE MUMMY SET / 73 ACCOUNT LVL / EXTRA MYTHIC EMOTES / PEAKY BLINDER SET EMOTES + UAZ SKIN / MANY EXTRA MYTHIC SETS / GOOD HELMET BACKPACK SKINS / LOGIN SINGLE MAIL + OTHER EMPTY MANY MORE",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m416-sealed-lvl-7-m416-fire-lvl-5-combo-25x-g-7eaaa2f690fc.jpg"
  ],
@@ -318,7 +318,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>M416 SEALED LVL 7 + M416 FIRE LVL 5 COMBO 25X GUN LABS 12+ KILL MESSAGES WHITE MUMMY SET LEVEL 73. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 25 Gun Lab skins.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">M416 THE SEALED LVL 7 + M416 THE FIRE LVL 5 COMBO / 25x GUBLAB (12+ KILL MSG) / WHITE MUMMY SET / 73 ACCOUNT LVL / EXTRA MYTHIC EMOTES / PEAKY BLINDER SET EMOTES + UAZ SKIN / MANY EXTRA MYTHIC SETS / GOOD HELMET BACKPACK SKINS / LOGIN SINGLE MAIL + OTHER EMPTY MANY MORE</div></div>
       </div>
     </div>
     
@@ -482,7 +482,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

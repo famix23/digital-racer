@@ -32,7 +32,7 @@
  "name": "✨ UChick Chik Chik Chick Chun Shining ⭐️⭐️⭐️⭐️⭐️⭐️ (MAX) ✨",
  "sku": "uchick-chik-chik-chick-chun-shining-max",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. UChick Chik Chik Chick Chun Shining MAX. 𝙉𝙊𝙏𝙀 Please be patient. I will reply as soon as possible. For transfer your game UID needed. Instant after request accept If you have any questions - write to me Any per-second earnings shown are in-game resources.",
+ "description": "UChick Chik Chik Chick Chun Shining (MAX) 𝙉𝙊𝙏𝙀 Please be patient. For transfer your game UID needed. Instant after request accept",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-uchick-chik-chik-chick-chun-shining-max-1b418efdd3f9.jpg"
  ],
@@ -318,7 +318,16 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. UChick Chik Chik Chick Chun Shining MAX.</p><p>𝙉𝙊𝙏𝙀</p><p>💥 Please be patient.</p><p>💥 I will reply as soon as possible.</p><p>💥 For transfer your game UID needed.</p><p>💥 Instant after request accept</p><p>💬If you have any questions - write to me</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">✨ UChick Chik Chik Chick Chun Shining ⭐️⭐️⭐️⭐️⭐️⭐️ (MAX) ✨
+
+𝙉𝙊𝙏𝙀
+
+💥 Please be patient.
+
+
+💥 For transfer your game UID needed.
+
+💥 Instant after request accept</div></div>
       </div>
     </div>
     
@@ -482,7 +491,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

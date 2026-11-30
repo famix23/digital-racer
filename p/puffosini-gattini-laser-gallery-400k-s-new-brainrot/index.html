@@ -32,7 +32,7 @@
  "name": "⚡ Puffosini Gattini | Laser Gallery | 400K/s | New Brainrot",
  "sku": "puffosini-gattini-laser-gallery-400k-s-new-brainrot",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. Puffosini Gattini Laser Gallery 400K/s New Brainrot. Puffosini Gattini — Laser Gallery ($400K/s) | Brainrot Royale Custom Requests: Need any Brainrot from Prestige, Bell, or Laser gallery? Send name/photo and we'll try to get it ASAP! Any per-second earnings shown are in-game resources.",
+ "description": "Puffosini Gattini | Laser Gallery | 400K/s | New Brainrot Puffosini Gattini — Laser Gallery ($400K/s) | Brainrot Royale How to Buy: Order & send your Game ID (UID) → Fast delivery (1–5 mins) Online / Offline: Online = fast delivery | Offline = reply & deliver ASAP",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-puffosini-gattini-laser-gallery-400k-s-new-br-6ce786eb6d51.jpg"
  ],
@@ -318,7 +318,17 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. Puffosini Gattini Laser Gallery 400K/s New Brainrot.</p><p>Puffosini Gattini — Laser Gallery ($400K/s) | Brainrot Royale</p><p>Custom Requests: Need any Brainrot from Prestige, Bell, or Laser gallery? Send name/photo and we&#x27;ll try to get it ASAP!</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">⚡ Puffosini Gattini | Laser Gallery | 400K/s | New Brainrot
+
+Puffosini Gattini — Laser Gallery ($400K/s) | Brainrot Royale
+
+
+
+How to Buy: Order &amp; send your Game ID (UID) → Fast delivery (1–5 mins)
+
+
+
+Online / Offline: Online = fast delivery | Offline = reply &amp; deliver ASAP</div></div>
       </div>
     </div>
     
@@ -482,7 +492,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

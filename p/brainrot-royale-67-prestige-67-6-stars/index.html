@@ -32,7 +32,7 @@
  "name": "⭐️⭐️𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑹𝑶𝒀𝑨𝑳𝑬 ⭐️67⭐️ Prestige 67 -⭐️6 STARS⭐️⭐️",
  "sku": "brainrot-royale-67-prestige-67-6-stars",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. BRAINROT ROYALE 67 Prestige 67 - 6 STARS. 𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑹𝑶𝒀𝑨𝑳𝑬 67 Prestige 67 - 6 STARS Please Read Carefully: Price per 1 Brainrot Before paying, please check with DigitalRacer if the Brainrot is in stock and when I can deliver it. There is no cooldown for this item; if you don't mind waiting, you can reserve a Brainrot. How the transaction works: You pay for the item You provide your ID I send you a friend request We load into the BRAINROT BATTLE WoW map I send you the purchased item You confirm the payment and leave a review (optional) Any per-second earnings shown are in-game resources.",
+ "description": "𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑹𝑶𝒀𝑨𝑳𝑬 67 Prestige 67 - 6 STARS Please Read Carefully: Price per 1 Brainrot There is no cooldown for this item; if you don't mind waiting, you can reserve a Brainrot. How the transaction works: You pay for the item You provide your ID I send you a friend request We load into the BRAINROT BATTLE WoW map I send you the purchased item",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-brainrot-royale-67-prestige-67-6-stars-b71946173997.jpg"
  ],
@@ -318,7 +318,34 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. BRAINROT ROYALE 67 Prestige 67 - 6 STARS.</p><p>⭐️⭐️𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑹𝑶𝒀𝑨𝑳𝑬 ⭐️67⭐️ Prestige 67 -⭐️6 STARS⭐️⭐️</p><p>📌 Please Read Carefully:</p><p>⛔ Price per 1 Brainrot</p><p>🔸 Before paying, please check with DigitalRacer if the Brainrot is in stock and when I can deliver it.</p><p>🔸 There is no cooldown for this item; if you don&#x27;t mind waiting, you can reserve a Brainrot.</p><p>📌 How the transaction works:</p><p>🔻 You pay for the item</p><p>🔻 You provide your ID</p><p>🔻 I send you a friend request</p><p>🔻 We load into the *BRAINROT BATTLE* WoW map</p><p>🔻 I send you the purchased item</p><p>🔻 You confirm the payment and leave a review (optional)</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">⭐️⭐️𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑹𝑶𝒀𝑨𝑳𝑬 ⭐️67⭐️ Prestige 67 -⭐️6 STARS⭐️⭐️
+
+📌 Please Read Carefully:
+
+
+
+⛔ Price per 1 Brainrot
+
+
+
+
+🔸 There is no cooldown for this item; if you don&#x27;t mind waiting, you can reserve a Brainrot.
+
+
+
+📌 How the transaction works:
+
+
+
+🔻 You pay for the item
+
+🔻 You provide your ID
+
+🔻 I send you a friend request
+
+🔻 We load into the *BRAINROT BATTLE* WoW map
+
+🔻 I send you the purchased item</div></div>
       </div>
     </div>
     
@@ -482,7 +509,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

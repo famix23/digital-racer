@@ -32,7 +32,7 @@
  "name": "BENTLY & MIRADO SPORTS CAR ⭐3-XSUIT⭐POSIDEN X-SUIT(2-STAR)⭐82 MYTHIC⭐3x ult set⭐WINTER HIGHNESS ULT-SET⭐29 LAB⭐DUCATI SHIRT⭐M416 SHINOBI & GLACIER MAX⭐",
  "sku": "bently-mirado-sports-car-3-xsuit-posiden-x-suit-2-star-82-mythic-3x",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes 82 Mythic items and DBS. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. Account Level High 80 82x Single Mythic Total 60x Pro Collection Level SPORTS CAR BENTLEY FLYING SPORT CAR ANNIVERSARY MIRADO SPORT CAR X Suit Posidon Lvl 2 X Suit Fiore Lvl 1 X Suit Silvanous Lvl 1 Winter Highness Ultimate Set Shinobi Sprit Ultimate Set Lunar Witch Set Visitionary Clairvoyant Set 29x Strong Gunlab M4 The Glacier Lvl 7 Max M4 The Shinobi Lvl 7 Max M4 The Fool Lvl 6 Final Form Ump The Glacier Lvl 4 SLR Nautical Expect Kill Msg Dbs Panthera Kill Msg Ump Marine Kill Msg M1 Guard - Batlle Lvl 1 Qbz Ice Lury Lvl 1 M762 8 Bit Lvl 1 Scarl Drop Base Lvl 1 Uzi Savnegary Lvl 1 Pp19 Skull Crusher Lvl 1 Pan Break Pad Lvl 1 M249 Predator Lvl 1 Awm Crimson Lvl 1 Other Rps Basic 9x Red Emblem 6x Mini Material Masked Physic Helmet Fool Bagpack",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-bently-mirado-sports-car-3-xsuit-posi-3b9aa21e703f.jpg"
  ],
@@ -318,7 +318,45 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes 82 Mythic items and DBS.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Account Level High 80
+82x Single Mythic Total 
+60x Pro Collection Level 
+
+SPORTS CAR 🚗
+BENTLEY FLYING SPORT CAR
+ANNIVERSARY MIRADO SPORT CAR
+
+X Suit Posidon Lvl 2 ⭐⭐
+X Suit Fiore Lvl 1 ⭐
+X Suit Silvanous Lvl 1 ⭐
+Winter Highness Ultimate Set 
+Shinobi Sprit Ultimate Set 
+Lunar Witch Set
+Visitionary Clairvoyant Set
+
+29x Strong Gunlab
+M4 The Glacier Lvl 7 Max 
+M4 The Shinobi Lvl 7 Max 
+M4 The Fool Lvl 6 Final Form 
+Ump The Glacier Lvl 4
+SLR Nautical Expect Kill Msg
+Dbs Panthera Kill Msg 
+Ump Marine Kill Msg 
+M1 Guard - Batlle Lvl 1
+Qbz Ice Lury Lvl 1 
+M762 8 Bit Lvl 1 
+Scarl Drop Base Lvl 1 
+Uzi Savnegary Lvl 1 
+Pp19 Skull Crusher Lvl 1 
+Pan Break Pad Lvl 1
+M249 Predator Lvl 1 
+Awm Crimson Lvl 1 
+Other Rps Basic 
+
+9x Red Emblem 
+6x Mini Material 
+Masked Physic Helmet 
+Fool Bagpack</div></div>
       </div>
     </div>
     
@@ -482,7 +520,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

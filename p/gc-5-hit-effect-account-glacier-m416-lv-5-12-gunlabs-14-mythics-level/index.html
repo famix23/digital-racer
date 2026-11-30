@@ -32,7 +32,7 @@
  "name": "GC 5 HIT EFFECT ACCOUNT | GLACIER M416 LV.5 | 12 GUNLABS | 14 MYTHICS | LEVEL 67 | COLLECTION 38 | 5 MINI MATERIALS",
  "sku": "gc-5-hit-effect-account-glacier-m416-lv-5-12-gunlabs-14-mythics-level",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Gun Lab skins. GC 5 HIT EFFECT ACCOUNT GLACIER M416 LV.5 12 GUNLABS 14 MYTHICS LEVEL 67 COLLECTION 38 5 MINI MATERIALS. Account Levl 67(high) Collection Levl 38 14x Mythic Fashion Fake pooni Session Rp on/Maxx Loaded Inventry 12x Gunlabs Glacier-M416(Lv.5) More 3,2,1 5-Mini Material LOGINS DEATILS Mail + Num",
+ "description": "PUBG Mobile Account. Account Levl 67(high) Collection Levl 38 14x Mythic Fashion Fake pooni Session Rp on/Maxx Loaded Inventry 12x Gunlabs Glacier-M416(Lv.5) More 3,2,1 5-Mini Material LOGINS DEATILS Mail + Num",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-gc-5-hit-effect-account-glacier-m416-lv-5-12-247aca6355e8.webp"
  ],
@@ -318,7 +318,18 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Gun Lab skins. GC 5 HIT EFFECT ACCOUNT GLACIER M416 LV.5 12 GUNLABS 14 MYTHICS LEVEL 67 COLLECTION 38 5 MINI MATERIALS.</p><p>Account Levl 67(high)</p><p>Collection Levl 38</p><p>14x Mythic Fashion</p><p>Fake pooni</p><p>Session Rp on/Maxx</p><p>Loaded Inventry</p><p>12x Gunlabs</p><p>Glacier-M416(Lv.5)</p><p>More 3,2,1</p><p>5-Mini Material</p><p>LOGINS DEATILS</p><p>Mail + Num</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Account Levl 67(high)
+Collection Levl 38
+14x Mythic Fashion
+Fake pooni
+Session Rp on/Maxx
+Loaded Inventry
+12x Gunlabs
+Glacier-M416(Lv.5)
+More 3,2,1
+5-Mini Material
+LOGINS DEATILS
+ Mail + Num</div></div>
       </div>
     </div>
     
@@ -482,7 +493,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

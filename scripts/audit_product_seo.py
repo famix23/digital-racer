@@ -119,7 +119,7 @@ def main():
         # Generic in-game items cover other games. Never manufacture PUBG
         # Mobile attribution from that broad catalog category alone.
         if item.get("category") == "In-Game Items":
-            source = str(item.get("title", "")) + " " + str(item.get("description", ""))
+            source = " ".join(str(item.get(field, "")) for field in ("source_game", "title", "description"))
             if "pubg mobile" not in source.casefold() and description.startswith("PUBG Mobile In-Game Item"):
                 failures.append(f"{label}: invented PUBG Mobile attribution")
 

@@ -32,7 +32,7 @@
  "name": "NEW 💥 Sixtino Seventino 8M 💥 Prestige 💥 Royel Mode / 0 Start ⭐",
  "sku": "new-sixtino-seventino-8m-prestige-royel-mode-0-start",
  "category": "PUBG Mobile In-Game Item",
- "description": "NEW Sixtino Seventino 8M Prestige Royel Mode / 0 Start. Shop this PUBG Mobile in-game item at Digital Racer. Check the quantity and transfer requirements before ordering.",
+ "description": "NEW Sixtino Seventino 8M Prestige Royel Mode / 0 Start Available Unlimited Super fast Delivery",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-new-sixtino-seventino-8m-prestige-royel-mode-c2c2abbbd956.jpg"
  ],
@@ -318,7 +318,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>NEW Sixtino Seventino 8M Prestige Royel Mode / 0 Start. Shop this PUBG Mobile in-game item at Digital Racer.</p><p>Check the quantity and transfer requirements before ordering.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">NEW 💥 Sixtino Seventino 8M 💥 Prestige 💥 Royel Mode  / 0 Start ⭐
+
+Available Unlimited
+
+
+
+Super fast Delivery</div></div>
       </div>
     </div>
     
@@ -482,7 +488,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

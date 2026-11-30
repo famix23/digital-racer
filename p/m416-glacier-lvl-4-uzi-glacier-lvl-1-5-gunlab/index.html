@@ -32,7 +32,7 @@
  "name": "M416 GLACIER LVL 4 | UZI GLACIER LVL 1 | 5 GUNLAB",
  "sku": "m416-glacier-lvl-4-uzi-glacier-lvl-1-5-gunlab",
  "category": "PUBG Mobile Account",
- "description": "M416 GLACIER LVL 4 UZI GLACIER LVL 1 5 GUNLAB. See the inventory details for this PUBG Mobile account. The offer lists account level 60, collection level 35 and 5 Gun Lab skins. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. ACCOUNT LEVEL 60 EVO LEVEL 58 COLLECTION LVL 35 05X TOTAL GUNLAB 03X MINI MATERIAL M416 THE GLACIER LVL 4 UZI THE GLACIER LVL 1 DBS PANTHERA PRIME LVL 1 MP7 CANDIED HAUNTER LVL 1 VSS WINTER PATROL LVL 1 EXTRA MYTHIC SUGARSPELL CURSE SET ABERRANT SURGEON SET SNOWPAW SCOUT SET TUNDRAWALK AGENT SET AND MANY MORE... EXTRA INVENTORY 06X MYHTIC EMBLEM 03X MINI MATERIALS 13X PAINTS 11X STAR FRAGMENTS LOGINS TYPE 3RD EMAIL OTHER EMPTY",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m416-glacier-lvl-4-uzi-glacier-lvl-1-5-gunlab-2c943c5a6791.jpg"
  ],
@@ -318,7 +318,34 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>M416 GLACIER LVL 4 UZI GLACIER LVL 1 5 GUNLAB. See the inventory details for this PUBG Mobile account.</p><p>The offer lists account level 60, collection level 35 and 5 Gun Lab skins.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">ACCOUNT LEVEL 60
+EVO LEVEL 58
+COLLECTION LVL 35
+
+05X TOTAL GUNLAB
+    03X MINI MATERIAL
+M416 THE GLACIER LVL 4
+UZI THE GLACIER LVL 1
+DBS PANTHERA PRIME LVL 1
+MP7 CANDIED HAUNTER LVL 1
+VSS WINTER PATROL LVL 1
+
+ EXTRA MYTHIC 
+SUGARSPELL CURSE SET
+ABERRANT SURGEON SET
+SNOWPAW SCOUT SET
+TUNDRAWALK AGENT SET
+AND MANY MORE... 
+
+ EXTRA INVENTORY
+06X MYHTIC EMBLEM
+03X MINI MATERIALS
+13X PAINTS
+11X STAR FRAGMENTS
+
+ LOGINS TYPE
+3RD EMAIL
+OTHER EMPTY</div></div>
       </div>
     </div>
     
@@ -482,7 +509,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

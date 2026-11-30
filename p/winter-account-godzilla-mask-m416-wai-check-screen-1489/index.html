@@ -32,7 +32,7 @@
  "name": "🎄❄️WINTER ACCOUNT❄️🎄 |🦕GODZILLA MASK🦖|💥M416 WAI💥| 📸 CHECK SCREEN❗️............1489",
  "sku": "winter-account-godzilla-mask-m416-wai-check-screen-1489",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Mythic items. WINTER ACCOUNT GODZILLA MASK M416 WAI CHECK SCREEN ............1489. Level 66 Rank Gold Mythic skins 20+ Leveled weapons No Kill chats No Sport cars No PUBG MOBILE | NEW YEAR ACCOUNT FULL CHANGE OF BINDINGS TO YOUR DATA Your new account is the beginning of a new winter story! Perhaps this is the account you were looking for among the New Year's gifts!",
+ "description": "remove the @ Level 66 Rank Gold Mythic skins 20+ Leveled weapons No Kill chats No Sport cars No PUBG MOBILE | NEW YEAR ACCOUNT remove the @ FULL CHANGE OF BINDINGS TO YOUR DATA Your new account is the beginning of a new winter story! Perhaps this is the account you were looking for among the New Year's gifts!",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-winter-account-godzilla-mask-m416-wai-check-s-129afd21812c.webp"
  ],
@@ -318,7 +318,27 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Mythic items. WINTER ACCOUNT GODZILLA MASK M416 WAI CHECK SCREEN ............1489.</p><p>Level</p><p>66</p><p>Rank</p><p>Gold</p><p>Mythic skins</p><p>20+</p><p>Leveled weapons</p><p>No</p><p>Kill chats</p><p>No</p><p>Sport cars</p><p>No</p><p>🎄❄️ PUBG MOBILE | NEW YEAR ACCOUNT ❄️🎄</p><p>🔐 FULL CHANGE OF BINDINGS TO YOUR DATA ✅</p><p>☃️ Your new account is the beginning of a new winter story! ✨ Perhaps this is the account you were looking for among the New Year&#x27;s gifts!</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">remove the @
+Level
+<strong>66</strong>
+Rank
+<strong>Gold</strong>
+Mythic skins
+<strong>20+</strong>
+Leveled weapons
+<strong>No</strong>
+Kill chats
+<strong>No</strong>
+Sport cars
+<strong>No</strong>
+🎄❄️ PUBG MOBILE | NEW YEAR ACCOUNT ❄️🎄
+
+
+remove the @
+
+🔐 FULL CHANGE OF BINDINGS TO YOUR DATA ✅
+
+☃️ Your new account is the beginning of a new winter story! ✨ Perhaps this is the account you were looking for among the New Year&#x27;s gifts!</div></div>
       </div>
     </div>
     
@@ -482,7 +502,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

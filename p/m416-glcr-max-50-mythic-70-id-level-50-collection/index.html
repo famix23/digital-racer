@@ -32,7 +32,7 @@
  "name": "M416 GLCR MAX|❤️50+ MYTHIC| 70 ID LEVEL|50 COLLECTION",
  "sku": "m416-glcr-max-50-mythic-70-id-level-50-collection",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Gun Lab skins and Mythic items. M416 GLCR MAX 50+ MYTHIC 70 ID LEVEL 50 COLLECTION. WEDDING TUXEDO + M4 x AKM COMBO + GOOD INVENTORY 18 MYTHIC 57 ID LEVEL 37.5 COLLECTION WEDDING TUXEDO SET GOLDEN CLAW SET PINEAPPLE SHIRT PINEAPPLE GLASSES GUNLAB M416 GC MAX ( NADE ) AKM GLCR 2 SCARL BLASTER 3 AWM COMMANDER 1 M24 CIRCLE OF LIFE 1 DP28 REBEL 1 VSS WINTER 1 OTHER BASIC MYTHIC/OUTFITS GOLDEN CLAW SET UNDERWORLD SET S28 BACKPACK MYTHIC GLIDER LOGINS:- CLEAE MAIL + NUMBER",
+ "description": "PUBG Mobile Account. WEDDING TUXEDO + M4 x AKM COMBO + GOOD INVENTORY 18 MYTHIC 57 ID LEVEL 37.5 COLLECTION WEDDING TUXEDO SET GOLDEN CLAW SET PINEAPPLE SHIRT PINEAPPLE GLASSES GUNLAB M416 GC MAX ( NADE ) AKM GLCR 2 SCARL BLASTER 3 AWM COMMANDER 1 M24 CIRCLE OF LIFE 1 DP28 REBEL 1 VSS WINTER 1 OTHER BASIC MYTHIC/OUTFITS GOLDEN CLAW SET UNDERWORLD SET S28 BACKPACK MYTHIC GLIDER LOGINS:- CLEAE MAIL + NUMBER",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m416-glcr-max-50-mythic-70-id-level-50-collec-d09baf5063ab.jpg"
  ],
@@ -318,7 +318,40 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Gun Lab skins and Mythic items. M416 GLCR MAX 50+ MYTHIC 70 ID LEVEL 50 COLLECTION.</p><p>WEDDING TUXEDO + M4 x AKM COMBO + GOOD INVENTORY</p><p>❤️18 MYTHIC</p><p>❤️57 ID LEVEL</p><p>❤️37.5 COLLECTION</p><p>❤️WEDDING TUXEDO SET</p><p>❤️GOLDEN CLAW SET</p><p>❤️PINEAPPLE SHIRT</p><p>❤️PINEAPPLE GLASSES</p><p>🔫GUNLAB</p><p>🔫M416 GC MAX</p><p>( NADE )</p><p>🔫AKM GLCR 2</p><p>🔫SCARL BLASTER 3</p><p>🔫AWM COMMANDER 1</p><p>🔫M24 CIRCLE OF LIFE 1</p><p>🔫DP28 REBEL 1</p><p>🔫VSS WINTER 1</p><p>🔫OTHER BASIC</p><p>👕MYTHIC/OUTFITS</p><p>👕GOLDEN CLAW SET</p><p>👕UNDERWORLD SET</p><p>👕S28 BACKPACK</p><p>👕MYTHIC GLIDER</p><p>⚡️LOGINS:- CLEAE</p><p>⚡️MAIL + NUMBER</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">WEDDING TUXEDO + M4 x AKM COMBO + GOOD INVENTORY
+
+❤️18 MYTHIC
+❤️57 ID LEVEL
+❤️37.5 COLLECTION
+
+❤️WEDDING TUXEDO SET
+❤️GOLDEN CLAW SET
+
+❤️PINEAPPLE SHIRT
+❤️PINEAPPLE GLASSES
+
+  🔫GUNLAB
+
+🔫M416 GC MAX
+                ( NADE )
+🔫AKM GLCR 2
+🔫SCARL BLASTER 3
+🔫AWM COMMANDER 1
+🔫M24 CIRCLE OF LIFE 1
+🔫DP28 REBEL 1
+🔫VSS WINTER 1
+🔫OTHER BASIC
+
+ 👕MYTHIC/OUTFITS
+
+👕GOLDEN CLAW SET
+👕UNDERWORLD SET
+
+👕S28 BACKPACK
+👕MYTHIC GLIDER
+
+⚡️LOGINS:- CLEAE
+⚡️MAIL + NUMBER</div></div>
       </div>
     </div>
     
@@ -482,7 +515,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

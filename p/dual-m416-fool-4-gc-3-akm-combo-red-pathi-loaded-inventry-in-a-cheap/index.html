@@ -32,7 +32,7 @@
  "name": "DUAL M416 + FOOL 4 + GC 3 + AKM COMBO + RED PATHI + LOADED INVENTRY IN A CHEAP",
  "sku": "dual-m416-fool-4-gc-3-akm-combo-red-pathi-loaded-inventry-in-a-cheap",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and The Fool. DUAL M416 + FOOL 4 + GC 3 + AKM COMBO + RED PATHI + LOADED INVENTRY IN A CHEAP. Account Levl 72(high) Collection Levl 51 58x Mythic Fashion TIttle Mythic Fashion Sesson Rp on/Maxx Loaded Inventry Pilot Jacket Gunslinger Set Field Huntress Set Warriors of Nut Set Crazy Clown Set Succubs Set Mansion Maiden Set Mai style Set Urban Herald Set Naruto Outfit Set Elite Hidden Leaf Ninja Set Wrestler,s Set Brownler Master Set Palace Musician Set Yippee Yeti Set More Set, 19x Gunlabs The Fool-M416(Lv.4) Glacier-M416(Lv.3) Sandspring Dominion-AKM (Lv.1) 8-Bit Blast-UMP45(Lv.3) Splendid Assault-S1897(MAXX) Chow Blaster-Scar-L(Maxx) More 3,2,1 1x Mythic Glider 3-Mythic Emblem 2-Mini Material 1-Big Material LOGINS DEATILS MAIL + NUM",
+ "description": "PUBG Mobile Account. Account Levl 72(high) Collection Levl 51 58x Mythic Fashion TIttle Mythic Fashion Sesson Rp on/Maxx Loaded Inventry Pilot Jacket Gunslinger Set Field Huntress Set Warriors of Nut Set Crazy Clown Set Succubs Set Mansion Maiden Set Mai style Set Urban Herald Set Naruto Outfit Set Elite Hidden Leaf Ninja Set Wrestler,s Set Brownler Master Set Palace Musician Set Yippee Yeti Set More Set, 19x Gunlabs The Fool-M416(Lv.4) Glacier-M416(Lv.3) Sandspring Dominion-AKM (Lv.1) 8-Bit Blast-UMP45(Lv.3) Splendid Assault-S1897(MAXX) Chow Blaster-Scar-L(Maxx) More 3,2,1 1x Mythic Glider 3-Mythic Emblem 2-Mini Material 1-Big Material LOGINS DEATILS MAIL + NUM",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-dual-m416-fool-4-gc-3-akm-combo-red-pathi-loa-b8b71784f50c.webp"
  ],
@@ -318,7 +318,43 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and The Fool. DUAL M416 + FOOL 4 + GC 3 + AKM COMBO + RED PATHI + LOADED INVENTRY IN A CHEAP.</p><p>Account Levl 72(high)</p><p>Collection Levl 51</p><p>58x Mythic Fashion</p><p>TIttle Mythic Fashion</p><p>Sesson Rp on/Maxx</p><p>Loaded Inventry</p><p>Pilot Jacket</p><p>Gunslinger Set</p><p>Field Huntress Set</p><p>Warriors of Nut Set</p><p>Crazy Clown Set</p><p>Succubs Set</p><p>Mansion Maiden Set</p><p>Mai style Set</p><p>Urban Herald Set</p><p>Naruto Outfit Set</p><p>Elite Hidden Leaf Ninja Set</p><p>Wrestler,s Set</p><p>Brownler Master Set</p><p>Palace Musician Set</p><p>Yippee Yeti Set</p><p>More Set,</p><p>19x Gunlabs</p><p>The Fool-M416(Lv.4)</p><p>Glacier-M416(Lv.3)</p><p>Sandspring Dominion-AKM (Lv.1)</p><p>8-Bit Blast-UMP45(Lv.3)</p><p>Splendid Assault-S1897(MAXX)</p><p>Chow Blaster-Scar-L(Maxx)</p><p>More 3,2,1</p><p>1x Mythic Glider</p><p>3-Mythic Emblem</p><p>2-Mini Material</p><p>1-Big Material</p><p>LOGINS DEATILS</p><p>MAIL + NUM</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Account Levl 72(high)
+Collection Levl 51
+58x Mythic Fashion
+TIttle Mythic Fashion
+Sesson Rp on/Maxx
+Loaded Inventry
+Pilot Jacket
+Gunslinger Set
+Field Huntress Set
+Warriors of Nut Set
+Crazy Clown Set
+Succubs Set
+Mansion Maiden Set
+Mai style Set
+Urban Herald Set
+Naruto Outfit Set
+Elite Hidden Leaf Ninja Set
+Wrestler,s Set
+Brownler Master Set
+Palace Musician Set
+Yippee Yeti Set
+More Set,
+19x Gunlabs
+The Fool-M416(Lv.4)
+Glacier-M416(Lv.3)
+Sandspring Dominion-AKM (Lv.1)
+8-Bit Blast-UMP45(Lv.3)
+Splendid Assault-S1897(MAXX)
+Chow Blaster-Scar-L(Maxx)
+More 3,2,1
+1x Mythic Glider
+3-Mythic Emblem
+2-Mini Material
+1-Big Material
+
+LOGINS DEATILS
+ MAIL + NUM</div></div>
       </div>
     </div>
     
@@ -482,7 +518,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

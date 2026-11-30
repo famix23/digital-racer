@@ -32,7 +32,7 @@
  "name": "NEAR M-TAG 🔥 | 303 MYTHICS | 28 ULTIMATES | PHARAOH MAX | DROP CAR",
  "sku": "near-m-tag-303-mythics-28-ultimates-pharaoh-max-drop-car",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Account level 76, Collection level 77, 303 Mythic items and Golden Pharaoh. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "NEAR TO M-TAG & ULTIMATE FASHION | 77 COLLECTION | 303 MYTHICS | 28X ULTIMATES | PHARAOH MAX | 8X LOOT CRATES | DROP CAR Beast-inventory PUBG Mobile account – very close to M-Tag and Ultimate Fashion! Collection Level 77 with 303 Mythics, 28 Ultimate sets, a maxed Golden Pharaoh X-Suit, a Drop Car and all face, hair & beard options. ACCOUNT OVERVIEW • Collection Level 77 • Account Level 76 • Near M-Tag & Ultimate Fashion title • The Lover's Grace title • K/D 6.68 | 38 wins • Prime active • Beast inventory • All login clear – full access X-SUITS & ULTIMATE SETS • Golden Pharaoh X-Suit – MAX level • 28x Ultimate (GILT) sets incl. couple sets • 303 total Mythics • Honor of Kings collab outfits • All face, hair & beard options unlocked GUN LAB • 8x guns with Loot Crate • Upgradable guns with effects & kill messages • Showroom weapon rack fully loaded VEHICLES • 1x Drop Car • 4x Sports cars • Bentley & Lamborghini supercar skins • Full Auto Showroom garage EXTRAS • Godzilla & lion companion pets • Good emote collection • Collection Showroom setup DELIVERY • All login clear • Full access – login details provided after purchase • Fast delivery Check the screenshots for full proof of items!",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-near-m-tag-303-mythics-28-ultimates-p-e56493a75b4c.jpg"
  ],
@@ -318,7 +318,49 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Account level 76, Collection level 77, 303 Mythic items and Golden Pharaoh.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥 NEAR TO M-TAG &amp; ULTIMATE FASHION | 77 COLLECTION | 303 MYTHICS | 28X ULTIMATES | PHARAOH MAX | 8X LOOT CRATES | DROP CAR 🔥
+
+Beast-inventory PUBG Mobile account – very close to M-Tag and Ultimate Fashion! Collection Level 77 with 303 Mythics, 28 Ultimate sets, a maxed Golden Pharaoh X-Suit, a Drop Car and all face, hair &amp; beard options.
+
+✅ ACCOUNT OVERVIEW
+• Collection Level 77
+• Account Level 76
+• Near M-Tag &amp; Ultimate Fashion title
+• The Lover&#x27;s Grace title
+• K/D 6.68 | 38 wins
+• Prime active
+• Beast inventory
+• All login clear – full access
+
+👑 X-SUITS &amp; ULTIMATE SETS
+• Golden Pharaoh X-Suit – MAX level
+• 28x Ultimate (GILT) sets incl. couple sets
+• 303 total Mythics
+• Honor of Kings collab outfits
+• All face, hair &amp; beard options unlocked
+
+🔫 GUN LAB
+• 8x guns with Loot Crate
+• Upgradable guns with effects &amp; kill messages
+• Showroom weapon rack fully loaded
+
+🚗 VEHICLES
+• 1x Drop Car
+• 4x Sports cars
+• Bentley &amp; Lamborghini supercar skins
+• Full Auto Showroom garage
+
+🐾 EXTRAS
+• Godzilla &amp; lion companion pets
+• Good emote collection
+• Collection Showroom setup
+
+📦 DELIVERY
+• All login clear
+• Full access – login details provided after purchase
+• Fast delivery
+
+📸 Check the screenshots for full proof of items!</div></div>
       </div>
     </div>
     
@@ -482,7 +524,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

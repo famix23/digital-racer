@@ -32,7 +32,7 @@
  "name": "PUBG MOBILE ACCOUNT | INVENTORY & ACCOUNT DETAILS NOT SPECIFIED | PUBG MOBILE",
  "sku": "pubg-mobile-account-inventory-account-details-not-specified-pubg",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale. INVENTORY & ACCOUNT DETAILS NOT SPECIFIED PUBG MOBILE. PUBG MOBILE ACCOUNT PUBG MOBILE ACCOUNT AVAILABLE A PUBG Mobile account available for purchase. ACCOUNT INFORMATIONFeatureDetailsGamePUBG MobileAccount LevelNot SpecifiedRankNot SpecifiedOutfits & SkinsNot SpecifiedUpgradeable WeaponsNot SpecifiedVehicle SkinsNot SpecifiedUC BalanceNot SpecifiedAccount RegionNot SpecifiedLogin & Recovery DetailsNot SpecifiedACCOUNT HIGHLIGHTSThe seller has not provided specific information about the account's inventory, progression, collectibles, or linked login methods. PUBG MOBILE Additional account specifications have not been provided.",
+ "description": "PUBG MOBILE ACCOUNT PUBG MOBILE ACCOUNT AVAILABLE A PUBG Mobile account available for purchase. ACCOUNT INFORMATION FeatureDetails Game PUBG Mobile Account Level Not Specified Rank Not Specified Outfits & Skins Not Specified Upgradeable Weapons Not Specified Vehicle Skins Not Specified UC Balance Not Specified Account Region Not Specified Login & Recovery Details Not Specified ACCOUNT HIGHLIGHTS The seller has not provided specific information about the account's inventory, progression, collectibles, or linked login methods. PUBG MOBILE Additional account specifications have not been provided.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-inventory-account-details-not-specified-pubg-6dd644002933.webp"
  ],
@@ -318,7 +318,33 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale. INVENTORY &amp; ACCOUNT DETAILS NOT SPECIFIED PUBG MOBILE.</p><p>PUBG MOBILE ACCOUNT🎮 PUBG MOBILE ACCOUNT AVAILABLE</p><p>A PUBG Mobile account available for purchase.</p><p>ACCOUNT INFORMATIONFeatureDetailsGamePUBG MobileAccount LevelNot SpecifiedRankNot SpecifiedOutfits &amp; SkinsNot SpecifiedUpgradeable WeaponsNot SpecifiedVehicle SkinsNot SpecifiedUC BalanceNot SpecifiedAccount RegionNot SpecifiedLogin &amp; Recovery DetailsNot SpecifiedACCOUNT HIGHLIGHTSThe seller has not provided specific information about the account&#x27;s inventory, progression, collectibles, or linked login methods.</p><p>PUBG MOBILE</p><p>Additional account specifications have not been provided.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap"><strong>PUBG MOBILE ACCOUNT</strong>
+🎮 <strong>PUBG MOBILE ACCOUNT AVAILABLE</strong>
+A PUBG Mobile account available for purchase.
+<strong>ACCOUNT INFORMATION</strong>
+<table><thead><tr><th>Feature</th><th>Details</th></tr>
+</thead><tbody><tr><td><strong>Game</strong></td>
+<td>PUBG Mobile</td></tr>
+<tr><td><strong>Account Level</strong></td>
+<td>Not Specified</td></tr>
+<tr><td><strong>Rank</strong></td>
+<td>Not Specified</td></tr>
+<tr><td><strong>Outfits &amp; Skins</strong></td>
+<td>Not Specified</td></tr>
+<tr><td><strong>Upgradeable Weapons</strong></td>
+<td>Not Specified</td></tr>
+<tr><td><strong>Vehicle Skins</strong></td>
+<td>Not Specified</td></tr>
+<tr><td><strong>UC Balance</strong></td>
+<td>Not Specified</td></tr>
+<tr><td><strong>Account Region</strong></td>
+<td>Not Specified</td></tr>
+<tr><td><strong>Login &amp; Recovery Details</strong></td>
+<td>Not Specified</td></tr>
+</tbody></table><strong>ACCOUNT HIGHLIGHTS</strong>
+The seller has not provided specific information about the account&#x27;s inventory, progression, collectibles, or linked login methods.
+<strong>PUBG MOBILE</strong>
+<em>Additional account specifications have not been provided.</em></div></div>
       </div>
     </div>
     
@@ -482,7 +508,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

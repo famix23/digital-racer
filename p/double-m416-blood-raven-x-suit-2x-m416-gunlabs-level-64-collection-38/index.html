@@ -32,7 +32,7 @@
  "name": "DOUBLE M416 + BLOOD RAVEN X-SUIT | 2X M416 GUNLABS | LEVEL 64 | COLLECTION 38 | 9 GUNLABS | 4 MYTHIC EMBLEMS | LOADED INVENTORY",
  "sku": "double-m416-blood-raven-x-suit-2x-m416-gunlabs-level-64-collection-38",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Crimson Skyblade and X-Suit cosmetics. DOUBLE M416 + BLOOD RAVEN X-SUIT 2X M416 GUNLABS LEVEL 64 COLLECTION 38 9 GUNLABS 4 MYTHIC EMBLEMS LOADED. Account levl 64(high) Collection levl 38 Fake Pooni Sesson Rp on/Maxx Loaded Inventry Blood Raven X-Suit(1-Star) TDM STAFF Infiltrator Jacket Spring T-Shirt Mechanic Shirt Trench Coat Black shirt Thomas Shelby Mobsterer Mad Drifter Set Dino Dream Set Naruto Outfit Set Akaauki Set ESports Passion Set More Set, 9x Gunlab Rearing Immolation-M416(Lv.5) Crimson Skyblade-M416(Lv.2) Atomic Trigger-S12k(Lv.4) More 3,2,1 4-Mythic Emblem 2-Mini Material 52-Premuim Crate LOGIN DEATILS SINGLE MAIL",
+ "description": "PUBG Mobile Account. Account levl 64(high) Collection levl 38 Fake Pooni Sesson Rp on/Maxx Loaded Inventry Blood Raven X-Suit(1-Star) TDM STAFF Infiltrator Jacket Spring T-Shirt Mechanic Shirt Trench Coat Black shirt Thomas Shelby Mobsterer Mad Drifter Set Dino Dream Set Naruto Outfit Set Akaauki Set ESports Passion Set More Set, 9x Gunlab Rearing Immolation-M416(Lv.5) Crimson Skyblade-M416(Lv.2) Atomic Trigger-S12k(Lv.4) More 3,2,1 4-Mythic Emblem 2-Mini Material 52-Premuim Crate LOGIN DEATILS SINGLE MAIL",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-double-m416-blood-raven-x-suit-2x-m416-gunlab-b219039bf5cc.webp"
  ],
@@ -318,7 +318,35 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Crimson Skyblade and X-Suit cosmetics. DOUBLE M416 + BLOOD RAVEN X-SUIT 2X M416 GUNLABS LEVEL 64 COLLECTION 38 9 GUNLABS 4 MYTHIC EMBLEMS LOADED.</p><p>Account levl 64(high)</p><p>Collection levl 38</p><p>Fake Pooni</p><p>Sesson Rp on/Maxx</p><p>Loaded Inventry</p><p>Blood Raven X-Suit(1-Star)</p><p>TDM STAFF</p><p>Infiltrator Jacket</p><p>Spring T-Shirt</p><p>Mechanic Shirt</p><p>Trench Coat</p><p>Black shirt</p><p>Thomas Shelby Mobsterer</p><p>Mad Drifter Set</p><p>Dino Dream Set</p><p>Naruto Outfit Set</p><p>Akaauki Set</p><p>ESports Passion Set</p><p>More Set,</p><p>9x Gunlab</p><p>Rearing Immolation-M416(Lv.5)</p><p>Crimson Skyblade-M416(Lv.2)</p><p>Atomic Trigger-S12k(Lv.4)</p><p>More 3,2,1</p><p>4-Mythic Emblem</p><p>2-Mini Material</p><p>52-Premuim Crate</p><p>LOGIN DEATILS</p><p>SINGLE MAIL</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Account levl 64(high)
+Collection levl 38
+Fake Pooni
+Sesson Rp on/Maxx
+Loaded Inventry
+Blood Raven X-Suit(1-Star)
+TDM STAFF
+Infiltrator Jacket
+Spring T-Shirt
+Mechanic Shirt
+Trench Coat
+Black shirt
+Thomas Shelby Mobsterer
+Mad Drifter Set
+Dino Dream Set
+Naruto Outfit Set
+Akaauki Set
+ESports Passion Set
+More Set,
+9x Gunlab
+Rearing Immolation-M416(Lv.5)
+Crimson Skyblade-M416(Lv.2)
+Atomic Trigger-S12k(Lv.4)
+More 3,2,1
+4-Mythic Emblem
+2-Mini Material
+52-Premuim Crate
+LOGIN DEATILS
+ SINGLE MAIL</div></div>
       </div>
     </div>
     
@@ -482,7 +510,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

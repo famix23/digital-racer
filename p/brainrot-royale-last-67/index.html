@@ -32,7 +32,7 @@
  "name": "♦️BRAINROT ROYALE♦️LAST 67",
  "sku": "brainrot-royale-last-67",
  "category": "PUBG Mobile In-Game Item",
- "description": "BRAINROT ROYALE LAST 67. Shop this PUBG Mobile in-game item at Digital Racer. Check the collectible variant, star tier and in-game resource rate shown in the product image.",
+ "description": "BRAINROT ROYALE LAST 67 Hauhqvvdu",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-brainrot-royale-last-67-ddeda6d43a8c.jpg"
  ],
@@ -318,7 +318,9 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>BRAINROT ROYALE LAST 67. Shop this PUBG Mobile in-game item at Digital Racer.</p><p>Check the collectible variant, star tier and in-game resource rate shown in the product image.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">♦️BRAINROT ROYALE♦️LAST 67
+
+Hauhqvvdu</div><section class="dr-buyer-verification" aria-label="Listing verification questions"><h3>Before buying this listing</h3><p><strong>Listed item:</strong> ♦️BRAINROT ROYALE♦️LAST 67 · <strong>Listed price:</strong> $0.14 USD. This is supplier-provided listing information, not verified current stock.</p><ul><li>Confirm the exact item name, quantity, game mode and supported transfer method.</li><li>Check player ID, gift eligibility and any active event requirements for this item.</li></ul><p>Review product photographs and confirm availability, region and delivery terms with Digital Racer before payment.</p></section></div>
       </div>
     </div>
     
@@ -482,7 +484,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

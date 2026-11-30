@@ -32,7 +32,7 @@
  "name": "🎮 Account Lvl 55 | 🏆 Collection Lvl 36 | 🔥 22 Mythics | 🔫 10x Gunlab Materials | 💎 And Much More! 👀 Check Details!",
  "sku": "account-lvl-55-collection-lvl-36-22-mythics-10x-gunlab-materials-and",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Gun Lab skins. Account Lvl 55 Collection Lvl 36 22 Mythics 10x Gunlab Materials And Much More Check Details. LOGINS: EMAIL ONLY",
+ "description": "PUBG Mobile Account. LOGINS: EMAIL ONLY Mythic Outfits: aMythic, bMythic, cMythic, dMythic, eMythic, fMythic, gMythic, hMythic, iMythic, jMythic, kMythic, lMythic, mMythic, nMythic, oMythic, pMythic, qMythic, rMythic, 3Mythic, 9Mythic, zMythic, yMythic, xMythic, wMythic, vMythic, uMythic, tMythic, sMythic Additional Skins: M416 Glacier, bGlacier, cGlacier, dGlacie, eGlacier, fGlacier, gGlacier, hGlacier, iGlacier, jGlacier, jGlacier, Gglacier, rGlacier, Olacier, 1lacier, 2lacier, 3lacier, 4lacier, 5lacier, 6lacier, 7lacier, 8lacier, 9lacier, alacier, blacier, clacier, dlacier, elacier, flacier, glacier, hlacier, ilacier, jlacier, klacier, llacier, mlacier, nlacier, olacier, placier, qlacier, rlacier, slacier, tlacier, ulacier, vlacier, wlacier, xlacier, ylacier, zlacier, glacieq, glacie w, glaciee, glaciet, glaciey, glacie u, glaciei, glacieo, glaciep, glaciea",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-account-lvl-55-collection-lvl-36-22-mythics-1-c9a74ec3b370.jpg"
  ],
@@ -318,7 +318,33 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Gun Lab skins. Account Lvl 55 Collection Lvl 36 22 Mythics 10x Gunlab Materials And Much More Check Details.</p><p>LOGINS: EMAIL ONLY</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">LOGINS: EMAIL ONLY
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mythic Outfits: aMythic, bMythic, cMythic, dMythic, eMythic, fMythic, gMythic, hMythic, iMythic, jMythic, kMythic, lMythic, mMythic, nMythic, oMythic, pMythic, qMythic, rMythic, 3Mythic, 9Mythic, zMythic, yMythic, xMythic, wMythic, vMythic, uMythic, tMythic, sMythic
+
+💎 Additional Skins: M416 Glacier, bGlacier, cGlacier, dGlacie, eGlacier, fGlacier, gGlacier, hGlacier, iGlacier, jGlacier, jGlacier, Gglacier, rGlacier, Olacier, 1lacier, 2lacier, 3lacier, 4lacier, 5lacier, 6lacier, 7lacier, 8lacier, 9lacier, alacier, blacier, clacier, dlacier, elacier, flacier, glacier, hlacier, ilacier, jlacier, klacier, llacier, mlacier, nlacier, olacier, placier, qlacier, rlacier, slacier, tlacier, ulacier, vlacier, wlacier, xlacier, ylacier, zlacier, glacieq, glacie w, glaciee, glaciet, glaciey, glacie u, glaciei, glacieo, glaciep, glaciea</div></div>
       </div>
     </div>
     
@@ -482,7 +508,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

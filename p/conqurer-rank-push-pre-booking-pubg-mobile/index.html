@@ -32,7 +32,7 @@
  "name": "👑CONQURER  RANK PUSH  \n| PRE BOOKING |PUBG MOBILE |",
  "sku": "conqurer-rank-push-pre-booking-pubg-mobile",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Conqueror details. CONQURER RANK PUSH PRE BOOKING PUBG MOBILE. Conqueror Top 500 rank push Performed by esports-level players Supported servers: Asia, Middle East, Europe, NA, SA, KRJP QR login only; no password required Daily rank progress updates Limited slots No cheats or hacks",
+ "description": "PUBG Mobile Account. Conqueror Top 500 rank push Performed by esports-level players Supported servers: Asia, Middle East, Europe, NA, SA, KRJP QR login only; no password required Daily rank progress updates Limited slots No cheats or hacks",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-conqurer-rank-push-pre-booking-pubg-mobile-b1dddaec9518.jpg"
  ],
@@ -320,7 +320,14 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Conqueror details. CONQURER RANK PUSH PRE BOOKING PUBG MOBILE.</p><p>👑 Conqueror Top 500 rank push</p><p>🎮 Performed by esports-level players</p><p>🌍 Supported servers: Asia, Middle East, Europe, NA, SA, KRJP</p><p>🔐 QR login only; no password required</p><p>📈 Daily rank progress updates</p><p>💯 Limited slots</p><p>🛡️ No cheats or hacks</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">👑 Conqueror Top 500 rank push
+🎮 Performed by esports-level players
+🌍 Supported servers: Asia, Middle East, Europe, NA, SA, KRJP
+🔐 QR login only; no password required
+
+📈 Daily rank progress updates
+💯 Limited slots
+🛡️ No cheats or hacks</div></div>
       </div>
     </div>
     
@@ -484,7 +491,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

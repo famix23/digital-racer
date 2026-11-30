@@ -32,7 +32,7 @@
  "name": "🚘2 SPORTCAR🚘👻GOLDEN COSTUME👻⭐️2-X COSTUME⭐️💦M416 COVERED IN TIDE 5 AND TEAR‑OUT REV🐯 Level 69 Rank Gold Mythic skins 70+ Leveled weapons 30+ Kill chats 5+ ( 1522 )",
  "sku": "2-sportcar-golden-costume-2-x-costume-m416-covered-in-tide-5-and",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Mythic items. 2 SPORTCAR GOLDEN COSTUME 2-X COSTUME M416 COVERED IN TIDE 5 AND TEAR OUT REV Level 69 Rank Gold Mythic. Golden costume “Luminary of the Moon” Costume-X “Galadria” – 1 star. Costume-X “Ignis” – 2 stars. Myth costume “Marksman” 2 skins from the “Godzilla” collab 2 skins from the “Attack on Titan” collab Golden headgear “Wings of the Night” Golden glasses “Ghost Code” Top “Racer” (Red‑black and silver) Backpack “Jester” UAZ “Thunder Drive” Volkswagen “Volkswagen” Mirado Sports Car (Pink) Dodge “Dodge” RB Sports Car (Hellfire) M416 “Overwhelmed by the Tide” – level 5 AMR “Scorching Blessing” – level 4. P90 “Cunning Cybercat” – level 4. S12K “Atomic Trigger” – level 4. M416 “Ripping Roar” – level 3. M24 “Catalyst of Non‑Being” – level 3. Mk14 “Galactic Gilding” – level 4. AKM “Code Breaker” – level 3.",
+ "description": "PUBG Mobile Account. Golden costume “Luminary of the Moon” Costume-X “Galadria” – 1 star. Costume-X “Ignis” – 2 stars. Myth costume “Marksman” 2 skins from the “Godzilla” collab 2 skins from the “Attack on Titan” collab Golden headgear “Wings of the Night” Golden glasses “Ghost Code” Top “Racer” (Red‑black and silver) Backpack “Jester” UAZ “Thunder Drive” Volkswagen “Volkswagen” Mirado Sports Car (Pink) Dodge “Dodge” RB Sports Car (Hellfire) M416 “Overwhelmed by the Tide” – level 5 AMR “Scorching Blessing” – level 4. P90 “Cunning Cybercat” – level 4. S12K “Atomic Trigger” – level 4. M416 “Ripping Roar” – level 3. M24 “Catalyst of Non‑Being” – level 3. Mk14 “Galactic Gilding” – level 4. AKM “Code Breaker” – level 3.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-2-sportcar-golden-costume-2-x-costume-m416-co-33ea39e51b99.webp"
  ],
@@ -318,7 +318,29 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Mythic items. 2 SPORTCAR GOLDEN COSTUME 2-X COSTUME M416 COVERED IN TIDE 5 AND TEAR OUT REV Level 69 Rank Gold Mythic.</p><p>Golden costume “Luminary of the Moon”</p><p>Costume-X “Galadria” – 1 star.</p><p>Costume-X “Ignis” – 2 stars.</p><p>Myth costume “Marksman”</p><p>2 skins from the “Godzilla” collab</p><p>2 skins from the “Attack on Titan” collab</p><p>Golden headgear “Wings of the Night”</p><p>Golden glasses “Ghost Code”</p><p>Top “Racer” (Red‑black and silver)</p><p>Backpack “Jester”</p><p>UAZ “Thunder Drive”</p><p>Volkswagen “Volkswagen” Mirado Sports Car (Pink)</p><p>Dodge “Dodge” RB Sports Car (Hellfire)</p><p>M416 “Overwhelmed by the Tide” – level 5</p><p>AMR “Scorching Blessing” – level 4.</p><p>P90 “Cunning Cybercat” – level 4.</p><p>S12K “Atomic Trigger” – level 4.</p><p>M416 “Ripping Roar” – level 3.</p><p>M24 “Catalyst of Non‑Being” – level 3.</p><p>Mk14 “Galactic Gilding” – level 4.</p><p>AKM “Code Breaker” – level 3.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Golden costume “Luminary of the Moon”
+Costume-X “Galadria” – 1 star.
+Costume-X “Ignis” – 2 stars.
+Myth costume “Marksman”
+2 skins from the “Godzilla” collab
+2 skins from the “Attack on Titan” collab
+Golden headgear “Wings of the Night”
+Golden glasses “Ghost Code”
+Top “Racer” (Red‑black and silver)
+Backpack “Jester”
+
+UAZ “Thunder Drive”
+Volkswagen “Volkswagen” Mirado Sports Car (Pink)
+Dodge “Dodge” RB Sports Car (Hellfire)
+
+M416 “Overwhelmed by the Tide” – level 5
+AMR “Scorching Blessing” – level 4.
+P90 “Cunning Cybercat” – level 4.
+S12K “Atomic Trigger” – level 4.
+M416 “Ripping Roar” – level 3.
+M24 “Catalyst of Non‑Being” – level 3.
+Mk14 “Galactic Gilding” – level 4.
+AKM “Code Breaker” – level 3.</div></div>
       </div>
     </div>
     
@@ -482,7 +504,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

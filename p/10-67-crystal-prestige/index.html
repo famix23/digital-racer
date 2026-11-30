@@ -32,7 +32,7 @@
  "name": "✨ 10× 67 Crystal Prestige ✨",
  "sku": "10-67-crystal-prestige",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. 10 67 Crystal Prestige. Reliable Seller – Quick Replies Ordering Steps: 1. Share your UID once payment is done 2. Accept the friend request 3. Item delivered in 10–30 minutes Open all day, every day Any per-second earnings shown are in-game resources.",
+ "description": "10× 67 Crystal Prestige Ordering Steps: 1. Share your UID once payment is done 2. Accept the friend request 3. Item delivered in 10–30 minutes Open all day, every day",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-10-67-crystal-prestige-3f9859781baf.jpg"
  ],
@@ -318,7 +318,23 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. 10 67 Crystal Prestige.</p><p>🤝 Reliable Seller – Quick Replies</p><p>📩 Ordering Steps:</p><p>1. Share your UID once payment is done</p><p>2. Accept the friend request</p><p>3. Item delivered in 10–30 minutes</p><p>🕐 Open all day, every day</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">✨ 10× 67 Crystal Prestige ✨
+
+
+
+
+
+📩 Ordering Steps:
+
+1. Share your UID once payment is done
+
+2. Accept the friend request
+
+3. Item delivered in 10–30 minutes
+
+
+
+🕐 Open all day, every day</div></div>
       </div>
     </div>
     
@@ -482,7 +498,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

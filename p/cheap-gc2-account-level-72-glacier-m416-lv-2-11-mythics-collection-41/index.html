@@ -32,7 +32,7 @@
  "name": "CHEAP GC2 ACCOUNT 🔥 | LEVEL 72 | GLACIER M416 LV.2 | 11 MYTHICS | COLLECTION 41",
  "sku": "cheap-gc2-account-level-72-glacier-m416-lv-2-11-mythics-collection-41",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Gun Lab skins. CHEAP GC2 ACCOUNT LEVEL 72 GLACIER M416 LV.2 11 MYTHICS COLLECTION 41. GC 2 IN A CHEAP Account levl 72(high) Collection levl 41 11X Mathic Fashion Sesson Rp on/Maxx Fake Ponni Loaded Inventry Fleet Commander Set Marksman Set Dark Goth Set Elite Operative Set Galexy Messanger Set Succubus Set More Set, 2x Gunlabs Glacier-M416(Lv.2) Sweetheart Surge-M16A4(Lv.3) 8-Mini Material LOGINS DEATILS SINGLE MAIL",
+ "description": "PUBG Mobile Account. GC 2 IN A CHEAP Account levl 72(high) Collection levl 41 11X Mathic Fashion Sesson Rp on/Maxx Fake Ponni Loaded Inventry Fleet Commander Set Marksman Set Dark Goth Set Elite Operative Set Galexy Messanger Set Succubus Set More Set, 2x Gunlabs Glacier-M416(Lv.2) Sweetheart Surge-M16A4(Lv.3) 8-Mini Material LOGINS DEATILS SINGLE MAIL",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-cheap-gc2-account-level-72-glacier-m416-lv-2-4116519f128a.webp"
  ],
@@ -318,7 +318,26 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Gun Lab skins. CHEAP GC2 ACCOUNT LEVEL 72 GLACIER M416 LV.2 11 MYTHICS COLLECTION 41.</p><p>GC 2 IN A CHEAP</p><p>Account levl 72(high)</p><p>Collection levl 41</p><p>11X Mathic Fashion</p><p>Sesson Rp on/Maxx</p><p>Fake Ponni</p><p>Loaded Inventry</p><p>Fleet Commander Set</p><p>Marksman Set</p><p>Dark Goth Set</p><p>Elite Operative Set</p><p>Galexy Messanger Set</p><p>Succubus Set</p><p>More Set,</p><p>2x Gunlabs</p><p>Glacier-M416(Lv.2)</p><p>Sweetheart Surge-M16A4(Lv.3)</p><p>8-Mini Material</p><p>LOGINS DEATILS</p><p>SINGLE MAIL</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">GC 2 IN A CHEAP
+Account levl 72(high)
+Collection levl 41
+11X Mathic Fashion
+Sesson Rp on/Maxx
+Fake Ponni
+Loaded Inventry
+Fleet Commander Set
+Marksman Set
+Dark Goth Set
+Elite Operative Set
+Galexy Messanger Set
+Succubus Set
+More Set,
+2x Gunlabs
+Glacier-M416(Lv.2)
+Sweetheart Surge-M16A4(Lv.3)
+8-Mini Material
+LOGINS DEATILS
+SINGLE MAIL</div></div>
       </div>
     </div>
     
@@ -482,7 +501,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

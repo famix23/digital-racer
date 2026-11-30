@@ -32,7 +32,7 @@
  "name": "🦇BATMAN BACKPACK | 🧊 M416 GLACIER LEVEL 5 | 🖤 BLACK JERSEY |",
  "sku": "batman-backpack-m416-glacier-level-5-black-jersey",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier. BATMAN BACKPACK M416 GLACIER LEVEL 5 BLACK JERSEY. RARE BATMAN BACKPACK ACCOUNT Collection Level: 47 M416 Glacier – On-Hit Effect Exclusive Batman Backpack Blue Jersey + Blue Shorts Urban Walker Pants Much More Rare Items to Explore! Links Change In 5-6 DAYS!!!!!!!!!",
+ "description": "PUBG Mobile Account. RARE BATMAN BACKPACK ACCOUNT Collection Level: 47 M416 Glacier – On-Hit Effect Exclusive Batman Backpack Blue Jersey + Blue Shorts Urban Walker Pants Much More Rare Items to Explore! Instant Access & Fast Delivery! Links Change In 5-6 DAYS!!!!!!!!!",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-batman-backpack-m416-glacier-level-5-black-je-43241f7cbaec.png"
  ],
@@ -318,7 +318,18 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier. BATMAN BACKPACK M416 GLACIER LEVEL 5 BLACK JERSEY.</p><p>🦇RARE BATMAN BACKPACK ACCOUNT🔥</p><p>💎 Collection Level: 47</p><p>🧊 M416 Glacier – On-Hit Effect</p><p>🎒 Exclusive Batman Backpack</p><p>💙 Blue Jersey + Blue Shorts</p><p>👖 Urban Walker Pants</p><p>🔫 Much More Rare Items to Explore!</p><p>Links Change In 5-6 DAYS!!!!!!!!!</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🦇RARE BATMAN BACKPACK ACCOUNT🔥
+
+💎 Collection Level: 47
+🧊 M416 Glacier – On-Hit Effect
+🎒 Exclusive Batman Backpack
+💙 Blue Jersey + Blue Shorts
+👖 Urban Walker Pants
+🔫 Much More Rare Items to Explore!
+
+⚡ Instant Access &amp; Fast Delivery!
+
+Links Change In 5-6 DAYS!!!!!!!!!</div></div>
       </div>
     </div>
     
@@ -482,7 +493,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

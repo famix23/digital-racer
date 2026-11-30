@@ -32,7 +32,7 @@
  "name": "GLACIER MAXX ♥️61 MYTHIC ♥️ 76 ID LEVEL ♥️57 COLLECTION",
  "sku": "glacier-maxx-61-mythic-76-id-level-57-collection",
  "category": "PUBG Mobile Account",
- "description": "GLACIER MAXX 61 MYTHIC 76 ID LEVEL 57 COLLECTION. See the inventory details for this PUBG Mobile account. The offer lists 61 Mythic items, 11 Gun Lab skins and M416 Glacier. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. GLACIER MAXX 61 MYTHIC 76 ID LEVEL 57 COLLECTION 1400 Home Vote 11x GUNLAB M416 GLACIER MAX PANTHERA DBS MAX NIGHTSCAPE PP BIZON MAX 8BIT BLAST UMP45 LVL 3 STARCORE M762 LVL 3 GLIDED GALAXY MK14 LVL 3 Nautical Slr LVL 2 FAERIE LUSTER PAN LVL 1 other Gun Level 1 EXTRA Mythic DEADLY SICKLE SET WUKONG PRIME SET RARE ROYAL AURUM SET GRACEFUL WATCHER SET GLACIER HELMET",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-glacier-maxx-61-mythic-76-id-level-57-collect-44281ff62fea.webp"
  ],
@@ -318,7 +318,29 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>GLACIER MAXX 61 MYTHIC 76 ID LEVEL 57 COLLECTION. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 61 Mythic items, 11 Gun Lab skins and M416 Glacier.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">*GLACIER MAXX
+♥️61 MYTHIC
+♥️ 76 ID LEVEL 
+♥️57 COLLECTION
+ ♥️*1400 Home Vote* 
+  
+ 
+🔫11x  GUNLAB
+🔫 M416 GLACIER  MAX
+🔫 PANTHERA DBS MAX 
+🔫 NIGHTSCAPE PP BIZON MAX 
+🔫 8BIT BLAST UMP45 LVL 3 
+🔫 STARCORE M762 LVL 3 
+🔫 GLIDED GALAXY MK14 LVL 3 
+🔫 Nautical Slr LVL 2 
+🔫 FAERIE LUSTER PAN LVL 1
+other Gun Level 1
+👕EXTRA Mythic
+ 👕 DEADLY SICKLE SET 
+👕WUKONG PRIME SET RARE 
+ 👕 ROYAL AURUM SET 
+ 👕 GRACEFUL WATCHER SET 
+ 👕 GLACIER HELMET</div></div>
       </div>
     </div>
     
@@ -482,7 +504,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

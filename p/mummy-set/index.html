@@ -32,7 +32,7 @@
  "name": "MUMMY SET",
  "sku": "mummy-set",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Pharaoh. MUMMY SET. Official title: MUMMY SET PHARAOH MAX | GC MAX | IMPERIAL LVL 4 | M4 TECNO LVL 4 • PHARAOH X-SUIT MAX • GLACIER M416 MAX • IMPERIAL X-SUIT LVL 4 • M4 TECNO LVL 4 • GOOD INVENTORY RARE HIGHLIGHTS • WHITE MUMMY SET • BUGATTI BOLIDE • 2X BIG MATERIALS • HALLOWEEN BACKPACK • RACER TOP JACKET • ALAN WALKER TOP COLLECTION INFO • MULTIPLE HIGH-TIER UPGRADES • PREMIUM FASHION ITEMS • RARE COLLECTOR ACCOUNT VEHICLES • BUGATTI BOLIDE CHECK PHOTOS FOR COMPLETE INVENTORY LOGINS • ALL LOGINS",
+ "description": "PUBG Mobile Account. Official title: MUMMY SET PHARAOH MAX | GC MAX | IMPERIAL LVL 4 | M4 TECNO LVL 4 • PHARAOH X-SUIT MAX • GLACIER M416 MAX • IMPERIAL X-SUIT LVL 4 • M4 TECNO LVL 4 • GOOD INVENTORY RARE HIGHLIGHTS • WHITE MUMMY SET • BUGATTI BOLIDE • 2X BIG MATERIALS • HALLOWEEN BACKPACK • RACER TOP JACKET • ALAN WALKER TOP COLLECTION INFO • MULTIPLE HIGH-TIER UPGRADES • PREMIUM FASHION ITEMS • RARE COLLECTOR ACCOUNT VEHICLES • BUGATTI BOLIDE CHECK PHOTOS FOR COMPLETE INVENTORY LOGINS • ALL LOGINS",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-mummy-set-18d9ad7c3f7d.jpg"
  ],
@@ -318,7 +318,41 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Pharaoh. MUMMY SET.</p><p>Official title:</p><p>MUMMY SET</p><p>❗️PHARAOH MAX | GC MAX | IMPERIAL LVL 4 | M4 TECNO LVL 4❗️</p><p>• PHARAOH X-SUIT MAX</p><p>• GLACIER M416 MAX</p><p>• IMPERIAL X-SUIT LVL 4</p><p>• M4 TECNO LVL 4</p><p>• GOOD INVENTORY</p><p>RARE HIGHLIGHTS</p><p>• WHITE MUMMY SET</p><p>• BUGATTI BOLIDE</p><p>• 2X BIG MATERIALS</p><p>• HALLOWEEN BACKPACK</p><p>• RACER TOP JACKET</p><p>• ALAN WALKER TOP</p><p>COLLECTION INFO</p><p>• MULTIPLE HIGH-TIER UPGRADES</p><p>• PREMIUM FASHION ITEMS</p><p>• RARE COLLECTOR ACCOUNT</p><p>VEHICLES</p><p>• BUGATTI BOLIDE</p><p>📹 CHECK PHOTOS FOR COMPLETE INVENTORY</p><p>🔑 LOGINS</p><p>• ALL LOGINS</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Official title:
+MUMMY SET
+
+❗️PHARAOH MAX | GC MAX | IMPERIAL LVL 4 | M4 TECNO LVL 4❗️
+
+• PHARAOH X-SUIT MAX
+• GLACIER M416 MAX
+• IMPERIAL X-SUIT LVL 4
+• M4 TECNO LVL 4
+• GOOD INVENTORY
+
+RARE HIGHLIGHTS
+
+• WHITE MUMMY SET
+• BUGATTI BOLIDE
+• 2X BIG MATERIALS
+• HALLOWEEN BACKPACK
+• RACER TOP JACKET
+• ALAN WALKER TOP
+
+COLLECTION INFO
+
+• MULTIPLE HIGH-TIER UPGRADES
+• PREMIUM FASHION ITEMS
+• RARE COLLECTOR ACCOUNT
+
+VEHICLES
+
+• BUGATTI BOLIDE
+
+📹 CHECK PHOTOS FOR COMPLETE INVENTORY
+
+🔑 LOGINS
+
+• ALL LOGINS</div></div>
       </div>
     </div>
     
@@ -482,7 +516,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

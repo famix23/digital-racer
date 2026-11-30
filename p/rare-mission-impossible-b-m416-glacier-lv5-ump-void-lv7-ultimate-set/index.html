@@ -32,7 +32,7 @@
  "name": "⚡RARE ✨ Mission Impossible B 🏆 M416 Glacier Lv5 🎮 UMP Void Lv7 💠 Ultimate Set 💎 1x Sports Car",
  "sku": "rare-mission-impossible-b-m416-glacier-lv5-ump-void-lv7-ultimate-set",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Pharaoh. RARE Mission Impossible B M416 Glacier Lv5 UMP Void Lv7 Ultimate Set 1x Sports Car. RARE • Mission Impossible B • M416 Glacier Lv5 • UMP Void Lv7 • Ultimate Set • 1x Sports Car No refunds if you change your mind or buy the wrong item. Please check everything before purchase Account details: Account Level: 76 Collection Level: 56 Mythics: 76 Glacier - M416 (Lv.5) Void Souleater - UMP45 (Lv.7 MAX) Mission Impossible B Jacket + Pant Blue Jersey + Shorts Ghidorah cap RE2 Cap Invader Mask Yes / No / Breakdown / Quiet / Surrender emotes MYTHICS Dravion X-Suit Pharaoh X-Suit Galadria X-Suit Legionnaire Set (Gilt) Rick Grimes Draconic Helmet Galadria Helmet Prism Pod Backpack Shelby GT500 car Links Change after week Additional information Crown Level 76 30+ Mythic Skins 1-5 Sports Cars 5+ Kill Chats 30+ Upgradable Weapons",
+ "description": "PUBG Mobile Account. RARE • Mission Impossible B • M416 Glacier Lv5 • UMP Void Lv7 • Ultimate Set • 1x Sports Car INSTANT DELIVERY - login is sent automatically right after payment Full access: account + linked email, you are the sole owner No refunds if you change your mind or buy the wrong item. Please check everything before purchase Account details: Account Level: 76 Collection Level: 56 Mythics: 76 Glacier - M416 (Lv.5) Void Souleater - UMP45 (Lv.7 MAX) Mission Impossible B Jacket + Pant Blue Jersey + Shorts Ghidorah cap RE2 Cap Invader Mask Yes / No / Breakdown / Quiet / Surrender emotes MYTHICS Dravion X-Suit Pharaoh X-Suit Galadria X-Suit Legionnaire Set (Gilt) Rick Grimes Draconic Helmet Galadria Helmet Prism Pod Backpack Shelby GT500 car Links Change after week Additional information Crown Level 76 30+ Mythic Skins 1-5 Sports Cars 5+ Kill Chats 30+ Upgradable Weapons",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-rare-mission-impossible-b-m416-glacier-lv5-um-ca5e13cea0b8.jpg"
  ],
@@ -318,7 +318,43 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Pharaoh. RARE Mission Impossible B M416 Glacier Lv5 UMP Void Lv7 Ultimate Set 1x Sports Car.</p><p>RARE • Mission Impossible B • M416 Glacier Lv5 • UMP Void Lv7 • Ultimate Set • 1x Sports Car</p><p>✅ No refunds if you change your mind or buy the wrong item. Please check everything before purchase</p><p>📋 Account details:</p><p>Account Level: 76</p><p>Collection Level: 56</p><p>Mythics: 76</p><p>Glacier - M416 (Lv.5)</p><p>Void Souleater - UMP45 (Lv.7 MAX)</p><p>Mission Impossible B Jacket + Pant</p><p>Blue Jersey + Shorts</p><p>Ghidorah cap</p><p>RE2 Cap</p><p>Invader Mask</p><p>Yes / No / Breakdown / Quiet / Surrender emotes</p><p>MYTHICS</p><p>Dravion X-Suit</p><p>Pharaoh X-Suit</p><p>Galadria X-Suit</p><p>Legionnaire Set (Gilt)</p><p>Rick Grimes</p><p>Draconic Helmet</p><p>Galadria Helmet</p><p>Prism Pod Backpack</p><p>Shelby GT500 car</p><p>Links Change after week</p><p>📋 Additional information</p><p>Crown</p><p>Level 76</p><p>30+ Mythic Skins</p><p>1-5 Sports Cars</p><p>5+ Kill Chats</p><p>30+ Upgradable Weapons</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">RARE • Mission Impossible B • M416 Glacier Lv5 • UMP Void Lv7 • Ultimate Set • 1x Sports Car
+
+✅ INSTANT DELIVERY - login is sent automatically right after payment
+✅ Full access: account + linked email, you are the sole owner
+✅ No refunds if you change your mind or buy the wrong item. Please check everything before purchase
+
+📋 Account details:
+Account Level: 76
+Collection Level: 56
+Mythics: 76
+Glacier - M416 (Lv.5)
+Void Souleater - UMP45 (Lv.7 MAX)
+Mission Impossible B Jacket + Pant
+Blue Jersey + Shorts
+Ghidorah cap
+RE2 Cap
+Invader Mask
+Yes / No / Breakdown / Quiet / Surrender emotes
+MYTHICS
+Dravion X-Suit
+Pharaoh X-Suit
+Galadria X-Suit
+Legionnaire Set (Gilt)
+Rick Grimes
+Draconic Helmet
+Galadria Helmet
+Prism Pod Backpack
+Shelby GT500 car
+Links Change after week
+
+📋 Additional information
+Crown
+Level 76
+30+ Mythic Skins
+1-5 Sports Cars
+5+ Kill Chats
+30+ Upgradable Weapons</div></div>
       </div>
     </div>
     
@@ -482,7 +518,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

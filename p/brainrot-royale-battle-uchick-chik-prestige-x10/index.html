@@ -32,7 +32,7 @@
  "name": "✨🐔BRAINROT ROYALE/BATTLE 🐔🔟| Uchick Chik prestige🐔x10",
  "sku": "brainrot-royale-battle-uchick-chik-prestige-x10",
  "category": "PUBG Mobile In-Game Item",
- "description": "BRAINROT ROYALE/BATTLE Uchick Chik prestige x10. Shop this PUBG Mobile in-game item at Digital Racer. Check the collectible variant, star tier and in-game resource rate shown in the product image.",
+ "description": "BRAINROT ROYALE/BATTLE | Uchick Chik prestige x10 Uchick Chik (Brainrot Royale) Instant Delivery (Fast & Safe) Send Me The ID Send your UID after payment Accept friend request Receive your item within 10 minutes",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-brainrot-royale-battle-uchick-chik-prestige-x-632f6d56a5ea.jpg"
  ],
@@ -318,7 +318,22 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>BRAINROT ROYALE/BATTLE Uchick Chik prestige x10. Shop this PUBG Mobile in-game item at Digital Racer.</p><p>Check the collectible variant, star tier and in-game resource rate shown in the product image.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">✨🐔BRAINROT ROYALE/BATTLE 🐔🔟| Uchick Chik prestige🐔x10
+
+Uchick Chik (Brainrot Royale) 🔥
+
+✅ Instant Delivery (Fast &amp; Safe)
+
+
+✅ Send Me The ID
+
+
+
+Send your UID after payment
+
+Accept friend request
+
+Receive your item within 10 minutes</div></div>
       </div>
     </div>
     
@@ -482,7 +497,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

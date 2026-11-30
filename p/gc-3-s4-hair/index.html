@@ -32,7 +32,7 @@
  "name": "GC 3 + S4 HAIR",
  "sku": "gc-3-s4-hair",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Pharaoh. GC 3 + S4 HAIR. GC 3 + S4 HAIR + 13X LAB + OP INVENTORY Lvl 66 (High) 20 Mythic Fashion 40 Collection S4 Hair Open Loaded Inventory S4 Hair Rare 13x Gun Lab M416 Glacier Lvl 3 M24 Pharaoh Lvl 1 Asm Bloodwing Lvl 1 Awm Comander Lvl 1 Mg3 Dragon Lvl 1 ScarL Blaster Lvl 3 Slr Nautical Lvl 3 Shotgun Asult Lvl 3 More 3,2,1 Login Email+Number",
+ "description": "PUBG Mobile Account. GC 3 + S4 HAIR + 13X LAB + OP INVENTORY Lvl 66 (High) 20 Mythic Fashion 40 Collection S4 Hair Open Loaded Inventory S4 Hair Rare 13x Gun Lab M416 Glacier Lvl 3 M24 Pharaoh Lvl 1 Asm Bloodwing Lvl 1 Awm Comander Lvl 1 Mg3 Dragon Lvl 1 ScarL Blaster Lvl 3 Slr Nautical Lvl 3 Shotgun Asult Lvl 3 More 3,2,1 Login Email+Number",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-gc-3-s4-hair-b04f0e05a4bb.jpg"
  ],
@@ -318,7 +318,30 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Pharaoh. GC 3 + S4 HAIR.</p><p>GC 3 + S4 HAIR + 13X LAB + OP INVENTORY ❤️</p><p>Lvl 66 (High)</p><p>20 Mythic Fashion</p><p>40 Collection</p><p>S4 Hair Open</p><p>Loaded Inventory</p><p>S4 Hair Rare ⭐</p><p>13x Gun Lab</p><p>M416 Glacier Lvl 3</p><p>M24 Pharaoh Lvl 1</p><p>Asm Bloodwing Lvl 1</p><p>Awm Comander Lvl 1</p><p>Mg3 Dragon Lvl 1</p><p>ScarL Blaster Lvl 3</p><p>Slr Nautical Lvl 3</p><p>Shotgun Asult Lvl 3</p><p>More 3,2,1</p><p>Login</p><p>Email+Number</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">GC 3 + S4 HAIR + 13X LAB + OP INVENTORY ❤️
+
+Lvl 66 (High)
+20 Mythic Fashion 
+40 Collection  
+S4 Hair Open 
+Loaded Inventory 
+
+S4 Hair Rare ⭐
+
+13x Gun Lab 
+
+M416 Glacier Lvl 3
+M24 Pharaoh Lvl 1 
+Asm Bloodwing Lvl 1 
+Awm Comander Lvl 1 
+Mg3 Dragon Lvl 1 
+ScarL Blaster Lvl 3 
+Slr Nautical Lvl 3 
+Shotgun Asult Lvl 3 
+ More 3,2,1 
+
+Login
+Email+Number</div></div>
       </div>
     </div>
     
@@ -482,7 +505,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "A104|LV 41|1 TITLE|15 SET|2 HELMET|11 HAIRCAP|1 WEAPON|CRASHING WAVES-UMP45|1 VEHICLE|8 EMOTE|2 PARACHUTE|6 RPYALE PASS|GOLD ASIA|",
  "sku": "a104-lv-41-1-title-15-set-2-helmet-11-haircap-1-weapon-crashing-waves",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale. A104 LV 41 1 TITLE 15 SET 2 HELMET 11 HAIRCAP 1 WEAPON CRASHING WAVES-UMP45 1 VEHICLE 8 EMOTE 2 PARACHUTE. [PUBG GLOBAL] MAIL LINK LOGIN Android & iOS Device - 41 ACC LV - 1 TITLE - MERIT 100 - GOLD ASIA C9S30 - 15 SET - 2 HELMET - 11 HAIRCAP - 1 BACKPACK - VICTOR - 1 WEAPON CRASHING WAVES-UMP45 - 1 VEHICLE 1 SEDAN - 8 EMOTE - 2 PARACHUTE - 1 RENAME CARD - 6 ROYALE PASS ------------------------------------- PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON'T WANT TO TAKE THE RISK, THEN DON'T BUY IT!!! #Best Quality, Affordable Price DreamChaser88",
+ "description": "PUBG Mobile Account. [PUBG GLOBAL] MAIL LINK LOGIN Android & iOS Device - 41 ACC LV - 1 TITLE - MERIT 100 - GOLD ASIA C9S30 - 15 SET - 2 HELMET - 11 HAIRCAP - 1 BACKPACK - VICTOR - 1 WEAPON CRASHING WAVES-UMP45 - 1 VEHICLE 1 SEDAN - 8 EMOTE - 2 PARACHUTE - 1 RENAME CARD - 6 ROYALE PASS ------------------------------------- PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON'T WANT TO TAKE THE RISK, THEN DON'T BUY IT!!! DreamChaser88",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-a104-lv-41-1-title-15-set-2-helmet-11-haircap-8152fc28daa5.webp"
  ],
@@ -318,7 +318,29 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale. A104 LV 41 1 TITLE 15 SET 2 HELMET 11 HAIRCAP 1 WEAPON CRASHING WAVES-UMP45 1 VEHICLE 8 EMOTE 2 PARACHUTE.</p><p>[PUBG GLOBAL]</p><p>MAIL LINK LOGIN</p><p>Android &amp; iOS Device</p><ul><li>41 ACC LV</li><li>1 TITLE</li><li>MERIT 100</li><li>GOLD ASIA C9S30</li><li>15 SET</li><li>2 HELMET</li><li>11 HAIRCAP</li><li>1 BACKPACK</li><li>VICTOR</li><li>1 WEAPON</li></ul><p>CRASHING WAVES-UMP45</p><ul><li>1 VEHICLE</li></ul><p>1 SEDAN</p><ul><li>8 EMOTE</li><li>2 PARACHUTE</li><li>1 RENAME CARD</li><li>6 ROYALE PASS</li><li>------------------------------------</li></ul><p>PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON&#x27;T WANT TO TAKE THE RISK, THEN DON&#x27;T BUY IT!!!</p><p>#Best Quality, Affordable Price</p><p>DreamChaser88</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">[PUBG GLOBAL]
+MAIL LINK LOGIN
+Android &amp; iOS Device
+- 41 ACC LV
+- 1 TITLE
+- MERIT 100
+- GOLD ASIA C9S30
+- 15 SET 
+- 2 HELMET 
+- 11 HAIRCAP 
+- 1 BACKPACK 
+- VICTOR
+- 1 WEAPON
+CRASHING WAVES-UMP45
+- 1 VEHICLE
+1 SEDAN
+- 8 EMOTE 
+- 2 PARACHUTE
+- 1 RENAME CARD
+- 6 ROYALE PASS
+-------------------------------------
+PUBG SOMETIMES TURNS INTO SAFE MODE (BANNED FOR 7 DAYS) WHEN A DEVICE CHANGE OCCUR. IF YOU DON&#x27;T WANT TO TAKE THE RISK, THEN DON&#x27;T BUY IT!!!
+DreamChaser88</div></div>
       </div>
     </div>
     
@@ -482,7 +504,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

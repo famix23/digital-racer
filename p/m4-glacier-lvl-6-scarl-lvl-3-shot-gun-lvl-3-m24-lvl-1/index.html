@@ -32,7 +32,7 @@
  "name": "M4 GLACIER LVL-6 | SCARL LVL-3 | SHOT GUN LVL-3 | M24 LVL-1",
  "sku": "m4-glacier-lvl-6-scarl-lvl-3-shot-gun-lvl-3-m24-lvl-1",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale. M4 GLACIER LVL-6 SCARL LVL-3 SHOT GUN LVL-3 M24 LVL-1. M4 GLACIER LVL-6 | SCARL LVL-3 | SHOT GUN LVL-3 | M24 LVL-1 ACOUNT LVL-70 MTHYIC FASHION-30 COLLECTION LVL-45 12X GAN LAB M4 GLACIER LVL-6 SCARL LVL-3 SHOT GUN LVL-3 M24 LVL-1 VECTOR LVL-1 OTHER LVL1/2 EXTRA MTHYIC'S FIEND HUNTRESS SET CYCLE 6 SET CYCLE 5 SET OTHER RARE SET'S OP INVENTORY FAKE INFERNO HELMET 2X MTHYIC ELBHEM MANY ROOM CARDS LOGINS MAIL LINK NUMBR LINK",
+ "description": "PUBG Mobile Account. M4 GLACIER LVL-6 | SCARL LVL-3 | SHOT GUN LVL-3 | M24 LVL-1 ACOUNT LVL-70 MTHYIC FASHION-30 COLLECTION LVL-45 12X GAN LAB M4 GLACIER LVL-6 SCARL LVL-3 SHOT GUN LVL-3 M24 LVL-1 VECTOR LVL-1 OTHER LVL1/2 EXTRA MTHYIC'S FIEND HUNTRESS SET CYCLE 6 SET CYCLE 5 SET OTHER RARE SET'S OP INVENTORY FAKE INFERNO HELMET 2X MTHYIC ELBHEM MANY ROOM CARDS LOGINS MAIL LINK NUMBR LINK",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m4-glacier-lvl-6-scarl-lvl-3-shot-gun-lvl-3-m-7b0761c4c128.webp"
  ],
@@ -318,7 +318,30 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale. M4 GLACIER LVL-6 SCARL LVL-3 SHOT GUN LVL-3 M24 LVL-1.</p><p>M4 GLACIER LVL-6 | SCARL LVL-3 | SHOT GUN LVL-3 | M24 LVL-1</p><p>ACOUNT LVL-70</p><p>MTHYIC FASHION-30</p><p>COLLECTION LVL-45</p><p>12X GAN LAB</p><p>M4 GLACIER LVL-6</p><p>SCARL LVL-3</p><p>SHOT GUN LVL-3</p><p>M24 LVL-1</p><p>VECTOR LVL-1</p><p>OTHER LVL1/2</p><p>EXTRA MTHYIC&#x27;S</p><p>FIEND HUNTRESS SET</p><p>CYCLE 6 SET</p><p>CYCLE 5 SET</p><p>OTHER RARE SET&#x27;S</p><p>OP INVENTORY</p><p>FAKE INFERNO HELMET</p><p>2X MTHYIC ELBHEM</p><p>MANY ROOM CARDS</p><p>LOGINS</p><p>MAIL LINK</p><p>NUMBR LINK</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">M4 GLACIER LVL-6 | SCARL LVL-3 | SHOT GUN LVL-3 | M24 LVL-1
+ ACOUNT LVL-70
+MTHYIC FASHION-30
+COLLECTION LVL-45
+12X GAN LAB
+M4 GLACIER LVL-6 
+SCARL LVL-3
+SHOT GUN LVL-3 
+M24 LVL-1 
+VECTOR LVL-1
+OTHER LVL1/2
+EXTRA MTHYIC&#x27;S
+FIEND HUNTRESS SET
+CYCLE 6 SET
+CYCLE 5 SET
+OTHER RARE SET&#x27;S
+OP INVENTORY
+FAKE INFERNO HELMET
+2X MTHYIC ELBHEM
+MANY ROOM CARDS
+
+LOGINS
+MAIL LINK 
+NUMBR LINK</div></div>
       </div>
     </div>
     
@@ -482,7 +505,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

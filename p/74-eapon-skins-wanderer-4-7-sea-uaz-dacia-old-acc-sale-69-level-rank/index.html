@@ -32,7 +32,7 @@
  "name": "⚡74 eapon skins, wanderer 4, 7 sea,UAZ, dacia, old acc, Sale, 69 level, Rank: Conqueror, 1-9 Mythic skins, 1-9 upgradeable weapons, 1-4 Kill chats",
  "sku": "74-eapon-skins-wanderer-4-7-sea-uaz-dacia-old-acc-sale-69-level-rank",
  "category": "PUBG Mobile Account",
- "description": "74 eapon skins, wanderer 4, 7 sea,UAZ, dacia, old acc, Sale, 69 level, Rank Conqueror, 1-9 Mythic. See the inventory details for this PUBG Mobile account. The offer lists 9 Mythic items, 18 vehicle skins and AKM Glacier. The source states a refund restriction. Ask Digital Racer to confirm the terms that apply to your order. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. 74 eapon skins, wanderer 4, 7 sea,UAZ, dacia, old acc, Sale, 69 level, Rank: Conqueror, 1-9 Mythic skins, 1-9 upgradeable weapons, 1-4 Kill chats, 1-5 Sport cars INSTANT DELIVERY - login is sent automatically right after payment Full access: account + linked email, you are the sole owner No refunds if you change your mind or buy the wrong item. Please check everything before purchase Account details: Leveling: M416 Wanderer, lvl 4 Thomson Ship Cane, lvl 4 AWM Field Commander AKM Glacier M24 Family of the Seas DP Hidden Hunter 18 vehicle skins, 45 parachutes, 11 planes, 14 helmets (Glacier, Intergalactic Myth, 15, referral completion, and 7 mini friend materials, 1100 silver, 880 ag, 300 k BP + nickname change, changed for your trip, . You can simply delete your phone number. Don't judge, no losses, don't contact without money. Create a trade. Additional information Conqueror Level 69 1-9 Mythic Skins 1-5 Sports Cars 1-4 Kill Chats 1-9 Upgradable Weapons",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-74-eapon-skins-wanderer-4-7-sea-uaz-dacia-old-2bb0a801721e.jpg"
  ],
@@ -318,7 +318,22 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>74 eapon skins, wanderer 4, 7 sea,UAZ, dacia, old acc, Sale, 69 level, Rank Conqueror, 1-9 Mythic. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 9 Mythic items, 18 vehicle skins and AKM Glacier.</p><p>The source states a refund restriction. Ask Digital Racer to confirm the terms that apply to your order. Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">74 eapon skins, wanderer 4, 7 sea,UAZ, dacia, old acc, Sale, 69 level, Rank: Conqueror, 1-9 Mythic skins, 1-9 upgradeable weapons, 1-4 Kill chats, 1-5 Sport cars
+
+✅ INSTANT DELIVERY - login is sent automatically right after payment
+✅ Full access: account + linked email, you are the sole owner
+✅ No refunds if you change your mind or buy the wrong item. Please check everything before purchase
+
+📋 Account details:
+Leveling: M416 Wanderer, lvl 4 Thomson Ship Cane, lvl 4 AWM Field Commander AKM Glacier M24 Family of the Seas DP Hidden Hunter 18 vehicle skins, 45 parachutes, 11 planes, 14 helmets (Glacier, Intergalactic Myth, 15, referral completion, and 7 mini friend materials, 1100 silver, 880 ag, 300 k BP + nickname change, changed for your trip, . You can simply delete your phone number. Don&#x27;t judge, no losses, don&#x27;t contact without money. Create a trade.
+
+📋 Additional information
+Conqueror
+Level 69
+1-9 Mythic Skins
+1-5 Sports Cars
+1-4 Kill Chats
+1-9 Upgradable Weapons</div></div>
       </div>
     </div>
     
@@ -482,7 +497,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

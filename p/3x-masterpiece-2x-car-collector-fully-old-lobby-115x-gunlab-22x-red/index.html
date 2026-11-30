@@ -32,7 +32,7 @@
  "name": "⭐3X MASTERPIECE - 2X CAR COLLECTOR | FULLY OLD LOBBY | 115X GUNLAB - 22X RED GUN MAX - 4X X-SUIT 7 STAR FULLY MAX | YELLOW HAIR - 18M RED POPULATION ⭐",
  "sku": "3x-masterpiece-2x-car-collector-fully-old-lobby-115x-gunlab-22x-red",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley Continental, Bentley Bentayga and Bentley Batur Masterpiece vehicle skins. Listed inventory includes Collection level 86.5, 358 Mythic items, 115 Gun Lab skins and Avalanche X Suit. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. TRIPLE MASTERPIECE - 1X PK10 BATTLE WINNER - 3X PARTNER POSE - 4X X SUIT LVL-7 MAXX - GOLDEN GLOVES - FULL RARE LOADED 358 SINGLE MYTHIC'S 42 ULTIMATE FASHION 86.5 COLLECTION LVL 88 ACCOUNT LEVEL AURIC RAIGN KING HELMET YELLOW HAIRS ULTIMATE GLASSES BENTLEY COLLECTOR TITLE BUGGATI COLLECTOR TITLE ALL FACES HAIR OPEN 15X MYTHIC LOBBIES 13X XSUITS UNLOCK THE IGNIS X SUIT LVL-7 SILVANUS X SUIT LVL-7 AVALANCHE X SUIT LVL-7 POSIEDON X SUIT LVL-7 DRAVION X SUIT LVL-5 STYGIAN X SUIT LVL-5 ANUKHRA X SUIT LVL-3 OTHER ALL LVL-1/2 RARE MYTHIC'S WINTER GAURDIAN SET ANNIVERSARY UNCORN SET MODERN LORD SET LETHAL ANIMAL SET WEDDING TUXEDO SET LIFE BEACH SET COMPLETE CYBER MONKEY SET DEMIGOD GLADIATOR SET FIRE HAWK MALANG SET FOREST ELF SET FIELD COMMANDER SET DARK WIDOW SET ARMOURED HUNTER SET CITY DEFENDER JACKET MANY MORE .... 115 GUNLAB 24X GUNS RED MAX 1X AKM HELLFIRE AUTO MAX 1X UMP ANNIVERSARY AUTO MAX 29X GUNS KILL MSG AKM CODE BREAKER LVL-6 30X SPORTS CAR PAGANI IMOLA (MASTERPIECE) BENTLEY BATUR (MASTERPIECE) BUGGATI LA VOITURE (MASTERPIECE) BENTLEY CONTINENTAL (DROP CAR) GHOST GLEAM GREEN (DROP CAR) BENTLEY BENTAYGA (DROP CAR) MANY MORE.....",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-3x-masterpiece-2x-car-collector-fully-4f2e4eefd137.webp"
  ],
@@ -318,7 +318,66 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley Continental, Bentley Bentayga and Bentley Batur Masterpiece vehicle skins. Listed inventory includes Collection level 86.5, 358 Mythic items, 115 Gun Lab skins and Avalanche X Suit.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">👑TRIPLE MASTERPIECE - 1X PK10 BATTLE WINNER - 3X PARTNER POSE - 4X X SUIT LVL-7 MAXX - GOLDEN GLOVES 🧤 - FULL RARE LOADED
+
+✨358 SINGLE MYTHIC&#x27;S 
+✨42 ULTIMATE FASHION 
+✨86.5 COLLECTION LVL  
+✨88 ACCOUNT LEVEL
+
+🥀 AURIC RAIGN KING HELMET ⛑️ 
+🥀 YELLOW HAIRS ULTIMATE GLASSES 
+🥀 BENTLEY COLLECTOR TITLE
+🥀 BUGGATI COLLECTOR TITLE
+🥀 ALL FACES HAIR OPEN
+🥀 15X MYTHIC LOBBIES 
+
+
+✨13X XSUITS UNLOCK✨
+THE IGNIS X SUIT LVL-7 
+SILVANUS X SUIT LVL-7 
+AVALANCHE X SUIT LVL-7 
+POSIEDON X SUIT LVL-7 
+DRAVION X SUIT LVL-5
+STYGIAN X SUIT LVL-5
+ANUKHRA X SUIT LVL-3
+OTHER ALL LVL-1/2
+
+
+✨RARE MYTHIC&#x27;S✨
+WINTER GAURDIAN SET 
+ANNIVERSARY UNCORN SET 
+MODERN LORD SET
+LETHAL ANIMAL SET 
+WEDDING TUXEDO SET 
+LIFE BEACH SET COMPLETE 
+CYBER MONKEY SET 
+DEMIGOD GLADIATOR SET 
+FIRE HAWK MALANG SET 
+FOREST ELF SET
+FIELD COMMANDER SET 
+DARK WIDOW SET 
+ARMOURED HUNTER SET 
+CITY DEFENDER JACKET 
+  MANY MORE ....
+
+
+✨115 GUNLAB✨
+24X GUNS RED MAX
+1X AKM HELLFIRE AUTO MAX
+1X UMP ANNIVERSARY AUTO MAX
+29X GUNS KILL MSG
+AKM CODE BREAKER LVL-6
+
+
+✨30X SPORTS CAR✨
+PAGANI IMOLA (MASTERPIECE)
+BENTLEY BATUR (MASTERPIECE)
+BUGGATI LA VOITURE (MASTERPIECE)
+BENTLEY CONTINENTAL (DROP CAR)
+GHOST GLEAM GREEN (DROP CAR)
+BENTLEY BENTAYGA (DROP CAR)
+MANY MORE.....</div></div>
       </div>
     </div>
     
@@ -482,7 +541,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

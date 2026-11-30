@@ -32,7 +32,7 @@
  "name": "FIRE ULTIMATE MUMMY SET \"M416 SEALED MAX\"GROZA\"UMP\"DBS\"AKM\"SCARL\"UMP(KILL MSG)\"3 X-SUITE LVL 2\"2 X-SUITE LVL 1\"MF 98\"LVL 73",
  "sku": "fire-ultimate-mummy-set-m416-sealed-max-groza-ump-dbs-akm-scarl-ump",
  "category": "PUBG Mobile Account",
- "description": "FIRE ULTIMATE MUMMY SET M416 SEALED MAX GROZA UMP DBS AKM SCARL UMP(KILL MSG) 3 X-SUITE LVL 2 2. See the inventory details for this PUBG Mobile account. The offer lists collection level 62. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. (COLLECTION LEVEL OPEN PUBG SEE) M416 SEALED MAX (LOOT CRATE) GROZA(KILL MSG), UMP(KILL MSG) DBS(KILL MSG), AKM(KILL MSG) SCARL(KILL MSG), UMP(KILL MSG) 14 LAB GUN BASIC LVL 1 FIRE ULTIMATE MUMMY SET RAVEN X-SUITE LVL 2 PAROH X-SUITE LVL 2 IGNIS X-SUITE LVL 2 ANKHURA X-SUITE LVL 1 PHOENIXTRA X-SUITE LVL 1 COLLECTION LEVEL 62 HIGH MYTHIC FASHION TITLE 98 LVL 73, 45 TITEL SMOOTH HITMAN, FINED HUNTER SET 3 UAZ , 2 DACIA SKIN SERVER & REGION CHANGE POSSIBLE LOGIN: SINGLE THIRD LINK/NUMBER (INSTANT CHANGED)",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-fire-ultimate-mummy-set-m416-sealed-max-groza-6219a17f75fe.webp"
  ],
@@ -318,7 +318,25 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>FIRE ULTIMATE MUMMY SET M416 SEALED MAX GROZA UMP DBS AKM SCARL UMP(KILL MSG) 3 X-SUITE LVL 2 2. See the inventory details for this PUBG Mobile account.</p><p>The offer lists collection level 62.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">(COLLECTION LEVEL OPEN PUBG SEE)
+M416 SEALED MAX (LOOT CRATE)
+GROZA(KILL MSG)&quot;UMP(KILL MSG)
+DBS(KILL MSG)&quot;AKM(KILL MSG)
+SCARL(KILL MSG)&quot;UMP(KILL MSG)
+14 LAB GUN BASIC LVL 1 
+FIRE ULTIMATE MUMMY SET 
+RAVEN X-SUITE LVL 2 
+PAROH X-SUITE LVL 2 
+IGNIS X-SUITE LVL 2 
+ANKHURA X-SUITE LVL 1
+PHOENIXTRA X-SUITE LVL 1
+COLLECTION LEVEL 62 HIGH
+MYTHIC FASHION TITLE 98
+LVL 73&quot;45 TITEL
+SMOOTH HITMAN&quot;FINED HUNTER SET 
+ 3 UAZ &quot; 2 DACIA SKIN
+SERVER &amp; REGION CHANGE POSSIBLE 
+LOGIN: SINGLE THIRD LINK/NUMBER (INSTANT CHANGED)</div></div>
       </div>
     </div>
     
@@ -482,7 +500,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "⚡PUBG MOBILE 👑 Stacked Account ✨ Dravion X-SUIT 🏆 Dravion Helmet 🎮 Sonic Buggy 💠 Collection Level 43, Sale, 62 level, Rank: Platinum, 30+ Mythic skins",
  "sku": "pubg-mobile-stacked-account-dravion-x-suit-dravion-helmet-sonic-buggy",
  "category": "PUBG Mobile Account",
- "description": "Stacked Account Dravion X-SUIT Dravion Helmet Sonic Buggy Collection Level 43, Sale, 62 level, Rank. Review the featured cosmetics and transfer terms for this PUBG Mobile account. The offer lists collection level 43 and 30+ Mythic items. The source states a refund restriction. Ask Digital Racer to confirm the terms that apply to your order. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG MOBILE • Stacked Account • Dravion X-SUIT • Dravion Helmet • Sonic Buggy • Collection Level 43, Sale, 62 level, Rank: Platinum, 30+ Mythic skins, 20+ upgradeable weapons INSTANT DELIVERY - login is sent automatically right after payment Full access: account + linked email, you are the sole owner No refunds if you change your mind or buy the wrong item. Please check everything before purchase Account details: Linked: Google Only Dravion X-SUIT BabyMonster Outfit Megumi Nobara First 1st Helmet Dravion X-SUIT Helmet Sonic Buggy Skin Dravion X-SUIT Emote Red Eyepatch AWM , Field Commander, S12K , Atomic Trigger, M249 , Predator Protocol, 15 Upgradeable Weapons Level 43 Collection Level 72 Character Additional information Platinum Level 62 30+ Mythic Skins Sports Cars: No 1-4 Kill Chats 20+ Upgradable Weapons",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-pubg-mobile-stacked-account-dravion-x-suit-dr-d64380c0b383.jpg"
  ],
@@ -318,7 +318,37 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Stacked Account Dravion X-SUIT Dravion Helmet Sonic Buggy Collection Level 43, Sale, 62 level, Rank. Review the featured cosmetics and transfer terms for this PUBG Mobile account.</p><p>The offer lists collection level 43 and 30+ Mythic items.</p><p>The source states a refund restriction. Ask Digital Racer to confirm the terms that apply to your order. Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">PUBG MOBILE • Stacked Account • Dravion X-SUIT • Dravion Helmet • Sonic Buggy • Collection Level 43, Sale, 62 level, Rank: Platinum, 30+ Mythic skins, 20+ upgradeable weapons
+
+✅ INSTANT DELIVERY - login is sent automatically right after payment
+✅ Full access: account + linked email, you are the sole owner
+✅ No refunds if you change your mind or buy the wrong item. Please check everything before purchase
+
+📋 Account details:
+Linked: Google Only
+Dravion X-SUIT
+BabyMonster Outfit
+Megumi
+Nobara
+First 1st Helmet
+Dravion X-SUIT Helmet
+Sonic Buggy Skin
+Dravion X-SUIT Emote
+Red Eyepatch
+AWM &quot;Field Commander&quot;
+S12K &quot;Atomic Trigger&quot;
+M249 &quot;Predator Protocol&quot;
+15 Upgradeable Weapons
+Level 43 Collection
+Level 72 Character
+
+📋 Additional information
+Platinum
+Level 62
+30+ Mythic Skins
+Sports Cars: No
+1-4 Kill Chats
+20+ Upgradable Weapons</div></div>
       </div>
     </div>
     
@@ -482,7 +512,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

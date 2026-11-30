@@ -32,7 +32,7 @@
  "name": "⚡ Taurino Assassino | Prestige Gallery | RARE | Brainrot Royale🔥",
  "sku": "taurino-assassino-prestige-gallery-rare-brainrot-royale",
  "category": "PUBG Mobile In-Game Item",
- "description": "Taurino Assassino Prestige Gallery RARE Brainrot Royale. Shop this PUBG Mobile in-game item at Digital Racer. Check the collectible variant, star tier and in-game resource rate shown in the product image.",
+ "description": "Taurino Assassino | Prestige Gallery | RARE | Brainrot Royale Taurino Assassino — Prestige Gallery | Brainrot Royale How to Buy: Order & send your Game ID (UID) → Fast delivery (1–5 mins) Online / Offline: Online = fast delivery | Offline = reply & deliver ASAP",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-taurino-assassino-prestige-gallery-rare-brain-f54ad8f27b19.jpg"
  ],
@@ -318,7 +318,17 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Taurino Assassino Prestige Gallery RARE Brainrot Royale. Shop this PUBG Mobile in-game item at Digital Racer.</p><p>Check the collectible variant, star tier and in-game resource rate shown in the product image.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">⚡ Taurino Assassino | Prestige Gallery | RARE |  Brainrot Royale🔥
+
+Taurino Assassino — Prestige Gallery | Brainrot Royale
+
+
+
+How to Buy: Order &amp; send your Game ID (UID) → Fast delivery (1–5 mins)
+
+
+
+Online / Offline: Online = fast delivery | Offline = reply &amp; deliver ASAP</div></div>
       </div>
     </div>
     
@@ -482,7 +492,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "Best Lab ✅ X-Suit ✅ Dual M416 ✅",
  "sku": "best-lab-x-suit-dual-m416",
  "category": "PUBG Mobile Account",
- "description": "Best Lab X-Suit Dual M416. See the inventory details for this PUBG Mobile account. The offer lists account level 73, collection level 37, 99 Mythic items, 22 X-Suits and M762. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Offer description Full email access Original email BEST LAB | X-SUIT | DUAL M416 ACC LVL 73 99 MYTHIC DRIVON X-SUIT 2-STAR CHEERFUL DUCK SET HEAVY MYTHICS + E 61.8 COLLECTION 37 x HEAVY LAB 4.8 MATERIAL M416 ROARING LV (7) M416 SKY FIRE LVL 4 AKM DOMNION LV 4 UMP ANKURA LVL 4 M762 UNICORN LV 4 M24 SEVNSEAS LV 4 GROZA FROST LVL 4 DP28 HUNTER LV 4 -P AWM VALOURS LV 2 DP28 ROG FOX LV 3 UMP MARINA LVL 3 UZI SPRIT SPY LV 3 SCRAL BLAST LVL 3 PP19 ESCAPE LVL 3 MACHTI RPS LVL 2 AWM DRAGON LV 1 AWM BRAKER LV 1 M249 MJESTIC LV 1 MORE LAB EXTRA 4.8 LAB MATERIAL 22 X-SUIT STAR FRAG 1 FOGE EMBLEM 4 MYTHIC BAGPACK 2 MYTHIC HELMET 2 MYTHIC LOBBIE 3 GUN SLOT OPEN LOGINS:- MAIL + NUB",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-best-lab-x-suit-dual-m416-6dc50288e118.png"
  ],
@@ -318,7 +318,55 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Best Lab X-Suit Dual M416. See the inventory details for this PUBG Mobile account.</p><p>The offer lists account level 73, collection level 37, 99 Mythic items, 22 X-Suits and M762.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Offer description
+Full email access
+Original email
+ BEST LAB | X-SUIT | DUAL M416
+
+ACC LVL 73
+99 MYTHIC
+
+DRIVON X-SUIT 2-STAR
+CHEERFUL DUCK SET
+HEAVY MYTHICS + E
+61.8 COLLECTION 
+
+
+37 x HEAVY LAB
+4.8 MATERIAL
+
+M416 ROARING LV (7)
+M416 SKY FIRE LVL 4
+AKM DOMNION LV 4
+UMP ANKURA LVL 4
+M762 UNICORN LV 4
+M24 SEVNSEAS LV 4
+GROZA FROST LVL 4
+DP28 HUNTER LV 4 -P
+
+AWM VALOURS LV 2
+DP28 ROG FOX LV 3
+UMP MARINA LVL 3
+UZI SPRIT SPY LV 3
+SCRAL BLAST LVL 3
+PP19 ESCAPE LVL 3
+MACHTI RPS LVL 2
+AWM DRAGON LV 1
+AWM BRAKER LV 1
+M249 MJESTIC LV 1
+MORE LAB
+
+    EXTRA
+
+4.8 LAB MATERIAL
+22 X-SUIT STAR FRAG
+1 FOGE EMBLEM
+4 MYTHIC BAGPACK
+2 MYTHIC HELMET
+2 MYTHIC LOBBIE
+3 GUN SLOT OPEN 
+
+LOGINS:- MAIL + NUB</div></div>
       </div>
     </div>
     
@@ -482,7 +530,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

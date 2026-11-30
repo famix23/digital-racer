@@ -32,7 +32,7 @@
  "name": "M416 Glacier Unlocked",
  "sku": "m416-glacier-unlocked",
  "category": "PUBG Mobile Account",
- "description": "M416 Glacier Unlocked. See the inventory details for this PUBG Mobile account. The source states a refund restriction. Ask Digital Racer to confirm the terms that apply to your order. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. ACCOUNT DETAILS M416 Glacier Level 1 Level 25+ Global Old & Stacked Inventory Full Access with Email Good Gunlabs Automatic Delivery Note: No Refund for more expectations, it's just glacier skin for M416 rest depends on your luck.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m416-glacier-unlocked-972ddd9f4998.png"
  ],
@@ -318,7 +318,17 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>M416 Glacier Unlocked. See the inventory details for this PUBG Mobile account.</p><p>The source states a refund restriction. Ask Digital Racer to confirm the terms that apply to your order. Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔴ACCOUNT DETAILS🔴
+
+⭐M416 Glacier Level 1
+⭐Level 25+
+⭐Global 
+⭐Old &amp; Stacked Inventory
+⭐Full Access with Email
+⭐Good Gunlabs
+⭐Automatic Delivery
+
+Note: No Refund for more expectations, it&#x27;s just glacier skin for M416 rest depends on your luck.</div></div>
       </div>
     </div>
     
@@ -482,7 +492,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

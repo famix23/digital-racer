@@ -32,7 +32,7 @@
  "name": "💦 12 SPORTS CARS | MCLAREN F1 FORMULA ORANGE | GLACIER COMBO MAX | INFERNO HELMET | AUTO SHOWROOM LOBBY 🔥",
  "sku": "12-sports-cars-mclaren-f1-formula-orange-glacier-combo-max-inferno",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley Continental and Bentley Bentayga Azure vehicle skins. Listed inventory includes Account level 80, Collection level 70, 65 Gun Lab skins, 4 X-Suits and M416 Glacier. Finishes named in the offer include Magnetic. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. PREMIUM CAR COLLECTION | LOADED INVENTORY ACCOUNT DETAILS Mythic Fashion: 130/300 Collection Level: 70 Account Level: 80 Auto Showroom Lobby Rare Inferno Helmet 4 X-Suits | 3 Ultimate Sets 65 Gun Labs 12 Sports Cars 1.75K Popularity RP S15 to A15 MAX X-SUITS Silvanus 3 Anukhra 2 GL Pharaoh 1 LY Pharaoh 1 MAX GUNS M416 Glacier MAX M416 The Fool MAX UMP45 Anniversary MAX MORE UPGRADES AKM Sandspring Lv6 | AKM Glacier Lv4 | M762 Rebellion Lv4 | SCAR-L Operation Lv4 | Groza Primordial Lv4 | AWM Rainbow Lv4 | MG3 Soaring Dragon Lv4 + More! ULTIMATE SETS Blue Mummy Boxerbolt Foxy Flare RARE MYTHICS The Fool • The Glacier • Smooth Hitman • The Invader • Yellow Mummy • Godzilla • Burning Godzilla • Megumi Fushiguro • Elysian Bloom + Many More! 12 SPORTS CARS 1. McLaren F1 Formula Orange 2. Lamborghini Urus Giallo Inti 3. Lamborghini Estoque Metal 4. Lamborghini SVJ Verde Alceo 5. Bentley Azure Magnetic 6. Bentley Flying Silver Storm 7. Bentley Continental Purple 8. Porsche Turbo Viper Green 9. Porsche Carrera Rubystar 10. Pagani Imola Crystal Carbon 11. Bugatti Bolide Spiderlily 12. Ghost Rosa Dacia LOGIN Email Number Rare cars, max Glacier combo, Inferno Helmet and premium collection!",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-12-sports-cars-mclaren-f1-formula-ora-a93440459b8b.png"
  ],
@@ -318,7 +318,61 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley Continental and Bentley Bentayga Azure vehicle skins. Listed inventory includes Account level 80, Collection level 70, 65 Gun Lab skins, 4 X-Suits and M416 Glacier. Finishes named in the offer include Magnetic.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🏎️ **PREMIUM CAR COLLECTION | LOADED INVENTORY** 💎
+
+📊 **ACCOUNT DETAILS**
+✨ Mythic Fashion: 130/300
+🏆 Collection Level: 70
+👤 Account Level: 80
+🏰 Auto Showroom Lobby
+💀 Rare Inferno Helmet
+👑 4 X-Suits | 3 Ultimate Sets
+🔫 65 Gun Labs
+🏎️ 12 Sports Cars
+💖 1.75K Popularity
+🎮 RP S15 to A15 MAX
+
+👑 **X-SUITS**
+🌿 Silvanus 3★
+🔥 Anukhra 2★
+👑 GL Pharaoh 1★
+👑 LY Pharaoh 1★
+
+🔫 **MAX GUNS**
+❄️ M416 Glacier MAX
+💎 M416 The Fool MAX
+🔥 UMP45 Anniversary MAX
+
+⚡ **MORE UPGRADES**
+AKM Sandspring Lv6 | AKM Glacier Lv4 | M762 Rebellion Lv4 | SCAR-L Operation Lv4 | Groza Primordial Lv4 | AWM Rainbow Lv4 | MG3 Soaring Dragon Lv4 + More!
+
+👑 **ULTIMATE SETS**
+💙 Blue Mummy
+🥊 Boxerbolt
+🦊 Foxy Flare
+
+✨ **RARE MYTHICS**
+The Fool • The Glacier • Smooth Hitman • The Invader • Yellow Mummy • Godzilla • Burning Godzilla • Megumi Fushiguro • Elysian Bloom + Many More!
+
+🏎️ **12 SPORTS CARS**
+1. McLaren F1 Formula Orange
+2. Lamborghini Urus Giallo Inti
+3. Lamborghini Estoque Metal
+4. Lamborghini SVJ Verde Alceo
+5. Bentley Azure Magnetic
+6. Bentley Flying Silver Storm
+7. Bentley Continental Purple
+8. Porsche Turbo Viper Green
+9. Porsche Carrera Rubystar
+10. Pagani Imola Crystal Carbon
+11. Bugatti Bolide Spiderlily
+12. Ghost Rosa Dacia
+
+🔐 **LOGIN**
+📧 Email
+📱 Number 
+
+🔥 Rare cars, max Glacier combo, Inferno Helmet and premium collection!</div></div>
       </div>
     </div>
     
@@ -482,7 +536,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

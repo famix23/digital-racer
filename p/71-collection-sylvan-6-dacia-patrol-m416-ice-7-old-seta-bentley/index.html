@@ -32,7 +32,7 @@
  "name": "🔰71 COLLECTION🔰💸🚘 SYLVAN 6⭐️🚘DACIA PATROL ⭐️M416 ICE 7🎁 OLD SETA ⭐️🎁 BENTLEY",
  "sku": "71-collection-sylvan-6-dacia-patrol-m416-ice-7-old-seta-bentley",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Inventory highlights include 71 COLLECTION SYLVAN 6 DACIA PATROL M416 ICE 7 OLD SETA BENTLEY. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. 71 COLLECTION SYLVAN 6 DACIA PATROL M416 ICE 7 OLD SETA BENTLEY Bindings: Mail + number (Change!)",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-71-collection-sylvan-6-dacia-patrol-m-a41f82b479a8.jpg"
  ],
@@ -318,7 +318,9 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Inventory highlights include 71 COLLECTION SYLVAN 6 DACIA PATROL M416 ICE 7 OLD SETA BENTLEY.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔰71 COLLECTION🔰💸🚘 SYLVAN 6⭐️🚘DACIA PATROL ⭐️M416 ICE 7🎁 OLD SETA ⭐️🎁 BENTLEY
+
+❤️‍🩹Bindings: Mail + number❤️‍🩹 (Change!)</div></div>
       </div>
     </div>
     
@@ -482,7 +484,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

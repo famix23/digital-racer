@@ -32,7 +32,7 @@
  "name": "PG6|LVL57|50SET(4MYTHIC)|SPIRITSENTRYLVL3SET|PETARCTICWOLF|34WEAPON(3LAB)|CODEBREAKER-AKMLVL2|2VEHICLE|PLATINUMVEUROPE",
  "sku": "pg6-lvl57-50set-4mythic-spiritsentrylvl3set-petarcticwolf-34weapon",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Mythic items. PG6 LVL57 50SET 4MYTHIC SPIRITSENTRYLVL3SET PETARCTICWOLF 34WEAPON 3LAB CODEBREAKER-AKMLVL2 2VEHICLE. #SafeAccount SINGLE LOGIN LINK FAKEMAIL Android &amp; iOS Device - Acc Lvl 57 - PLATINUM V EUROPE C8S23 - RP A9 MAX - PET ARCTIC WOLF - 50 SET ( 4 MYTHIC ) - FESTERING GRAVEWALKER SET - CYCLE 5 SET - WAVE WHISPERER SET - SPIRIT SENTRY LVL 3 SET - 7 BACKPACK - 27 EMOTICON - 2 VEHICLE - SWIFTSOUL BUGGY - 34 WEAPON ( 3 LAB ) - CODEBREAKER - AKM LVL 2 - SPIRIT SENTRY - UZI LVL 2 - SEADREAM MELODY - SLR LVL 1 Check below for more screenshot Current Season Screenshot You can order now. I will send as fast as i can. I give my best Best regards, Me",
+ "description": "PUBG Mobile Account. SINGLE LOGIN LINK FAKEMAIL Android &amp; iOS Device - Acc Lvl 57 - PLATINUM V EUROPE C8S23 - RP A9 MAX - PET ARCTIC WOLF - 50 SET ( 4 MYTHIC ) - FESTERING GRAVEWALKER SET - CYCLE 5 SET - WAVE WHISPERER SET - SPIRIT SENTRY LVL 3 SET - 7 BACKPACK - 27 EMOTICON - 2 VEHICLE - SWIFTSOUL BUGGY - 34 WEAPON ( 3 LAB ) - CODEBREAKER - AKM LVL 2 - SPIRIT SENTRY - UZI LVL 2 - SEADREAM MELODY - SLR LVL 1 Current Season Screenshot Best regards, Me",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-pg6-lvl57-50set-4mythic-spiritsentrylvl3set-p-ca8500ea8de2.jpg"
  ],
@@ -318,7 +318,35 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Mythic items. PG6 LVL57 50SET 4MYTHIC SPIRITSENTRYLVL3SET PETARCTICWOLF 34WEAPON 3LAB CODEBREAKER-AKMLVL2 2VEHICLE.</p><p>#SafeAccount</p><p>SINGLE LOGIN LINK FAKEMAIL</p><p>Android &amp;amp; iOS Device</p><ul><li>Acc Lvl 57</li><li>PLATINUM V EUROPE C8S23</li><li>RP A9 MAX</li><li>PET ARCTIC WOLF</li><li>50 SET ( 4 MYTHIC )</li><li>FESTERING GRAVEWALKER SET</li><li>CYCLE 5 SET</li><li>WAVE WHISPERER SET</li><li>SPIRIT SENTRY LVL 3 SET</li><li>7 BACKPACK</li><li>27 EMOTICON</li><li>2 VEHICLE</li><li>SWIFTSOUL BUGGY</li><li>34 WEAPON ( 3 LAB )</li><li>CODEBREAKER - AKM LVL 2</li><li>SPIRIT SENTRY - UZI LVL 2</li><li>SEADREAM MELODY - SLR LVL 1</li></ul><p>Check below for more screenshot</p><p>Current Season Screenshot</p><p>You can order now. I will send as fast as i can. I give my best</p><p>Best regards,</p><p>Me</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">SINGLE LOGIN LINK FAKEMAIL
+Android &amp;amp; iOS Device
+
+- Acc Lvl 57
+- PLATINUM V EUROPE C8S23
+- RP A9 MAX
+- PET ARCTIC WOLF
+- 50 SET ( 4 MYTHIC )
+- FESTERING GRAVEWALKER SET
+- CYCLE 5 SET
+- WAVE WHISPERER SET
+- SPIRIT SENTRY LVL 3 SET
+- 7 BACKPACK
+- 27 EMOTICON 
+- 2 VEHICLE
+- SWIFTSOUL BUGGY
+- 34 WEAPON ( 3 LAB )
+- CODEBREAKER - AKM LVL 2
+- SPIRIT SENTRY - UZI LVL 2
+- SEADREAM MELODY - SLR LVL 1
+
+Current Season Screenshot
+
+
+
+
+Best regards,
+
+Me</div></div>
       </div>
     </div>
     
@@ -482,7 +510,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

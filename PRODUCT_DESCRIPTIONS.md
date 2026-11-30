@@ -11,3 +11,7 @@ Publish the product title and product description without reseller names, source
 When restoring a shortened existing description, verify the same supplier listing ID on the actual source page. Preserve its catalog identity, title, price, photos and canonical URL. Preserve useful existing factual detail alongside the full source description. Do not replace unrelated existing descriptions or remove disclosed transfer limitations.
 
 Regenerate product pages after inventory changes and verify that the live description contains the entire cleaned source body, including its ending. Check the full body, not just a prefix or length.
+
+Before assembling catalog rows, call `apply_reviewed_batch` in `scripts/reseller_descriptions.py` on the selected supplier records. Supply their exact `supplier_listing_id` and `url`, and a private JSON array of source captures. Each capture records `supplier_listing_id`, `source_url`, `original_description`, its UTF-8 `original_sha256`, and any reviewed `removals`. Each removal specifies a half-open character range (`start`, `end`) and a reason accepted by the helper. Keep raw captures and private data outside the repository.
+
+Use the resulting `description` and `preserve_description` fields for the inventory. Commit the updated `scripts/reseller-description-hashes.json` alongside it. The import check requires a matching hash for each new reseller listing. The page builder checks the entire reviewed body before rendering.

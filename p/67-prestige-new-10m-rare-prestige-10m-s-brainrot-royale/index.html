@@ -32,7 +32,7 @@
  "name": "67 Prestige New 10M/$ 🔥 Rare Prestige 💵 10M/s 💵 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋𝐄 🔥",
  "sku": "67-prestige-new-10m-rare-prestige-10m-s-brainrot-royale",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. 67 Prestige New 10M/ Rare Prestige 10M/s BRAINROT ROYALE. 67 Prestige Prestige New Rare 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋𝐄 Delivery 5-10 Minutes Max Before Ordering Confirm That I am online so your order Fullfill on time and you don't to wait for any Kind of Delay. Your Satisfaction is our First Priority Any per-second earnings shown are in-game resources.",
+ "description": "67 Prestige New 10M/$ Rare Prestige 10M/s 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋𝐄 67 Prestige Prestige New Rare 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋𝐄 Delivery 5-10 Minutes Max",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-67-prestige-new-10m-rare-prestige-10m-s-brain-f361e74da731.jpg"
  ],
@@ -318,7 +318,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. 67 Prestige New 10M/ Rare Prestige 10M/s BRAINROT ROYALE.</p><p>67 Prestige ⭐ Prestige New Rare ⭐ 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋𝐄 🔥</p><p>Delivery 🚚 5-10 Minutes Max</p><p>Before Ordering Confirm That I am online so your order Fullfill on time and you don&#x27;t to wait for any Kind of Delay. Your Satisfaction is our First Priority 🔥❤️</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">67 Prestige New 10M/$ 🔥 Rare Prestige 💵 10M/s 💵 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋𝐄 🔥
+
+67 Prestige ⭐ Prestige New Rare ⭐ 𝐁𝐑𝐀𝐈𝐍𝐑𝐎𝐓 𝐑𝐎𝐘𝐀𝐋𝐄 🔥
+
+
+
+Delivery 🚚 5-10 Minutes Max</div></div>
       </div>
     </div>
     
@@ -482,7 +488,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "TRIO GALCIER COMBO | M4 GC 6 | AKM ADMIRAL 5 | UMP GC 4 | 1X ULTIMATE",
  "sku": "trio-galcier-combo-m4-gc-6-akm-admiral-5-ump-gc-4-1x-ultimate",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale. TRIO GALCIER COMBO M4 GC 6 AKM ADMIRAL 5 UMP GC 4 1X ULTIMATE. TRIO GALCIER COMBO | M4 GC 6 | AKM ADMIRAL 5 | UMP GC 4 | 1X ULTIMATE Manual delivery within 20 minutes - DigitalRacer will contact you after purchase.",
+ "description": "PUBG Mobile Account. TRIO GALCIER COMBO | M4 GC 6 | AKM ADMIRAL 5 | UMP GC 4 | 1X ULTIMATE Manual delivery within 20 minutes",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-trio-galcier-combo-m4-gc-6-akm-admiral-5-ump-0792675243de.webp"
  ],
@@ -318,7 +318,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale. TRIO GALCIER COMBO M4 GC 6 AKM ADMIRAL 5 UMP GC 4 1X ULTIMATE.</p><p>TRIO GALCIER COMBO | M4 GC 6 | AKM ADMIRAL 5 | UMP GC 4 | 1X ULTIMATE</p><p>Manual delivery within 20 minutes - DigitalRacer will contact you after purchase.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">TRIO GALCIER COMBO | M4 GC 6 | AKM ADMIRAL 5 | UMP GC 4 | 1X ULTIMATE
+Manual delivery within 20 minutes</div></div>
       </div>
     </div>
     
@@ -482,7 +483,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

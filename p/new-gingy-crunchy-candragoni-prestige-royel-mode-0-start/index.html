@@ -32,7 +32,7 @@
  "name": "NEW 💥 Gingy Crunchy Candragoni 💥 Prestige 💥 Royel Mode  / 0 Start ⭐",
  "sku": "new-gingy-crunchy-candragoni-prestige-royel-mode-0-start",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. NEW Gingy Crunchy Candragoni Prestige Royel Mode / 0 Start. Delivery Super Fast Available Unlimited Any per-second earnings shown are in-game resources.",
+ "description": "NEW Gingy Crunchy Candragoni Prestige Royel Mode / 0 Start Delivery Super Fast Available Unlimited",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-new-gingy-crunchy-candragoni-prestige-royel-m-24e3c7d7c871.jpg"
  ],
@@ -318,7 +318,11 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. NEW Gingy Crunchy Candragoni Prestige Royel Mode / 0 Start.</p><p>Delivery Super Fast</p><p>Available Unlimited</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">NEW 💥 Gingy Crunchy Candragoni 💥 Prestige 💥 Royel Mode  / 0 Start ⭐
+
+Delivery Super Fast
+
+Available Unlimited</div></div>
       </div>
     </div>
     
@@ -482,7 +486,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

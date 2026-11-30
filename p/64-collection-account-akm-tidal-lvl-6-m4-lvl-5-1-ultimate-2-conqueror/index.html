@@ -32,7 +32,7 @@
  "name": "⭐ 64 Collection Account ⭐ AKM Tidal LVL 6 ⭐ M4 LVL 5 ⭐ 1 Ultimate ⭐ 2 Conqueror Frames ⭐ 2 Mythic Lo",
  "sku": "64-collection-account-akm-tidal-lvl-6-m4-lvl-5-1-ultimate-2-conqueror",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Gun Lab skins and Mythic items. 64 Collection Account AKM Tidal LVL 6 M4 LVL 5 1 Ultimate 2 Conqueror Frames 2 Mythic Lo. DEMANDING ACCOUNT | 64 COLLECTION | 1X ULTIMATE | 2X CONQUEROR FRAMES • COLLECTION LEVEL 64 • 1X ULTIMATE SET • 2X CONQUEROR FRAMES • 2X MYTHIC LOBBIES • 47X GUNLABS • 10X KILL MESSAGES • LOADED ACCOUNT RARE HIGHLIGHTS • 2X CONQUEROR FRAMES • 2X MYTHIC LOBBIES • DEMANDING ACCOUNT • LOADED INVENTORY COLLECTION INFO • COLLECTION LEVEL 64 • 1X ULTIMATE SET • PREMIUM COLLECTOR ACCOUNT GUN COLLECTION • 47X GUNLABS • TIDAL LVL 6 • AKM LVL 5 • 10X KILL MESSAGES EXTRAS • LOADED ACCOUNT • HIGH-VALUE INVENTORY • ALL LOGINS CLEAR CHECK PHOTOS FOR COMPLETE INVENTORY LOGINS • ALL LOGINS CLEAR",
+ "description": "PUBG Mobile Account. DEMANDING ACCOUNT | 64 COLLECTION | 1X ULTIMATE | 2X CONQUEROR FRAMES • COLLECTION LEVEL 64 • 1X ULTIMATE SET • 2X CONQUEROR FRAMES • 2X MYTHIC LOBBIES • 47X GUNLABS • 10X KILL MESSAGES • LOADED ACCOUNT RARE HIGHLIGHTS • 2X CONQUEROR FRAMES • 2X MYTHIC LOBBIES • DEMANDING ACCOUNT • LOADED INVENTORY COLLECTION INFO • COLLECTION LEVEL 64 • 1X ULTIMATE SET • PREMIUM COLLECTOR ACCOUNT GUN COLLECTION • 47X GUNLABS • TIDAL LVL 6 • AKM LVL 5 • 10X KILL MESSAGES EXTRAS • LOADED ACCOUNT • HIGH-VALUE INVENTORY • ALL LOGINS CLEAR CHECK PHOTOS FOR COMPLETE INVENTORY LOGINS • ALL LOGINS CLEAR",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-64-collection-account-akm-tidal-lvl-6-m4-lvl-f3687955fa1b.webp"
  ],
@@ -318,7 +318,35 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Gun Lab skins and Mythic items. 64 Collection Account AKM Tidal LVL 6 M4 LVL 5 1 Ultimate 2 Conqueror Frames 2 Mythic Lo.</p><p>❗️DEMANDING ACCOUNT | 64 COLLECTION | 1X ULTIMATE | 2X CONQUEROR FRAMES ❗️</p><p>• COLLECTION LEVEL 64</p><p>• 1X ULTIMATE SET</p><p>• 2X CONQUEROR FRAMES</p><p>• 2X MYTHIC LOBBIES</p><p>• 47X GUNLABS</p><p>• 10X KILL MESSAGES</p><p>• LOADED ACCOUNT</p><p>RARE HIGHLIGHTS</p><p>• 2X CONQUEROR FRAMES</p><p>• 2X MYTHIC LOBBIES</p><p>• DEMANDING ACCOUNT</p><p>• LOADED INVENTORY</p><p>COLLECTION INFO</p><p>• COLLECTION LEVEL 64</p><p>• 1X ULTIMATE SET</p><p>• PREMIUM COLLECTOR ACCOUNT</p><p>GUN COLLECTION</p><p>• 47X GUNLABS</p><p>• TIDAL LVL 6</p><p>• AKM LVL 5</p><p>• 10X KILL MESSAGES</p><p>EXTRAS</p><p>• LOADED ACCOUNT</p><p>• HIGH-VALUE INVENTORY</p><p>• ALL LOGINS CLEAR</p><p>📹 CHECK PHOTOS FOR COMPLETE INVENTORY</p><p>🔑 LOGINS</p><p>• ALL LOGINS CLEAR</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">❗️DEMANDING ACCOUNT | 64 COLLECTION | 1X ULTIMATE | 2X CONQUEROR FRAMES ❗️
+• COLLECTION LEVEL 64
+• 1X ULTIMATE SET
+• 2X CONQUEROR FRAMES
+• 2X MYTHIC LOBBIES
+• 47X GUNLABS
+• 10X KILL MESSAGES
+• LOADED ACCOUNT
+RARE HIGHLIGHTS
+• 2X CONQUEROR FRAMES
+• 2X MYTHIC LOBBIES
+• DEMANDING ACCOUNT
+• LOADED INVENTORY
+COLLECTION INFO
+• COLLECTION LEVEL 64
+• 1X ULTIMATE SET
+• PREMIUM COLLECTOR ACCOUNT
+GUN COLLECTION
+• 47X GUNLABS
+• TIDAL LVL 6
+• AKM LVL 5
+• 10X KILL MESSAGES
+EXTRAS
+• LOADED ACCOUNT
+• HIGH-VALUE INVENTORY
+• ALL LOGINS CLEAR
+📹 CHECK PHOTOS FOR COMPLETE INVENTORY
+🔑 LOGINS
+• ALL LOGINS CLEAR</div></div>
       </div>
     </div>
     
@@ -482,7 +510,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

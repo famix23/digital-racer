@@ -32,7 +32,7 @@
  "name": "Level 51 | Mythic 13/20 | DP Rebel Roguefox Lv3 | UMP Rainbow Stinger Lv2 | 28 Weapon Skin | Weapon Lab 5 | 29 Outfit Set | Lori Yagami | Snowflake Fairy | Nocturne Diva | Luxe Overlord",
  "sku": "level-51-mythic-13-20-dp-rebel-roguefox-lv3-ump-rainbow-stinger-lv2",
  "category": "PUBG Mobile Account",
- "description": "Level 51 Mythic 13/20 DP Rebel Roguefox Lv3 UMP Rainbow Stinger Lv2 28 Weapon Skin Weapon Lab 5 29. See the inventory details for this PUBG Mobile account. The offer lists 51 Mythic items and 28 Gun Lab skins. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Level : 51 Mythic 13/20 DP : Rebel roguefox level : 3 UMP : rainbow Stinger level 2 Skin weapon : 28 Weapon lab : 5 Outfit set : 29 Lori Yagami Snowflake fairy Nocturne diva Luxe overlord Helm : 6 S28 Bags : 8 S28 Emot : 17 Material Vehicle 1 Material Small 9 Login Email ( Email Can change to buyer email)",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-level-51-mythic-13-20-dp-rebel-roguefox-lv3-u-d0266e3e8a40.webp"
  ],
@@ -318,7 +318,35 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Level 51 Mythic 13/20 DP Rebel Roguefox Lv3 UMP Rainbow Stinger Lv2 28 Weapon Skin Weapon Lab 5 29. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 51 Mythic items and 28 Gun Lab skins.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Level : 51 
+
+Mythic 13/20 
+
+DP : Rebel roguefox level : 3
+UMP : rainbow Stinger level 2 
+
+Skin weapon : 28 
+
+Weapon lab : 5 
+
+Outfit set : 29
+Lori Yagami
+Snowflake fairy 
+Nocturne diva 
+Luxe overlord 
+
+Helm : 6
+S28 
+
+Bags : 8
+S28 
+
+Emot : 17 
+
+Material Vehicle 1 
+Material Small 9 
+
+Login Email ( Email Can change to buyer email)</div></div>
       </div>
     </div>
     
@@ -482,7 +510,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

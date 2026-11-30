@@ -32,7 +32,7 @@
  "name": "🔥 PUBG Mobile  | Glacier Lv.6 (20+ Gun Labs)🎖️ Level 70 | 👑 Diamond | 🔓 Full Access | 🌍 Middle East Server | ⚡ Instant Delivery",
  "sku": "pubg-mobile-glacier-lv-6-20-gun-labs-level-70-diamond-full-access",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Gun Lab skins and Mythic items. Glacier Lv.6 20+ Gun Labs Level 70 Diamond Full Access Middle East Server Instant Delivery. PUBG MOBILE ACCOUNT DETAILS Glacier – Level 6 30+ Mythic Outfits 14+ Vehicle Skins 1 Material Available 10K+ Popularity Available Level 70 | Diamond Rank Middle East Server Full Access Available Message for more details!",
+ "description": "PUBG MOBILE ACCOUNT DETAILS Glacier – Level 6 30+ Mythic Outfits 14+ Vehicle Skins 1 Material Available 10K+ Popularity Available Level 70 | Diamond Rank Middle East Server Full Access Available Instant Delivery Message for more details!",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-glacier-lv-6-20-gun-labs-level-70-diamond-ful-4150c88b14ce.png"
  ],
@@ -318,7 +318,19 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Gun Lab skins and Mythic items. Glacier Lv.6 20+ Gun Labs Level 70 Diamond Full Access Middle East Server Instant Delivery.</p><p>🔥PUBG MOBILE ACCOUNT DETAILS🔥</p><p>❄️ Glacier – Level 6</p><p>💎 30+ Mythic Outfits</p><p>🚗 14+ Vehicle Skins</p><p>🔫 1 Material Available</p><p>🎁 10K+ Popularity Available</p><p>🎖️ Level 70 | Diamond Rank</p><p>🌍 Middle East Server</p><p>🔓 Full Access Available</p><p>📩 Message for more details!</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥PUBG MOBILE ACCOUNT DETAILS🔥
+
+❄️ Glacier – Level 6  
+💎 30+ Mythic Outfits  
+🚗 14+ Vehicle Skins  
+🔫 1 Material Available  
+🎁 10K+ Popularity Available  
+🎖️ Level 70 | Diamond Rank  
+🌍 Middle East Server  
+🔓 Full Access Available  
+⚡ Instant Delivery
+
+📩 Message for more details!</div></div>
       </div>
     </div>
     
@@ -482,7 +494,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

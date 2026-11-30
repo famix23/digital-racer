@@ -32,7 +32,7 @@
  "name": "🔥 7 GUNS / LEVEL 83 / 3 LEVEL",
  "sku": "7-guns-level-83-3-level",
  "category": "PUBG Mobile Account",
- "description": "7 GUNS / LEVEL 83 / 3 LEVEL. See the inventory details for this PUBG Mobile account. The offer lists account level 83, collection level 64, M416 Glacier and Golden Pharaoh. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Please read the description carefully, because it is there ------------ ACCOUNT OVERVIEW Mythic Skins: 68 Upgraded Vehicle: Gamabunta Monster Truck Rank: Platinum Account Level: 83 Mythic Items: 116 Collection Level: 64 X-Suits: Golden Pharaoh X-Suit, Dravion X-Suit Level 7 Guns: M416 Sealed Nether, M416 Glacier, P90 Golden Pegasus Sets: Smooth Hitman Set, Invader Set, Mummy Set ------------ ‼ Buy an account -> Receive data -> Verify data -> Change the data to your own (+ make your own links) Sometimes there may be a problem with changing email data. Don't worry, you will be able to change the data after 3-5 days. After purchase, the account is completely yours",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-7-guns-level-83-3-level-a4e65790ab0a.jpg"
  ],
@@ -318,7 +318,26 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>7 GUNS / LEVEL 83 / 3 LEVEL. See the inventory details for this PUBG Mobile account.</p><p>The offer lists account level 83, collection level 64, M416 Glacier and Golden Pharaoh.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Please read the description carefully, because it is there 😆
+
+------------
+
+▶ ACCOUNT OVERVIEW
+✨ Mythic Skins: 68
+🚗 Upgraded Vehicle: Gamabunta Monster Truck
+🏅 Rank: Platinum
+⚡️ Account Level: 83
+🎨 Mythic Items: 116
+🏆 Collection Level: 64
+⭐️ X-Suits: Golden Pharaoh X-Suit, Dravion X-Suit
+🔫 Level 7 Guns: M416 Sealed Nether, M416 Glacier, P90 Golden Pegasus
+🎭 Sets: Smooth Hitman Set, Invader Set, Mummy Set
+
+------------
+
+‼ Buy an account -&gt; Receive data -&gt; Verify data -&gt; Change the data to your own (+ make your own links)
+
+⚠ Sometimes there may be a problem with changing email data. Don&#x27;t worry, you will be able to change the data after 3-5 days. After purchase, the account is completely yours ✅</div></div>
       </div>
     </div>
     
@@ -482,7 +501,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

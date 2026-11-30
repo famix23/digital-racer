@@ -32,7 +32,7 @@
  "name": "🔥 M416 Glacier Lv.6 + M416 Fool Lv.3 | Lamborghini Yellow UAZ | Ignis X-Suit | 119 Mythics | Collection Lv. 64",
  "sku": "m416-glacier-lv-6-m416-fool-lv-3-lamborghini-yellow-uaz-ignis-x-suit",
  "category": "PUBG Mobile Account",
- "description": "M416 Glacier Lv.6 + M416 Fool Lv.3 Lamborghini Yellow UAZ Ignis X-Suit 119 Mythics Collection Lv. See the inventory details for this PUBG Mobile account. The offer lists collection level 64, 119 Mythic items and M416 The Fool. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. MYTHIC FASHION 119/300 LAMBORGHINI YELLOW UAZ (SPORTS CAR) 2.3x GUN-LAB MATERIALS | RED PATTI Level: 81 Collection Level: 64 GUN-LAB (31x Total — 10x Max | 6x Kill Msg) M416 The Glacier Lv.6 (Kill Msg + Hit Effect) M416 The Fool Lv.3 (Advanced Form) M762 8-Bit Unicorn Lv.4 (Kill Msg) GROZA Forest Raider Lv.4 (Kill Msg) MG3 Soaring Dragon Lv.4 (Kill Msg) M24 Killer Tune Lv.4 (Kill Msg) SCAR-L Radiant Lv.4 (Kill Msg) 10x MAX GUNS (RP / Lab Max) + 14x More Gun-Lab Weapons (Lv. 1–2) X-SUIT & MYTHIC OUTFITS Ignis X-Suit (1-Star) Wedding Tuxedo Set (Mythic) 119x Total Mythic Fashion Items & Sets SPORTS CAR Lamborghini Yellow - UAZ (Sports Car) LOGINS & SECURITY Email Linked + Phone Number Linked 1st & 2nd Slots: Empty DELIVERY",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m416-glacier-lv-6-m416-fool-lv-3-lamborghini-893cafecb3df.jpg"
  ],
@@ -318,7 +318,37 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>M416 Glacier Lv.6 + M416 Fool Lv.3 Lamborghini Yellow UAZ Ignis X-Suit 119 Mythics Collection Lv. See the inventory details for this PUBG Mobile account.</p><p>The offer lists collection level 64, 119 Mythic items and M416 The Fool.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔆 MYTHIC FASHION 119/300
+🔆 LAMBORGHINI YELLOW UAZ (SPORTS CAR)
+🔆 2.3x GUN-LAB MATERIALS | RED PATTI
+
+♠️ Level: 81
+♠️ Collection Level: 64
+
+🔫 GUN-LAB (31x Total — 10x Max | 6x Kill Msg)
+🔫 M416 The Glacier Lv.6 (Kill Msg + Hit Effect)
+🔫 M416 The Fool Lv.3 (Advanced Form)
+🔫 M762 8-Bit Unicorn Lv.4 (Kill Msg)
+🔫 GROZA Forest Raider Lv.4 (Kill Msg)
+🔫 MG3 Soaring Dragon Lv.4 (Kill Msg)
+🔫 M24 Killer Tune Lv.4 (Kill Msg)
+🔫 SCAR-L Radiant Lv.4 (Kill Msg)
+🔫 10x MAX GUNS (RP / Lab Max)
+🔫 + 14x More Gun-Lab Weapons (Lv. 1–2)
+
+🥋 X-SUIT &amp; MYTHIC OUTFITS
+🥋 Ignis X-Suit (1-Star)
+🥋 Wedding Tuxedo Set (Mythic)
+🥋 119x Total Mythic Fashion Items &amp; Sets
+
+🏎️ SPORTS CAR
+🏎️ Lamborghini Yellow - UAZ (Sports Car)
+
+🔐 LOGINS &amp; SECURITY
+🔐 Email Linked + Phone Number Linked
+🔐 1st &amp; 2nd Slots: Empty
+
+🚀 DELIVERY</div></div>
       </div>
     </div>
     
@@ -482,7 +512,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

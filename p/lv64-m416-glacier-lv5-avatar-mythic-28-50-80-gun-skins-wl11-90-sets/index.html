@@ -32,7 +32,7 @@
  "name": "Lv64 | M416 Glacier Lv5 | Avatar Mythic 28/50 | 80 Gun Skins | WL11 | 90 Sets (Cycle 8/9, Goldhorn Steward) | Glacier Helm | Backpack S28, Talisdrake Rift",
  "sku": "lv64-m416-glacier-lv5-avatar-mythic-28-50-80-gun-skins-wl11-90-sets",
  "category": "PUBG Mobile Account",
- "description": "Lv64 M416 Glacier Lv5 Avatar Mythic 28/50 80 Gun Skins WL11 90 Sets (Cycle 8/9, Goldhorn Steward. See the inventory details for this PUBG Mobile account. The offer lists 80 Gun Lab skins. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Level : 64 Avatar mythic fashion 28/50 M416 : Glacier level 5 Skin weapon : 80 Weapon lab : 11 Outfit sett : 90 Cycle 8 Cycle 9 Goldhorn Steward Helm : 12 Glacier Bags : 13 S28 Talisdrake rift Emot : 51 Material small 2 Material big 3 Login Email and number (all ready change to buyer data)",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lv64-m416-glacier-lv5-avatar-mythic-28-50-80-009b0daa8fed.webp"
  ],
@@ -318,7 +318,34 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Lv64 M416 Glacier Lv5 Avatar Mythic 28/50 80 Gun Skins WL11 90 Sets (Cycle 8/9, Goldhorn Steward. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 80 Gun Lab skins.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Level : 64 
+
+Avatar mythic fashion 28/50 
+
+M416 : Glacier level 5 
+
+Skin weapon : 80 
+
+Weapon lab : 11 
+
+Outfit sett : 90
+Cycle 8 
+Cycle 9 
+Goldhorn Steward 
+
+Helm : 12
+Glacier 
+
+Bags  : 13
+S28
+Talisdrake rift 
+
+Emot : 51 
+
+Material small 2
+Material big 3 
+
+Login Email and number (all ready change to buyer data)</div></div>
       </div>
     </div>
     
@@ -482,7 +509,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "🔥Lv74 ACC | 73MF | Pineapple Set ✅ | S5 Pony & Rare Red Patti | 15X Gunlab | M416 Roaring Lv6 | M762 Unicorn Lv4 | Max S6/S8/S9 🎯",
  "sku": "lv74-acc-73mf-pineapple-set-s5-pony-rare-red-patti-15x-gunlab-m416",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Gun Lab skins. Lv74 ACC 73MF Pineapple Set S5 Pony & Rare Red Patti 15X Gunlab M416 Roaring Lv6 M762 Unicorn Lv4 Max. 73MF S5 PONY UNLOCK PINEAPPLE COMPLETE SET RED PATTI & DEVIL HORNS RARE RARE TDM SHIRTS S6,8,9 PROPER MAX 15XGUNLAB M416 ROARING LEVEL 6 M762 UNICORN LEVEL 4 NUM EMPTY",
+ "description": "PUBG Mobile Account. 73MF S5 PONY UNLOCK PINEAPPLE COMPLETE SET RED PATTI & DEVIL HORNS RARE RARE TDM SHIRTS S6,8,9 PROPER MAX 15XGUNLAB M416 ROARING LEVEL 6 M762 UNICORN LEVEL 4 NUM EMPTY",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lv74-acc-73mf-pineapple-set-s5-pony-rare-red-7d3e98e975c0.jpg"
  ],
@@ -318,7 +318,16 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Gun Lab skins. Lv74 ACC 73MF Pineapple Set S5 Pony &amp; Rare Red Patti 15X Gunlab M416 Roaring Lv6 M762 Unicorn Lv4 Max.</p><p>♦️73MF</p><p>♦️S5 PONY UNLOCK</p><p>♦️PINEAPPLE COMPLETE SET</p><p>♦️RED PATTI &amp; DEVIL HORNS RARE</p><p>♦️RARE TDM SHIRTS</p><p>♦️S6,8,9 PROPER MAX</p><p>♦️15XGUNLAB</p><p>♦️M416 ROARING LEVEL 6</p><p>♦️M762 UNICORN LEVEL 4</p><p>♦️NUM EMPTY</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">♦️73MF
+♦️S5 PONY UNLOCK
+♦️PINEAPPLE COMPLETE SET
+♦️RED PATTI &amp; DEVIL HORNS RARE
+♦️RARE TDM SHIRTS
+♦️S6,8,9 PROPER MAX
+♦️15XGUNLAB
+♦️M416 ROARING LEVEL 6
+♦️M762 UNICORN LEVEL 4
+♦️NUM EMPTY</div></div>
       </div>
     </div>
     
@@ -482,7 +491,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

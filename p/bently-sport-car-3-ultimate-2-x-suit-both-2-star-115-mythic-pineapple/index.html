@@ -32,7 +32,7 @@
  "name": "BENTLY SPORT CAR⭐3 ULTIMATE⭐2-X-SUIT BOTH (2-STAR)⭐115 MYTHIC⭐PINEAPPLE SET⭐FACES & HAIR⭐CLOUD SET⭐42 LAB⭐M416 GLACIER MAX⭐AKM GLACIER LVL 4⭐",
  "sku": "bently-sport-car-3-ultimate-2-x-suit-both-2-star-115-mythic-pineapple",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Account level 77, Collection level 64, 115 Mythic items, 2 X-Suits and M416 Glacier. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. SPORTS CAR | M4 GLACIER MAX | AKM GLACIER 4 | S4 FACE PONY | 2 X XSUIT | PINEAPPLE SET | 42 x RARE LAB | TIME TRAVLER BAG |• ACCOUNT LEVEL 77 MYTHIC FASHION 115 ULTIMATE FASHION 03 COLLECTION LEVEL 64 3 x ULTIMATE BRIDE ULTIMATE 2 ULTIMATE (HG) 2 x XSUIT OPEN LGINS XSUIT LVL 2 FIROE XSUIT LVL 2 1 x SPORTS CAR BENTLEY SPORT CAR PINEAPPLE SETT 3 MYTHIC LOBBY S4 FACE PONY OPN OLD RPS S13 TO MAX EXTRA 4 MYTHIC HELMET JUDGE BAG RARE TIME TRAVLER BAG OLD EMOTE RARE EXTRA MYTHIC+ (E) • 42 x RARE LAB M416 GLACIER LVL 7 AKM GLACIER LVL 4 M24 SEVEN SEAS 4 UMP WAVES LVL 4 M249 QUEEN LVL 4 LMG SOARING LV 4 GROZA ARIA LEVL 4 DP28 DRAGON LV 4 ACE 32 ICECLE LVL 3 VECTOR ROSE LVL 3 UMP45 MARINE 3 CHAKO REMANT 3 DBS PRIME LEVL 3 UZI SENTRY LVL 3 PAN LUSTER LVL 2 DP28 RABEL LVL 2 M16A4 ROSE LVL 2 KAR98 SPIRTE LV 2 TOMI CANDY LVL 1 AWM AVENGER L 1 UZI EMBLEM LVL 1 M24 CIRCLE LEVL 1 OTHER BASIC • EXTRA MYTHIC CLOUD SET RR STRIPES SETTT GLACIER SETTT GOLDEN SETTTT JUSTICE SETTTTT CHARMING SETT THE INVADER SET SMOOTH HITMAN KILLING MECHINE OPERATION SETTT SPY x FAMILY SETT MANY MORE",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-bently-sport-car-3-ultimate-2-x-suit--60e768d66dcd.jpg"
  ],
@@ -318,7 +318,78 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Account level 77, Collection level 64, 115 Mythic items, 2 X-Suits and M416 Glacier.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">* SPORTS CAR | M4 GLACIER MAX | AKM GLACIER 4 | S4 FACE PONY  | 2 X XSUIT | PINEAPPLE SET | 42 x RARE LAB | TIME TRAVLER BAG |•
+
+
+ACCOUNT LEVEL 77
+MYTHIC FASHION 115
+ULTIMATE FASHION 03
+COLLECTION LEVEL 64
+
+* 3 x ULTIMATE
+BRIDE ULTIMATE 
+2 ULTIMATE (HG)
+
+* 2 x XSUIT OPEN
+LGINS XSUIT LVL 2 
+FIROE XSUIT LVL 2
+ 
+* 1 x SPORTS CAR
+BENTLEY SPORT CAR
+
+PINEAPPLE SETT
+3 MYTHIC LOBBY
+S4 FACE PONY OPN
+OLD RPS S13 TO MAX
+
+* EXTRA
+4 MYTHIC HELMET 
+JUDGE BAG RARE
+TIME TRAVLER BAG
+OLD EMOTE RARE
+EXTRA MYTHIC+ (E)
+
+•            42 x RARE LAB
+
+M416 GLACIER LVL 7
+AKM GLACIER LVL 4
+M24 SEVEN SEAS 4
+UMP WAVES LVL 4
+M249 QUEEN LVL 4
+LMG SOARING LV 4 
+GROZA ARIA LEVL 4
+DP28 DRAGON LV 4
+ACE 32 ICECLE LVL 3
+VECTOR ROSE LVL 3
+
+UMP45 MARINE 3
+CHAKO REMANT 3
+DBS PRIME LEVL 3
+UZI SENTRY LVL 3 
+PAN LUSTER LVL 2
+DP28 RABEL LVL 2
+M16A4 ROSE LVL 2
+KAR98 SPIRTE LV 2
+TOMI CANDY LVL 1
+AWM AVENGER L 1
+UZI EMBLEM LVL 1
+M24 CIRCLE LEVL 1
+OTHER BASIC 
+
+•           EXTRA MYTHIC
+
+CLOUD SET RR
+STRIPES SETTT
+GLACIER SETTT 
+GOLDEN SETTTT
+JUSTICE SETTTTT
+CHARMING SETT
+THE INVADER SET
+SMOOTH HITMAN 
+KILLING MECHINE 
+OPERATION SETTT
+SPY x FAMILY SETT
+MANY MORE</div></div>
       </div>
     </div>
     
@@ -482,7 +553,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

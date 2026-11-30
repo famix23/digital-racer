@@ -32,7 +32,7 @@
  "name": "2X X-SUIT ACCOUNT | 35 MYTHICS | GLACIER M416 LV.6 | 9 GUNLABS | LEVEL 58",
  "sku": "2x-x-suit-account-35-mythics-glacier-m416-lv-6-9-gunlabs-level-58",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and X-Suit cosmetics. 2X X-SUIT ACCOUNT 35 MYTHICS GLACIER M416 LV.6 9 GUNLABS LEVEL 58. 2X-SUIT + GC 6 + IN A CHEAP Account Levl 58(high) Collection Levl 39 35x Mythic Fashion Session Rp on/Maxx Loaded Inventry 2X-SUIT Blood Raven X-Suit(1-Star) Pyre Druvaen X-Suit(4-Star) Equinox Vulpes Set Sunkissed Holiday Set Desert Prince Set Speedy Departure Set Turf Conqueror Set The Strongest Man on The Earth Set More Set, 9x Gunlabs Glacier-M416(Lv.6) More 3,2,1 1-Big Material 8-Mini Material 2-Mythic Emblem LOGINS DEATILS MAIL + NUM",
+ "description": "PUBG Mobile Account. 2X-SUIT + GC 6 + IN A CHEAP Account Levl 58(high) Collection Levl 39 35x Mythic Fashion Session Rp on/Maxx Loaded Inventry 2X-SUIT Blood Raven X-Suit(1-Star) Pyre Druvaen X-Suit(4-Star) Equinox Vulpes Set Sunkissed Holiday Set Desert Prince Set Speedy Departure Set Turf Conqueror Set The Strongest Man on The Earth Set More Set, 9x Gunlabs Glacier-M416(Lv.6) More 3,2,1 1-Big Material 8-Mini Material 2-Mythic Emblem LOGINS DEATILS MAIL + NUM",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-2x-x-suit-account-35-mythics-glacier-m416-lv-7305c3caa31c.webp"
  ],
@@ -318,7 +318,30 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and X-Suit cosmetics. 2X X-SUIT ACCOUNT 35 MYTHICS GLACIER M416 LV.6 9 GUNLABS LEVEL 58.</p><p>2X-SUIT + GC 6 + IN A CHEAP</p><p>Account Levl 58(high)</p><p>Collection Levl 39</p><p>35x Mythic Fashion</p><p>Session Rp on/Maxx</p><p>Loaded Inventry</p><p>2X-SUIT</p><p>Blood Raven X-Suit(1-Star)⭐</p><p>Pyre Druvaen X-Suit(4-Star)⭐⭐⭐⭐</p><p>Equinox Vulpes Set</p><p>Sunkissed Holiday Set</p><p>Desert Prince Set</p><p>Speedy Departure Set</p><p>Turf Conqueror Set</p><p>The Strongest Man on The Earth Set</p><p>More Set,</p><p>9x Gunlabs</p><p>Glacier-M416(Lv.6)</p><p>More 3,2,1</p><p>1-Big Material</p><p>8-Mini Material</p><p>2-Mythic Emblem</p><p>LOGINS DEATILS</p><p>MAIL + NUM</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">2X-SUIT + GC 6 + IN A CHEAP
+Account Levl 58(high)
+Collection Levl 39
+35x Mythic Fashion
+Session Rp on/Maxx
+Loaded Inventry
+2X-SUIT
+Blood Raven X-Suit(1-Star)⭐
+Pyre Druvaen X-Suit(4-Star)⭐⭐⭐⭐
+Equinox Vulpes Set
+Sunkissed Holiday Set
+Desert Prince Set
+Speedy Departure Set
+Turf Conqueror Set
+The Strongest Man on The Earth Set
+More Set,
+9x Gunlabs
+Glacier-M416(Lv.6)
+More 3,2,1
+1-Big Material
+8-Mini Material
+2-Mythic Emblem
+LOGINS DEATILS
+ MAIL + NUM</div></div>
       </div>
     </div>
     
@@ -482,7 +505,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

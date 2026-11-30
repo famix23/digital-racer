@@ -32,7 +32,7 @@
  "name": "🥂 122X Mythic | Silvanous X-Suit Lv.5 ⭐⭐⭐⭐⭐ | M4 Roaring Tiger MAX | Lambo Drop Car 🚗",
  "sku": "122x-mythic-silvanous-x-suit-lv-5-m4-roaring-tiger-max-lambo-drop-car",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring X-Suit cosmetics and Gun Lab skins. 122X Mythic Silvanous X-Suit Lv.5 M4 Roaring Tiger MAX Lambo Drop Car. SILVANOUS LVL 5 × M4 ROARING TIGER MAX × LAMBO DROP CAR Account Level 78+ 122× Single Mythic | 65× Pro Collection Silvanous X-Suit Lv.5 Pyre Druvaen X-Suit Lv.3 M4 Roaring Tiger Lv.7 MAX Armored Hunter • Invader • Fiend Huntress • Avian Tyrant • Samurai Ops • Deadly Stickle 2× Sports Cars Lamborghini Aventador SVJ Drop Car Lamborghini Estoque Metal 28× Loaded Gunlabs S1897 Splendid + SLR Nautical Expert Kill Msg 1× Big Material | 8× Red Emblems 3× Mythic Helmets | 6× Mythic Backpacks Loaded Inventory 3rd Email Linked | Number Change GP Unlink in 2 Days",
+ "description": "PUBG Mobile Account. SILVANOUS LVL 5 × M4 ROARING TIGER MAX × LAMBO DROP CAR Account Level 78+ 122× Single Mythic | 65× Pro Collection Silvanous X-Suit Lv.5 Pyre Druvaen X-Suit Lv.3 M4 Roaring Tiger Lv.7 MAX Armored Hunter • Invader • Fiend Huntress • Avian Tyrant • Samurai Ops • Deadly Stickle 2× Sports Cars Lamborghini Aventador SVJ Drop Car Lamborghini Estoque Metal 28× Loaded Gunlabs S1897 Splendid + SLR Nautical Expert Kill Msg 1× Big Material | 8× Red Emblems 3× Mythic Helmets | 6× Mythic Backpacks Loaded Inventory 3rd Email Linked | Number Change GP Unlink in 2 Days",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-122x-mythic-silvanous-x-suit-lv-5-m4-roaring-dab37cae1f27.jpg"
  ],
@@ -318,7 +318,29 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring X-Suit cosmetics and Gun Lab skins. 122X Mythic Silvanous X-Suit Lv.5 M4 Roaring Tiger MAX Lambo Drop Car.</p><p>🥂 SILVANOUS LVL 5 × M4 ROARING TIGER MAX × LAMBO DROP CAR 🥂</p><p>👑 Account Level 78+</p><p>💎 122× Single Mythic | 65× Pro Collection</p><p>🌟 Silvanous X-Suit Lv.5 ⭐⭐⭐⭐⭐</p><p>⚡ Pyre Druvaen X-Suit Lv.3 ⭐⭐⭐</p><p>🔫 M4 Roaring Tiger Lv.7 MAX</p><p>👕 Armored Hunter • Invader • Fiend Huntress • Avian Tyrant • Samurai Ops • Deadly Stickle</p><p>🚗 2× Sports Cars</p><p>🏎️ Lamborghini Aventador SVJ Drop Car</p><p>🚘 Lamborghini Estoque Metal</p><p>🔫 28× Loaded Gunlabs</p><p>🎯 S1897 Splendid + SLR Nautical Expert Kill Msg</p><p>🎒 1× Big Material | 8× Red Emblems</p><p>🪖 3× Mythic Helmets | 6× Mythic Backpacks</p><p>📦 Loaded Inventory</p><p>🔐 3rd Email Linked | Number Change</p><p>🔵 GP Unlink in 2 Days</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🥂 SILVANOUS LVL 5 × M4 ROARING TIGER MAX × LAMBO DROP CAR 🥂
+
+👑 Account Level 78+
+💎 122× Single Mythic | 65× Pro Collection
+🌟 Silvanous X-Suit Lv.5 ⭐⭐⭐⭐⭐
+⚡ Pyre Druvaen X-Suit Lv.3 ⭐⭐⭐
+🔫 M4 Roaring Tiger Lv.7 MAX
+
+👕 Armored Hunter • Invader • Fiend Huntress • Avian Tyrant • Samurai Ops • Deadly Stickle
+
+🚗 2× Sports Cars
+🏎️ Lamborghini Aventador SVJ Drop Car
+🚘 Lamborghini Estoque Metal
+
+🔫 28× Loaded Gunlabs
+🎯 S1897 Splendid + SLR Nautical Expert Kill Msg
+
+🎒 1× Big Material | 8× Red Emblems
+🪖 3× Mythic Helmets | 6× Mythic Backpacks
+📦 Loaded Inventory
+
+🔐 3rd Email Linked | Number Change
+🔵 GP Unlink in 2 Days</div></div>
       </div>
     </div>
     
@@ -482,7 +504,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

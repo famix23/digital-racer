@@ -32,7 +32,7 @@
  "name": "Lv58 | M416 Glacier Lv5 + M416 Fool Lv2 + M416 Sealed Nether Lv2 + Crimson Skyblade Lv1 | Mythic 18/20 | 46 Gun Skins | Weapon Lab 11 | 54 Sets (Dawn Goddess, Assassin Gothic, Warrior of Ra)",
  "sku": "lv58-m416-glacier-lv5-m416-fool-lv2-m416-sealed-nether-lv2-crimson",
  "category": "PUBG Mobile Account",
- "description": "Lv58 M416 Glacier Lv5 + M416 Fool Lv2 + M416 Sealed Nether Lv2 + Crimson Skyblade Lv1 Mythic 18/20. See the inventory details for this PUBG Mobile account. The offer lists 58 Mythic items, 46 Gun Lab skins and M416 The Fool. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Level : 58 Mythic 18/20 M416 : Glacier level 5 M416 : the fool level 2 M416 : Sealed nether level 2 M416 : Crimson skyblade level 1 Skin weapon : 46 Weapon lab : 11 Outfit sett : 54 Dawn goddes Assasin Gothic Warrior of Ra Helm : 10 Glacier Ignis Anniversary Bags : 7 Pharaoh's regalia Ignis Anniversary Emot : 29 Material small 3",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lv58-m416-glacier-lv5-m416-fool-lv2-m416-seal-9bbe67716638.webp"
  ],
@@ -318,7 +318,37 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Lv58 M416 Glacier Lv5 + M416 Fool Lv2 + M416 Sealed Nether Lv2 + Crimson Skyblade Lv1 Mythic 18/20. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 58 Mythic items, 46 Gun Lab skins and M416 The Fool.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Level  : 58 
+
+Mythic 18/20 
+
+M416 : Glacier level 5 
+M416 : the fool level 2  
+M416 : Sealed nether level 2  
+M416 : Crimson skyblade level 1 
+
+Skin weapon : 46 
+
+Weapon lab : 11 
+
+Outfit sett : 54
+Dawn goddes
+Assasin Gothic 
+Warrior of Ra 
+
+Helm : 10
+Glacier 
+Ignis 
+Anniversary 
+
+Bags : 7
+Pharaoh&#x27;s regalia 
+Ignis 
+Anniversary 
+
+Emot : 29 
+
+Material small 3</div></div>
       </div>
     </div>
     
@@ -482,7 +512,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

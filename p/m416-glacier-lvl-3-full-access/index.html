@@ -32,7 +32,7 @@
  "name": "M416 GLACIER LVL 3 - FULL ACCESS",
  "sku": "m416-glacier-lvl-3-full-access",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier. M416 GLACIER LVL 3 - FULL ACCESS. M416 GLACIER LVL 2 FULL ACCESS PLAYABLE IN ALL REGIONS",
+ "description": "PUBG Mobile Account. M416 GLACIER LVL 2 FULL ACCESS PLAYABLE IN ALL REGIONS EMAIL CHANGEABLE INSTANT DELIVERY",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m416-glacier-lvl-3-full-access-9affb74fa78d.png"
  ],
@@ -318,7 +318,11 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier. M416 GLACIER LVL 3 - FULL ACCESS.</p><p>M416 GLACIER LVL 2</p><p>FULL ACCESS</p><p>PLAYABLE IN ALL REGIONS</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">M416 GLACIER LVL 2 
+FULL ACCESS
+PLAYABLE IN ALL REGIONS 
+
+EMAIL CHANGEABLE INSTANT DELIVERY</div><section class="dr-buyer-verification" aria-label="Listing verification questions"><h3>Before buying this listing</h3><p><strong>Listed item:</strong> M416 GLACIER LVL 3 - FULL ACCESS · <strong>Listed price:</strong> $24.99 USD. This is supplier-provided listing information, not verified current stock.</p><ul><li>Request current inventory screenshots showing the named cosmetics, weapon stages and account level.</li><li>Review linked-login, recovery and publisher account-transfer restrictions before paying.</li><li>The title names M416 Glacier; verify its actual upgrade stage in the gallery.</li></ul><p>Review product photographs and confirm availability, region and delivery terms with Digital Racer before payment.</p></section></div>
       </div>
     </div>
     
@@ -482,7 +486,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "⚡PUBG MOBILE MYTHIC ACCOUNT, Sale, 6 level, Rank: Gold, 10+ Mythic skins, 1-9 upgradeable weapons",
  "sku": "pubg-mobile-mythic-account-sale-6-level-rank-gold-10-mythic-skins-1-9",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Mythic items. MYTHIC ACCOUNT, Sale, 6 level, Rank Gold, 10+ Mythic skins, 1-9 upgradeable weapons. PUBG MOBILE MYTHIC ACCOUNT, Sale, 6 level, Rank: Gold, 10+ Mythic skins, 1-9 upgradeable weapons No refunds if you change your mind or buy the wrong item. Please check everything before purchase Account details: 17 UNIQUE SKINS 6 UPGRADED WEAPONS QUICK INFO: PUBG Mobile account with Mythic rank 17 rare and exclusive skins 6 fully upgraded weapon types PUBG Mobile account with high level Mythic rank in competitive games 17 unique character and clothing skins 6 weapon types with max upgrades Full access and rebinding capability Rank: Mythic Skin count: 17 rare items Upgraded weapons: 6 types (MAX level Match history and achievements All account details in screenshots BECOME PUBG MOBILE MYTHIC ACCOUNT OWNER! Additional information Gold Level 6 10+ Mythic Skins Sports Cars: No Kill Chats: No 1-9 Upgradable Weapons",
+ "description": "PUBG MOBILE MYTHIC ACCOUNT, Sale, 6 level, Rank: Gold, 10+ Mythic skins, 1-9 upgradeable weapons INSTANT DELIVERY - login is sent automatically right after payment Full access: account + linked email, you are the sole owner No refunds if you change your mind or buy the wrong item. Please check everything before purchase Account details: 17 UNIQUE SKINS 6 UPGRADED WEAPONS QUICK INFO: PUBG Mobile account with Mythic rank 17 rare and exclusive skins 6 fully upgraded weapon types PUBG Mobile account with high level Mythic rank in competitive games 17 unique character and clothing skins 6 weapon types with max upgrades Full access and rebinding capability Rank: Mythic Skin count: 17 rare items Upgraded weapons: 6 types (MAX level Match history and achievements All account details in screenshots BECOME PUBG MOBILE MYTHIC ACCOUNT OWNER! Additional information Gold Level 6 10+ Mythic Skins Sports Cars: No Kill Chats: No 1-9 Upgradable Weapons",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-mythic-account-sale-6-level-rank-gold-10-myth-7728384f98e8.jpg"
  ],
@@ -318,7 +318,37 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Mythic items. MYTHIC ACCOUNT, Sale, 6 level, Rank Gold, 10+ Mythic skins, 1-9 upgradeable weapons.</p><p>PUBG MOBILE MYTHIC ACCOUNT, Sale, 6 level, Rank: Gold, 10+ Mythic skins, 1-9 upgradeable weapons</p><p>✅ No refunds if you change your mind or buy the wrong item. Please check everything before purchase</p><p>📋 Account details:</p><p>17 UNIQUE SKINS 6 UPGRADED WEAPONS</p><p>QUICK INFO:</p><p>PUBG Mobile account with Mythic rank</p><p>17 rare and exclusive skins</p><p>6 fully upgraded weapon types</p><p>PUBG Mobile account with high level</p><p>Mythic rank in competitive games</p><p>17 unique character and clothing skins</p><p>6 weapon types with max upgrades</p><p>Full access and rebinding capability</p><p>Rank: Mythic</p><p>Skin count: 17 rare items</p><p>Upgraded weapons: 6 types (MAX level</p><p>Match history and achievements</p><p>All account details in screenshots</p><p>BECOME PUBG MOBILE MYTHIC ACCOUNT OWNER!</p><p>📋 Additional information</p><p>Gold</p><p>Level 6</p><p>10+ Mythic Skins</p><p>Sports Cars: No</p><p>Kill Chats: No</p><p>1-9 Upgradable Weapons</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">PUBG MOBILE MYTHIC ACCOUNT, Sale, 6 level, Rank: Gold, 10+ Mythic skins, 1-9 upgradeable weapons
+
+✅ INSTANT DELIVERY - login is sent automatically right after payment
+✅ Full access: account + linked email, you are the sole owner
+✅ No refunds if you change your mind or buy the wrong item. Please check everything before purchase
+
+📋 Account details:
+17 UNIQUE SKINS 6 UPGRADED WEAPONS
+QUICK INFO:
+PUBG Mobile account with Mythic rank
+17 rare and exclusive skins
+6 fully upgraded weapon types
+PUBG Mobile account with high level
+Mythic rank in competitive games
+17 unique character and clothing skins
+6 weapon types with max upgrades
+Full access and rebinding capability
+Rank: Mythic
+Skin count: 17 rare items
+Upgraded weapons: 6 types (MAX level
+Match history and achievements
+All account details in screenshots
+BECOME PUBG MOBILE MYTHIC ACCOUNT OWNER!
+
+📋 Additional information
+Gold
+Level 6
+10+ Mythic Skins
+Sports Cars: No
+Kill Chats: No
+1-9 Upgradable Weapons</div></div>
       </div>
     </div>
     
@@ -482,7 +512,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

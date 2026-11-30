@@ -32,7 +32,7 @@
  "name": "⚡good account",
  "sku": "good-account",
  "category": "PUBG Mobile Account",
- "description": "good account. Review the featured cosmetics and transfer terms for this PUBG Mobile account. The offer lists 50+ Mythic items and Mk14. The source states a refund restriction. Ask Digital Racer to confirm the terms that apply to your order. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. good account INSTANT DELIVERY - login is sent automatically right after payment Full access: account + linked email, you are the sole owner No refunds if you change your mind or buy the wrong item. Please check everything before purchase Account details: Check out everything interesting in the collection: mk14 galaxy at level 4 mk14 baby neon at level 3 mg3 soaring dragon at level 4 DBS from some pass at level 3, killchat mythic mod empty metro Additional information Gold Level 70 50+ Mythic Skins Sports Cars: No 1-4 Kill Chats 20+ Upgradable Weapons",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-good-account-79e8732b85e6.jpg"
  ],
@@ -318,7 +318,28 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>good account. Review the featured cosmetics and transfer terms for this PUBG Mobile account.</p><p>The offer lists 50+ Mythic items and Mk14.</p><p>The source states a refund restriction. Ask Digital Racer to confirm the terms that apply to your order. Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">good account
+
+✅ INSTANT DELIVERY - login is sent automatically right after payment
+✅ Full access: account + linked email, you are the sole owner
+✅ No refunds if you change your mind or buy the wrong item. Please check everything before purchase
+
+📋 Account details:
+Check out everything interesting in the collection:
+mk14 galaxy at level 4
+mk14 baby neon at level 3
+mg3 soaring dragon at level 4
+DBS from some pass at level 3, killchat
+mythic mod
+empty metro
+
+📋 Additional information
+Gold
+Level 70
+50+ Mythic Skins
+Sports Cars: No
+1-4 Kill Chats
+20+ Upgradable Weapons</div></div>
       </div>
     </div>
     
@@ -482,7 +503,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

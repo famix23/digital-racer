@@ -32,7 +32,7 @@
  "name": "GALADRIA X-SUIT",
  "sku": "galadria-x-suit",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring X-Suit cosmetics and Conqueror details. GALADRIA X-SUIT. GALADRIA X-SUIT | 103 MYTHICS The email and number re-binding will be available on February 18 ( until then, you can play and not confirm your order ) 103 Mythics 15 Kill Chats 2 Sports Cars: Lamborghini Invencible McLaren F1 Mummy of Hellspawn X-Suit Dravion(3 stars) X-Suit Galardia(3 stars) M416 Hellseal(level 6) WHY IS IT BETTER TO BUY AN ACCOUNT FROM ME? 1. I support communication even after the transaction is closed, and I answer any questions and provide assistance! - 2. Discounts for all regular customers! - 3. 500+ positive reviews! - 5. Re-linking to you after payment! - 6. Over 800 successful transactions! Glacier Mission Impossible Bape Car M416 Inferno Helmet X Suit Fool Mummy Conqueror Max Glacier Mission Impossible Bape Car M416 Inferno Helmet X Suit Fool Mummy Conqueror Max Glacier Mission Impossible Bape Car M416 Inferno Helmet X Suit Fool Mummy Conqueror Max",
+ "description": "PUBG Mobile Account. GALADRIA X-SUIT | 103 MYTHICS The email and number re-binding will be available on February 18 ( until then, you can play and not confirm your order ) 103 Mythics 15 Kill Chats 2 Sports Cars: Lamborghini Invencible McLaren F1 Mummy of Hellspawn X-Suit Dravion(3 stars) X-Suit Galardia(3 stars) M416 Hellseal(level 6) - 5. Re-linking to you after payment! - 6. Over 800 successful transactions!",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-galadria-x-suit-8b90b168ad77.jpg"
  ],
@@ -318,7 +318,26 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring X-Suit cosmetics and Conqueror details. GALADRIA X-SUIT.</p><p>GALADRIA X-SUIT | 103 MYTHICS</p><p>✅ The email and number re-binding will be available on February 18 ( until then, you can play and not confirm your order )</p><p>❤️ 103 Mythics</p><p>🔫 15 Kill Chats</p><p>🚗 2 Sports Cars:</p><p>Lamborghini Invencible</p><p>McLaren F1</p><p>🇪🇬 Mummy of Hellspawn</p><p>🏖️ X-Suit Dravion(3 stars)</p><p>🏖️ X-Suit Galardia(3 stars)</p><p>🔮 M416 Hellseal(level 6)</p><p>😇 WHY IS IT BETTER TO BUY AN ACCOUNT FROM ME?</p><p>🗣️ 1. I support communication even after the transaction is closed, and I answer any questions and provide assistance!</p><ul><li>🤑 2. Discounts for all regular customers!</li><li>⭐ 3. 500+ positive reviews!</li><li>🚀 5. Re-linking to you after payment!</li><li>🤗 6. Over 800 successful transactions!</li></ul><p>Glacier</p><p>Mission Impossible</p><p>Bape</p><p>Car</p><p>M416</p><p>Inferno Helmet</p><p>X Suit</p><p>Fool</p><p>Mummy</p><p>Conqueror</p><p>Max</p><p>Glacier</p><p>Mission Impossible</p><p>Bape</p><p>Car</p><p>M416</p><p>Inferno Helmet</p><p>X Suit</p><p>Fool</p><p>Mummy</p><p>Conqueror</p><p>Max</p><p>Glacier</p><p>Mission Impossible</p><p>Bape</p><p>Car</p><p>M416</p><p>Inferno Helmet</p><p>X Suit</p><p>Fool</p><p>Mummy</p><p>Conqueror</p><p>Max</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">GALADRIA X-SUIT | 103 MYTHICS
+
+
+✅ The email and number re-binding will be available on February 18 ( until then, you can play and not confirm your order )
+
+❤️ 103 Mythics
+🔫 15 Kill Chats
+
+🚗 2 Sports Cars:
+Lamborghini Invencible
+McLaren F1
+
+🇪🇬 Mummy of Hellspawn
+🏖️ X-Suit Dravion(3 stars)
+🏖️ X-Suit Galardia(3 stars)
+
+🔮 M416 Hellseal(level 6)
+
+-🚀 5. Re-linking to you after payment!
+-🤗 6. Over 800 successful transactions!</div></div>
       </div>
     </div>
     
@@ -482,7 +501,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

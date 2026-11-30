@@ -32,7 +32,7 @@
  "name": "👑 GC6 Elite ID | Lv.79 | Collection Lv.58 | 💎 72 Mythics Total | 🖤 Black Shark Outfit | 🎒 2 Mythic Bags | 🔫 21 Gun Labs | 🔗 All Links Clear | ⚡ ",
  "sku": "gc6-elite-id-lv-79-collection-lv-58-72-mythics-total-black-shark",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Gun Lab skins and Mythic items. GC6 Elite ID Lv.79 Collection Lv.58 72 Mythics Total Black Shark Outfit 2 Mythic Bags 21 Gun Labs All. GC6 × PARTNER POSE ACCOUNT RARE & LOADED INVENTORY ACCOUNT DETAILS Account Level: 79 Collection Level: 58 Total Mythic Items: 72 OUTFITS & COSMETICS Black Shark Set 2× Mythic Bags LAB & UPGRADES 21× Labs Total UPGRADED GUNS M4 Glacier – Level 6 M24 Seven Seas – Level 4 M7 8-Bit – Level 4 M249 Queen – Level 4 UMP Marine – Level 4 Other Lab Guns (Level 1–2) ACCOUNT STATUS All Links Clear Instant Change Available Full Safe Ownership Transfer PERFECT FOR COLLECTORS & GC LOVERS Rare Combo • High Value • Ready to Use",
+ "description": "PUBG Mobile Account. GC6 × PARTNER POSE ACCOUNT RARE & LOADED INVENTORY ACCOUNT DETAILS Account Level: 79 Collection Level: 58 Total Mythic Items: 72 OUTFITS & COSMETICS Black Shark Set 2× Mythic Bags LAB & UPGRADES 21× Labs Total UPGRADED GUNS M4 Glacier – Level 6 M24 Seven Seas – Level 4 M7 8-Bit – Level 4 M249 Queen – Level 4 UMP Marine – Level 4 Other Lab Guns (Level 1–2) ACCOUNT STATUS All Links Clear Instant Change Available Full Safe Ownership Transfer PERFECT FOR COLLECTORS & GC LOVERS Rare Combo • High Value • Ready to Use",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-gc6-elite-id-lv-79-collection-lv-58-72-mythic-9cb768e951cc.jpg"
  ],
@@ -318,7 +318,36 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Gun Lab skins and Mythic items. GC6 Elite ID Lv.79 Collection Lv.58 72 Mythics Total Black Shark Outfit 2 Mythic Bags 21 Gun Labs All.</p><p>🔥 GC6 × PARTNER POSE ACCOUNT 😍🎀</p><p>💎 RARE &amp; LOADED INVENTORY</p><p>📊 ACCOUNT DETAILS</p><p>⭐ Account Level: 79</p><p>⭐ Collection Level: 58</p><p>⭐ Total Mythic Items: 72</p><p>🦈 OUTFITS &amp; COSMETICS</p><p>🖤 Black Shark Set</p><p>🎒 2× Mythic Bags</p><p>🧪 LAB &amp; UPGRADES</p><p>🔬 21× Labs Total</p><p>🔫 UPGRADED GUNS</p><p>🔥 M4 Glacier – Level 6</p><p>⚓ M24 Seven Seas – Level 4</p><p>🕹️ M7 8-Bit – Level 4</p><p>👑 M249 Queen – Level 4</p><p>🌊 UMP Marine – Level 4</p><p>➕ Other Lab Guns (Level 1–2)</p><p>🔗 ACCOUNT STATUS</p><p>✅ All Links Clear</p><p>⚡ Instant Change Available</p><p>🔒 Full Safe Ownership Transfer</p><p>💫 PERFECT FOR COLLECTORS &amp; GC LOVERS</p><p>🔥 Rare Combo • High Value • Ready to Use</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥 GC6 × PARTNER POSE ACCOUNT 😍🎀
+💎 RARE &amp; LOADED INVENTORY
+
+📊 ACCOUNT DETAILS
+⭐ Account Level: 79
+⭐ Collection Level: 58
+⭐ Total Mythic Items: 72
+
+🦈 OUTFITS &amp; COSMETICS
+🖤 Black Shark Set
+🎒 2× Mythic Bags
+
+🧪 LAB &amp; UPGRADES
+🔬 21× Labs Total
+
+🔫 UPGRADED GUNS
+🔥 M4 Glacier – Level 6
+⚓ M24 Seven Seas – Level 4
+🕹️ M7 8-Bit – Level 4
+👑 M249 Queen – Level 4
+🌊 UMP Marine – Level 4
+➕ Other Lab Guns (Level 1–2)
+
+🔗 ACCOUNT STATUS
+✅ All Links Clear
+⚡ Instant Change Available
+🔒 Full Safe Ownership Transfer
+
+💫 PERFECT FOR COLLECTORS &amp; GC LOVERS
+🔥 Rare Combo • High Value • Ready to Use</div></div>
       </div>
     </div>
     
@@ -482,7 +511,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

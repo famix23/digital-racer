@@ -32,7 +32,7 @@
  "name": "⨂ Level 91 | 264 Mythic | 13 X-Suits | 95 Guns | 12 Max Guns | Collection 79/80 | #S118846",
  "sku": "level-91-264-mythic-13-x-suits-95-guns-12-max-guns-collection-79-80",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley Continental GTC Mulliner, Bentley Flying Spur Mulliner and Bentley Batur vehicle skins. Listed inventory includes Collection level 79, 264 Mythic items, 13 X-Suits, Blood Raven X-Suit, Fiore X-Suit and Ferrari. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. Account Details Level: 91 Mythic / Rare Outfits: 264 Mythic; 28 Ultimate; 13 X-Suits; Silvanus X-Suit 6-Star; Pyre Druvaen X-Suit 5-Star; Galadria X-Suit 5-Star; Fiore X-Suit 4-Star; Ignis X-Suit 2-Star; Phoenixtra X-Suit 2-Star; Verdanet Druvaen X-Suit 1-Star; Frost Druvaen X-Suit 1-Star; Anukhra X-Suit 1-Star; Iridescence X-Suit 1-Star; Avalanche X-Suit 1-Star; Poseidon X-Suit 1-Star; Blood Raven X-Suit 1-Star; Inferno Helmet; Full OG TDM Collection Weapon Skins: 95 Guns; 12 Max Guns; 3 Guns Lv.8; Vector Lv.6; AUG Lv.6; AUG Naruto Lv.6; 7 On-Hit Guns Lv.5; 35 Guns with Kill Vehicle Skins: 16 Sport Cars; Ferrari Roma Starry Night Backy 3-Card; Ferrari SF90 XX Spider Metallic White 1-Card; Ferrari LaFerrari Rosso Corsa 1-Card; Lamborghini Estoque Metal Grey 1-Card; Lamborghini Invencible Rosso Efesto 1-Card; Bentley Flying Spur Mulliner 1-Card; Bentley Continental GTC Mulliner Tanzanite Purple 1-Card; Bentley Batur Bonneville Pearlescent Silver 1-Card; Warp Dawn 1-Card; Robust Night City 1-Card; Dodge Charger SR; Dodge Hornet-Sunl; McLaren Formula 1 Team Race Car Victory; Lincoln Model L Season: Old Elite Seasons; Old Max Elite Seasons; Old Conqueror Seasons Achievements: Collection Level 79/80 Additional Info: Link 3/4 Full access with the original email. Fast manual delivery after payment.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-level-91-264-mythic-13-x-suits-95-gun-7edb9be89136.webp"
  ],
@@ -318,7 +318,17 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley Continental GTC Mulliner, Bentley Flying Spur Mulliner and Bentley Batur vehicle skins. Listed inventory includes Collection level 79, 264 Mythic items, 13 X-Suits, Blood Raven X-Suit, Fiore X-Suit and Ferrari.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Account Details
+Level: 91
+Mythic / Rare Outfits: 264 Mythic; 28 Ultimate; 13 X-Suits; Silvanus X-Suit 6-Star; Pyre Druvaen X-Suit 5-Star; Galadria X-Suit 5-Star; Fiore X-Suit 4-Star; Ignis X-Suit 2-Star; Phoenixtra X-Suit 2-Star; Verdanet Druvaen X-Suit 1-Star; Frost Druvaen X-Suit 1-Star; Anukhra X-Suit 1-Star; Iridescence X-Suit 1-Star; Avalanche X-Suit 1-Star; Poseidon X-Suit 1-Star; Blood Raven X-Suit 1-Star; Inferno Helmet; Full OG TDM Collection
+Weapon Skins: 95 Guns; 12 Max Guns; 3 Guns Lv.8; Vector Lv.6; AUG Lv.6; AUG Naruto Lv.6; 7 On-Hit Guns Lv.5; 35 Guns with Kill
+Vehicle Skins: 16 Sport Cars; Ferrari Roma Starry Night Backy 3-Card; Ferrari SF90 XX Spider Metallic White 1-Card; Ferrari LaFerrari Rosso Corsa 1-Card; Lamborghini Estoque Metal Grey 1-Card; Lamborghini Invencible Rosso Efesto 1-Card; Bentley Flying Spur Mulliner 1-Card; Bentley Continental GTC Mulliner Tanzanite Purple 1-Card; Bentley Batur Bonneville Pearlescent Silver 1-Card; Warp Dawn 1-Card; Robust Night City 1-Card; Dodge Charger SR; Dodge Hornet-Sunl; McLaren Formula 1 Team Race Car Victory; Lincoln Model L
+Season: Old Elite Seasons; Old Max Elite Seasons; Old Conqueror Seasons
+Achievements: Collection Level 79/80
+Additional Info: Link 3/4
+
+Full access with the original email.
+Fast manual delivery after payment.</div></div>
       </div>
     </div>
     
@@ -482,7 +492,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

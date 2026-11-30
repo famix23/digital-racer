@@ -32,7 +32,7 @@
  "name": "💠 𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬 / 𝑹𝑶𝒀𝑨𝑳𝑬 💠 ✨ Tang Tang Pan Sahur ✨ 🪷 Prestige Gallery 🪷",
  "sku": "brainrot-battle-royale-tang-tang-pan-sahur-prestige-gallery",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile in-game item for sale. BRAINROT BATTLE / ROYALE Tang Tang Pan Sahur Prestige Gallery. Please read carefully: Price for 1 Brainrot Before paying, please check with DigitalRacer if the Brainrot is in stock and when I can deliver it. There is no current order for this item. If you don't mind waiting, you can reserve the Brainrot. How the transaction works: You pay for this item You provide me with your ID I send you a friend request We are loading onto the WOW Map 𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬 / 𝑹𝑶𝒀𝑨𝑳𝑬 I gift you the purchased item Any per-second earnings shown are in-game resources.",
+ "description": "𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬 / 𝑹𝑶𝒀𝑨𝑳𝑬 Tang Tang Pan Sahur Prestige Gallery Please read carefully: Price for 1 Brainrot There is no current order for this item. If you don't mind waiting, you can reserve the Brainrot. How the transaction works: You pay for this item You provide me with your ID I send you a friend request We are loading onto the WOW Map 𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬 / 𝑹𝑶𝒀𝑨𝑳𝑬 I gift you the purchased item",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-brainrot-battle-royale-tang-tang-pan-sahur-pr-3eceb18c7619.jpg"
  ],
@@ -318,7 +318,34 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile in-game item for sale. BRAINROT BATTLE / ROYALE Tang Tang Pan Sahur Prestige Gallery.</p><p>📌 Please read carefully:</p><p>⛔Price for 1 Brainrot</p><p>🔸Before paying, please check with DigitalRacer if the Brainrot is in stock and when I can deliver it.</p><p>🔸There is no current order for this item. If you don&#x27;t mind waiting, you can reserve the Brainrot.</p><p>📌 How the transaction works:</p><p>🔻You pay for this item</p><p>🔻You provide me with your ID</p><p>🔻I send you a friend request</p><p>🔻We are loading onto the WOW Map 𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬 / 𝑹𝑶𝒀𝑨𝑳𝑬</p><p>🔻I gift you the purchased item</p><p>Any per-second earnings shown are in-game resources.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">💠 𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬 / 𝑹𝑶𝒀𝑨𝑳𝑬 💠 ✨ Tang Tang Pan Sahur ✨ 🪷 Prestige Gallery 🪷
+
+📌 Please read carefully:
+
+
+
+⛔Price for 1 Brainrot
+
+
+
+
+🔸There is no current order for this item. If you don&#x27;t mind waiting, you can reserve the Brainrot.
+
+
+
+📌 How the transaction works:
+
+
+
+🔻You pay for this item
+
+🔻You provide me with your ID
+
+🔻I send you a friend request
+
+🔻We are loading onto the WOW Map 𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬 / 𝑹𝑶𝒀𝑨𝑳𝑬
+
+🔻I gift you the purchased item</div></div>
       </div>
     </div>
     
@@ -482,7 +509,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

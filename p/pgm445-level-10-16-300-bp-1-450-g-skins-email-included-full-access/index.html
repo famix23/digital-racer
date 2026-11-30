@@ -32,7 +32,7 @@
  "name": "PGM445 🎗 ️ 🍷 LEVEL 10 🎗 ️ 🍷 16,300 BP 🎗 ️ 🍷 1,450 G 🎗 ️ 🍷 SKINS 🎗 ️ 🍷 + EMAIL INCLUDED 🎗 ️ 🍷 FULL ACCESS DETAILS 🎗 ️ 🍷",
  "sku": "pgm445-level-10-16-300-bp-1-450-g-skins-email-included-full-access",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale. PGM445 LEVEL 10 16,300 BP 1,450 G SKINS + EMAIL INCLUDED FULL ACCESS DETAILS. LEVEL 10 16,300 BP 1,450 G SKINS + EMAIL INCLUDED FULL ACCESS DETAILS",
+ "description": "PUBG Mobile Account. LEVEL 10 16,300 BP 1,450 G SKINS + EMAIL INCLUDED FULL ACCESS DETAILS",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-pgm445-level-10-16-300-bp-1-450-g-skins-email-bad881135ee9.jpg"
  ],
@@ -318,7 +318,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale. PGM445 LEVEL 10 16,300 BP 1,450 G SKINS + EMAIL INCLUDED FULL ACCESS DETAILS.</p><p>🎗️🍷 LEVEL 10 🎗️🍷 16,300 BP 🎗️🍷 1,450 G 🎗️🍷 SKINS 🎗️🍷 + EMAIL INCLUDED 🎗️🍷 FULL ACCESS DETAILS 🎗️🍷</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🎗️🍷 LEVEL 10 🎗️🍷 16,300 BP 🎗️🍷 1,450 G 🎗️🍷 SKINS 🎗️🍷 + EMAIL INCLUDED 🎗️🍷 FULL ACCESS DETAILS 🎗️🍷</div><section class="dr-buyer-verification" aria-label="Listing verification questions"><h3>Before buying this listing</h3><p><strong>Listed item:</strong> PGM445 🎗 ️ 🍷 LEVEL 10 🎗 ️ 🍷 16,300 BP 🎗 ️ 🍷 1,450 G 🎗 ️ 🍷 SKINS 🎗 ️ 🍷 + EMAIL INCLUDED 🎗 ️ 🍷 FULL ACCESS DETAILS 🎗 ️ 🍷 · <strong>Listed price:</strong> $20.00 USD. This is supplier-provided listing information, not verified current stock.</p><ul><li>Request current inventory screenshots showing the named cosmetics, weapon stages and account level.</li><li>Review linked-login, recovery and publisher account-transfer restrictions before paying.</li></ul><p>Review product photographs and confirm availability, region and delivery terms with Digital Racer before payment.</p></section></div>
       </div>
     </div>
     
@@ -482,7 +482,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

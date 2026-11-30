@@ -32,7 +32,7 @@
  "name": "GC 4 + ULTIMATE SET COMBO ❤️",
  "sku": "gc-4-ultimate-set-combo",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Gun Lab skins. GC 4 + ULTIMATE SET COMBO. GC 4 + ULTIMATE SET COMBO Lvl 64 (High) 23 Mythic Fashion 38 Collection Loaded Inventory Ultimate Multiverse Set 7x Gun Lab M416 Glacier Lvl 4 Shotgun Asult Lvl 1 Slr Nautical Lvl 1 Mp5k Pixel Lvl 1 Honey Badger Lvl 1 More 3,2,1 Login Email Only Instant",
+ "description": "PUBG Mobile Account. GC 4 + ULTIMATE SET COMBO Lvl 64 (High) 23 Mythic Fashion 38 Collection Loaded Inventory Ultimate Multiverse Set 7x Gun Lab M416 Glacier Lvl 4 Shotgun Asult Lvl 1 Slr Nautical Lvl 1 Mp5k Pixel Lvl 1 Honey Badger Lvl 1 More 3,2,1 Login Email Only Instant",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-gc-4-ultimate-set-combo-7685fd6c5f54.jpg"
  ],
@@ -318,7 +318,26 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Gun Lab skins. GC 4 + ULTIMATE SET COMBO.</p><p>GC 4 + ULTIMATE SET COMBO ❤️</p><p>Lvl 64 (High)</p><p>23 Mythic Fashion</p><p>38 Collection</p><p>Loaded Inventory</p><p>Ultimate Multiverse Set❗</p><p>7x Gun Lab</p><p>M416 Glacier Lvl 4</p><p>Shotgun Asult Lvl 1</p><p>Slr Nautical Lvl 1</p><p>Mp5k Pixel Lvl 1</p><p>Honey Badger Lvl 1</p><p>More 3,2,1</p><p>Login</p><p>Email Only Instant</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">GC 4 + ULTIMATE SET COMBO ❤️
+
+Lvl 64 (High)
+23 Mythic Fashion 
+38 Collection  
+Loaded Inventory 
+
+Ultimate Multiverse Set❗
+
+7x Gun Lab 
+
+M416 Glacier Lvl 4
+Shotgun Asult Lvl 1 
+Slr Nautical Lvl 1 
+Mp5k Pixel Lvl 1 
+Honey Badger Lvl 1 
+ More 3,2,1 
+
+Login
+Email Only Instant</div></div>
       </div>
     </div>
     
@@ -482,7 +501,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

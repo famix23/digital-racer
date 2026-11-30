@@ -32,7 +32,7 @@
  "name": "*4.7 MATERIAL*\n*7x BIG EMBLEM*",
  "sku": "4-7-material-7x-big-emblem",
  "category": "PUBG Mobile Account",
- "description": "4.7 MATERIAL 7x BIG EMBLEM. See the inventory details for this PUBG Mobile account. The offer lists Dp-28. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. 51 LVL HIGH 31 COLL MYTHIC 40+ COLLECTION PHOENIX X SUIT 1 M416 FIRE x AKM S6 ANNIVERSARY SET 15x GUNS LAB M416 FIRE LVL 5-3Mini AKM PULSE LVL 4 DP-28 MAX KILL AWM LVL 1 HONEY LVL 1 CHAKU LVL 1 SMG LVL 1 KAR-98 LVL 1 CHAKU LVL 1 SLR LVL 1 AWM LVL 1 VSS LVL 1 UMP LVL 1 SLR LVL 1 CROSS LVL 1 4.7 MATERIAL 7x BIG EMBLEM",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-4-7-material-7x-big-emblem-85cbeeea4e86.jpg"
  ],
@@ -320,7 +320,35 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>4.7 MATERIAL 7x BIG EMBLEM. See the inventory details for this PUBG Mobile account.</p><p>The offer lists Dp-28.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">51 LVL HIGH 🐉 
+31 COLL MYTHIC 🐉
+40+ COLLECTION 🐉
+
+PHOENIX X SUIT 1⭐
+M416 FIRE x AKM⭐
+S6 ANNIVERSARY SET⭐
+
+15x GUNS LAB
+
+M416 FIRE LVL 5-3Mini
+AKM PULSE LVL 4 ♥️
+DP-28 MAX KILL
+AWM LVL 1
+HONEY LVL 1
+
+CHAKU LVL 1
+SMG LVL 1
+KAR-98 LVL 1
+CHAKU LVL 1
+SLR LVL 1
+AWM LVL 1
+VSS LVL 1
+UMP LVL 1
+SLR LVL 1
+CROSS LVL 1
+
+*4.7 MATERIAL*
+*7x BIG EMBLEM*</div></div>
       </div>
     </div>
     
@@ -484,7 +512,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

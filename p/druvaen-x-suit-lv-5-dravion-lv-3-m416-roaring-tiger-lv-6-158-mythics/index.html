@@ -32,7 +32,7 @@
  "name": "🔥 Druvaen X-Suit Lv.5 + Dravion Lv.3 | M416 Roaring Tiger Lv.6 | 158 Mythics + 6 Ultimates | Tesla Roadster | Collection Lv. 70",
  "sku": "druvaen-x-suit-lv-5-dravion-lv-3-m416-roaring-tiger-lv-6-158-mythics",
  "category": "PUBG Mobile Account",
- "description": "Druvaen X-Suit Lv.5 + Dravion Lv.3 M416 Roaring Tiger Lv.6 158 Mythics + 6 Ultimates Tesla Roadster. See the inventory details for this PUBG Mobile account. The offer lists collection level 70, 158 Mythic items and UMP45. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. MYTHIC FASHION 158/300 (145 Single Mythics) ULTIMATE FASHION 06/30 3x MYTHIC LOBBIES Level: 87 Collection Level: 70 GUN-LAB (37x Total — 4x RP Max | 7x Kill Msg) M416 Roaring Tiger Lv.6 (Kill Msg + Hit Effect) P90 Golden Pegasus Lv.5 (Kill Msg) UMP45 8-Bit Blast Lv.4 (Kill Msg) AKM Bunny Munchkin Lv.4 (Kill Msg) M762 Luminous Muse Lv.4 (Kill Msg) MG3 Sky Huntress Lv.4 (Kill Msg) SCAR-L Phoenixtra Lv.4 (Kill Msg) 4x RP MAX + 26x More Gun-Lab Weapons Included X-SUITS Druvaen X-Suit (Lv.5 — Kill Msg) Dravion X-Suit (Lv.3) ULTIMATE SETS Serene Retribution Set (Ultimate) Dimensional Set (Ultimate) Witherbloom Set (Ultimate) Phantasia Siren Set (Ultimate) COLLAB & RARE MYTHIC OUTFITS Lionel Messi Football Set (Collab) Iori Yagami Set (Collab) Masked Psychic Set Fiend Huntress Set Black Shark Diver Set Killing Machine Set Phantom Catgirl Set Desert Warrior Set Midnight Raven Set Luxe Overlord Set Season Series Set + Many More Mythics SPORTS CAR Tesla Roadster - Amethyst (Sports Car) LOGINS & SECURITY Email Linked + Phone Number Linked DELIVERY",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-druvaen-x-suit-lv-5-dravion-lv-3-m416-roaring-6c95ca5f69c6.jpg"
  ],
@@ -318,7 +318,54 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Druvaen X-Suit Lv.5 + Dravion Lv.3 M416 Roaring Tiger Lv.6 158 Mythics + 6 Ultimates Tesla Roadster. See the inventory details for this PUBG Mobile account.</p><p>The offer lists collection level 70, 158 Mythic items and UMP45.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔆 MYTHIC FASHION 158/300 (145 Single Mythics)
+🔆 ULTIMATE FASHION 06/30
+🔆 3x MYTHIC LOBBIES
+
+♠️ Level: 87
+♠️ Collection Level: 70
+
+🔫 GUN-LAB (37x Total — 4x RP Max | 7x Kill Msg)
+🔫 M416 Roaring Tiger Lv.6 (Kill Msg + Hit Effect)
+🔫 P90 Golden Pegasus Lv.5 (Kill Msg)
+🔫 UMP45 8-Bit Blast Lv.4 (Kill Msg)
+🔫 AKM Bunny Munchkin Lv.4 (Kill Msg)
+🔫 M762 Luminous Muse Lv.4 (Kill Msg)
+🔫 MG3 Sky Huntress Lv.4 (Kill Msg)
+🔫 SCAR-L Phoenixtra Lv.4 (Kill Msg)
+🔫 4x RP MAX
+🔫 + 26x More Gun-Lab Weapons Included
+
+🥋 X-SUITS
+🥋 Druvaen X-Suit (Lv.5 — Kill Msg)
+🥋 Dravion X-Suit (Lv.3)
+
+🥋 ULTIMATE SETS
+🥋 Serene Retribution Set (Ultimate)
+🥋 Dimensional Set (Ultimate)
+🥋 Witherbloom Set (Ultimate)
+🥋 Phantasia Siren Set (Ultimate)
+
+🥋 COLLAB &amp; RARE MYTHIC OUTFITS
+🥋 Lionel Messi Football Set (Collab)
+🥋 Iori Yagami Set (Collab)
+🥋 Masked Psychic Set
+🥋 Fiend Huntress Set
+🥋 Black Shark Diver Set
+🥋 Killing Machine Set
+🥋 Phantom Catgirl Set
+🥋 Desert Warrior Set
+🥋 Midnight Raven Set
+🥋 Luxe Overlord Set
+🥋 Season Series Set + Many More Mythics
+
+🏎️ SPORTS CAR
+🏎️ Tesla Roadster - Amethyst (Sports Car)
+
+🔐 LOGINS &amp; SECURITY
+🔐 Email Linked + Phone Number Linked 
+
+🚀 DELIVERY</div></div>
       </div>
     </div>
     
@@ -482,7 +529,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "✅PUBG KOREA 🇰🇷 | 👑 GOLD RANK | LEVEL 14 | KOREAN VERSION | 🌍SERVER MIDDLE EAST |🔓FULL ACCESS | 📧GMAIL LOGIN | 🚀INSTANT DELIVERY",
  "sku": "pubg-korea-gold-rank-level-14-korean-version-server-middle-east-full",
  "category": "PUBG Mobile Account",
- "description": "KOREA GOLD RANK LEVEL 14 KOREAN VERSION SERVER MIDDLE EAST FULL ACCESS GMAIL LOGIN. See the inventory details for this PUBG Mobile account. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. PUBG Kr (KOREAN) ACCOUNT DETAILS GOLD RANK (NEW ACTIVE IN CURRENT SEASON) LEVEL= 14 Server= Middle East Single Google Play Login Name Changeable Voice Chat Works Instant Delivery After payment:",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-pubg-korea-gold-rank-level-14-korean-version-c39b1376209a.jpg"
  ],
@@ -318,7 +318,17 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>KOREA GOLD RANK LEVEL 14 KOREAN VERSION SERVER MIDDLE EAST FULL ACCESS GMAIL LOGIN. See the inventory details for this PUBG Mobile account.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">✅PUBG Kr (KOREAN) ACCOUNT DETAILS ✅
+
+ ☑️ GOLD RANK (NEW ACTIVE IN CURRENT SEASON)
+ ☑️ LEVEL= 14
+ ☑️ Server= Middle East 
+ ☑️ Single Google Play Login 
+ ☑️ Name Changeable
+ ☑️ Voice Chat Works
+ ☑️ Instant Delivery
+
+✅ After payment:</div></div>
       </div>
     </div>
     
@@ -482,7 +492,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

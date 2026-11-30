@@ -32,7 +32,7 @@
  "name": "BENTLEY CAR KEY | OLD & NEW SINGLE CAR KEY | DETAILS & CAR IMAGES IN DESCRIPTION",
  "sku": "bentley-car-key-old-new-single-car-key-details-car-images-in",
  "category": "PUBG Mobile Car Skin Card",
- "description": "PUBG Mobile Bentley vehicle skin card for sale. The listing specifies 1 key/card. Confirm your choice of finish before ordering. The offer lists a 72-hour in-game friendship requirement. The offer lists a requirement of 20 synergy. Confirm the exact Bentley finish, game version and gifting eligibility before ordering.",
+ "description": "PUBG Mobile Car Skin Card. BENTLEY CAR KEY NEW & OLD SINGLE CAR KEY Delivery Process: - After placing the order, the number or name of the car that you want. - Become Friend In-Game For 72 hours. - Complete 20 Synergy after that your Car will be delivered. 1. NEW MIRADO 2. NEW DACIA 3. NEW UAZ 4. OLD MIRADO 5. OLD DACIA 6. OLD UAZ - We have Three Key Cars too.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-bentley-car-key-old-new-single-car-ke-7906bc5a9f83.jpg"
  ],
@@ -318,7 +318,28 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile Bentley vehicle skin card for sale. The listing specifies 1 key/card. Confirm your choice of finish before ordering.</p><p>The offer lists a 72-hour in-game friendship requirement. The offer lists a requirement of 20 synergy. Confirm the exact Bentley finish, game version and gifting eligibility before ordering.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap"><strong>BENTLEY CAR KEY</strong><strong> </strong><strong>NEW</strong><strong> &amp; OLD SINGLE CAR KEY</strong><strong> </strong><strong>
+</strong><strong>
+Delivery Process:
+
+</strong><em>- After placing the order, the number or name of the car that you want.</em>
+<em>- </em><em>Become Friend In-Game For 72 hours.</em>
+<em>- Complete 20 Synergy after that your Car will be delivered.</em>
+
+<strong>1. NEW MIRADO</strong>
+
+<strong>2. NEW DACIA</strong>
+
+<strong>3. NEW UAZ</strong>
+
+<strong>4. OLD MIRADO</strong>
+
+<strong>5. OLD DACIA</strong>
+
+<strong>6. OLD UAZ</strong>
+
+<em>
+- </em><em>We have Three Key Cars too.</em></div></div>
       </div>
     </div>
     
@@ -482,7 +503,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

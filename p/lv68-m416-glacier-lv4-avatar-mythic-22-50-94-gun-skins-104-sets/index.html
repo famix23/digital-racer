@@ -32,7 +32,7 @@
  "name": "Lv68 | M416 Glacier Lv4 | Avatar Mythic 22/50 | 94 Gun Skins | 104 Sets (Burning Godzilla, Godzilla, Queen Witch) | Weapon Lab 6 | 50 Emotes | Glacier Helm",
  "sku": "lv68-m416-glacier-lv4-avatar-mythic-22-50-94-gun-skins-104-sets",
  "category": "PUBG Mobile Account",
- "description": "Lv68 M416 Glacier Lv4 Avatar Mythic 22/50 94 Gun Skins 104 Sets (Burning Godzilla, Godzilla, Queen. See the inventory details for this PUBG Mobile account. The offer lists 94 Gun Lab skins. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Level : 68 Avatar mythic fashion 22/50 M416 : Glacier level 4 Skin weapon : 94 Weapon lab : 6 Outfit sett : 104 Burning Godzilla Quen Witch Godzilla Helm : 15 Glacier Tas : 18 Godzilla king of the monster Emot : 50 Material kecil 1 Login Email",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lv68-m416-glacier-lv4-avatar-mythic-22-50-94-87eb6239b9fd.webp"
  ],
@@ -318,7 +318,32 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Lv68 M416 Glacier Lv4 Avatar Mythic 22/50 94 Gun Skins 104 Sets (Burning Godzilla, Godzilla, Queen. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 94 Gun Lab skins.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Level : 68 
+
+Avatar mythic fashion 22/50 
+
+M416 : Glacier level 4 
+
+Skin weapon : 94 
+
+Weapon lab : 6 
+
+Outfit sett : 104
+Burning Godzilla 
+Quen Witch 
+Godzilla 
+
+Helm : 15
+Glacier 
+
+Tas : 18
+Godzilla king of the monster 
+
+Emot : 50 
+
+Material kecil 1 
+
+Login Email</div></div>
       </div>
     </div>
     
@@ -482,7 +507,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

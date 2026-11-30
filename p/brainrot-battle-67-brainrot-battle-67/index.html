@@ -32,7 +32,7 @@
  "name": "🎀BRAINROT BATTLE🎀67 ⭐️⭐⭐⭐⭐⭐🎀BRAINROT BATTLE🎀67 ⭐️⭐⭐⭐⭐⭐",
  "sku": "brainrot-battle-67-brainrot-battle-67",
  "category": "PUBG Mobile In-Game Item",
- "description": "BRAINROT BATTLE 67 BRAINROT BATTLE 67. Shop this PUBG Mobile in-game item at Digital Racer. Check the collectible variant, star tier and in-game resource rate shown in the product image.",
+ "description": "𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬 67 𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬 67 𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬 67 𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬 67 𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬 67 𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬 67 𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬 67",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-brainrot-battle-67-brainrot-battle-67-b9193af0ff60.jpg"
  ],
@@ -318,7 +318,9 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>BRAINROT BATTLE 67 BRAINROT BATTLE 67. Shop this PUBG Mobile in-game item at Digital Racer.</p><p>Check the collectible variant, star tier and in-game resource rate shown in the product image.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🎀𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬🎀67 ⭐️⭐⭐⭐⭐⭐🎀𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬🎀67 ⭐️⭐⭐⭐⭐⭐
+
+🎀𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬🎀67 ⭐️⭐⭐⭐⭐⭐🎀𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬🎀67 ⭐️⭐⭐⭐⭐⭐🎀𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬🎀67 ⭐️⭐⭐⭐⭐⭐🎀𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬🎀67 ⭐️⭐⭐⭐⭐⭐🎀𝑩𝑹𝑨𝑰𝑵𝑹𝑶𝑻 𝑩𝑨𝑻𝑻𝑳𝑬🎀67 ⭐️⭐⭐⭐⭐⭐</div></div>
       </div>
     </div>
     
@@ -482,7 +484,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "678 MYTHIC COLLECTION | 500/500 FASHION | 5X 7★ MAX X-SUITS | BOTH MYTHIC GLOVES | 4 MASTERPIECE CARS",
  "sku": "678-mythic-collection-500-500-fashion-5x-7-max-x-suits-both-mythic",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley Batur vehicle skins. Listed inventory includes 678 Mythic items, 14 X-Suits, Blood Raven X-Suit, Jujutsu Kaisen and Lamborghini. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. ULTRA RARE PREMIUM ACCOUNT – HUGE INVENTORY! MYTHIC COLLECTION • 678 Collection Mythics • 500/500 Mythic Fashion • 26 Ultimate Sets • 14 X-Suits | 5 MAX at 7 • 2 Rare Mythic Backgrounds • Sway To Be Beat Partner Pose • Glacier Gloves • Quicksand Gloves 14 X-SUITS • Pharaoh 7 • Poseidon 7 • Avalanche 7 • Silvanus 7 • Iridescence 7 • Blood Raven 6 • Arcane Jester 6 • Stygian Liege 6 • Fiore 6 • Dravion 4 • Phoenixtra 4 • Marmoris 4 • Ignis 4 • Anukhra 2 PREMIUM CAR COLLECTION 4 MASTERPIECE CARS: • Lamborghini Urus Pink • McLaren P1 Starry Sky • Bentley Batur Solar Pulse • Lamborghini Centenario Galassia 13 DROP CARS + MANY MORE RARE VEHICLES! Koenigsegg, Lamborghini, McLaren, Bentley, Bugatti, Pagani, Maserati & More. HUGE FASHION INVENTORY • 26 Ultimate Sets • Rare Collaboration & Mythic Sets • Godzilla, Transformers, Jujutsu Kaisen, Evangelion & More • 169 Helmets | 239 Backpacks EXTRA ITEMS • 1,587 Classic Vouchers • 1 Mythic Emblem • 6 Gun Slots | 1 Car Slot • Rare UAZ, Dacia & Buggy Skins Gmail + Empty Email Linked | Number Change Available A massive collection for serious collectors!",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-678-mythic-collection-500-500-fashion-8d16b0fbcb4f.png"
  ],
@@ -318,7 +318,60 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley Batur vehicle skins. Listed inventory includes 678 Mythic items, 14 X-Suits, Blood Raven X-Suit, Jujutsu Kaisen and Lamborghini.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">👑 **ULTRA RARE PREMIUM ACCOUNT – HUGE INVENTORY!** 🔥
+
+💎 **MYTHIC COLLECTION**
+• 678 Collection Mythics
+• 500/500 Mythic Fashion
+• 26 Ultimate Sets
+• 14 X-Suits | 5 MAX at 7★
+• 2 Rare Mythic Backgrounds
+• Sway To Be Beat Partner Pose
+• Glacier Gloves 🧤
+• Quicksand Gloves 🧤
+
+🔥 **14 X-SUITS**
+• Pharaoh 7★
+• Poseidon 7★
+• Avalanche 7★
+• Silvanus 7★
+• Iridescence 7★
+• Blood Raven 6★
+• Arcane Jester 6★
+• Stygian Liege 6★
+• Fiore 6★
+• Dravion 4★
+• Phoenixtra 4★
+• Marmoris 4★
+• Ignis 4★
+• Anukhra 2★
+
+🚘 **PREMIUM CAR COLLECTION**
+🏆 4 MASTERPIECE CARS:
+• Lamborghini Urus Pink
+• McLaren P1 Starry Sky
+• Bentley Batur Solar Pulse
+• Lamborghini Centenario Galassia
+
+💥 13 DROP CARS + MANY MORE RARE VEHICLES!
+Koenigsegg, Lamborghini, McLaren, Bentley, Bugatti, Pagani, Maserati &amp; More.
+
+🎭 **HUGE FASHION INVENTORY**
+• 26 Ultimate Sets
+• Rare Collaboration &amp; Mythic Sets
+• Godzilla, Transformers, Jujutsu Kaisen, Evangelion &amp; More
+• 169 Helmets | 239 Backpacks
+
+🎒 **EXTRA ITEMS**
+• 1,587 Classic Vouchers
+• 1 Mythic Emblem
+• 6 Gun Slots | 1 Car Slot
+• Rare UAZ, Dacia &amp; Buggy Skins
+
+🔐 Gmail + Empty
+📩 Email Linked | Number Change Available
+
+💎 A massive collection for serious collectors!</div></div>
       </div>
     </div>
     
@@ -482,7 +535,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

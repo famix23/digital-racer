@@ -32,7 +32,7 @@
  "name": "Global | 12 Weapon Labs | 3 Kill Mess Ump45 Void Souleater, Kar98k Kitty Kadence ,M762 8-bit Unicorn and etc PUBGM001B",
  "sku": "global-12-weapon-labs-3-kill-mess-ump45-void-souleater-kar98k-kitty",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale. Global 12 Weapon Labs 3 Kill Mess Ump45 Void Souleater, Kar98k Kitty Kadence ,M762 8-bit Unicorn and etc. Detail : imgit.com/a/rrn9vm Login : Email & Nope Binding Status: Bind by Dummy Email (Email Dummy/Take the Email) You will be granted full access to the Email account. 1. Full Access – You’ll receive complete account details. No hidden traps. 5. 10+ Years of Experience – Proven track record in the gaming market community. 6. 1 Million+ Orders Completed – Across all major gaming marketplaces. 7. Trusted in 50+ Countries – Global reach. International reputation.",
+ "description": "PUBG Mobile Account. Login : Email & Nope Binding Status: Bind by Dummy Email (Email Dummy/Take the Email) You will be granted full access to the Email account. 1. Full Access – You’ll receive complete account details. No hidden traps. 5. 10+ Years of Experience – Proven track record in the gaming market community.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-global-12-weapon-labs-3-kill-mess-ump45-void-063c69c61b46.webp"
  ],
@@ -318,7 +318,11 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale. Global 12 Weapon Labs 3 Kill Mess Ump45 Void Souleater, Kar98k Kitty Kadence ,M762 8-bit Unicorn and etc.</p><p>Detail : imgit.com/a/rrn9vm</p><p>Login  : Email &amp; Nope</p><p>Binding Status: Bind by Dummy Email (Email Dummy/Take the Email)</p><p>You will be granted full access to the Email account.</p><p>1. Full Access – You’ll receive complete account details. No hidden traps.</p><p>5. 10+ Years of Experience – Proven track record in the gaming market community.</p><p>6. 1 Million+ Orders Completed – Across all major gaming marketplaces.</p><p>7. Trusted in 50+ Countries – Global reach. International reputation.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Login  : Email &amp; Nope
+Binding Status: Bind by Dummy Email (Email Dummy/Take the Email)
+You will be granted full access to the Email account.
+1. Full Access – You’ll receive complete account details. No hidden traps.
+5. 10+ Years of Experience – Proven track record in the gaming market community.</div></div>
       </div>
     </div>
     
@@ -482,7 +486,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "🔷Discount🔷#PK68 Lv 75 / 61 LVL COLLECTIONS / 934 OUTFITS (84 MYTHIC) / 48 MYTHIC SET ( 3 ULTIMATE ), Sale, 75 level, Rank: Platinum, 70+ Mythic skins, 20+ upgradeable weapons, No Kill chats, 1-5 Sport cars",
  "sku": "discount-pk68-lv-75-61-lvl-collections-934-outfits-84-mythic-48",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Gun Lab skins. Discount PK68 Lv 75 / 61 LVL COLLECTIONS / 934 OUTFITS 84 MYTHIC / 48 MYTHIC SET 3 ULTIMATE , Sale, 75. Linked mail and phone (all changeable) Ultimate Costumes: Naruto (Six Path Mode), Serpengleam, Crimson Ephialtes Mythic Costumes: Mummy, Fright Night, Dream Idol, Fiend Huntress, Armored Hunter, Invader, Smooth Hitman, Glacier, Dystopian Survivor, Black Shark Diving Set, Vampire, Sportcars: Bentley Continental GTC Muliner (Tanzanite Purple), Bugatti La Voiture Noire Gun Lab (7 kill message) : M416 - Glacier LV.7 | AWM - Serpengleam LV.4 | AMR - Crimson Ephialtes LV.4 | MG3 - Soaring Dreams LV.4 | M762 - 8-bit Unicorn LV.4 | MK14 - Gilded Galaxy LV.3 | UMP45 - Marine Evolution LV.3 | AUG - Nine-Tails Fury LV.3 | Pan - Faerie Luster LV.3",
+ "description": "PUBG Mobile Account. Linked mail and phone (all changeable) Ultimate Costumes: Naruto (Six Path Mode), Serpengleam, Crimson Ephialtes Mythic Costumes: Mummy, Fright Night, Dream Idol, Fiend Huntress, Armored Hunter, Invader, Smooth Hitman, Glacier, Dystopian Survivor, Black Shark Diving Set, Vampire, Sportcars: Bentley Continental GTC Muliner (Tanzanite Purple), Bugatti La Voiture Noire Gun Lab (7 kill message) : M416 - Glacier LV.7 | AWM - Serpengleam LV.4 | AMR - Crimson Ephialtes LV.4 | MG3 - Soaring Dreams LV.4 | M762 - 8-bit Unicorn LV.4 | MK14 - Gilded Galaxy LV.3 | UMP45 - Marine Evolution LV.3 | AUG - Nine-Tails Fury LV.3 | Pan - Faerie Luster LV.3",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-discount-pk68-lv-75-61-lvl-collections-934-ou-d6b1a0c391a1.webp"
  ],
@@ -318,7 +318,11 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Gun Lab skins. Discount PK68 Lv 75 / 61 LVL COLLECTIONS / 934 OUTFITS 84 MYTHIC / 48 MYTHIC SET 3 ULTIMATE , Sale, 75.</p><p>Linked mail and phone (all changeable)</p><p>Ultimate Costumes: Naruto (Six Path Mode), Serpengleam, Crimson Ephialtes</p><p>Mythic Costumes: Mummy, Fright Night, Dream Idol, Fiend Huntress, Armored Hunter, Invader, Smooth Hitman, Glacier, Dystopian Survivor, Black Shark Diving Set, Vampire,</p><p>Sportcars: Bentley Continental GTC Muliner (Tanzanite Purple), Bugatti La Voiture Noire</p><p>Gun Lab (7 kill message) : M416 - Glacier LV.7 | AWM - Serpengleam LV.4 | AMR - Crimson Ephialtes LV.4 | MG3 - Soaring Dreams LV.4 | M762 - 8-bit Unicorn LV.4 | MK14 - Gilded Galaxy LV.3 | UMP45 - Marine Evolution LV.3 | AUG - Nine-Tails Fury LV.3 | Pan - Faerie Luster LV.3&quot;&quot;</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Linked mail and phone (all changeable)
+Ultimate Costumes: Naruto (Six Path Mode), Serpengleam, Crimson Ephialtes
+Mythic Costumes: Mummy, Fright Night, Dream Idol, Fiend Huntress, Armored Hunter, Invader, Smooth Hitman, Glacier, Dystopian Survivor, Black Shark Diving Set, Vampire,
+Sportcars: Bentley Continental GTC Muliner (Tanzanite Purple), Bugatti La Voiture Noire
+Gun Lab (7 kill message) : M416 - Glacier LV.7 | AWM - Serpengleam LV.4 | AMR - Crimson Ephialtes LV.4 | MG3 - Soaring Dreams LV.4 | M762 - 8-bit Unicorn LV.4 | MK14 - Gilded Galaxy LV.3 | UMP45 - Marine Evolution LV.3 | AUG - Nine-Tails Fury LV.3 | Pan - Faerie Luster LV.3&quot;&quot;</div></div>
       </div>
     </div>
     
@@ -482,7 +486,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

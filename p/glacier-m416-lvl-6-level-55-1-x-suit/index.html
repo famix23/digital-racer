@@ -32,7 +32,7 @@
  "name": "Glacier M416 Lvl 6 | Level 55 | 1 X Suit",
  "sku": "glacier-m416-lvl-6-level-55-1-x-suit",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and X-Suit cosmetics. Glacier M416 Lvl 6 Level 55 1 X Suit. Glacier M416 Level 6 (Upgradeable Legendary Skin) 1x X-Suit Account Level 75 4x Conqueror Titles Inventory 100+ Outfits 20+ Rare Backpacks 20+ Helmets 30+ Upgradeable Gun Skins Multiple Vehicle Skins Pet Available Additional Info Server: Middle East Playable on All Devices Clean Account – No Bans / No Issues Security Full Access Account Login Details Provided Email Changeable / Secure After Purchase",
+ "description": "PUBG Mobile Account. Glacier M416 Level 6 (Upgradeable Legendary Skin) 1x X-Suit Account Level 75 4x Conqueror Titles Inventory 100+ Outfits 20+ Rare Backpacks 20+ Helmets 30+ Upgradeable Gun Skins Multiple Vehicle Skins Pet Available Additional Info Server: Middle East Playable on All Devices Clean Account – No Bans / No Issues Security Full Access Account Login Details Provided Email Changeable / Secure After Purchase Instant Delivery",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-glacier-m416-lvl-6-level-55-1-x-suit-72fd50382056.webp"
  ],
@@ -318,7 +318,26 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and X-Suit cosmetics. Glacier M416 Lvl 6 Level 55 1 X Suit.</p><p>❄️ Glacier M416 Level 6 (Upgradeable Legendary Skin)</p><p>👑 1x X-Suit</p><p>🎮 Account Level 75</p><p>🏅 4x Conqueror Titles</p><p>🎨 Inventory</p><p>👕 100+ Outfits</p><p>🎒 20+ Rare Backpacks</p><p>🪖 20+ Helmets</p><p>🔫 30+ Upgradeable Gun Skins</p><p>🚗 Multiple Vehicle Skins</p><p>🐾 Pet Available</p><p>📊 Additional Info</p><p>🌍 Server: Middle East</p><p>🎮 Playable on All Devices</p><p>🧾 Clean Account – No Bans / No Issues</p><p>🔐 Security</p><p>✔ Full Access Account</p><p>✔ Login Details Provided</p><p>✔ Email Changeable / Secure After Purchase</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">❄️ Glacier M416 Level 6 (Upgradeable Legendary Skin)
+👑 1x X-Suit
+🎮 Account Level 75
+🏅 4x Conqueror Titles
+🎨 Inventory
+👕 100+ Outfits
+🎒 20+ Rare Backpacks
+🪖 20+ Helmets
+🔫 30+ Upgradeable Gun Skins
+🚗 Multiple Vehicle Skins
+🐾 Pet Available
+📊 Additional Info
+🌍 Server: Middle East
+🎮 Playable on All Devices
+🧾 Clean Account – No Bans / No Issues
+🔐 Security
+✔ Full Access Account
+✔ Login Details Provided
+✔ Email Changeable / Secure After Purchase
+✔ Instant Delivery</div></div>
       </div>
     </div>
     
@@ -482,7 +501,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

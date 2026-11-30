@@ -32,7 +32,7 @@
  "name": "TOTAL MYTHICS 163 - X Suit Pharaoh Lvl 6  - 3 Sports Cars - Account Level 85",
  "sku": "total-mythics-163-x-suit-pharaoh-lvl-6-3-sports-cars-account-level-85",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Account level 85, 36 Gun Lab skins and 01 X-Suits. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. TOTAL MYTHICS 163 71.4x COLLECTION LEVEL SINGLE MYTHICS 151 ULTIMATE FASHION 03/30 INFERNO RIDER HELMETE ALL FACES HAIRES PONEY BEARD SEASON S14 CONQUER GOOD MYTHICS DINO PARK SET GOLDEN TRIGGER SET MODREN LORD SET WHITE MUMMY SET YELLOW MUMMY SET WEEDING FEMALE SET CAPTAIN BOONS SHIRT GOLDEN SPLENDOR SET ANUBIAN MAGISTRATE SET THROON TROOPER SET THE FOOOLS SET DARK WIDOW SET 02X ULTIMATE OUTFITS 01X SUIT UNLOCKED PHAROAH LVL-6 36X GUNLAB 09X GUNS MAX 03X GUNS LOOT CREAT 11X KILL MSGS LVL-4 MANY RPS MAXX SPORTS CARS BENTLEY SILVER (SPORTS CAR) BENTLEY FLYING (SPORTS CAR) DODGE CONCEPT (SPORTS CAR) ACC LVL 86 Pictures Attached LOGINS: FACEBOOK MAIL+NUMBER",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-total-mythics-163-x-suit-pharaoh-lvl--3ac24500b383.jpg"
  ],
@@ -318,7 +318,55 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Account level 85, 36 Gun Lab skins and 01 X-Suits.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">TOTAL MYTHICS 163
+
+71.4x COLLECTION LEVEL
+SINGLE MYTHICS 151
+ULTIMATE FASHION 03/30
+INFERNO RIDER HELMETE
+ALL FACES HAIRES PONEY BEARD
+SEASON S14 CONQUER 
+
+GOOD MYTHICS
+
+DINO PARK SET 
+GOLDEN TRIGGER SET 
+MODREN LORD SET 
+WHITE MUMMY SET 
+YELLOW MUMMY SET 
+WEEDING FEMALE SET 
+CAPTAIN BOONS SHIRT 
+GOLDEN SPLENDOR SET 
+ANUBIAN MAGISTRATE SET 
+THROON TROOPER SET 
+THE FOOOLS SET
+DARK WIDOW SET 
+02X ULTIMATE OUTFITS
+
+01X SUIT UNLOCKED
+PHAROAH LVL-6
+
+36X GUNLAB
+09X GUNS MAX
+03X GUNS LOOT CREAT
+11X KILL MSGS LVL-4
+MANY RPS MAXX
+
+SPORTS CARS
+BENTLEY SILVER
+(SPORTS CAR)
+BENTLEY FLYING
+(SPORTS CAR)
+DODGE CONCEPT 
+(SPORTS CAR)
+
+ACC LVL 86
+Pictures Attached
+
+LOGINS:
+
+FACEBOOK
+MAIL+NUMBER</div></div>
       </div>
     </div>
     
@@ -482,7 +530,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

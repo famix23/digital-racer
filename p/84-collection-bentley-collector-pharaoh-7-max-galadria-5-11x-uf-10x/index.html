@@ -32,7 +32,7 @@
  "name": "🔥 84 COLLECTION | BENTLEY COLLECTOR | PHARAOH 7★ MAX | GALADRIA 5★ | 11X UF | 10X SUPERCARS | 17.5K UC 🔥",
  "sku": "84-collection-bentley-collector-pharaoh-7-max-galadria-5-11x-uf-10x",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes 3 Mythic items. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. COMPLETE WHITE BAPE | BENTLEY COLLECTOR | 84 COLLECTION | S8 CONQUEREOR 433 COLLECTION MYTHIC 364 SINGLE MYTHIC 21 ULTIMATE FASHION 3X MYTHIC PARTNER POSE PHAHROX X SUIT MAX 10X PERMANENT LOBBIES UMBRELLA MASK RE2 S8 CONQUEREOR RED MYTHIC POPULARITY HEARTS & SPADES FRAME ALL FACES HAIR BEARD UNLOCK INFERNO RIDER HELMAT ULTIMATE GLASSES S3 WESTERN OUTLAW CAP X SUIT PHAHROH 6 STAR GALADARUA 5 STAR ANUKHRA 2 STAR 103X LAB TOATL 40X KILL MSG 21X RED MAX 7/8 RARE OUTFITS COMPLETEL WHITE BAPE RYAN PAJAMA FIREMAN SET GOLDEN TRIGGER GODZILA SHIRT BLACK JERSEY COMPLETE BLUE JERSEY COMPLETE BEATCH LIFE SHORT MASTER OF SEA ACTIC WITCH QUEEN OF WRATH BLOODHAWK WARRIOR DINO PARK SNOWWOMAN WEDDING DRESS RETRO DANCER FURNACE MAN SET MANY MORE SHOWN IN VIDEO 10X SPORTS CAR BENTLEY MASTERPICE 3X DROP CAR LOGINS THIRD BOTH + ASSITANT",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-84-collection-bentley-collector-phara-674dab004d36.jpg"
  ],
@@ -318,7 +318,59 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes 3 Mythic items.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">COMPLETE WHITE BAPE | BENTLEY COLLECTOR |  84 COLLECTION | S8 CONQUEREOR
+
+433 COLLECTION MYTHIC
+364 SINGLE MYTHIC
+21 ULTIMATE FASHION
+3X MYTHIC PARTNER POSE
+PHAHROX X SUIT MAX
+10X PERMANENT LOBBIES
+
+UMBRELLA MASK RE2
+S8 CONQUEREOR
+RED MYTHIC POPULARITY
+HEARTS &amp; SPADES FRAME
+ALL FACES HAIR BEARD UNLOCK
+INFERNO RIDER HELMAT
+ULTIMATE GLASSES
+S3 WESTERN OUTLAW CAP
+
+      X SUIT
+PHAHROH 6 STAR
+GALADARUA 5 STAR
+ANUKHRA 2 STAR
+
+     103X LAB
+TOATL 40X KILL MSG
+21X RED MAX 7/8
+
+    RARE OUTFITS
+COMPLETEL WHITE BAPE
+RYAN PAJAMA 
+FIREMAN SET
+GOLDEN TRIGGER
+GODZILA SHIRT
+BLACK JERSEY COMPLETE
+BLUE JERSEY COMPLETE
+BEATCH LIFE SHORT
+MASTER OF SEA
+ACTIC WITCH
+QUEEN OF WRATH
+BLOODHAWK WARRIOR
+DINO PARK
+SNOWWOMAN
+WEDDING DRESS
+ RETRO DANCER
+FURNACE MAN SET
+MANY MORE SHOWN IN VIDEO
+
+    10X SPORTS CAR
+BENTLEY MASTERPICE 
+3X DROP CAR
+
+LOGINS
+THIRD BOTH + ASSITANT</div></div>
       </div>
     </div>
     
@@ -482,7 +534,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

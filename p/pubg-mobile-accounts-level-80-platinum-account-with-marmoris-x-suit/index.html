@@ -32,7 +32,7 @@
  "name": "✧･ﾟ:*✧ PUBG Mobile Accounts: Level 80 Platinum Account with Marmoris X-Suit ✧･ﾟ:*✧ Final Farewell Pr",
  "sku": "pubg-mobile-accounts-level-80-platinum-account-with-marmoris-x-suit",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley Bentayga vehicle skins. Listed inventory includes M416 Glacier and Poseidon X-Suit. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": ".。.: ・ .。.: ・ M A R T .。.: ・ .。.: ・ ⋆｡ Only the Title, Description & Gallery are accurate. ⋆｡ ･ﾟ: ･ﾟ: D E T A I L S ･ﾟ: ･ﾟ: Level 80 PUBG Mobile account at Platinum rank. Features Marmoris X-Suit (lvl 7), Ignis X-Suit (lvl 4), and Poseidon X-Suit (lvl 2). Includes 300+ mythic items, 13 gold suits, and vehicles like Bentley Bentayga UAZ and SSK Tuatara. Weapon upgrades include M416 Ninja Deity (lvl 8), M416 Glacier (lvl 7), M762 Shining Muse (lvl 7), and many others. Includes 100+ mythic skins, 50+ leveled weapons, and 20+ kill chats. Terms & conditions: see the attached image.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-pubg-mobile-accounts-level-80-platinu-b6b021197679.webp"
  ],
@@ -318,7 +318,14 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley Bentayga vehicle skins. Listed inventory includes M416 Glacier and Poseidon X-Suit.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">☆.。.:*・°☆.。.:*・°☆ M A R T ☆.。.:*・°☆.。.:*・°
+✧⋆｡°✩ Only the Title, Description &amp; Gallery are accurate. ✧⋆｡°✩
+
+✧･ﾟ: *✧･ﾟ: * D  E  T  A  I  L  S ✧･ﾟ: *✧･ﾟ: *
+
+Level 80 PUBG Mobile account at Platinum rank. Features Marmoris X-Suit (lvl 7), Ignis X-Suit (lvl 4), and Poseidon X-Suit (lvl 2). Includes 300+ mythic items, 13 gold suits, and vehicles like Bentley Bentayga UAZ and SSK Tuatara. Weapon upgrades include M416 Ninja Deity (lvl 8), M416 Glacier (lvl 7), M762 Shining Muse (lvl 7), and many others. Includes 100+ mythic skins, 50+ leveled weapons, and 20+ kill chats.
+
+Terms &amp; conditions: see the attached image.</div></div>
       </div>
     </div>
     
@@ -482,7 +489,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

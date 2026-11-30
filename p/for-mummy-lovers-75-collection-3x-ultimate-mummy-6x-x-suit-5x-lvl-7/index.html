@@ -32,7 +32,7 @@
  "name": "🔥 FOR MUMMY LOVERS | 75 COLLECTION | 3X ULTIMATE MUMMY | 6X X-SUIT | 5X LVL 7 | 8K UC 🔥",
  "sku": "for-mummy-lovers-75-collection-3x-ultimate-mummy-6x-x-suit-5x-lvl-7",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Collection level 75, 6 X-Suits, Golden Pharaoh and Mclaren. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. ACCOUNT FOR MUMMY LOVERS | 75 COLLECTION | 3X ULTIMATE MUMMY | 6X X-SUIT | IGNIS LVL 4 | 69X LAB | 8K UC The perfect account for Mummy lovers – Collection Level 75 with 3 Ultimate Mummy sets, White & Yellow Mythic Mummy sets, 8 Ultimate sets, 6 X-Suits, rare demanding emotes and a loaded 69-gun lab. All login clear! ACCOUNT OVERVIEW • Collection Level 75 • Pro Collector title • 8,257 UC | 972 AG | 135K+ BP • Loaded inventory • All login clear – full access MUMMY COLLECTION • 3x Ultimate Mummy sets • White Mythic Mummy set • Yellow Mythic Mummy set • Mummy top & bottom X-SUITS & ULTIMATE SETS • 6x X-Suits • Ignis X-Suit – Level 4 • Golden Pharaoh X-Suit – Level 3 • 8x Ultimate (GILT) sets incl. couple sets RARE EMOTES • Rare demanding emotes incl. Transformers emote GUN LAB (69X LOADED & DEMANDING) • 69 upgradable guns • 5x guns at Level 7 • 3x guns at Level 6 VEHICLES (6X SPORTS CARS) • McLaren P1 (yellow), Lamborghini (red), Bentley & gold SUV skin EXTRAS • Panda & lucky cat companions • Collection Showroom setup DELIVERY • All login clear • Full access – login details provided after purchase • Fast delivery Check the screenshots for full proof of items!",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-for-mummy-lovers-75-collection-3x-ult-da5950a470b3.jpg"
  ],
@@ -318,7 +318,50 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Collection level 75, 6 X-Suits, Golden Pharaoh and Mclaren.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥 ACCOUNT FOR MUMMY LOVERS | 75 COLLECTION | 3X ULTIMATE MUMMY | 6X X-SUIT | IGNIS LVL 4 | 69X LAB | 8K UC 🔥
+
+The perfect account for Mummy lovers – Collection Level 75 with 3 Ultimate Mummy sets, White &amp; Yellow Mythic Mummy sets, 8 Ultimate sets, 6 X-Suits, rare demanding emotes and a loaded 69-gun lab. All login clear!
+
+✅ ACCOUNT OVERVIEW
+• Collection Level 75
+• Pro Collector title
+• 8,257 UC | 972 AG | 135K+ BP
+• Loaded inventory
+• All login clear – full access
+
+🧟 MUMMY COLLECTION
+• 3x Ultimate Mummy sets
+• White Mythic Mummy set
+• Yellow Mythic Mummy set
+• Mummy top &amp; bottom
+
+👑 X-SUITS &amp; ULTIMATE SETS
+• 6x X-Suits
+• Ignis X-Suit – Level 4
+• Golden Pharaoh X-Suit – Level 3
+• 8x Ultimate (GILT) sets incl. couple sets
+
+💃 RARE EMOTES
+• Rare demanding emotes incl. Transformers emote
+
+🔫 GUN LAB (69X LOADED &amp; DEMANDING)
+• 69 upgradable guns
+• 5x guns at Level 7
+• 3x guns at Level 6
+
+🚗 VEHICLES (6X SPORTS CARS)
+• McLaren P1 (yellow), Lamborghini (red), Bentley &amp; gold SUV skin
+
+🐼 EXTRAS
+• Panda &amp; lucky cat companions
+• Collection Showroom setup
+
+📦 DELIVERY
+• All login clear
+• Full access – login details provided after purchase
+• Fast delivery
+
+📸 Check the screenshots for full proof of items!</div></div>
       </div>
     </div>
     
@@ -482,7 +525,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

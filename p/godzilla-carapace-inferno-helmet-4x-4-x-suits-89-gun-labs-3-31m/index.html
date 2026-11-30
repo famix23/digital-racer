@@ -32,7 +32,7 @@
  "name": "🔥 GODZILLA CARAPACE + INFERNO HELMET | 4X 4★ X-SUITS | 89 GUN LABS | 3.31M POPULARITY 👑",
  "sku": "godzilla-carapace-inferno-helmet-4x-4-x-suits-89-gun-labs-3-31m",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley Batur vehicle skins. Listed inventory includes Account level 82, Collection level 79, 300 Mythic items, 89 Gun Lab skins and 7 X-Suits. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. GODZILLA CARAPACE — RARE MYTHIC COLLECTOR PREMIUM COLLECTION • 274 Collection Mythics • 238/300 Mythic Fashion • 17/30 Ultimate Fashion • 9 Ultimate Suits • Collection Level 79 | Account Level 82 • 3.31M+ Pink Popularity — Lv. 5 7 X-SUITS • Poseidon Lady — 4 • Avalanche — 4 • Marmoris — 4 • Ignis Lady — 4 • Silvanus — 2 • Fiore Lady — 1 • Iridescence — 1 89 GUN LABS • 13 MAX Guns • 26 Kill Message Weapons • 7 Mythic Guns • AKM Hellfire Auto — MAX • SCAR-L PMGC 2021 Auto — MAX • 1 Gun Lab Material RARE MYTHIC OUTFITS • Godzilla Carapace Set • Bonds of Blood • Seven Seas • Steel Soldier • Killing Machine • Armored Hunter • Vampire Set • White & Yellow Mummy • Black Shark Diving • Glacier Set • Rock Star • Smooth Hitman • Charged Armor • Invader • Poseidon Ironguard + Herald • Alan Walker Pants + More! 7 SPORTS CARS + 1 DROP • Ghost Gleam Drop Car • Bentley Batur Bonneville Pearlescent • Dodge Challenger SRT Hellfire • Dodge Charger SRT Violet Volt • Dodge Hornet Sunburst • Jovial Tread Monster Truck • Wasp Green RARE EXTRAS • Inferno Rider Helmet • The Fool Mythic Mask • Season 7 Beard • 3 Conqueror Seasons • 6 Mythic Lobby Themes • 2 Mythic Partner Poses • Pro Collector + Investigation Major Titles • Personal Assistant Enabled All Logins Clear Premium collection featuring rare Godzilla items, four 4 X-Suits, upgraded guns and luxury vehicles. Check the listing details before ordering.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-godzilla-carapace-inferno-helmet-4x-4-5873e5f845be.png"
  ],
@@ -318,7 +318,69 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley Batur vehicle skins. Listed inventory includes Account level 82, Collection level 79, 300 Mythic items, 89 Gun Lab skins and 7 X-Suits.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">👑 **GODZILLA CARAPACE — RARE MYTHIC COLLECTOR**
+
+💎 **PREMIUM COLLECTION**
+• 274 Collection Mythics
+• 238/300 Mythic Fashion
+• 17/30 Ultimate Fashion
+• 9 Ultimate Suits
+• Collection Level 79 | Account Level 82
+• 3.31M+ Pink Popularity — Lv. 5
+
+🔥 **7 X-SUITS**
+• Poseidon Lady — 4★
+• Avalanche — 4★
+• Marmoris — 4★
+• Ignis Lady — 4★
+• Silvanus — 2★
+• Fiore Lady — 1★
+• Iridescence — 1★
+
+🔫 **89 GUN LABS**
+• 13 MAX Guns
+• 26 Kill Message Weapons
+• 7 Mythic Guns
+• AKM Hellfire Auto — MAX
+• SCAR-L PMGC 2021 Auto — MAX
+• 1 Gun Lab Material
+
+🦖 **RARE MYTHIC OUTFITS**
+• Godzilla Carapace Set
+• Bonds of Blood • Seven Seas
+• Steel Soldier • Killing Machine
+• Armored Hunter • Vampire Set
+• White &amp; Yellow Mummy
+• Black Shark Diving • Glacier Set
+• Rock Star • Smooth Hitman
+• Charged Armor • Invader
+• Poseidon Ironguard + Herald
+• Alan Walker Pants + More!
+
+🏎️ **7 SPORTS CARS + 1 DROP**
+• Ghost Gleam Drop Car
+• Bentley Batur Bonneville Pearlescent
+• Dodge Challenger SRT Hellfire
+• Dodge Charger SRT Violet Volt
+• Dodge Hornet Sunburst
+• Jovial Tread Monster Truck
+• Wasp Green
+
+🏆 **RARE EXTRAS**
+• Inferno Rider Helmet
+• The Fool Mythic Mask
+• Season 7 Beard
+• 3 Conqueror Seasons
+• 6 Mythic Lobby Themes
+• 2 Mythic Partner Poses
+• Pro Collector + Investigation Major Titles
+• Personal Assistant Enabled
+
+🔓 All Logins Clear
+
+🔥 Premium collection featuring rare Godzilla items, four 4★ X-Suits, upgraded guns and luxury vehicles.
+
+📩 Check the listing details before ordering.</div></div>
       </div>
     </div>
     
@@ -482,7 +544,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

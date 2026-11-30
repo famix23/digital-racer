@@ -32,7 +32,7 @@
  "name": "Lv62 | M416 Glacier Lv3 | Avatar Mythic 20/50 | 59 Gun Skins | WL10 | 62 Sets (JJK, Lori Yagami, Luxe Overlord, Moonfire Waltz) | Helm S28-S29 | Draconic Aegis",
  "sku": "lv62-m416-glacier-lv3-avatar-mythic-20-50-59-gun-skins-wl10-62-sets",
  "category": "PUBG Mobile Account",
- "description": "Lv62 M416 Glacier Lv3 Avatar Mythic 20/50 59 Gun Skins WL10 62 Sets (JJK, Lori Yagami, Luxe. See the inventory details for this PUBG Mobile account. The offer lists 59 Gun Lab skins. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Level : 62 Avatar mythic fashion 20/50 M416 : glacier level 3 Skin weapon : 59 Weapon lab : 10 Outfit sett : 62 Megumi fushiguru Nobara kugisaki Lori Yagami Luxe overlord Moonfire waltz Helm : 14 Draconic Aegis S28 S29 Tas : 12 Twirling sands S28 S29 Emot : 39 Material Vehicle 10 Material Sma 1 Login Email",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lv62-m416-glacier-lv3-avatar-mythic-20-50-59-5ae1fd8a456f.webp"
  ],
@@ -318,7 +318,39 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Lv62 M416 Glacier Lv3 Avatar Mythic 20/50 59 Gun Skins WL10 62 Sets (JJK, Lori Yagami, Luxe. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 59 Gun Lab skins.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Level : 62 
+
+Avatar mythic fashion 20/50 
+
+M416 : glacier level 3 
+
+Skin weapon : 59 
+
+Weapon lab : 10 
+
+Outfit sett : 62
+Megumi fushiguru 
+Nobara kugisaki 
+Lori Yagami 
+Luxe overlord 
+Moonfire waltz 
+
+Helm : 14
+Draconic Aegis 
+S28
+S29 
+
+Tas : 12
+Twirling sands
+S28
+S29 
+
+Emot : 39 
+
+Material Vehicle 10
+Material Sma 1 
+
+Login Email</div></div>
       </div>
     </div>
     
@@ -482,7 +514,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

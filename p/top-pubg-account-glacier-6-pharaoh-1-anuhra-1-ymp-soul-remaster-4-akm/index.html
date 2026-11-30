@@ -32,7 +32,7 @@
  "name": "⚡TOP PUBG ACCOUNT: GLACIER 6, PHARAOH 1, ANUHRA 1, YMP SOUL REMASTER 4, AKM DRAGON DISGUISE 3",
  "sku": "top-pubg-account-glacier-6-pharaoh-1-anuhra-1-ymp-soul-remaster-4-akm",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Pharaoh and Mythic items. TOP PUBG ACCOUNT GLACIER 6, PHARAOH 1, ANUHRA 1, YMP SOUL REMASTER 4, AKM DRAGON DISGUISE 3. TOP PUBG ACCOUNT: GLACIER 6, PHARAOH 1, ANUHRA 1, YMP SOUL REMASTER 4, AKM DRAGON DISGUISE 3 No refunds if you change your mind or buy the wrong item. Please check everything before purchase Account details: PHARAOH BACK BLING Additional information Gold Level 78 70+ Mythic Skins Sports Cars: No 10+ Kill Chats 20+ Upgradable Weapons",
+ "description": "PUBG Mobile Account. TOP PUBG ACCOUNT: GLACIER 6, PHARAOH 1, ANUHRA 1, YMP SOUL REMASTER 4, AKM DRAGON DISGUISE 3 INSTANT DELIVERY - login is sent automatically right after payment Full access: account + linked email, you are the sole owner No refunds if you change your mind or buy the wrong item. Please check everything before purchase Account details: TOP ACCOUNT IN PUBG Glacier 6, PHARAOHINE 1, ANUBIS 1, UMP45 Desolator SOUL 4, AKM DRAGON MASK 3, REST BY PHARAOH BACK BLING Additional information Gold Level 78 70+ Mythic Skins Sports Cars: No 10+ Kill Chats 20+ Upgradable Weapons",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-top-pubg-account-glacier-6-pharaoh-1-anuhra-1-229728551dce.jpg"
  ],
@@ -318,7 +318,23 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Pharaoh and Mythic items. TOP PUBG ACCOUNT GLACIER 6, PHARAOH 1, ANUHRA 1, YMP SOUL REMASTER 4, AKM DRAGON DISGUISE 3.</p><p>TOP PUBG ACCOUNT: GLACIER 6, PHARAOH 1, ANUHRA 1, YMP SOUL REMASTER 4, AKM DRAGON DISGUISE 3</p><p>✅ No refunds if you change your mind or buy the wrong item. Please check everything before purchase</p><p>📋 Account details:</p><p>PHARAOH BACK BLING</p><p>📋 Additional information</p><p>Gold</p><p>Level 78</p><p>70+ Mythic Skins</p><p>Sports Cars: No</p><p>10+ Kill Chats</p><p>20+ Upgradable Weapons</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">TOP PUBG ACCOUNT: GLACIER 6, PHARAOH 1, ANUHRA 1, YMP SOUL REMASTER 4, AKM DRAGON DISGUISE 3
+
+✅ INSTANT DELIVERY - login is sent automatically right after payment
+✅ Full access: account + linked email, you are the sole owner
+✅ No refunds if you change your mind or buy the wrong item. Please check everything before purchase
+
+📋 Account details:
+TOP ACCOUNT IN PUBG Glacier 6, PHARAOHINE 1, ANUBIS 1, UMP45 Desolator SOUL 4, AKM DRAGON MASK 3, REST BY 
+PHARAOH BACK BLING
+
+📋 Additional information
+Gold
+Level 78
+70+ Mythic Skins
+Sports Cars: No
+10+ Kill Chats
+20+ Upgradable Weapons</div></div>
       </div>
     </div>
     
@@ -482,7 +498,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

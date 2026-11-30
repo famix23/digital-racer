@@ -32,7 +32,7 @@
  "name": "☃️ New 🧑‍🎄 Elferina Nevicina 📈 $1.30M/S 🖼️ Beel 🖼️ Royal Mode & 0 ⭐",
  "sku": "new-elferina-nevicina-1-30m-s-beel-royal-mode-0",
  "category": "PUBG Mobile In-Game Item",
- "description": "New Elferina Nevicina 1.30M/S Beel Royal Mode & 0. Shop this PUBG Mobile in-game item at Digital Racer. Check the quantity and transfer requirements before ordering.",
+ "description": "New Elferina Nevicina $1.30M/S Beel Royal Mode & 0 Royal mode all items available",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-new-elferina-nevicina-1-30m-s-beel-royal-mode-485f1b820111.jpg"
  ],
@@ -318,7 +318,9 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>New Elferina Nevicina 1.30M/S Beel Royal Mode &amp; 0. Shop this PUBG Mobile in-game item at Digital Racer.</p><p>Check the quantity and transfer requirements before ordering.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">☃️ New 🧑‍🎄 Elferina Nevicina  📈 $1.30M/S 🖼️ Beel 🖼️ Royal Mode &amp; 0 ⭐
+
+Royal mode all items available</div><section class="dr-buyer-verification" aria-label="Listing verification questions"><h3>Before buying this listing</h3><p><strong>Listed item:</strong> ☃️ New 🧑‍🎄 Elferina Nevicina 📈 $1.30M/S 🖼️ Beel 🖼️ Royal Mode &amp; 0 ⭐ · <strong>Listed price:</strong> $6.12 USD. This is supplier-provided listing information, not verified current stock.</p><ul><li>Confirm the exact item name, quantity, game mode and supported transfer method.</li><li>Check player ID, gift eligibility and any active event requirements for this item.</li></ul><p>Review product photographs and confirm availability, region and delivery terms with Digital Racer before payment.</p></section></div>
       </div>
     </div>
     
@@ -482,7 +484,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

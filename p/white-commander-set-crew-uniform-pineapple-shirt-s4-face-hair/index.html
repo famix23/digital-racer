@@ -32,7 +32,7 @@
  "name": "WHITE COMMANDER SET | CREW UNIFORM | PINEAPPLE SHIRT | S4 FACE HAIR",
  "sku": "white-commander-set-crew-uniform-pineapple-shirt-s4-face-hair",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring X-Suit cosmetics and Gun Lab skins. WHITE COMMANDER SET CREW UNIFORM PINEAPPLE SHIRT S4 FACE HAIR. DEMANDING RARE ACCOUNT | 61 COLLECTION LVL | 3x X SUIT | WHITE COMMANDER SET | CREW UNIFORM | PINEAPPLE SHIRT | S4 FACE HAIR | 33x GUN LAB | SHINOBI LVL 7 | 3X AUTO MAX | 1x SPORT CAR | ALL LOGIN CLEAR Manual delivery within 20 minutes - DigitalRacer will contact you after purchase.",
+ "description": "PUBG Mobile Account. DEMANDING RARE ACCOUNT | 61 COLLECTION LVL | 3x X SUIT | WHITE COMMANDER SET | CREW UNIFORM | PINEAPPLE SHIRT | S4 FACE HAIR | 33x GUN LAB | SHINOBI LVL 7 | 3X AUTO MAX | 1x SPORT CAR | ALL LOGIN CLEAR Manual delivery within 20 minutes",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-white-commander-set-crew-uniform-pineapple-sh-f8c8c872d070.webp"
  ],
@@ -318,7 +318,19 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring X-Suit cosmetics and Gun Lab skins. WHITE COMMANDER SET CREW UNIFORM PINEAPPLE SHIRT S4 FACE HAIR.</p><p>🔜 DEMANDING RARE ACCOUNT</p><p>| 61 COLLECTION LVL</p><p>| 3x X SUIT</p><p>| WHITE COMMANDER SET</p><p>| CREW UNIFORM</p><p>| PINEAPPLE SHIRT</p><p>| S4 FACE HAIR</p><p>| 33x GUN LAB</p><p>| SHINOBI LVL 7</p><p>| 3X AUTO MAX</p><p>| 1x SPORT CAR</p><p>| ALL LOGIN CLEAR</p><p>Manual delivery within 20 minutes - DigitalRacer will contact you after purchase.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔜 DEMANDING RARE ACCOUNT
+  | 61 COLLECTION LVL
+ | 3x X SUIT
+ | WHITE COMMANDER SET
+ | CREW UNIFORM
+ | PINEAPPLE SHIRT
+ | S4 FACE HAIR
+ | 33x GUN LAB
+ | SHINOBI LVL 7
+ | 3X AUTO MAX
+ | 1x SPORT CAR
+ | ALL LOGIN CLEAR
+Manual delivery within 20 minutes</div></div>
       </div>
     </div>
     
@@ -482,7 +494,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

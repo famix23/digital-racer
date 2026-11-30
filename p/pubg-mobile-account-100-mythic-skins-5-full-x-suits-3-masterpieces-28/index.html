@@ -32,7 +32,7 @@
  "name": "PUBG Mobile Account - 100+ Mythic Skins, 5 Full X-Suits, 3 Masterpieces, 28 Red Max Guns & 85.6 Collection [77097930].",
  "sku": "pubg-mobile-account-100-mythic-skins-5-full-x-suits-3-masterpieces-28",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Account level 83, 100+ Mythic items and Mk14. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "Game: PUBG Mobile Server: Global Account Level: 83 Rank: Diamond Collection Rate: 85.6 Mythic Skins: 100+ (400 total Mythics, 18 Gold Suits, 36 Gold items) X-Suits: 5 FULL X-Suits (Pharaoh 7-Star FULL, Raven 7-Star FULL, Fiore/Fiendra 7-Star FULL, Poseidon 6-Star FULL, Marmoris 6-Star FULL) Upgradable Weapons: 80+ total (98 guns, 28 Red MAX guns, 65 kill chats, 5 FULL M416, Dragon Sovereign MK14 FULL) Kill Chats: 40+ (65 kill chats total) Sportscars: 20+ (35 Sportcars, 3 Masterpieces, 12 Airdrop cars, Bentley / Bugatti collection) Outfit Sets: Fireman Set, Full Urban Walker Set, Full Mummy Set, Briga Set, Inferno Helmet, Full appearance unlocked Mythic Lobbies: 15 Mythic Lobbies Availability: 1 pc Delivery: Automatic delivery",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-pubg-mobile-account-100-mythic-skins--ca4bd1791fd1.jpg"
  ],
@@ -318,7 +318,20 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Account level 83, 100+ Mythic items and Mk14.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Game: PUBG Mobile
+Server: Global
+Account Level: 83
+Rank: Diamond
+Collection Rate: 85.6
+Mythic Skins: 100+ (400 total Mythics, 18 Gold Suits, 36 Gold items)
+X-Suits: 5 FULL X-Suits (Pharaoh 7-Star FULL, Raven 7-Star FULL, Fiore/Fiendra 7-Star FULL, Poseidon 6-Star FULL, Marmoris 6-Star FULL)
+Upgradable Weapons: 80+ total (98 guns, 28 Red MAX guns, 65 kill chats, 5 FULL M416, Dragon Sovereign MK14 FULL)
+Kill Chats: 40+ (65 kill chats total)
+Sportscars: 20+ (35 Sportcars, 3 Masterpieces, 12 Airdrop cars, Bentley / Bugatti collection)
+Outfit Sets: Fireman Set, Full Urban Walker Set, Full Mummy Set, Briga Set, Inferno Helmet, Full appearance unlocked
+Mythic Lobbies: 15 Mythic Lobbies
+Availability: 1 pc
+Delivery: Automatic delivery</div></div>
       </div>
     </div>
     
@@ -482,7 +495,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

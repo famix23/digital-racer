@@ -32,7 +32,7 @@
  "name": "✅ SHINING CHIK CHIK ✅ IN (BRAINROT ROYALE) Fast and profitable 🔥",
  "sku": "shining-chik-chik-in-brainrot-royale-fast-and-profitable",
  "category": "PUBG Mobile In-Game Item",
- "description": "SHINING CHIK CHIK IN (BRAINROT ROYALE) Fast and profitable. Shop this PUBG Mobile in-game item at Digital Racer. Check the collectible variant, star tier and in-game resource rate shown in the product image.",
+ "description": "SHINING CHIK CHIK IN (BRAINROT ROYALE) Fast and profitable I'LL EXPLAIN HOW THE DEAL WORKS 1) YOU PAY FOR THE PRODUCT AND SEND YOUR GAME 2) THEN I START SENDING THE REQUEST TO FRIENDS, IT TAKES ABOUT 5 MINUTES IT COULD BE EVEN FASTER If I'm not online, I will respond and complete it within 1-10 minutes! If you need it urgently, please inform me before making the purchase. If I don't respond for a long time, it means I'm busy or in a match, regardless of whether I'm online or offline.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-shining-chik-chik-in-brainrot-royale-fast-and-42df3da67b63.jpg"
  ],
@@ -318,7 +318,28 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>SHINING CHIK CHIK IN (BRAINROT ROYALE) Fast and profitable. Shop this PUBG Mobile in-game item at Digital Racer.</p><p>Check the collectible variant, star tier and in-game resource rate shown in the product image.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">✅ SHINING CHIK CHIK ✅ IN (BRAINROT ROYALE) Fast and profitable 🔥
+
+I&#x27;LL EXPLAIN HOW THE DEAL WORKS
+
+
+
+1) YOU PAY FOR THE PRODUCT✅ AND SEND YOUR GAME 🆔
+
+
+
+2) THEN I START SENDING THE REQUEST TO FRIENDS, IT TAKES ABOUT 5 MINUTES✅ IT COULD BE EVEN FASTER
+
+
+
+
+
+
+If I&#x27;m not online, I will respond and complete it within 1-10 minutes!
+
+If you need it urgently, please inform me before making the purchase.
+
+If I don&#x27;t respond for a long time, it means I&#x27;m busy or in a match, regardless of whether I&#x27;m online or offline.</div></div>
       </div>
     </div>
     
@@ -482,7 +503,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

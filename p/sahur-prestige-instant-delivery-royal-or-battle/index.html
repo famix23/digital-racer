@@ -32,7 +32,7 @@
  "name": "Sahur Prestige | Instant delivery (Royal or Battle)",
  "sku": "sahur-prestige-instant-delivery-royal-or-battle",
  "category": "PUBG Mobile In-Game Item",
- "description": "Sahur Prestige. Shop this PUBG Mobile in-game item at Digital Racer. Check the quantity and transfer requirements before ordering.",
+ "description": "Sahur Prestige | Instant delivery (Royal or Battle) Instant Delivery (Fast & Safe) Send your UID after payment Accept friend request Receive your item within 10–30 minutes",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-sahur-prestige-instant-delivery-royal-or-batt-60ae1790887f.jpg"
  ],
@@ -318,7 +318,17 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Sahur Prestige. Shop this PUBG Mobile in-game item at Digital Racer.</p><p>Check the quantity and transfer requirements before ordering.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Sahur Prestige | Instant delivery (Royal or Battle)
+
+✅ Instant Delivery (Fast &amp; Safe)
+
+
+
+Send your UID after payment
+
+Accept friend request
+
+Receive your item within 10–30 minutes</div></div>
       </div>
     </div>
     
@@ -482,7 +492,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

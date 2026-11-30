@@ -32,7 +32,7 @@
  "name": "M416 GLACIER LVL 3 + 3.5 MATERIAL | M762 LVL 1 | 6x GUN LABS | 10x MYTHICS | NUMBER EMPTY",
  "sku": "m416-glacier-lvl-3-3-5-material-m762-lvl-1-6x-gun-labs-10x-mythics",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Gun Lab skins. M416 GLACIER LVL 3 + 3.5 MATERIAL M762 LVL 1 6x GUN LABS 10x MYTHICS NUMBER EMPTY. M416 GLACIER LVL 3 + 3.5 MATERIAL | M762 LVL 1 | 6x GUN LABS | 10x MYTHICS | NUMBER EMPTY ACCOUNT LVL-53 TOTAL MYTHICS-10 COLLECTION LVL-33 6x GUN LABS M416 GLACIER LVL 3 + 3.5 MATERIAL S1897 SHOTGUN LVL 3 M762 CONCRETE OF LOVE LVL 1 M24 INDUSTRY EDGE LVL 1 Other LVL 1 Guns EXTRA MYTHICS MOON DANCER SET (RARE) SEASON SERIES SET 3.5X LAB MATERIALS LOGINS SINGLE MAIL",
+ "description": "PUBG Mobile Account. M416 GLACIER LVL 3 + 3.5 MATERIAL | M762 LVL 1 | 6x GUN LABS | 10x MYTHICS | NUMBER EMPTY ACCOUNT LVL-53 TOTAL MYTHICS-10 COLLECTION LVL-33 6x GUN LABS M416 GLACIER LVL 3 + 3.5 MATERIAL S1897 SHOTGUN LVL 3 M762 CONCRETE OF LOVE LVL 1 M24 INDUSTRY EDGE LVL 1 Other LVL 1 Guns EXTRA MYTHICS MOON DANCER SET (RARE) SEASON SERIES SET 3.5X LAB MATERIALS LOGINS SINGLE MAIL",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m416-glacier-lvl-3-3-5-material-m762-lvl-1-6x-8e7871eec6e5.webp"
  ],
@@ -318,7 +318,22 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Gun Lab skins. M416 GLACIER LVL 3 + 3.5 MATERIAL M762 LVL 1 6x GUN LABS 10x MYTHICS NUMBER EMPTY.</p><p>*M416 GLACIER LVL 3 + 3.5 MATERIAL | M762 LVL 1 | 6x GUN LABS | 10x MYTHICS | NUMBER EMPTY*</p><p>ACCOUNT LVL-53</p><p>TOTAL MYTHICS-10</p><p>COLLECTION LVL-33</p><p>*6x GUN LABS*</p><p>M416 GLACIER LVL 3 + 3.5 MATERIAL</p><p>S1897 SHOTGUN LVL 3</p><p>M762 CONCRETE OF LOVE LVL 1</p><p>M24 INDUSTRY EDGE LVL 1</p><p>Other LVL 1 Guns</p><p>EXTRA MYTHICS</p><p>MOON DANCER SET (RARE)</p><p>SEASON SERIES SET</p><p>3.5X LAB MATERIALS</p><p>LOGINS</p><p>*SINGLE MAIL*</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">*M416 GLACIER LVL 3 + 3.5 MATERIAL | M762 LVL 1 | 6x GUN LABS | 10x MYTHICS | NUMBER EMPTY*
+   ACCOUNT LVL-53  
+ TOTAL MYTHICS-10  
+ COLLECTION LVL-33  
+*6x GUN LABS*
+M416 GLACIER LVL 3 + 3.5 MATERIAL
+S1897 SHOTGUN LVL 3
+M762 CONCRETE OF LOVE LVL 1
+M24 INDUSTRY EDGE LVL 1
+Other LVL 1 Guns
+EXTRA MYTHICS
+MOON DANCER SET (RARE)
+SEASON SERIES SET
+3.5X LAB MATERIALS
+LOGINS
+*SINGLE MAIL*</div></div>
       </div>
     </div>
     
@@ -482,7 +497,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

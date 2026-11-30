@@ -32,7 +32,7 @@
  "name": "5 FULL X-SUITS | PHARAOH 7⭐ + RAVEN 7⭐ + FINEXTRA 7⭐ | 400 MIF | 28 MAX GUNS | 65 KILLCHATS | 35 CARS | 3 MASTERPIECES + 12 DROPS | LVL 83",
  "sku": "5-full-x-suits-pharaoh-7-raven-7-finextra-7-400-mif-28-max-guns-65",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes 5 X-Suits. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. Pharaoh FULL Raven FULL Finextra FULL Poseidon FULL ,Marmoris FULL 400 MIF 18 GOLD Suits 36 GOLD things Firefighter's Costume ,Full set City Walker Full set Mummy ,Briga Inferno Helmet ,Appearance: FULL 15 MIF LOBBY 98 GUNS (28 RED MAX , 65 chat) 5 FULL M416 MK Dragon Domination FULL Collector of BENTLEY/BUGATTI 35 Sportcars 12 DROP 3 Masterpieces Account Level 83 Current Tier Diamond Highest Tier Reached Gold",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-5-full-x-suits-pharaoh-7-raven-7-fine-9d2636900f80.webp"
  ],
@@ -318,7 +318,35 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes 5 X-Suits.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Pharaoh⭐️⭐️⭐️⭐️⭐️⭐️⭐️ FULL🔴
+✅Raven ⭐️⭐️⭐️⭐️⭐️⭐️⭐️FULL🔴
+✅ Finextra⭐️⭐️⭐️⭐️⭐️⭐️⭐️FULL🔴
+✅Poseidon ⭐️⭐️⭐️⭐️⭐️⭐️FULL🔴
+,Marmoris ⭐️⭐️⭐️⭐️⭐️⭐️ FULL🔴
+400 MIF 👑
+18 GOLD Suits 👑
+36 GOLD things 👑
+
+✅Firefighter&#x27;s Costume
+,Full set City Walker
+✅Full set Mummy
+,Briga
+Inferno Helmet
+,Appearance: FULL
+✅15 MIF LOBBY
+
+🔴98 GUNS (28 RED MAX , 65 chat) 🔫
+🔴5 FULL M416
+🔴MK Dragon Domination FULL🔴
+
+⭐️Collector of BENTLEY/BUGATTI⭐️
+🚘35 Sportcars 🚘12 DROP 🚘3 Masterpieces
+Account Level
+83
+Current Tier
+Diamond
+Highest Tier Reached
+Gold</div></div>
       </div>
     </div>
     
@@ -482,7 +510,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

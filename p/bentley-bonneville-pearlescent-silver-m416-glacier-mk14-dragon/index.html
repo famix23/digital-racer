@@ -32,7 +32,7 @@
  "name": "🌸Bentley Bonneville Pearlescent Silver 🌸 M416 Glacier ♥️ Mk14 Dragon Supremacy♥️",
  "sku": "bentley-bonneville-pearlescent-silver-m416-glacier-mk14-dragon",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley Batur vehicle skins. Listed inventory includes M416 Glacier and AKM Glacier. Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. On the fence? I ship most orders in minutes; rarely it can take 6+ hours. Sportcar Bentley Bonneville Pearlescent Silver M416 Glacier level 7 M416 Shot level 1 UMP45 Frosty Hoarfrost level 7 Mk14 Dragon Supremacy level 1 AKM Seven Seas level 4 AKM Glacier level 7 Groza Forest Rider level 4 M762 8-Bit Pony level 4 SCAR-L Powerful Bass level 4 MG3 Soaring Dragon level 4 UZI Glacial Hammer level 2 X-SUIT Enchanting Flora level 1 8 materials",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-bentley-bonneville-pearlescent-silver-ccf521b534cf.webp"
  ],
@@ -318,7 +318,23 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley Batur vehicle skins. Listed inventory includes M416 Glacier and AKM Glacier.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the Bentley collection in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">⚡ On the fence?
+⏰ I ship most orders in minutes; rarely it can take 6+ hours.
+
+♥️ Sportcar Bentley Bonneville Pearlescent Silver
+🌸 M416 Glacier level 7
+♥️ M416 Shot level 1
+🌸 UMP45 Frosty Hoarfrost level 7
+♥️ Mk14 Dragon Supremacy level 1
+🌸 AKM Seven Seas level 4
+♥️ AKM Glacier level 7
+🌸 Groza Forest Rider level 4
+♥️ M762 8-Bit Pony level 4
+🌸 SCAR-L Powerful Bass level 4
+♥️ MG3 Soaring Dragon level 4
+🌸 UZI Glacial Hammer level 2
+♥️ X-SUIT Enchanting Flora level 1
+🌸 8 materials</div></div>
       </div>
     </div>
     
@@ -482,7 +498,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

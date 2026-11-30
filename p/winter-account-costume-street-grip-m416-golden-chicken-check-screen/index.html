@@ -32,7 +32,7 @@
  "name": "🎄WINTER ACCOUNT🎄 |🏍️COSTUME STREET GRIP🏍️|🔥🔱M416 GOLDEN CHICKEN🔱🔥 | 📸 CHECK SCREEN❗️..........1492",
  "sku": "winter-account-costume-street-grip-m416-golden-chicken-check-screen",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Mythic items. WINTER ACCOUNT COSTUME STREET GRIP M416 GOLDEN CHICKEN CHECK SCREEN ..........1492. Level 70 Rank Gold Mythic skins 10+ Leveled weapons 1-9 Kill chats No Sport cars No WINTER ACCOUNT ! COMPLETE CHANGE OF BINDINGS! Change of mail Phone number change",
+ "description": "PUBG Mobile Account. remove the @ Level 70 Rank Gold Mythic skins 10+ Leveled weapons 1-9 Kill chats No Sport cars No WINTER ACCOUNT ! COMPLETE CHANGE OF BINDINGS! Change of mail Phone number change",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-winter-account-costume-street-grip-m416-golde-610ef7c4e5e2.webp"
  ],
@@ -318,7 +318,24 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Mythic items. WINTER ACCOUNT COSTUME STREET GRIP M416 GOLDEN CHICKEN CHECK SCREEN ..........1492.</p><p>Level</p><p>70</p><p>Rank</p><p>Gold</p><p>Mythic skins</p><p>10+</p><p>Leveled weapons</p><p>1-9</p><p>Kill chats</p><p>No</p><p>Sport cars</p><p>No</p><p>❄️🎄 WINTER ACCOUNT ! 🎁☃️</p><p>🎅 COMPLETE CHANGE OF BINDINGS! 🔐</p><p>📧 Change of mail</p><p>📱 Phone number change</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">remove the @
+Level
+<strong>70</strong>
+Rank
+<strong>Gold</strong>
+Mythic skins
+<strong>10+</strong>
+Leveled weapons
+<strong>1-9</strong>
+Kill chats
+<strong>No</strong>
+Sport cars
+<strong>No</strong>
+❄️🎄 WINTER ACCOUNT ! 🎁☃️
+
+🎅 COMPLETE CHANGE OF BINDINGS! 🔐
+📧 Change of mail
+📱 Phone number change</div></div>
       </div>
     </div>
     
@@ -482,7 +499,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

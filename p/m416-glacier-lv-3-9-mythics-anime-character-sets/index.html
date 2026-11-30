@@ -32,7 +32,7 @@
  "name": "M416 Glacier Lv.3 | 9 MYTHICS| Anime Character Sets🔥",
  "sku": "m416-glacier-lv-3-9-mythics-anime-character-sets",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier. M416 Glacier Lv.3 9 MYTHICS Anime Character Sets. ACCOUNT DETAILS - Account Level: 61 - Collection Level: 36 - UC: 3 - Ace Master Rank - Elite RP Season: A19 - Max Elite RP: A19 UPGRADED GUNS - M416 Glacier Lv.3 – 3 Materials Complete - Victor Dragon Lv.1 + Mag - M700 Unicorn Lv.2 - M16 Bone Skin - SLR - Pistol ANIME SETS & CHARACTERS - Atsushi Rain Set - Kafuka Hibino Character Set - Kaiju No. 8 Set - Kikoru Character - Meguru Bachira Character EXTRA ITEMS - 2 Season Prize Passes - Ultimate Helmet - 30-Day ID Card LOGIN - 3rd Link Full Acces SAFE MODE NOTICE: PUBG Mobile may temporarily activate Safe Mode after an account login due to a new device, IP address, or region. It may last up to 7 days and is a normal security process.",
+ "description": "ACCOUNT DETAILS - Account Level: 61 - Collection Level: 36 - UC: 3 - Ace Master Rank - Elite RP Season: A19 - Max Elite RP: A19 UPGRADED GUNS - M416 Glacier Lv.3 – 3 Materials Complete - Victor Dragon Lv.1 + Mag - M700 Unicorn Lv.2 - M16 Bone Skin - SLR - Pistol ANIME SETS & CHARACTERS - Atsushi Rain Set - Kafuka Hibino Character Set - Kaiju No. 8 Set - Kikoru Character - Meguru Bachira Character EXTRA ITEMS - 2 Season Prize Passes - Ultimate Helmet - 30-Day ID Card LOGIN - 3rd Link Full Acces SAFE MODE NOTICE: PUBG Mobile may temporarily activate Safe Mode after an account login due to a new device, IP address, or region. It may last up to 7 days and is a normal security process.",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m416-glacier-lv-3-9-mythics-anime-character-s-41bc68aef9af.jpg"
  ],
@@ -318,7 +318,38 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier. M416 Glacier Lv.3 9 MYTHICS Anime Character Sets.</p><p>🎮 **ACCOUNT DETAILS**</p><ul><li>Account Level: 61</li><li>Collection Level: 36</li><li>UC: 3</li><li>Ace Master Rank</li><li>Elite RP Season: A19</li><li>Max Elite RP: A19</li></ul><p>🔫 **UPGRADED GUNS**</p><ul><li>M416 Glacier Lv.3 – 3 Materials Complete</li><li>Victor Dragon  Lv.1 + Mag</li><li>M700 Unicorn Lv.2</li><li>M16 Bone Skin</li><li>SLR</li><li>Pistol</li></ul><p>👕 **ANIME SETS &amp; CHARACTERS**</p><ul><li>Atsushi Rain Set</li><li>Kafuka Hibino Character Set</li><li>Kaiju No. 8 Set</li><li>Kikoru Character</li><li>Meguru Bachira Character</li></ul><p>🎁 **EXTRA ITEMS**</p><ul><li>2 Season Prize Passes</li><li>Ultimate Helmet</li><li>30-Day ID Card</li></ul><p>🔐 **LOGIN**</p><ul><li>3rd Link Full Acces</li></ul><p>🚨 SAFE MODE NOTICE: PUBG Mobile may temporarily activate Safe Mode after an account login due to a new device, IP address, or region. It may last up to 7 days and is a normal security process.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🎮 **ACCOUNT DETAILS**
+- Account Level: 61
+- Collection Level: 36
+- UC: 3
+- Ace Master Rank 
+- Elite RP Season: A19
+- Max Elite RP: A19
+
+🔫 **UPGRADED GUNS**
+- M416 Glacier Lv.3 – 3 Materials Complete
+- Victor Dragon  Lv.1 + Mag
+- M700 Unicorn Lv.2
+- M16 Bone Skin
+- SLR
+- Pistol
+
+👕 **ANIME SETS &amp; CHARACTERS**
+- Atsushi Rain Set
+- Kafuka Hibino Character Set
+- Kaiju No. 8 Set
+- Kikoru Character
+- Meguru Bachira Character
+
+🎁 **EXTRA ITEMS**
+- 2 Season Prize Passes
+- Ultimate Helmet
+- 30-Day ID Card
+
+🔐 **LOGIN**
+- 3rd Link Full Acces 
+
+🚨 SAFE MODE NOTICE: PUBG Mobile may temporarily activate Safe Mode after an account login due to a new device, IP address, or region. It may last up to 7 days and is a normal security process.</div></div>
       </div>
     </div>
     
@@ -482,7 +513,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

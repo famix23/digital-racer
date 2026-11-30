@@ -32,7 +32,7 @@
  "name": "🏎️ Purple Bentley Mulliner 💜 | M416 Glacier Level 6 🧊 | 89 Mythics 👑 | Instant Access",
  "sku": "purple-bentley-mulliner-m416-glacier-level-6-89-mythics-instant-access",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley Continental GTC Mulliner vehicle skins. Listed inventory includes Account level 77, Collection level 60, 89 Mythic items, 29 Gun Lab skins and M416 Glacier. The offer names the Tanzanite Purple finish. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "PUBG Mobile Account. ACCOUNT DETAILS • Account Level: 77 • Collection Level: 60 • Mythic Fashion: 89/300 MYTHICS & RARE OUTFITS • Joker of Spades Set • Dystopian Survivor Set • Solar Emperor Set • Sakura Samurai Set • Midnight Enigma Set • Admiral Watch Outfit • Masked Swordsman Set • Line Friends Leonard Raincoat Set • Line Friends Dragon Brown Set • Line Friends Dragon Cony Set • City Casual Set • Proton Power Cover • Aquatic Assassin Glasses • Much More Rare Outfits! RARE FACES & HAIRSTYLES • S4 Face • S5 Pony Hairstyle RARE BACKPACKS • Butterfly Wings Backpack 29x GUNLABS – EVO GUNS • M416 Glacier – Level 6 • M762 8-Bit Unicorn – Level 5 • UMP45 EMP – Level 4 • UZI Romantic Moments – Level 4 • M24 Seven Seas – Level 4 • AWM Flamewave – Level 3 • AMR Onyx – Level 3 • Vector Cute – Level 2 • Pan Sobbing – Level 2 • 1x RP Gun – Max Level 3 • Other GunLabs & Basic Skins! EXCLUSIVE SUPERCAR • Bentley Continental GTC Mulliner – Tanzanite Purple ADDITIONAL FEATURES • 2x Mythic Gliders • 2x Mythic Emblems • 3x Gun Slots Loaded Inventory | Rare Collectibles | Premium GunLabs!",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-purple-bentley-mulliner-m416-glacier--5ef64470b22e.png"
  ],
@@ -318,7 +318,56 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley Continental GTC Mulliner vehicle skins. Listed inventory includes Account level 77, Collection level 60, 89 Mythic items, 29 Gun Lab skins and M416 Glacier. The offer names the Tanzanite Purple finish.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🎮 ACCOUNT DETAILS
+• Account Level: 77
+• Collection Level: 60
+• Mythic Fashion: 89/300
+
+👑 MYTHICS &amp; RARE OUTFITS
+• Joker of Spades Set 🃏
+• Dystopian Survivor Set
+• Solar Emperor Set ☀️
+• Sakura Samurai Set 🌸
+• Midnight Enigma Set 🌙
+• Admiral Watch Outfit ⚓
+• Masked Swordsman Set ⚔️
+• Line Friends Leonard Raincoat Set 🧸
+• Line Friends Dragon Brown Set
+• Line Friends Dragon Cony Set
+• City Casual Set
+• Proton Power Cover
+• Aquatic Assassin Glasses
+• Much More Rare Outfits!
+
+💇 RARE FACES &amp; HAIRSTYLES
+• S4 Face
+• S5 Pony Hairstyle
+
+🎒 RARE BACKPACKS
+• Butterfly Wings Backpack 🦋
+
+🔫 29x GUNLABS – EVO GUNS
+• M416 Glacier – Level 6 🧊
+• M762 8-Bit Unicorn – Level 5 🦄
+• UMP45 EMP – Level 4
+• UZI Romantic Moments – Level 4 💕
+• M24 Seven Seas – Level 4 🌊
+• AWM Flamewave – Level 3 🔥
+• AMR Onyx – Level 3
+• Vector Cute – Level 2
+• Pan Sobbing – Level 2
+• 1x RP Gun – Max Level 3
+• Other GunLabs &amp; Basic Skins!
+
+🏎️ EXCLUSIVE SUPERCAR
+• Bentley Continental GTC Mulliner – Tanzanite Purple 💜
+
+💎 ADDITIONAL FEATURES
+• 2x Mythic Gliders 🪂
+• 2x Mythic Emblems 🏅
+• 3x Gun Slots 🔫
+
+⚡ Loaded Inventory | Rare Collectibles | Premium GunLabs!</div></div>
       </div>
     </div>
     
@@ -482,7 +531,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

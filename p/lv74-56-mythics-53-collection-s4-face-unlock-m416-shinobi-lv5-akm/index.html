@@ -32,7 +32,7 @@
  "name": "🔥 Lv74 | 56 Mythics | 53 Collection | S4 Face Unlock | M416 Shinobi Lv5 | AKM Codebreaker Lv5 | 28",
  "sku": "lv74-56-mythics-53-collection-s4-face-unlock-m416-shinobi-lv5-akm",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale. Lv74 56 Mythics 53 Collection S4 Face Unlock M416 Shinobi Lv5 AKM Codebreaker Lv5 28. ACCOUNT LEVEL 74 TOTAL MYTHICS 56 COLLECTION LVL 53 S4 FACE UNLOCK TDM SHIRTS CiTY DEFENDER JACKET PAGANi DRiVER TOP GUN LAB 28 M416 SHiNOBi LVL 5 AKM CODEBREAKER LVL 4 M762 8-BIT UNiCORN LVL 4 M24 THE SEVEN LVL 4 P90 GOIDEN LVL 4 UMP45 MARINE LVL 3 MAX PP-19 NIGHTSCAPE LVL 3 MAX KAR98K KITTY LVL 3 MAX SMG LiIAC LVL 3 MAX DP-28 REBEI LVL 3 MAX S1897 SPIENDID LVL 3 MAX LOGIN NUMBER MAIL 7D",
+ "description": "PUBG Mobile Account. ACCOUNT LEVEL 74 TOTAL MYTHICS 56 COLLECTION LVL 53 S4 FACE UNLOCK TDM SHIRTS CiTY DEFENDER JACKET PAGANi DRiVER TOP GUN LAB 28 M416 SHiNOBi LVL 5 AKM CODEBREAKER LVL 4 M762 8-BIT UNiCORN LVL 4 M24 THE SEVEN LVL 4 P90 GOIDEN LVL 4 UMP45 MARINE LVL 3 MAX PP-19 NIGHTSCAPE LVL 3 MAX KAR98K KITTY LVL 3 MAX SMG LiIAC LVL 3 MAX DP-28 REBEI LVL 3 MAX S1897 SPIENDID LVL 3 MAX LOGIN NUMBER MAIL 7D",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lv74-56-mythics-53-collection-s4-face-unlock-4b54efd0e90f.webp"
  ],
@@ -318,7 +318,27 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale. Lv74 56 Mythics 53 Collection S4 Face Unlock M416 Shinobi Lv5 AKM Codebreaker Lv5 28.</p><p>ACCOUNT LEVEL 74</p><p>TOTAL MYTHICS 56</p><p>COLLECTION LVL 53</p><p>S4 FACE UNLOCK 🔓</p><p>TDM SHIRTS</p><p>CiTY DEFENDER JACKET</p><p>PAGANi DRiVER TOP</p><p>GUN  LAB 28 🔫</p><p>M416 SHiNOBi LVL 5</p><p>AKM CODEBREAKER LVL 4</p><p>M762 8-BIT UNiCORN LVL 4</p><p>M24 THE SEVEN LVL 4</p><p>P90 GOIDEN LVL 4</p><p>UMP45 MARINE LVL 3 MAX</p><p>PP-19 NIGHTSCAPE LVL 3 MAX</p><p>KAR98K KITTY LVL 3 MAX</p><p>SMG LiIAC LVL 3 MAX</p><p>DP-28 REBEI LVL 3 MAX</p><p>S1897 SPIENDID LVL 3 MAX</p><p>LOGIN 🖇️</p><p>NUMBER MAIL 7D</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">ACCOUNT LEVEL 74
+TOTAL MYTHICS 56
+COLLECTION LVL 53
+S4 FACE UNLOCK 🔓
+TDM SHIRTS
+CiTY DEFENDER JACKET
+PAGANi DRiVER TOP
+GUN  LAB 28 🔫
+M416 SHiNOBi LVL 5
+AKM CODEBREAKER LVL 4
+M762 8-BIT UNiCORN LVL 4
+M24 THE SEVEN LVL 4
+P90 GOIDEN LVL 4
+UMP45 MARINE LVL 3 MAX
+PP-19 NIGHTSCAPE LVL 3 MAX
+KAR98K KITTY LVL 3 MAX
+SMG LiIAC LVL 3 MAX
+DP-28 REBEI LVL 3 MAX
+S1897 SPIENDID LVL 3 MAX
+LOGIN 🖇️
+NUMBER MAIL 7D</div></div>
       </div>
     </div>
     
@@ -482,7 +502,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

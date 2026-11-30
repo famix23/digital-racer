@@ -32,7 +32,7 @@
  "name": "⚡M416 GLACIER LV.5 💠 ALL FACES + HAIRS + S7 BEARD 💎 VAMPIRE + CROW SETS 🎯 BLUE JERSEY, Sale, 81 level, Rank: Conqueror, 10+ Mythic skins",
  "sku": "m416-glacier-lv-5-all-faces-hairs-s7-beard-vampire-crow-sets-blue",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Gun Lab skins. M416 GLACIER LV.5 ALL FACES + HAIRS + S7 BEARD VAMPIRE + CROW SETS BLUE JERSEY, Sale, 81 level, Rank. M416 GLACIER LV.5 • ALL FACES + HAIRS + S7 BEARD • VAMPIRE + CROW SETS • BLUE JERSEY, Sale, 81 level, Rank: Conqueror, 10+ Mythic skins, 10+ upgradeable weapons No refunds if you change your mind or buy the wrong item. Please check everything before purchase Account details: Level 81 | Collection 53 M416 Glacier Lv.5 + S1897 Splendid Assault Lv.3 MAX Kakashi, Gaara, Vampire & Daryl Dixon Sets Blue Jersey | Pakkun Helmet | Glacier Helmet S5 Pony Hair | S7 Beard | All Faces & Hairs 10X GunLabs | 5 Mythic Emblems | 1 Material Rare Collection Additional information Conqueror Level 81 10+ Mythic Skins Sports Cars: No 1-4 Kill Chats 10+ Upgradable Weapons",
+ "description": "PUBG Mobile Account. M416 GLACIER LV.5 • ALL FACES + HAIRS + S7 BEARD • VAMPIRE + CROW SETS • BLUE JERSEY, Sale, 81 level, Rank: Conqueror, 10+ Mythic skins, 10+ upgradeable weapons INSTANT DELIVERY - login is sent automatically right after payment Full access: account + linked email, you are the sole owner No refunds if you change your mind or buy the wrong item. Please check everything before purchase Account details: Level 81 | Collection 53 M416 Glacier Lv.5 + S1897 Splendid Assault Lv.3 MAX Kakashi, Gaara, Vampire & Daryl Dixon Sets Blue Jersey | Pakkun Helmet | Glacier Helmet S5 Pony Hair | S7 Beard | All Faces & Hairs 10X GunLabs | 5 Mythic Emblems | 1 Material Rare Collection Additional information Conqueror Level 81 10+ Mythic Skins Sports Cars: No 1-4 Kill Chats 10+ Upgradable Weapons",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m416-glacier-lv-5-all-faces-hairs-s7-beard-va-43e74d52dd6c.jpg"
  ],
@@ -318,7 +318,28 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Gun Lab skins. M416 GLACIER LV.5 ALL FACES + HAIRS + S7 BEARD VAMPIRE + CROW SETS BLUE JERSEY, Sale, 81 level, Rank.</p><p>M416 GLACIER LV.5 • ALL FACES + HAIRS + S7 BEARD • VAMPIRE + CROW SETS • BLUE JERSEY, Sale, 81 level, Rank: Conqueror, 10+ Mythic skins, 10+ upgradeable weapons</p><p>✅ No refunds if you change your mind or buy the wrong item. Please check everything before purchase</p><p>📋 Account details:</p><p>Level 81 | Collection 53</p><p>M416 Glacier Lv.5 + S1897 Splendid Assault Lv.3 MAX</p><p>Kakashi, Gaara, Vampire &amp; Daryl Dixon Sets</p><p>Blue Jersey | Pakkun Helmet | Glacier Helmet</p><p>S5 Pony Hair | S7 Beard | All Faces &amp; Hairs</p><p>10X GunLabs | 5 Mythic Emblems | 1 Material</p><p>Rare Collection</p><p>📋 Additional information</p><p>Conqueror</p><p>Level 81</p><p>10+ Mythic Skins</p><p>Sports Cars: No</p><p>1-4 Kill Chats</p><p>10+ Upgradable Weapons</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">M416 GLACIER LV.5 • ALL FACES + HAIRS + S7 BEARD • VAMPIRE + CROW SETS • BLUE JERSEY, Sale, 81 level, Rank: Conqueror, 10+ Mythic skins, 10+ upgradeable weapons
+
+✅ INSTANT DELIVERY - login is sent automatically right after payment
+✅ Full access: account + linked email, you are the sole owner
+✅ No refunds if you change your mind or buy the wrong item. Please check everything before purchase
+
+📋 Account details:
+Level 81 | Collection 53
+M416 Glacier Lv.5 + S1897 Splendid Assault Lv.3 MAX
+Kakashi, Gaara, Vampire &amp; Daryl Dixon Sets
+Blue Jersey | Pakkun Helmet | Glacier Helmet
+S5 Pony Hair | S7 Beard | All Faces &amp; Hairs
+10X GunLabs | 5 Mythic Emblems | 1 Material
+Rare Collection
+
+📋 Additional information
+Conqueror
+Level 81
+10+ Mythic Skins
+Sports Cars: No
+1-4 Kill Chats
+10+ Upgradable Weapons</div></div>
       </div>
     </div>
     
@@ -482,7 +503,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

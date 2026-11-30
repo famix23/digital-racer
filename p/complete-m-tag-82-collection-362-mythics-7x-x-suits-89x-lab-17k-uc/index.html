@@ -32,7 +32,7 @@
  "name": "🔥 COMPLETE M-TAG | 82 COLLECTION | 362 MYTHICS | 7X X-SUITS | 89X LAB | 17K UC 🔥",
  "sku": "complete-m-tag-82-collection-362-mythics-7x-x-suits-89x-lab-17k-uc",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Account level 85, Collection level 82, 362 Mythic items and 7 X-Suits. Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.",
+ "description": "COMPLETE M-TAG | 82 COLLECTION | 362 MYTHICS | 17 ULTIMATES | 7X X-SUITS | 89X LAB | 17K UC Complete M-Tag PUBG Mobile account – Account Level 85, Collection Level 82, 362 Mythics, 17 Ultimate sets, 7 X-Suits, 8 sports cars, Auto Showroom, Inferno Helmet, Fireman set and a fully rare classic golden inventory! ACCOUNT OVERVIEW • M-Tag complete • Account Level 85 • Collection Level 82 • Mythics 362/500 | Ultimates 17/30 • 13 wins | 21 Top 10s | 33K+ damage • 17,001 UC | 2,791 AG • Auto Showroom unlocked X-SUITS & ULTIMATE SETS • 7x X-Suits • 3x X-Suits Level 4 • 17x Ultimate (GILT) sets incl. couple sets • Mummy set & Naruto collab set RARE & CLASSIC ITEMS • Smooth Hitman Dog • Fireman set • Inferno Helmet • Complete rare & classic golden inventory GUN LAB (89X LOADED) • 89 upgradable guns • 8x guns with Loot Crate • Showroom weapon rack fully loaded VEHICLES (8X SPORTS CARS) • Bentley (silver), Lamborghini Urus (yellow), Koenigsegg (white) & more • Full Auto Showroom garage EXTRAS • Nine-Tails fox companion pet • Collection Showroom setup DELIVERY • Full access – login details provided after purchase • Fast delivery Check the screenshots for full proof of items!",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-complete-m-tag-82-collection-362-myth-a8f58b416744.jpg"
  ],
@@ -318,7 +318,49 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account for sale with Bentley vehicle skins. Listed inventory includes Account level 85, Collection level 82, 362 Mythic items and 7 X-Suits.</p><p>Confirm which login is included and whether the account region matches the version you play. Check the exact Bentley model and finish in the in-game garage before buying.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥 COMPLETE M-TAG | 82 COLLECTION | 362 MYTHICS | 17 ULTIMATES | 7X X-SUITS | 89X LAB | 17K UC 🔥
+
+Complete M-Tag PUBG Mobile account – Account Level 85, Collection Level 82, 362 Mythics, 17 Ultimate sets, 7 X-Suits, 8 sports cars, Auto Showroom, Inferno Helmet, Fireman set and a fully rare classic golden inventory!
+
+✅ ACCOUNT OVERVIEW
+• M-Tag complete
+• Account Level 85
+• Collection Level 82
+• Mythics 362/500 | Ultimates 17/30
+• 13 wins | 21 Top 10s | 33K+ damage
+• 17,001 UC | 2,791 AG
+• Auto Showroom unlocked
+
+👑 X-SUITS &amp; ULTIMATE SETS
+• 7x X-Suits
+• 3x X-Suits Level 4
+• 17x Ultimate (GILT) sets incl. couple sets
+• Mummy set &amp; Naruto collab set
+
+🎖️ RARE &amp; CLASSIC ITEMS
+• Smooth Hitman Dog
+• Fireman set
+• Inferno Helmet
+• Complete rare &amp; classic golden inventory
+
+🔫 GUN LAB (89X LOADED)
+• 89 upgradable guns
+• 8x guns with Loot Crate
+• Showroom weapon rack fully loaded
+
+🚗 VEHICLES (8X SPORTS CARS)
+• Bentley (silver), Lamborghini Urus (yellow), Koenigsegg (white) &amp; more
+• Full Auto Showroom garage
+
+🦊 EXTRAS
+• Nine-Tails fox companion pet
+• Collection Showroom setup
+
+📦 DELIVERY
+• Full access – login details provided after purchase
+• Fast delivery
+
+📸 Check the screenshots for full proof of items!</div></div>
       </div>
     </div>
     
@@ -482,7 +524,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

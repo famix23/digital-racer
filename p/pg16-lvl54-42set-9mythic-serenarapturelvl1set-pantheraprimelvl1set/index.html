@@ -32,7 +32,7 @@
  "name": "PG16|LVL54|42SET(9MYTHIC)|SERENARAPTURELVL1SET|PANTHERAPRIMELVL1SET|43WEAPON(5LAB)MARINEEVOLUTION-UMP45MAX|5VEHICLE|GOLDIIEUROPE",
  "sku": "pg16-lvl54-42set-9mythic-serenarapturelvl1set-pantheraprimelvl1set",
  "category": "PUBG Mobile Account",
- "description": "PG16 LVL54 42SET(9MYTHIC) SERENARAPTURELVL1SET PANTHERAPRIMELVL1SET. See the inventory details for this PUBG Mobile account. The offer lists account level 54, 9 Mythic items and UMP45. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. SINGLE LOGIN GP ( TAKE WITH GMAIL ) Android &amp; iOS Device - Acc Lvl 54 - GOLD II EUROPE C8S23 - RP A234 MAX - 42 SET ( 9 MYTHIC ) - SERENA RAPTURE LVL 1 SET - NIGHT STALKER SET - DEEP FRIED SET - VOGUE SURFER SET - CYCLE 5 SET - LUNAHOWL LVL 1 SET - NITRO MANIAC SET - PANTHERA PRIME LVL 1 SET - CRYPTIC HUNTER SET - 5 BACKPACK - 28 EMOTICON - 5 VEHICLE - FLASHY FOX SIDECAR MOTORCYCLE - SWEET KISS BUGGY - 43 WEAPON ( 5 LAB ) - MARINE EVOLUTION - UMP45 MAX - PANTHERA PRIME - DBS LVL 2 - CIRCUS OF SCREAMS - CROSSBOW LVL 1 - SOARING DRAGON - MG3 LVL 3 - 8BIT UNICORN - M762 LVL 2 Current Season Screenshot Best regards, Me",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-pg16-lvl54-42set-9mythic-serenarapturelvl1set-0713fc882b3c.jpg"
  ],
@@ -318,7 +318,42 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PG16 LVL54 42SET(9MYTHIC) SERENARAPTURELVL1SET PANTHERAPRIMELVL1SET. See the inventory details for this PUBG Mobile account.</p><p>The offer lists account level 54, 9 Mythic items and UMP45.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">SINGLE LOGIN GP ( TAKE WITH GMAIL )
+Android &amp;amp; iOS Device
+
+- Acc Lvl 54
+- GOLD II EUROPE C8S23
+- RP A234 MAX
+- 42 SET ( 9 MYTHIC )
+- SERENA RAPTURE LVL 1 SET
+- NIGHT STALKER SET
+- DEEP FRIED SET
+- VOGUE SURFER SET
+- CYCLE 5 SET
+- LUNAHOWL LVL 1 SET
+- NITRO MANIAC SET
+- PANTHERA PRIME LVL 1 SET
+- CRYPTIC HUNTER SET
+- 5 BACKPACK
+- 28 EMOTICON 
+- 5 VEHICLE
+- FLASHY FOX SIDECAR MOTORCYCLE
+- SWEET KISS BUGGY
+- 43 WEAPON ( 5 LAB )
+- MARINE EVOLUTION - UMP45 MAX
+- PANTHERA PRIME - DBS LVL 2
+- CIRCUS OF SCREAMS - CROSSBOW LVL 1
+- SOARING DRAGON - MG3 LVL 3
+- 8BIT UNICORN - M762 LVL 2
+
+Current Season Screenshot
+
+
+
+
+Best regards,
+
+Me</div></div>
       </div>
     </div>
     
@@ -482,7 +517,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

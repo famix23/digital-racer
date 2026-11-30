@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from reseller_descriptions import HASH_FILE, verify_description
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -94,6 +95,13 @@ def main():
     after = (ROOT / "inventory.json").read_text(encoding="utf-8")
     added = list(newly_introduced(products_from_json(before), products_from_json(after)))
     errors = validation_errors(added)
+    hashes = json.loads(HASH_FILE.read_text(encoding="utf-8"))
+    for product in added:
+        if product.get("listing_origin", "reseller") == "reseller":
+            try:
+                verify_description(product, hashes, required=True)
+            except ValueError as exc:
+                errors.append(str(exc))
     for err in errors:
         print("ERROR:", err, file=sys.stderr)
     if errors:

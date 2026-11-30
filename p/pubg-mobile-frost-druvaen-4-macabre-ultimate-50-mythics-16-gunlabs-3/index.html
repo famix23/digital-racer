@@ -32,7 +32,7 @@
  "name": "🔥 PUBG MOBILE | FROST DRUVAEN 4⭐ | MACABRE ULTIMATE | 50 MYTHICS | 16 GUNLABS | 3.2 MATERIAL 💎",
  "sku": "pubg-mobile-frost-druvaen-4-macabre-ultimate-50-mythics-16-gunlabs-3",
  "category": "PUBG Mobile Account",
- "description": "FROST DRUVAEN 4 MACABRE ULTIMATE 50 MYTHICS 16 GUNLABS 3.2 MATERIAL. See the inventory details for this PUBG Mobile account. The offer lists account level 65, collection level 47, 50 Mythic items, 16 Gun Lab skins and SCAR-L. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG MOBILE | FROST DRUVAEN 4 | MACABRE ULTIMATE SET ACCOUNT HIGHLIGHTS • Account Level: 65 • Collection Level: 47.5 • 50x Mythic Outfits • 1x Ultimate Set • Frost Druvaen X-Suit – 4 Stars • 16x GunLabs • 3.2 Gun-Lab Materials • 2x Mythic Lobbies • Urban Walker Pants RARE OUTFITS & COLLECTION • Macabre Ultimate Set • Obsidian Eagle Set • Season Series Set • Goldhorn Steward Set • X-Anima Set • Megumi Fushi Set • Nobara Kugi Set • Hinata Huuha Set • Tsunade Character Set • Sweetbite Beastie Set • 50 Mythics with more rare items GUNLAB COLLECTION – 16x • M416 Tidal – Lv.4 • S12K Trigger – Lv.4 • SCAR-L Chow – Lv.3 • VSS Winter – Lv.3 • Thompson Lilac – Lv.3 • DP-28 Rebel – Lv.3 • S1897 Splendid – Lv.3 • PP-19 Blazing – Lv.1 • Kar98K Rock – Lv.1 • JS9 Champion – Lv.1 • Other basic GunLabs included EXTRA INVENTORY • 5x Mythic Helmets • 6x Mythic Backpacks • 5x Red Crystals • 3.2 Gun-Lab Materials • 2x Mythic Lobbies • Urban Walker Pants LOGIN DETAILS • Mail + Number Login Full Access | Good Inventory",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-pubg-mobile-frost-druvaen-4-macabre-ultimate-dbee9a723a6f.jpg"
  ],
@@ -318,7 +318,74 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>FROST DRUVAEN 4 MACABRE ULTIMATE 50 MYTHICS 16 GUNLABS 3.2 MATERIAL. See the inventory details for this PUBG Mobile account.</p><p>The offer lists account level 65, collection level 47, 50 Mythic items, 16 Gun Lab skins and SCAR-L.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">❄️ PUBG MOBILE | FROST DRUVAEN 4★ | MACABRE ULTIMATE SET 🔥
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+💎 ACCOUNT HIGHLIGHTS
+
+• Account Level: 65
+• Collection Level: 47.5
+• 50x Mythic Outfits
+• 1x Ultimate Set
+• Frost Druvaen X-Suit – 4 Stars ⭐⭐⭐⭐
+• 16x GunLabs
+• 3.2 Gun-Lab Materials
+• 2x Mythic Lobbies
+• Urban Walker Pants
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+👑 RARE OUTFITS &amp; COLLECTION
+
+• Macabre Ultimate Set
+• Obsidian Eagle Set
+• Season Series Set
+• Goldhorn Steward Set
+• X-Anima Set
+• Megumi Fushi Set
+• Nobara Kugi Set
+• Hinata Huuha Set
+• Tsunade Character Set
+• Sweetbite Beastie Set
+• 50 Mythics with more rare items
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+🔫 GUNLAB COLLECTION – 16x
+
+• M416 Tidal – Lv.4
+• S12K Trigger – Lv.4
+• SCAR-L Chow – Lv.3
+• VSS Winter – Lv.3
+• Thompson Lilac – Lv.3
+• DP-28 Rebel – Lv.3
+• S1897 Splendid – Lv.3
+• PP-19 Blazing – Lv.1
+• Kar98K Rock – Lv.1
+• JS9 Champion – Lv.1
+• Other basic GunLabs included
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+🎒 EXTRA INVENTORY
+
+• 5x Mythic Helmets
+• 6x Mythic Backpacks
+• 5x Red Crystals
+• 3.2 Gun-Lab Materials
+• 2x Mythic Lobbies
+• Urban Walker Pants
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+🔐 LOGIN DETAILS
+
+• Mail + Number Login
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+💎 Full Access | Good Inventory</div></div>
       </div>
     </div>
     
@@ -482,7 +549,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

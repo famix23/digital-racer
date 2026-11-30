@@ -32,7 +32,7 @@
  "name": "M416 Glacier Lv5 | Conqueror S28 | Mythic 15/20 | 48 Gun Skins | 54 Sets | Weapon Lab 10 | Helm/Tas S28-S29 | L62",
  "sku": "m416-glacier-lv5-conqueror-s28-mythic-15-20-48-gun-skins-54-sets",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and Mythic items. M416 Glacier Lv5 Conqueror S28 Mythic 15/20 48 Gun Skins 54 Sets Weapon Lab 10 Helm/Tas S28-S29 L62. Level : 62 Congqoeror S28 Mythic 15/20 M416 : Glacier level 5 Skin weapon : 48 Weapon lab : 10 Outfit sett : 54 Cycle 7 Cycle 9 Helm : 13 S28 S29 Tas : 9 S28 S29 emot : 30 Material kecil 8 Login Email",
+ "description": "PUBG Mobile Account. Level : 62 Congqoeror S28 Mythic 15/20 M416 : Glacier level 5 Skin weapon : 48 Weapon lab : 10 Outfit sett : 54 Cycle 7 Cycle 9 Helm : 13 S28 S29 Tas : 9 S28 S29 emot : 30 Material kecil 8 Login Email",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-m416-glacier-lv5-conqueror-s28-mythic-15-20-4-0668dc5f3fa0.webp"
  ],
@@ -318,7 +318,35 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and Mythic items. M416 Glacier Lv5 Conqueror S28 Mythic 15/20 48 Gun Skins 54 Sets Weapon Lab 10 Helm/Tas S28-S29 L62.</p><p>Level : 62</p><p>Congqoeror S28</p><p>Mythic 15/20</p><p>M416 : Glacier level 5</p><p>Skin weapon : 48</p><p>Weapon lab : 10</p><p>Outfit sett : 54</p><p>Cycle 7</p><p>Cycle 9</p><p>Helm : 13</p><p>S28</p><p>S29</p><p>Tas : 9</p><p>S28</p><p>S29</p><p>emot : 30</p><p>Material kecil 8</p><p>Login Email</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Level : 62 
+
+Congqoeror S28 
+
+Mythic 15/20 
+
+M416 : Glacier level 5  
+
+Skin weapon : 48 
+
+Weapon lab : 10 
+
+Outfit sett : 54
+Cycle 7 
+Cycle 9 
+
+Helm : 13
+S28
+S29 
+
+Tas : 9
+S28
+S29 
+
+emot : 30 
+
+Material kecil 8 
+
+Login Email</div></div>
       </div>
     </div>
     
@@ -482,7 +510,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

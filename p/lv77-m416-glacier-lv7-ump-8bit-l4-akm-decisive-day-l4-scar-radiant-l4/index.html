@@ -32,7 +32,7 @@
  "name": "Lv77 | M416 Glacier Lv7 | UMP 8bit L4 | AKM Decisive Day L4 | SCAR Radiant L4 | X-Suit Galadria Star 3 | Mythic Fashion 73 | 203 Gun Skins | WL28 | 229 Sets (SPYxFAMILY, Jin Kazama, Frieza, Queen Witch, Night Phantasma, Onyxis Witch)",
  "sku": "lv77-m416-glacier-lv7-ump-8bit-l4-akm-decisive-day-l4-scar-radiant-l4",
  "category": "PUBG Mobile Account",
- "description": "Lv77 M416 Glacier Lv7 UMP 8bit L4 AKM Decisive Day L4 SCAR Radiant L4 X-Suit Galadria Star 3 Mythic. See the inventory details for this PUBG Mobile account. The offer lists 77 Mythic items, 203 Gun Lab skins and 28 X-Suits. Confirm which login is included and whether the account region matches the version you play.",
+ "description": "PUBG Mobile Account. Level : 77 Mythic fashion 73/300 Open hair s4.hair summer coffe M416 : Glacier level 7 UMP: 8 bit blast level 4 Akm : decisive day level 4 Scar L : radiant Citadel level 4 Skin weapon : 203 Weapon lab : 28 Xsuit galadria star 3 Mummy Inferno fiend Outfit sett : 229 Quen Witch Frieza Swiftfoot phantom Fallen spirit Jin kazama Night phantasma Couture armor Spectral duskbride Onyxis witch SPYxFAMILY Wolfborne pathfinder Helm : 36 Vampir misterius Galadria S28 Bags : 39 Galadria S28 Anniversary Emot : 115 Material Vehicle 10 Material Small 4 Login Email",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-lv77-m416-glacier-lv7-ump-8bit-l4-akm-decisiv-a2d0fd4b28f8.webp"
  ],
@@ -318,7 +318,54 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Lv77 M416 Glacier Lv7 UMP 8bit L4 AKM Decisive Day L4 SCAR Radiant L4 X-Suit Galadria Star 3 Mythic. See the inventory details for this PUBG Mobile account.</p><p>The offer lists 77 Mythic items, 203 Gun Lab skins and 28 X-Suits.</p><p>Confirm which login is included and whether the account region matches the version you play.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Level : 77 
+
+Mythic fashion 73/300 
+
+Open hair s4.hair summer coffe 
+
+M416 : Glacier level 7 
+UMP: 8 bit blast level 4  
+Akm : decisive day level 4 
+Scar L : radiant Citadel level 4  
+
+Skin weapon : 203 
+
+Weapon lab : 28 
+
+Xsuit galadria star 3 
+
+Mummy Inferno fiend 
+
+Outfit sett : 229
+Quen Witch 
+Frieza
+Swiftfoot phantom
+Fallen spirit 
+Jin kazama
+Night phantasma 
+Couture armor
+Spectral duskbride 
+Onyxis witch
+SPYxFAMILY 
+Wolfborne pathfinder 
+
+Helm : 36
+Vampir misterius 
+Galadria 
+S28 
+
+Bags : 39
+Galadria 
+S28
+Anniversary 
+
+Emot : 115 
+
+Material Vehicle 10
+Material Small 4 
+
+Login Email</div></div>
       </div>
     </div>
     
@@ -482,7 +529,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

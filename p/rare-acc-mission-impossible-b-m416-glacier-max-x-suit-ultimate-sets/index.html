@@ -32,7 +32,7 @@
  "name": "⚡RARE ACC 🏆 MISSION IMPOSSIBLE B + M416 GLACIER MAX 🎮 X-SUIT 💠 ULTIMATE SETS 💎 68 COLLECTION, Sale, 79 level, Rank: Crown, 100+ Mythic skins",
  "sku": "rare-acc-mission-impossible-b-m416-glacier-max-x-suit-ultimate-sets",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring M416 Glacier and X-Suit cosmetics. RARE ACC MISSION IMPOSSIBLE B + M416 GLACIER MAX X-SUIT ULTIMATE SETS 68 COLLECTION, Sale, 79 level, Rank. RARE ACC • MISSION IMPOSSIBLE B + M416 GLACIER MAX • X-SUIT • ULTIMATE SETS • 68 COLLECTION, Sale, 79 level, Rank: Crown, 100+ Mythic skins, 50+ upgradeable weapons No refunds if you change your mind or buy the wrong item. Please check everything before purchase Account details: Loaded OG Collector Account featuring | Mission Impossible B, M416 Glacier Lv.7 MAX & | 49x GunLabs. Phoenixtra X-Suit Lv.1, 135 Mythics, 2x Ultimate Sets, Naruto Sage Mode + Six Paths & | Silver Airplane Frame Much More, Ready After Purchase. Additional information Crown Level 79 100+ Mythic Skins Sports Cars: No 10+ Kill Chats 50+ Upgradable Weapons",
+ "description": "PUBG Mobile Account. RARE ACC • MISSION IMPOSSIBLE B + M416 GLACIER MAX • X-SUIT • ULTIMATE SETS • 68 COLLECTION, Sale, 79 level, Rank: Crown, 100+ Mythic skins, 50+ upgradeable weapons INSTANT DELIVERY - login is sent automatically right after payment Full access: account + linked email, you are the sole owner No refunds if you change your mind or buy the wrong item. Please check everything before purchase Account details: Loaded OG Collector Account featuring | Mission Impossible B, M416 Glacier Lv.7 MAX & | 49x GunLabs. Phoenixtra X-Suit Lv.1, 135 Mythics, 2x Ultimate Sets, Naruto Sage Mode + Six Paths & | Silver Airplane Frame Much More, Ready After Purchase. Additional information Crown Level 79 100+ Mythic Skins Sports Cars: No 10+ Kill Chats 50+ Upgradable Weapons",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-rare-acc-mission-impossible-b-m416-glacier-ma-8ef064376775.jpg"
  ],
@@ -318,7 +318,22 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring M416 Glacier and X-Suit cosmetics. RARE ACC MISSION IMPOSSIBLE B + M416 GLACIER MAX X-SUIT ULTIMATE SETS 68 COLLECTION, Sale, 79 level, Rank.</p><p>RARE ACC • MISSION IMPOSSIBLE B + M416 GLACIER MAX • X-SUIT • ULTIMATE SETS • 68 COLLECTION, Sale, 79 level, Rank: Crown, 100+ Mythic skins, 50+ upgradeable weapons</p><p>✅ No refunds if you change your mind or buy the wrong item. Please check everything before purchase</p><p>📋 Account details:</p><p>Loaded OG Collector Account featuring | Mission Impossible B, M416 Glacier Lv.7 MAX &amp; | 49x GunLabs. Phoenixtra X-Suit Lv.1, 135 Mythics, 2x Ultimate Sets, Naruto Sage Mode + Six Paths &amp; | Silver Airplane Frame Much More, Ready After Purchase.</p><p>📋 Additional information</p><p>Crown</p><p>Level 79</p><p>100+ Mythic Skins</p><p>Sports Cars: No</p><p>10+ Kill Chats</p><p>50+ Upgradable Weapons</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">RARE ACC • MISSION IMPOSSIBLE B + M416 GLACIER MAX • X-SUIT • ULTIMATE SETS • 68 COLLECTION, Sale, 79 level, Rank: Crown, 100+ Mythic skins, 50+ upgradeable weapons
+
+✅ INSTANT DELIVERY - login is sent automatically right after payment
+✅ Full access: account + linked email, you are the sole owner
+✅ No refunds if you change your mind or buy the wrong item. Please check everything before purchase
+
+📋 Account details:
+Loaded OG Collector Account featuring | Mission Impossible B, M416 Glacier Lv.7 MAX &amp; | 49x GunLabs. Phoenixtra X-Suit Lv.1, 135 Mythics, 2x Ultimate Sets, Naruto Sage Mode + Six Paths &amp; | Silver Airplane Frame Much More, Ready After Purchase.
+
+📋 Additional information
+Crown
+Level 79
+100+ Mythic Skins
+Sports Cars: No
+10+ Kill Chats
+50+ Upgradable Weapons</div></div>
       </div>
     </div>
     
@@ -482,7 +497,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

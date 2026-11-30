@@ -32,7 +32,7 @@
  "name": "Pubg Glacier Lv-6 Account",
  "sku": "pubg-glacier-lv-6-account",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Mythic items. Pubg Glacier Lv-6 Account. Pubg Glacier Lv-6 Account Account Level 70+ 50+ Mythic",
+ "description": "PUBG Mobile Account. Pubg Glacier Lv-6 Account Account Level 70+ 50+ Mythic",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-pubg-glacier-lv-6-account-0719fb0c6892.jpg"
  ],
@@ -318,7 +318,9 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Mythic items. Pubg Glacier Lv-6 Account.</p><p>Pubg Glacier Lv-6 Account</p><p>Account Level 70+</p><p>50+ Mythic</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Pubg Glacier Lv-6 Account 
+Account Level 70+
+50+ Mythic</div><section class="dr-buyer-verification" aria-label="Listing verification questions"><h3>Before buying this listing</h3><p><strong>Listed item:</strong> Pubg Glacier Lv-6 Account · <strong>Listed price:</strong> $59.99 USD. This is supplier-provided listing information, not verified current stock.</p><ul><li>Request current inventory screenshots showing the named cosmetics, weapon stages and account level.</li><li>Review linked-login, recovery and publisher account-transfer restrictions before paying.</li></ul><p>Review product photographs and confirm availability, region and delivery terms with Digital Racer before payment.</p></section></div>
       </div>
     </div>
     
@@ -482,7 +484,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

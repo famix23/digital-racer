@@ -32,7 +32,7 @@
  "name": "🔷Discount🔷M416 🔷️ GLACIER 🔷 5 RED SPORTS CARS 🔷️ MK14 🔷 DRAGON AUG 🔷 ABYSS 🔷, Sale, 73 level, Rank: Gold, 100+ Mythic skins, 30+ upgradeable weapons, 10+ Kill chats, 1-5 Sport cars",
  "sku": "discount-m416-glacier-5-red-sports-cars-mk14-dragon-aug-abyss-sale-73",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile account featuring Mythic items. Discount M416 GLACIER 5 RED SPORTS CARS MK14 DRAGON AUG ABYSS , Sale, 73 level, Rank Gold, 100+ Mythic. OVERVIEW: Screenshots Bindings: Email, phone number. Full transfer of bindings to your details. Confirmation provided after changing the bindings. NO ACCOUNT ACCESS BEFORE PURCHASE NO TRADES I DO NOT BUY ACCOUNTS AFTER PAYMENT AND THE START OF THE BINDING TRANSFER, REFUNDS ARE IMPOSSIBLE",
+ "description": "PUBG Mobile Account. OVERVIEW: Screenshots Bindings: Email, phone number. Full transfer of bindings to your details. Confirmation provided after changing the bindings. NO ACCOUNT ACCESS BEFORE PURCHASE NO TRADES AFTER PAYMENT AND THE START OF THE BINDING TRANSFER, REFUNDS ARE IMPOSSIBLE",
  "image": [
   "https://www.digitalracer.store/images/uploads/pubg-mobile-discount-m416-glacier-5-red-sports-cars-mk14-0c4c423a7f37.webp"
  ],
@@ -318,7 +318,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile account featuring Mythic items. Discount M416 GLACIER 5 RED SPORTS CARS MK14 DRAGON AUG ABYSS , Sale, 73 level, Rank Gold, 100+ Mythic.</p><p>**OVERVIEW:**</p><p>**Screenshots**</p><p>**Bindings:** Email, phone number. Full transfer of bindings to your details.</p><p>Confirmation provided after changing the bindings.</p><p>❗️**NO ACCOUNT ACCESS BEFORE PURCHASE**❗️</p><p>❗️**NO TRADES**❗️</p><p>❗️**I DO NOT BUY ACCOUNTS**❗️</p><p>❗️**AFTER PAYMENT AND THE START OF THE BINDING TRANSFER, REFUNDS ARE IMPOSSIBLE**❗️</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">**OVERVIEW:**
+**Screenshots**
+**Bindings:** Email, phone number. Full transfer of bindings to your details.
+Confirmation provided after changing the bindings.
+❗️**NO ACCOUNT ACCESS BEFORE PURCHASE**❗️
+❗️**NO TRADES**❗️
+❗️**AFTER PAYMENT AND THE START OF THE BINDING TRANSFER, REFUNDS ARE IMPOSSIBLE**❗️</div></div>
       </div>
     </div>
     
@@ -482,7 +488,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }
