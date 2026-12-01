@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 PACK_DIR = "assets/catalog-packs"
-MAX_PACK_BYTES = 3_500_000
+MAX_PACK_BYTES = 5_500_000
 START = "# Catalog pages and images served from bundled assets"
 
 
