@@ -917,7 +917,7 @@ for rel in ("404.html", "admin/index.html", "about/index.html",
 write("ads.txt", ADSENSE_AUTHORIZATION)
 
 from pack_catalog import build_catalog_packs
-build_catalog_packs(ROOT, products, CHECK_ONLY, changed)
+build_catalog_packs(ROOT, products, feature_routes, CHECK_ONLY, changed)
 
 if CHECK_ONLY:
     if changed:

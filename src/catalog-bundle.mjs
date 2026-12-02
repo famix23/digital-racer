@@ -6,13 +6,14 @@ export async function serveCatalogBundle(request, assets) {
   if (path.startsWith("/assets/catalog-packs/")) return new Response(null, { status: 404 });
   if (request.method !== "GET" && request.method !== "HEAD") return null;
 
-  const canonical = path.startsWith("/p/") && !path.endsWith("/")
+  const isCatalogPagePath = path.startsWith("/p/") || path.startsWith("/shop/pubg-mobile-accounts/");
+  const canonical = isCatalogPagePath && !path.endsWith("/")
     ? path.replace(/\/index\.html$/, "") + "/" : path;
   if (!Object.hasOwn(entries, canonical)) return null;
   if (path !== canonical) return Response.redirect(new URL(canonical + url.search, url.origin), 301);
 
   const [pack, offset, size, length, digest] = entries[canonical];
-  const isPage = canonical.startsWith("/p/");
+  const isPage = canonical.endsWith("/");
   const etag = '"' + digest + '"';
   const headers = {
     "Content-Type": isPage ? "text/html; charset=utf-8" : "image/webp",

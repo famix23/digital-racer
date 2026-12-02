@@ -17,7 +17,7 @@ async function test() {
   assert.equal(await serveCatalogBundle(get('/p/nonexistent/'), assets), null);
   assert.equal((await serveCatalogBundle(get('/assets/catalog-packs/catalog-0.bin'), assets)).status, 404);
   for (const url of Object.keys(entries)) {
-    const page = url.startsWith('/p/');
+    const page = url.endsWith('/');
     const expected = await fs.readFile(resolve('.' + url + (page ? 'index.html' : '')));
     assets.range = !assets.range;
     const response = await serveCatalogBundle(get(url), assets);

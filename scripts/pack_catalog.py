@@ -9,7 +9,7 @@ MAX_PACK_BYTES = 20_000_000
 START = "# Catalog pages and images served from bundled assets"
 
 
-def build_catalog_packs(root, products, check_only, changed):
+def build_catalog_packs(root, products, feature_routes, check_only, changed):
     root = Path(root)
     entries = {}
     pack = bytearray()
@@ -52,6 +52,12 @@ def build_catalog_packs(root, products, check_only, changed):
         add(route, page, True)
         add(photo, photo.lstrip("/"), False)
         ignored.update(("/" + page, photo))
+    for route in feature_routes:
+        if "/page/" not in route:
+            continue
+        page = route.strip("/") + "/index.html"
+        add(route, page, True)
+        ignored.add("/" + page)
     flush()
 
     for name in sorted(previous - active):
