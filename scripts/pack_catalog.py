@@ -24,20 +24,22 @@ def read_published_index(path):
     return {}
 
 
-def previous_gzip_entry(entries, packs, url, raw, digest):
+def previous_gzip_entry(entries, packs, url, raw):
     entry = entries.get(url)
     if (not isinstance(entry, list) or len(entry) != 5
-            or any(type(value) is not int or value < 0 for value in entry[:4])
-            or entry[3:] != [len(raw), digest]):
+            or any(type(value) is not int or value < 0 for value in entry[:4])):
         return None
-    pack_number, offset, size, _, _ = entry
+    pack_number, offset, size, original_length, original_digest = entry
     pack = packs.get(f"catalog-{pack_number}.bin", b"")
     if not size or offset + size > len(pack):
         return None
     data = pack[offset:offset + size]
     try:
-        if gzip.decompress(data) == raw:
-            return data
+        decoded = gzip.decompress(data)
+        if (len(decoded) == original_length
+                and hashlib.sha256(decoded).hexdigest() == original_digest
+                and decoded.replace(b"\r\n", b"\n") == raw):
+            return data, original_length, original_digest
     except (OSError, EOFError, zlib.error):
         pass
     return None
@@ -72,17 +74,21 @@ def build_catalog_packs(root, products, feature_routes, check_only, changed):
         if url in entries:
             return
         raw = (root / filename).read_bytes()
+        if compress:
+            raw = raw.replace(b"\r\n", b"\n")
+        length = len(raw)
         digest = hashlib.sha256(raw).hexdigest()
         data = raw
         if compress:
-            # zlib versions can encode the same page differently. Reuse only a
-            # published entry that decodes to the exact current HTML.
-            data = previous_gzip_entry(previous_entries, previous, url, raw, digest)
-            if data is None:
+            # Reuse verified pages across Git line-ending settings and zlib versions.
+            current = previous_gzip_entry(previous_entries, previous, url, raw)
+            if current is None:
                 data = gzip.compress(raw, compresslevel=6, mtime=0)
+            else:
+                data, length, digest = current
         if pack and len(pack) + len(data) > MAX_PACK_BYTES:
             flush()
-        entries[url] = [pack_number, len(pack), len(data), len(raw), digest]
+        entries[url] = [pack_number, len(pack), len(data), length, digest]
         pack.extend(data)
 
     ignored = set()
