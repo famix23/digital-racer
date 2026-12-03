@@ -2,11 +2,45 @@
 import gzip
 import hashlib
 import json
+import zlib
 from pathlib import Path
 
 PACK_DIR = "assets/catalog-packs"
 MAX_PACK_BYTES = 4_000_000
 START = "# Catalog pages and images served from bundled assets"
+
+MODULE_PREFIX = "export default "
+
+
+def read_published_index(path):
+    try:
+        source = path.read_text(encoding="utf-8").strip()
+        if source.startswith(MODULE_PREFIX) and source.endswith(";"):
+            value = json.loads(source[len(MODULE_PREFIX):-1])
+            if isinstance(value, dict):
+                return value
+    except (OSError, ValueError):
+        pass
+    return {}
+
+
+def previous_gzip_entry(entries, packs, url, raw, digest):
+    entry = entries.get(url)
+    if (not isinstance(entry, list) or len(entry) != 5
+            or any(type(value) is not int or value < 0 for value in entry[:4])
+            or entry[3:] != [len(raw), digest]):
+        return None
+    pack_number, offset, size, _, _ = entry
+    pack = packs.get(f"catalog-{pack_number}.bin", b"")
+    if not size or offset + size > len(pack):
+        return None
+    data = pack[offset:offset + size]
+    try:
+        if gzip.decompress(data) == raw:
+            return data
+    except (OSError, EOFError, zlib.error):
+        pass
+    return None
 
 
 def build_catalog_packs(root, products, feature_routes, check_only, changed):
@@ -14,7 +48,9 @@ def build_catalog_packs(root, products, feature_routes, check_only, changed):
     entries = {}
     pack = bytearray()
     pack_number = 0
-    previous = {p.name for p in (root / PACK_DIR).glob("catalog-*.bin")}
+    index_path = root / "src/catalog-bundle-index.mjs"
+    previous = {p.name: p.read_bytes() for p in (root / PACK_DIR).glob("catalog-*.bin")}
+    previous_entries = read_published_index(index_path)
     active = set()
 
     def flush():
@@ -24,7 +60,7 @@ def build_catalog_packs(root, products, feature_routes, check_only, changed):
         name = f"catalog-{pack_number}.bin"
         path = root / PACK_DIR / name
         active.add(name)
-        if not path.is_file() or path.read_bytes() != pack:
+        if previous.get(name) != pack:
             changed.append(f"{PACK_DIR}/{name}")
             if not check_only:
                 path.parent.mkdir(exist_ok=True)
@@ -36,10 +72,17 @@ def build_catalog_packs(root, products, feature_routes, check_only, changed):
         if url in entries:
             return
         raw = (root / filename).read_bytes()
-        data = gzip.compress(raw, compresslevel=6, mtime=0) if compress else raw
+        digest = hashlib.sha256(raw).hexdigest()
+        data = raw
+        if compress:
+            # zlib versions can encode the same page differently. Reuse only a
+            # published entry that decodes to the exact current HTML.
+            data = previous_gzip_entry(previous_entries, previous, url, raw, digest)
+            if data is None:
+                data = gzip.compress(raw, compresslevel=6, mtime=0)
         if pack and len(pack) + len(data) > MAX_PACK_BYTES:
             flush()
-        entries[url] = [pack_number, len(pack), len(data), len(raw), hashlib.sha256(raw).hexdigest()]
+        entries[url] = [pack_number, len(pack), len(data), len(raw), digest]
         pack.extend(data)
 
     ignored = set()
@@ -64,15 +107,15 @@ def build_catalog_packs(root, products, feature_routes, check_only, changed):
         ignored.add("/" + page)
     flush()
 
-    for name in sorted(previous - active):
+    for name in sorted(previous.keys() - active):
         changed.append(f"{PACK_DIR}/{name}")
         if not check_only:
             (root / PACK_DIR / name).unlink()
-    module = "export default " + json.dumps(entries, ensure_ascii=True, separators=(",", ":")) + ";\n"
-    if (root / "src/catalog-bundle-index.mjs").is_file() is False or (root / "src/catalog-bundle-index.mjs").read_text(encoding="utf8") != module:
+    module = MODULE_PREFIX + json.dumps(entries, ensure_ascii=True, separators=(",", ":")) + ";\n"
+    if not index_path.is_file() or index_path.read_text(encoding="utf8") != module:
         changed.append("src/catalog-bundle-index.mjs")
         if not check_only:
-            (root / "src/catalog-bundle-index.mjs").write_text(module, encoding="utf8", newline="\n")
+            index_path.write_text(module, encoding="utf8", newline="\n")
     ignore = root / ".assetsignore"
     before = ignore.read_text(encoding="utf8").split(START, 1)[0].rstrip()
     content = before + "\n\n" + START + "\n" + "\n".join(sorted(ignored)) + "\n"
