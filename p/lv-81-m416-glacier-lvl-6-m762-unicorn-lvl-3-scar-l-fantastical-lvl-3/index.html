@@ -32,7 +32,7 @@
  "name": "LV 81 ❄️ M416 GLACIER LVL 6 🦄 M762 UNICORN LVL 3 🦄 SCAR-L FANTASTICAL LVL 3 🪻 THOMPSON LILAC LVL 3 💥 12 LAB",
  "sku": "lv-81-m416-glacier-lvl-6-m762-unicorn-lvl-3-scar-l-fantastical-lvl-3",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile Account. ACCOUNT SPECIFICATIONS Level: 81 Cloth Set: 155 Collections: 50 Weapon Lab: 12 Royale Pass: M2 M3 M4 M5 M6 M7 M8 M13 A4 A6 A12 MAX EXCLUSIVES M762 Unicorn Level 3 Scar-L Fantastical Level 3 M416 Glacier Level 6 (Final Form) LOGIN DETAILS Login Email Linked + Number Other Login: Empty What You’ll Get: Email Linked & Email Access Full Ownership Control Instant Delivery – Get Your Account Immediately After Purchase No Recovery Risk – Original Owner Cannot Recover The Account If you have any questions or need assistance, feel free to contact us!",
+ "description": "PUBG Mobile Account. ACCOUNT SPECIFICATIONS Level: 81 Cloth Set: 155 Collections: 50 Weapon Lab: 12 Royale Pass: M2 M3 M4 M5 M6 M7 M8 M13 A4 A6 A12 MAX EXCLUSIVES M762 Unicorn Level 3 Scar-L Fantastical Level 3 M416 Glacier Level 6 (Final Form) LOGIN DETAILS Login Email Linked + Number Other Login: Empty What You’ll Get: Email Linked & Email Access Full Ownership Control Instant Delivery – Get Your Account Immediately After Purchase No Recovery Risk – Original Owner Cannot Recover The Account",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-account-24814217-02.jpg",
   "https://www.digitalracer.store/images/uploads/digitalracer-account-24814217-03.jpg",
@@ -320,7 +320,33 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 ACCOUNT SPECIFICATIONS 🔥</p><p>🎮 Level: 81</p><p>👕 Cloth Set: 155</p><p>📦 Collections: 50</p><p>🔫 Weapon Lab: 12</p><p>👑 Royale Pass: M2 M3 M4 M5 M6 M7 M8 M13 A4 A6 A12 MAX</p><p>💎 EXCLUSIVES 💎</p><p>🦄 M762 Unicorn Level 3</p><p>✨ Scar-L Fantastical Level 3</p><p>❄️ M416 Glacier Level 6 (Final Form)</p><p>🔒 LOGIN DETAILS 🔒</p><p>📧 Login Email Linked + Number</p><p>⭕ Other Login: Empty</p><p>──────────────────────</p><p>🎁 What You’ll Get:</p><p>✅ Email Linked &amp; Email Access</p><p>🔑 Full Ownership Control</p><p>⚡ Instant Delivery – Get Your Account Immediately After Purchase</p><p>🛡️ No Recovery Risk – Original Owner Cannot Recover The Account</p><p>📩 If you have any questions or need assistance, feel free to contact us!</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥 ACCOUNT SPECIFICATIONS 🔥
+
+🎮 Level: 81
+👕 Cloth Set: 155
+📦 Collections: 50
+🔫 Weapon Lab: 12
+👑 Royale Pass: M2 M3 M4 M5 M6 M7 M8 M13 A4 A6 A12 MAX
+
+💎 EXCLUSIVES 💎
+
+🦄 M762 Unicorn Level 3
+✨ Scar-L Fantastical Level 3
+❄️ M416 Glacier Level 6 (Final Form)
+
+🔒 LOGIN DETAILS 🔒
+
+📧 Login Email Linked + Number
+⭕ Other Login: Empty
+
+──────────────────────
+
+🎁 What You’ll Get:
+
+✅ Email Linked &amp; Email Access
+🔑 Full Ownership Control
+⚡ Instant Delivery – Get Your Account Immediately After Purchase
+🛡️ No Recovery Risk – Original Owner Cannot Recover The Account</div></div>
       </div>
     </div>
     
@@ -484,7 +510,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

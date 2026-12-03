@@ -32,7 +32,7 @@
  "name": "M416 Glacier 4lvl ✨ Urban Walker Pants ✨ Old Sets ✨ Melee Axes",
  "sku": "m416-glacier-4lvl-urban-walker-pants-old-sets-melee-axes",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile Account. Bindings: / + / Email / Phone | (change) Helmet Glacier Myth Bandana Cheetah Myth Mask Invasion Myth Mask Spirit Expeller Hat Raven Headband Blind Noble Top Violet Sports Suit Shirt Love Myth Backpack Wanderer's Insight Pants Urban Walker Shorts Black/Blue Melee Axes: 2,9 materials / 1 gem Upgradable items M416 Glacier 4lvl Other weapon skins 1-3lvl Delivery: manual, the seller sends the account details in the order chat (up to 3 hours).",
+ "description": "PUBG Mobile Account. Bindings: / + / Email / Phone | (change) Helmet Glacier Myth Bandana Cheetah Myth Mask Invasion Myth Mask Spirit Expeller Hat Raven Headband Blind Noble Top Violet Sports Suit Shirt Love Myth Backpack Wanderer's Insight Pants Urban Walker Shorts Black/Blue Melee Axes: 2,9 materials / 1 gem Upgradable items M416 Glacier 4lvl Other weapon skins 1-3lvl Delivery: manual, the seller sends the account details (up to 3 hours).",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-account-7846337-01.jpg",
   "https://www.digitalracer.store/images/uploads/digitalracer-account-7846337-02.jpg",
@@ -321,7 +321,24 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 Bindings: / + / Email / Phone | (change)</p><p>🔥 Helmet Glacier Myth</p><p>🔥 Bandana Cheetah Myth</p><p>🔥 Mask Invasion Myth</p><p>🔥 Mask Spirit Expeller</p><p>🔥 Hat Raven</p><p>🔥 Headband Blind Noble</p><p>🔥 Top Violet Sports Suit</p><p>🔥 Shirt Love Myth</p><p>🔥 Backpack Wanderer&#x27;s Insight</p><p>🔥 Pants Urban Walker</p><p>🔥 Shorts Black/Blue</p><p>🔥 Melee Axes: 2,9 materials / 1 gem</p><p>🔥 Upgradable items</p><p>🔥 M416 Glacier 4lvl</p><p>🔥 Other weapon skins 1-3lvl</p><p>🚚 Delivery: manual, the seller sends the account details in the order chat (up to 3 hours).</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥 Bindings: / + / Email / Phone | (change)
+🔥 Helmet Glacier Myth
+🔥 Bandana Cheetah Myth
+🔥 Mask Invasion Myth
+🔥 Mask Spirit Expeller
+🔥 Hat Raven
+🔥 Headband Blind Noble
+🔥 Top Violet Sports Suit
+🔥 Shirt Love Myth
+🔥 Backpack Wanderer&#x27;s Insight
+🔥 Pants Urban Walker
+🔥 Shorts Black/Blue
+🔥 Melee Axes: 2,9 materials / 1 gem
+🔥 Upgradable items
+🔥 M416 Glacier 4lvl
+🔥 Other weapon skins 1-3lvl
+
+🚚 Delivery: manual, the seller sends the account details (up to 3 hours).</div></div>
       </div>
     </div>
     
@@ -486,7 +503,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

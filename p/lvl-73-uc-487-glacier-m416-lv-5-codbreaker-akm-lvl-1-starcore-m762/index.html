@@ -32,7 +32,7 @@
  "name": "LVL 73 - UC 487 - GLACIER M416 LV.5 - CODBREAKER AKM LVL.1 - STARCORE M762 LVL.1 - MARINE EVOLUTION UMP45 LV.2 - LILAC FINESSE THOMPSON LV.1 - SEADREAM MELODY SLR LV.1 - PACTHMETAL BUNNY MK47 LV.1 - REBEL ROGUEFOX DP-28 LV.1 - PUBG2",
  "sku": "lvl-73-uc-487-glacier-m416-lv-5-codbreaker-akm-lvl-1-starcore-m762",
  "category": "PUBG Mobile Account",
- "description": "LVL 73 - UC 487 - GLACIER M416 LV.5 - CODBREAKER AKM LVL.1 - STARCORE M762 LVL.1 - MARINE EVOLUTION UMP45 LV.2 - LILAC FINESSE THOMPSON LV.1 - SEADREAM MELODY SLR LV.1 - PACTHMETAL BUNNY MK47 LV.1 - REBEL ROGUEFOX DP-28 LV.1 - PUBG2 VERIFIED & TRUSTED PUBG MOBILE SINCE 2021 Your peace of mind and long-term trust are my top priorities. I value lasting relationships with my customers far more than quick profits—buy with 100% confidence! WHY CHOOSE US? Platform: Works on iOS / Android / PC Clean Login: Linked Google Full Access: Original Email & Password Safe & Secure Account 24/7 Fast Response (Average reply within 5 minutes) Instant Delivery (Ready to Buy Now) Looking for Glacier Upgradable Guns, X-Suits, Mythic Outfits, High UC, or Conqueror Frames? We have almost all types of accounts available. Feel free to message us anytime for custom requests! Thank you for visiting, and enjoy your shopping!",
+ "description": "LVL 73 - UC 487 - GLACIER M416 LV.5 - CODBREAKER AKM LVL.1 - STARCORE M762 LVL.1 - MARINE EVOLUTION UMP45 LV.2 - LILAC FINESSE THOMPSON LV.1 - SEADREAM MELODY SLR LV.1 - PACTHMETAL BUNNY MK47 LV.1 - REBEL ROGUEFOX DP-28 LV.1 - PUBG2 VERIFIED & TRUSTED PUBG MOBILE SINCE 2021 Your peace of mind and long-term trust are my top priorities. I value lasting relationships with my customers far more than quick profits—buy with 100% confidence! WHY CHOOSE US? Platform: Works on iOS / Android / PC Clean Login: Linked Google Full Access: Original Email & Password Safe & Secure Account 24/7 Fast Response (Average reply within 5 minutes) Instant Delivery (Ready to Buy Now)",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-account-24685889-01.jpg",
   "https://www.digitalracer.store/images/uploads/digitalracer-account-24685889-02.jpg",
@@ -322,7 +322,20 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>LVL 73 - UC 487 - GLACIER M416 LV.5 - CODBREAKER AKM LVL.1 - STARCORE M762 LVL.1 - MARINE EVOLUTION UMP45 LV.2 - LILAC FINESSE THOMPSON LV.1 - SEADREAM MELODY SLR LV.1 - PACTHMETAL BUNNY MK47 LV.1 - REBEL ROGUEFOX DP-28 LV.1 - PUBG2</p><p>🏆 VERIFIED &amp; TRUSTED PUBG MOBILE SINCE 2021</p><p>Your peace of mind and long-term trust are my top priorities. I value lasting relationships with my customers far more than quick profits—buy with 100% confidence!</p><p>WHY CHOOSE US?</p><p>✅ Platform: Works on iOS / Android / PC</p><p>✅ Clean Login: Linked Google</p><p>✅ Full Access: Original Email &amp; Password</p><p>✅ Safe &amp; Secure Account</p><p>✅ 24/7 Fast Response (Average reply within 5 minutes)</p><p>✅ Instant Delivery (Ready to Buy Now)</p><p>Looking for Glacier Upgradable Guns, X-Suits, Mythic Outfits, High UC, or Conqueror Frames? We have almost all types of accounts available. Feel free to message us anytime for custom requests!</p><p>Thank you for visiting, and enjoy your shopping! 🚀</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">LVL 73 - UC 487 - GLACIER M416 LV.5 - CODBREAKER AKM LVL.1 - STARCORE M762 LVL.1 - MARINE EVOLUTION UMP45 LV.2 - LILAC FINESSE THOMPSON LV.1 - SEADREAM MELODY SLR LV.1 - PACTHMETAL BUNNY MK47 LV.1 - REBEL ROGUEFOX DP-28 LV.1 - PUBG2
+
+🏆 VERIFIED &amp; TRUSTED PUBG MOBILE SINCE 2021
+
+Your peace of mind and long-term trust are my top priorities. I value lasting relationships with my customers far more than quick profits—buy with 100% confidence!
+
+WHY CHOOSE US?
+
+✅ Platform: Works on iOS / Android / PC
+✅ Clean Login: Linked Google 
+✅ Full Access: Original Email &amp; Password
+✅ Safe &amp; Secure Account
+✅ 24/7 Fast Response (Average reply within 5 minutes)
+✅ Instant Delivery (Ready to Buy Now)</div></div>
       </div>
     </div>
     
@@ -486,7 +499,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

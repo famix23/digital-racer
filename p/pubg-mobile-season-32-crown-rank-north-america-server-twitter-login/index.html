@@ -32,7 +32,7 @@
  "name": "👑 PUBG Mobile Season 32 💎 Crown Rank 🌎 North America Server 🐦 Twitter Login 🏆 Crown Tier Account",
  "sku": "pubg-mobile-season-32-crown-rank-north-america-server-twitter-login",
  "category": "PUBG Mobile Account",
- "description": "ACCOUNT DETAILS PUBG MOBILE SEASON 32 ACCOUNT CROWN RANK NORTH AMERICA SERVER TWITTER LOGIN CROWN TIER ACCOUNT Perfect for players climbing the competitive ranks toward Ace and Conqueror in PUBG Mobile. AFTER PURCHASE YOU WILL RECEIVE: FULL ACCOUNT LOGIN DETAILS EMAIL & PASSWORD SUPPORT NOTICE IF YOU EXPERIENCE ANY ISSUE AFTER PURCHASE, PLEASE CONTACT ME DIRECTLY BEFORE OPENING A DISPUTE. I WILL DO MY BEST TO RESOLVE YOUR ISSUE QUICKLY.",
+ "description": "ACCOUNT DETAILS PUBG MOBILE SEASON 32 ACCOUNT CROWN RANK NORTH AMERICA SERVER TWITTER LOGIN CROWN TIER ACCOUNT Perfect for players climbing the competitive ranks toward Ace and Conqueror in PUBG Mobile. AFTER PURCHASE YOU WILL RECEIVE: FULL ACCOUNT LOGIN DETAILS EMAIL & PASSWORD SUPPORT NOTICE",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-account-7873265-01.jpg"
  ],
@@ -318,7 +318,22 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>📋 ACCOUNT DETAILS</p><p>🎮 PUBG MOBILE SEASON 32 ACCOUNT</p><p>👑 CROWN RANK</p><p>🌎 NORTH AMERICA SERVER</p><p>🐦 TWITTER LOGIN</p><p>💎 CROWN TIER ACCOUNT</p><p>🔥 Perfect for players climbing the competitive ranks toward Ace and Conqueror in PUBG Mobile.</p><p>📦 AFTER PURCHASE YOU WILL RECEIVE:</p><p>🔐 FULL ACCOUNT LOGIN DETAILS</p><p>📧 EMAIL &amp; PASSWORD</p><p>⚠️ SUPPORT NOTICE</p><p>💬 IF YOU EXPERIENCE ANY ISSUE AFTER PURCHASE, PLEASE CONTACT ME DIRECTLY BEFORE OPENING A DISPUTE. I WILL DO MY BEST TO RESOLVE YOUR ISSUE QUICKLY.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">📋 ACCOUNT DETAILS
+
+🎮 PUBG MOBILE SEASON 32 ACCOUNT
+👑 CROWN RANK
+🌎 NORTH AMERICA SERVER
+🐦 TWITTER LOGIN
+💎 CROWN TIER ACCOUNT
+
+🔥 Perfect for players climbing the competitive ranks toward Ace and Conqueror in PUBG Mobile.
+
+📦 AFTER PURCHASE YOU WILL RECEIVE:
+
+🔐 FULL ACCOUNT LOGIN DETAILS
+📧 EMAIL &amp; PASSWORD
+
+⚠️ SUPPORT NOTICE</div></div>
       </div>
     </div>
     
@@ -484,7 +499,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

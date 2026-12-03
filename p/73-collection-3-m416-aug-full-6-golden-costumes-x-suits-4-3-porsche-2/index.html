@@ -32,7 +32,7 @@
  "name": "73 collection 🔥 3 M416 + AUG full 🔥 6 Golden costumes 🔥 X-suits 4 ★ + 3 ★ 🔥 Porsche + 2 Dodge",
  "sku": "73-collection-3-m416-aug-full-6-golden-costumes-x-suits-4-3-porsche-2",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile Account. Collection level 73 Account bindings: email and phone (full transfer to buyer) Appearance: face + braids X-suit Druvaen 4 (with run) X-suit Marmoris 4 Naruto Shooter M416 Glacier lvl 7 (with attachments) M416 Tidal Embrace lvl 5 (with attachments) M416 Hellseal lvl 5 (with attachments) AUG Abyssal Roar lvl 7 (with attachments) UMP45 Soul Reaver lvl 6 (with attachments) S12K Atomic Trigger lvl 5 DBS Cosmobeast lvl 5 Other weapons lvl 1-4 Porsche 918 Spyder Dacha + UAZ Dodge Delivery: manual, the seller sends the account details in the order chat (up to 3 hours).",
+ "description": "PUBG Mobile Account. Collection level 73 Account bindings: email and phone (full transfer to buyer) Appearance: face + braids X-suit Druvaen 4 (with run) X-suit Marmoris 4 Naruto Shooter M416 Glacier lvl 7 (with attachments) M416 Tidal Embrace lvl 5 (with attachments) M416 Hellseal lvl 5 (with attachments) AUG Abyssal Roar lvl 7 (with attachments) UMP45 Soul Reaver lvl 6 (with attachments) S12K Atomic Trigger lvl 5 DBS Cosmobeast lvl 5 Other weapons lvl 1-4 Porsche 918 Spyder Dacha + UAZ Dodge Delivery: manual, the seller sends the account details (up to 3 hours).",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-account-7846254-01.jpg",
   "https://www.digitalracer.store/images/uploads/digitalracer-account-7846254-02.jpg",
@@ -322,7 +322,25 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 Collection level 73</p><p>🔥 Account bindings: email and phone (full transfer to buyer)</p><p>🔥 Appearance: face + braids</p><p>🔥 X-suit Druvaen 4 ★ (with run)</p><p>🔥 X-suit Marmoris 4 ★</p><p>🔥 Naruto</p><p>🔥 Shooter</p><p>🔥 M416 Glacier lvl 7 (with attachments)</p><p>🔥 M416 Tidal Embrace lvl 5 (with attachments)</p><p>🔥 M416 Hellseal lvl 5 (with attachments)</p><p>🔥 AUG Abyssal Roar lvl 7 (with attachments)</p><p>🔥 UMP45 Soul Reaver lvl 6 (with attachments)</p><p>🔥 S12K Atomic Trigger lvl 5</p><p>🔥 DBS Cosmobeast lvl 5</p><p>🔥 Other weapons lvl 1-4</p><p>🔥 Porsche 918 Spyder</p><p>🔥 Dacha + UAZ Dodge</p><p>🚚 Delivery: manual, the seller sends the account details in the order chat (up to 3 hours).</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥 Collection level 73
+🔥 Account bindings: email and phone (full transfer to buyer)
+🔥 Appearance: face + braids
+🔥 X-suit Druvaen 4 ★ (with run)
+🔥 X-suit Marmoris 4 ★
+🔥 Naruto
+🔥 Shooter
+🔥 M416 Glacier lvl 7 (with attachments)
+🔥 M416 Tidal Embrace lvl 5 (with attachments)
+🔥 M416 Hellseal lvl 5 (with attachments)
+🔥 AUG Abyssal Roar lvl 7 (with attachments)
+🔥 UMP45 Soul Reaver lvl 6 (with attachments)
+🔥 S12K Atomic Trigger lvl 5
+🔥 DBS Cosmobeast lvl 5
+🔥 Other weapons lvl 1-4
+🔥 Porsche 918 Spyder
+🔥 Dacha + UAZ Dodge
+
+🚚 Delivery: manual, the seller sends the account details (up to 3 hours).</div></div>
       </div>
     </div>
     
@@ -487,7 +505,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

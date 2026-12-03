@@ -32,7 +32,7 @@
  "name": "69 collection ✨ 3 full M416 ✨ AWM Godzilla ✨ Sports cars",
  "sku": "69-collection-3-full-m416-awm-godzilla-sports-cars",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile Account. 69 collection 3 full M416 AWM Godzilla Rending Roar Glacier Shot AKM Glacier AWM Godzilla on Kilchat both 2 Koenigsegg on RB and on Dachu New car on Miradu Former Conqueror rank Account will be rebound (email + phone) to yours, no other bindings present No returns after confirmation and rebinding Transaction will be recorded on video Delivery: manual, the seller sends the account details in the order chat (up to 3 hours).",
+ "description": "PUBG Mobile Account. 69 collection 3 full M416 AWM Godzilla Rending Roar Glacier Shot AKM Glacier AWM Godzilla on Kilchat both 2 Koenigsegg on RB and on Dachu New car on Miradu Former Conqueror rank Account will be rebound (email + phone) to yours, no other bindings present No returns after confirmation and rebinding Transaction will be recorded on video Delivery: manual, the seller sends the account details (up to 3 hours).",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-account-7846290-01.jpg",
   "https://www.digitalracer.store/images/uploads/digitalracer-account-7846290-02.jpg",
@@ -322,7 +322,22 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 69 collection</p><p>🔥 3 full M416</p><p>🔥 AWM Godzilla</p><p>🔥 Rending Roar</p><p>🔥 Glacier</p><p>🔥 Shot</p><p>🔥 AKM Glacier</p><p>🔥 AWM Godzilla on Kilchat both</p><p>🔥 2 Koenigsegg on RB and on Dachu</p><p>🔥 New car on Miradu</p><p>🔥 Former Conqueror rank</p><p>🔥 Account will be rebound (email + phone) to yours, no other bindings present</p><p>🔥 No returns after confirmation and rebinding</p><p>🔥 Transaction will be recorded on video</p><p>🚚 Delivery: manual, the seller sends the account details in the order chat (up to 3 hours).</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥 69 collection
+🔥 3 full M416
+🔥 AWM Godzilla
+🔥 Rending Roar
+🔥 Glacier
+🔥 Shot
+🔥 AKM Glacier
+🔥 AWM Godzilla on Kilchat both
+🔥 2 Koenigsegg on RB and on Dachu
+🔥 New car on Miradu
+🔥 Former Conqueror rank
+🔥 Account will be rebound (email + phone) to yours, no other bindings present
+🔥 No returns after confirmation and rebinding
+🔥 Transaction will be recorded on video
+
+🚚 Delivery: manual, the seller sends the account details (up to 3 hours).</div></div>
       </div>
     </div>
     
@@ -487,7 +502,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

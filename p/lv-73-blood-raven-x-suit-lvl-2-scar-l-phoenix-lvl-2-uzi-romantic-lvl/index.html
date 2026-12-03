@@ -32,7 +32,7 @@
  "name": "LV 73 🦅 BLOOD RAVEN X-SUIT LVL 2 🔥 SCAR-L PHOENIX LVL 2 💖 UZI ROMANTIC LVL 3 🔫 UMP45/VECTOR LVL 3 🎖️ M12 M17 M18 M19 A13 A18 A19 MAX",
  "sku": "lv-73-blood-raven-x-suit-lvl-2-scar-l-phoenix-lvl-2-uzi-romantic-lvl",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile Account. ACCOUNT SPECIFICATIONS Level: 73 Cloth Set: 180 Collections: 51 Weapon Lab: 8 Royale Pass: M12 M17 M18 M19 A13 A18 A19 MAX EXCLUSIVES X-Suit Blood Raven Level 2 X-Suit Phoenixtra Level 1 Scar-L Phoenix Rising Level 2 UMP45 Rainbow Level 3 UZI Romantic Level 3 Vector Midnight Level 3 LOGIN DETAILS Login Email Linked Other Login: Empty What You’ll Get: Email Linked & Email Access Full Ownership Control Instant Delivery – Get Your Account Immediately After Purchase No Recovery Risk – Original Owner Cannot Recover The Account Why Choose US? Trusted Seller Since 2020 Affordable & Reliable Professional 24/7 Support If you have any questions or need assistance, feel free to contact us!",
+ "description": "PUBG Mobile Account. ACCOUNT SPECIFICATIONS Level: 73 Cloth Set: 180 Collections: 51 Weapon Lab: 8 Royale Pass: M12 M17 M18 M19 A13 A18 A19 MAX EXCLUSIVES X-Suit Blood Raven Level 2 X-Suit Phoenixtra Level 1 Scar-L Phoenix Rising Level 2 UMP45 Rainbow Level 3 UZI Romantic Level 3 Vector Midnight Level 3 LOGIN DETAILS Login Email Linked Other Login: Empty What You’ll Get: Email Linked & Email Access Full Ownership Control Instant Delivery – Get Your Account Immediately After Purchase No Recovery Risk – Original Owner Cannot Recover The Account Why Choose US? Affordable & Reliable Professional 24/7 Support",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-zx-25218866-20261119-03.webp",
   "https://www.digitalracer.store/images/uploads/digitalracer-zx-25218866-20261119-04.webp"
@@ -319,7 +319,41 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 ACCOUNT SPECIFICATIONS 🔥</p><p>🎮 Level: 73</p><p>👕 Cloth Set: 180</p><p>📦 Collections: 51</p><p>🔫 Weapon Lab: 8</p><p>👑 Royale Pass: M12 M17 M18 M19 A13 A18 A19 MAX</p><p>💎 EXCLUSIVES 💎</p><p>🦅 X-Suit Blood Raven Level 2</p><p>🔥 X-Suit Phoenixtra Level 1</p><p>🔥 Scar-L Phoenix Rising Level 2</p><p>🌈 UMP45 Rainbow Level 3</p><p>💖 UZI Romantic Level 3</p><p>🌙 Vector Midnight Level 3</p><p>🔒 LOGIN DETAILS 🔒</p><p>📧 Login Email Linked</p><p>⭕ Other Login: Empty</p><p>──────────────────────</p><p>🎁 What You’ll Get:</p><p>✅ Email Linked &amp; Email Access</p><p>🔑 Full Ownership Control</p><p>⚡ Instant Delivery – Get Your Account Immediately After Purchase</p><p>🛡️ No Recovery Risk – Original Owner Cannot Recover The Account</p><p>🏆 Why Choose US?</p><p>🏅 Trusted Seller Since 2020</p><p>💰 Affordable &amp; Reliable</p><p>💬 Professional 24/7 Support</p><p>📩 If you have any questions or need assistance, feel free to contact us!</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥 ACCOUNT SPECIFICATIONS 🔥
+ 
+🎮 Level: 73
+👕 Cloth Set: 180
+📦 Collections: 51
+🔫 Weapon Lab: 8
+👑 Royale Pass: M12 M17 M18 M19 A13 A18 A19 MAX
+ 
+💎 EXCLUSIVES 💎
+ 
+🦅 X-Suit Blood Raven Level 2
+🔥 X-Suit Phoenixtra Level 1
+🔥 Scar-L Phoenix Rising Level 2
+🌈 UMP45 Rainbow Level 3
+💖 UZI Romantic Level 3
+🌙 Vector Midnight Level 3
+ 
+🔒 LOGIN DETAILS 🔒
+ 
+📧 Login Email Linked
+⭕ Other Login: Empty
+ 
+──────────────────────
+ 
+🎁 What You’ll Get:
+ 
+✅ Email Linked &amp; Email Access
+🔑 Full Ownership Control
+⚡ Instant Delivery – Get Your Account Immediately After Purchase
+🛡️ No Recovery Risk – Original Owner Cannot Recover The Account
+ 
+🏆 Why Choose US?
+
+💰 Affordable &amp; Reliable
+💬 Professional 24/7 Support</div></div>
       </div>
     </div>
     
@@ -483,7 +517,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

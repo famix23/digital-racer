@@ -32,7 +32,7 @@
  "name": "Poseidon 5 🔥 3 M416 full 🔥 Inferno Helmet 🔥 Yellow Hair",
  "sku": "poseidon-5-3-m416-full-inferno-helmet-yellow-hair",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile Account. Poseidon 5 Transferable account, full rebind to buyer Rare items: Black Tee Rare items: Sports Shorts Rare items: Brigade Uniform Rare items: Demonic Horns Rare items: Inferno Helmet Rare items: Yellow Hair Upgradable weapons: M416 Hellseal 8 lvl (counter) Upgradable weapons: M416 Glacier 7 lvl (counter) Upgradable weapons: M416 Shoot 7 lvl (counter) Upgradable weapons: AKM Glacier 7 lvl Upgradable weapons: AKM Doomsday 5 lvl Upgradable weapons: UMP45 Frosty Dew 5 lvl Upgradable weapons: P90 Golden Claw 5 lvl Upgradable weapons: AWM Purple Avenger 5 lvl Upgradable weapons: M762 8-Bit Pony 5 lvl Upgradable weapons: AMR Scorching Blessing 4 lvl Delivery: manual, the seller sends the account details in the order chat (up to 8 hours).",
+ "description": "PUBG Mobile Account. Poseidon 5 Transferable account, full rebind to buyer Rare items: Black Tee Rare items: Sports Shorts Rare items: Brigade Uniform Rare items: Demonic Horns Rare items: Inferno Helmet Rare items: Yellow Hair Upgradable weapons: M416 Hellseal 8 lvl (counter) Upgradable weapons: M416 Glacier 7 lvl (counter) Upgradable weapons: M416 Shoot 7 lvl (counter) Upgradable weapons: AKM Glacier 7 lvl Upgradable weapons: AKM Doomsday 5 lvl Upgradable weapons: UMP45 Frosty Dew 5 lvl Upgradable weapons: P90 Golden Claw 5 lvl Upgradable weapons: AWM Purple Avenger 5 lvl Upgradable weapons: M762 8-Bit Pony 5 lvl Upgradable weapons: AMR Scorching Blessing 4 lvl Delivery: manual, the seller sends the account details (up to 8 hours).",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-account-8116582-01.jpg",
   "https://www.digitalracer.store/images/uploads/digitalracer-account-8116582-02.jpg",
@@ -322,7 +322,26 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 Poseidon 5</p><p>🔥 Transferable account, full rebind to buyer</p><p>🔥 Rare items: Black Tee</p><p>🔥 Rare items: Sports Shorts</p><p>🔥 Rare items: Brigade Uniform</p><p>🔥 Rare items: Demonic Horns</p><p>🔥 Rare items: Inferno Helmet</p><p>🔥 Rare items: Yellow Hair</p><p>🔥 Upgradable weapons: M416 Hellseal 8 lvl (counter)</p><p>🔥 Upgradable weapons: M416 Glacier 7 lvl (counter)</p><p>🔥 Upgradable weapons: M416 Shoot 7 lvl (counter)</p><p>🔥 Upgradable weapons: AKM Glacier 7 lvl</p><p>🔥 Upgradable weapons: AKM Doomsday 5 lvl</p><p>🔥 Upgradable weapons: UMP45 Frosty Dew 5 lvl</p><p>🔥 Upgradable weapons: P90 Golden Claw 5 lvl</p><p>🔥 Upgradable weapons: AWM Purple Avenger 5 lvl</p><p>🔥 Upgradable weapons: M762 8-Bit Pony 5 lvl</p><p>🔥 Upgradable weapons: AMR Scorching Blessing 4 lvl</p><p>🚚 Delivery: manual, the seller sends the account details in the order chat (up to 8 hours).</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥 Poseidon 5
+🔥 Transferable account, full rebind to buyer
+🔥 Rare items: Black Tee
+🔥 Rare items: Sports Shorts
+🔥 Rare items: Brigade Uniform
+🔥 Rare items: Demonic Horns
+🔥 Rare items: Inferno Helmet
+🔥 Rare items: Yellow Hair
+🔥 Upgradable weapons: M416 Hellseal 8 lvl (counter)
+🔥 Upgradable weapons: M416 Glacier 7 lvl (counter)
+🔥 Upgradable weapons: M416 Shoot 7 lvl (counter)
+🔥 Upgradable weapons: AKM Glacier 7 lvl
+🔥 Upgradable weapons: AKM Doomsday 5 lvl
+🔥 Upgradable weapons: UMP45 Frosty Dew 5 lvl
+🔥 Upgradable weapons: P90 Golden Claw 5 lvl
+🔥 Upgradable weapons: AWM Purple Avenger 5 lvl
+🔥 Upgradable weapons: M762 8-Bit Pony 5 lvl
+🔥 Upgradable weapons: AMR Scorching Blessing 4 lvl
+
+🚚 Delivery: manual, the seller sends the account details (up to 8 hours).</div></div>
       </div>
     </div>
     
@@ -488,7 +507,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

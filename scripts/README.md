@@ -66,3 +66,12 @@ in the public attestation. Record `seller_privacy_review` as true publicly and
 privately after review. The private evidence must attest OCR and QR screening for
 each exact published image. Quarantine any product with unresolved findings.
 Use the existing guarded Git pre-push workflow and verify actual live content.
+
+
+Run `test_catalog_public_privacy.py` on regenerated inventory, catalog feeds,
+search data and canonical HTML. Contextual checks flag directions to reseller
+profiles, external chats, review requests and disguised contacts. Validate
+ambiguous context before approving the exact deletion; preserve game facts and
+official DigitalRacer support. Legacy cleanup can use a deletion-only reviewed
+record for the same canonical URL. All other production changes continue to
+require full source and original image review.

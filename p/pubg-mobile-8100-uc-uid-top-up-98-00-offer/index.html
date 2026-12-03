@@ -32,7 +32,7 @@
  "name": "PUBG Mobile 8100 UC – UID Top-Up – $98.00 Offer",
  "sku": "pubg-mobile-8100-uc-uid-top-up-98-00-offer",
  "category": "PUBG Mobile UC Top-Up",
- "description": "PUBG Mobile UC Top-Up. How the purchase process works 1⃣ After payment, send us your UID. Please check it carefully before sending. If you don't know where to find it, contact us, and we'll help. 2⃣ The top-up is made directly to your game account. Restrictions Top-ups are not available for accounts in the following regions: Vietnam India Korea Taiwan Japan Carefully check the UID before sending. If a top-up is made to an account with an incorrect UID, a refund is not possible, as the service is considered rendered.",
+ "description": "PUBG Mobile UC Top-Up. How the purchase process works 1⃣ After payment, send us your UID. Please check it carefully before sending. 2⃣ The top-up is made directly to your game account. Restrictions Top-ups are not available for accounts in the following regions: Vietnam India Korea Taiwan Japan Carefully check the UID before sending. If a top-up is made to an account with an incorrect UID, a refund is not possible, as the service is considered rendered.",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-uc-zx-23570012-01.webp"
  ],
@@ -318,7 +318,19 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>📜 How the purchase process works</p><p>1️⃣ After payment, send us your UID. Please check it carefully before sending. If you don&#x27;t know where to find it, contact us, and we&#x27;ll help.</p><p>2️⃣ The top-up is made directly to your game account.</p><p>🚫 Restrictions</p><p>Top-ups are not available for accounts in the following regions:</p><p>Vietnam</p><p>India</p><p>Korea</p><p>Taiwan</p><p>Japan</p><p>⚠️ Carefully check the UID before sending. If a top-up is made to an account with an incorrect UID, a refund is not possible, as the service is considered rendered.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">📜 How the purchase process works
+1️⃣ After payment, send us your UID. Please check it carefully before sending. 
+2️⃣ The top-up is made directly to your game account.
+ 
+🚫 Restrictions
+Top-ups are not available for accounts in the following regions:
+Vietnam
+India
+Korea
+Taiwan
+Japan
+ 
+⚠️ Carefully check the UID before sending. If a top-up is made to an account with an incorrect UID, a refund is not possible, as the service is considered rendered.</div></div>
       </div>
     </div>
     
@@ -482,7 +494,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

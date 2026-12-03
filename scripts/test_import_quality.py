@@ -8,9 +8,11 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 from catalog_seller_privacy import findings as privacy_findings
+from catalog_privacy_repairs import verified_repairs
 
 ROOT = Path(__file__).resolve().parents[1]
 ATTESTATIONS = ROOT / "scripts" / "import-quality-evidence.json"
+PRIVACY_REPAIRS = ROOT / "scripts" / "catalog-privacy-repairs.json"
 GENERIC_DESCRIPTION = re.compile(
     r"(?:[0-9]{1,8}|see (?:product )?title|details (?:coming soon|available on request)|"
     r"contact (?:us|seller) for details|check picture.*|don.t miss this great account|"
@@ -80,7 +82,7 @@ def image_hashes(root, row):
     return result
 
 
-def issues(root, before, after, evidence, routes):
+def issues(root, before, after, evidence, routes, approved_repairs=()):
     older = Counter(product_hash(row) for row in before)
     ids = Counter(row.get("supplier_listing_id") for row in after if row.get("supplier_listing_id"))
     paths = Counter(uri for row in after for uri in set([row.get("thumbnail"), *(row.get("gallery") or [])]))
@@ -89,6 +91,8 @@ def issues(root, before, after, evidence, routes):
         fingerprint = product_hash(row)
         if older[fingerprint]:
             older[fingerprint] -= 1
+            continue
+        if fingerprint in approved_repairs:
             continue
         key = row.get("supplier_listing_id")
         try:
@@ -146,7 +150,11 @@ def main():
     evidence = json.loads(ATTESTATIONS.read_text(encoding="utf-8"))
     if len(after) != len(routes):
         raise SystemExit("Inventory and canonical index have different counts")
-    errors = list(issues(ROOT, before, after, evidence, routes))
+    records = json.loads(PRIVACY_REPAIRS.read_text(encoding="utf-8"))
+    old_routes = json.loads(subprocess.check_output(
+        ["git", "-C", str(ROOT), "show", args.base + ":p/index.json"]))
+    approved = verified_repairs(before, old_routes, after, routes, records, product_hash)
+    errors = list(issues(ROOT, before, after, evidence, routes, approved))
     if errors:
         raise SystemExit("\n".join(errors))
     print("Catalog quality gate passed")

@@ -32,7 +32,7 @@
  "name": "Scarp Level 5 Account with Risen Phoenix & Mythical Skins 🌟🔥✨",
  "sku": "scarp-level-5-account-with-risen-phoenix-mythical-skins",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile Account. This account is advertised with a Scarp item at level 5, a Risen Phoenix cosmetic and mythic skins. The stored player level is 45 with highest tier Gold. Ask the seller to identify the exact Scarp and Risen Phoenix items on current screenshots, show the mythic collection and confirm how access and existing bindings will be transferred.",
+ "description": "PUBG Mobile Account. This account is advertised with a Scarp item at level 5, a Risen Phoenix cosmetic and mythic skins. The stored player level is 45 with highest tier Gold.",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-account-8116596-01.jpg",
   "https://www.digitalracer.store/images/uploads/digitalracer-account-8116596-02.jpg",
@@ -321,7 +321,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>This account is advertised with a Scarp item at level 5, a Risen Phoenix cosmetic and mythic skins. The stored player level is 45 with highest tier Gold. Ask the seller to identify the exact Scarp and Risen Phoenix items on current screenshots, show the mythic collection and confirm how access and existing bindings will be transferred.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">This account is advertised with a Scarp item at level 5, a Risen Phoenix cosmetic and mythic skins. The stored player level is 45 with highest tier Gold.</div></div>
       </div>
     </div>
     
@@ -487,7 +487,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

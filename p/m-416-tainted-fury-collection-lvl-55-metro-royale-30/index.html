@@ -32,7 +32,7 @@
  "name": "M-416 Tainted Fury ✨ Collection lvl 55 ✨ Metro Royale 30",
  "sku": "m-416-tainted-fury-collection-lvl-55-metro-royale-30",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile Account. Account has M-416 Tainted Fury Collection level 55 Metro Royale level 30 Game ID removed 80 Mythical champions 395 Legendary champions 433 Epic champions 21 Upgradable weapons 30 Titles 3 Pets 36 Mythical emotes 6 Buggies 2 UAZ 2 Sedans (1 upgradable) 3 Purchased characters 14 Planes 3 Mythical backpacks Complete INVASION set MK-14 Phoenix Song Bandana and many rare collaborations Delivery: manual, the seller sends the account details in the order chat (up to 3 hours).",
+ "description": "PUBG Mobile Account. Account has M-416 Tainted Fury Collection level 55 Metro Royale level 30 Game ID removed 80 Mythical champions 395 Legendary champions 433 Epic champions 21 Upgradable weapons 30 Titles 3 Pets 36 Mythical emotes 6 Buggies 2 UAZ 2 Sedans (1 upgradable) 3 Purchased characters 14 Planes 3 Mythical backpacks Complete INVASION set MK-14 Phoenix Song Bandana and many rare collaborations Delivery: manual, the seller sends the account details (up to 3 hours).",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-account-7846340-01.jpg",
   "https://www.digitalracer.store/images/uploads/digitalracer-account-7846340-02.jpg",
@@ -322,7 +322,28 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 Account has M-416 Tainted Fury</p><p>🔥 Collection level 55</p><p>🔥 Metro Royale level 30</p><p>🔥 Game ID removed</p><p>🔥 80 Mythical champions</p><p>🔥 395 Legendary champions</p><p>🔥 433 Epic champions</p><p>🔥 21 Upgradable weapons</p><p>🔥 30 Titles</p><p>🔥 3 Pets</p><p>🔥 36 Mythical emotes</p><p>🔥 6 Buggies</p><p>🔥 2 UAZ</p><p>🔥 2 Sedans (1 upgradable)</p><p>🔥 3 Purchased characters</p><p>🔥 14 Planes</p><p>🔥 3 Mythical backpacks</p><p>🔥 Complete INVASION set</p><p>🔥 MK-14 Phoenix Song</p><p>🔥 Bandana and many rare collaborations</p><p>🚚 Delivery: manual, the seller sends the account details in the order chat (up to 3 hours).</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥 Account has M-416 Tainted Fury
+🔥 Collection level 55
+🔥 Metro Royale level 30
+🔥 Game ID removed
+🔥 80 Mythical champions
+🔥 395 Legendary champions
+🔥 433 Epic champions
+🔥 21 Upgradable weapons
+🔥 30 Titles
+🔥 3 Pets
+🔥 36 Mythical emotes
+🔥 6 Buggies
+🔥 2 UAZ
+🔥 2 Sedans (1 upgradable)
+🔥 3 Purchased characters
+🔥 14 Planes
+🔥 3 Mythical backpacks
+🔥 Complete INVASION set
+🔥 MK-14 Phoenix Song
+🔥 Bandana and many rare collaborations
+
+🚚 Delivery: manual, the seller sends the account details (up to 3 hours).</div></div>
       </div>
     </div>
     
@@ -487,7 +508,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

@@ -32,7 +32,7 @@
  "name": "🔥 10K Mix Popularity Sale 🎁 End Time Snipe Possible ✅",
  "sku": "10k-mix-popularity-sale-end-time-snipe-possible",
  "category": "PUBG Mobile In-Game Item",
- "description": "PUBG Mobile Popularity Service Available • Fast & Safe Delivery • Last Minute Snipe Available • Trusted Service • Competitive Price • Smooth Transfer Process • Instant Response Available For: • Popularity Battle • Last Minute Wins Contact Before Purchase Serious Buyers Only",
+ "description": "PUBG Mobile Popularity Service Available • Fast & Safe Delivery • Last Minute Snipe Available • Trusted Service • Competitive Price • Smooth Transfer Process • Instant Response Available For: • Popularity Battle • Last Minute Wins Serious Buyers Only",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-item-450276-01.png"
  ],
@@ -318,7 +318,20 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG Mobile Popularity Service Available</p><p>• Fast &amp; Safe Delivery</p><p>• Last Minute Snipe Available</p><p>• Trusted Service</p><p>• Competitive Price</p><p>• Smooth Transfer Process</p><p>• Instant Response</p><p>Available For:</p><p>• Popularity Battle</p><p>• Last Minute Wins</p><p>Contact Before Purchase</p><p>Serious Buyers Only</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">PUBG Mobile Popularity Service Available
+
+• Fast &amp; Safe Delivery
+• Last Minute Snipe Available
+• Trusted Service
+• Competitive Price
+• Smooth Transfer Process
+• Instant Response
+
+Available For:
+• Popularity Battle
+• Last Minute Wins
+
+Serious Buyers Only</div></div>
       </div>
     </div>
     
@@ -482,7 +495,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

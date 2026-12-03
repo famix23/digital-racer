@@ -32,7 +32,7 @@
  "name": "Exclusive Account ✨ 2 X-SUITs ✨ 1 Golden Naruto Costume ✨ Many Mythicals",
  "sku": "exclusive-account-2-x-suits-1-golden-naruto-costume-many-mythicals",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile Account. Exclusive account 1 Golden Naruto Costume 2 X-SUITs Many Mythical champions Full Invasion costume Multiple upgradable weapons Scaler skin from X-SUIT costume level 3 Delivery: manual, the seller sends the account details in the order chat (up to 3 hours).",
+ "description": "PUBG Mobile Account. Exclusive account 1 Golden Naruto Costume 2 X-SUITs Many Mythical champions Full Invasion costume Multiple upgradable weapons Scaler skin from X-SUIT costume level 3 Delivery: manual, the seller sends the account details (up to 3 hours).",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-account-7846346-01.jpg",
   "https://www.digitalracer.store/images/uploads/digitalracer-account-7846346-02.jpg"
@@ -319,7 +319,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 Exclusive account</p><p>🔥 1 Golden Naruto Costume</p><p>🔥 2 X-SUITs</p><p>🔥 Many Mythical champions</p><p>🔥 Full Invasion costume</p><p>🔥 Multiple upgradable weapons</p><p>🔥 Scaler skin from X-SUIT costume level 3</p><p>🚚 Delivery: manual, the seller sends the account details in the order chat (up to 3 hours).</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥 Exclusive account
+🔥 1 Golden Naruto Costume
+🔥 2 X-SUITs
+🔥 Many Mythical champions
+🔥 Full Invasion costume
+🔥 Multiple upgradable weapons
+🔥 Scaler skin from X-SUIT costume level 3
+
+🚚 Delivery: manual, the seller sends the account details (up to 3 hours).</div></div>
       </div>
     </div>
     
@@ -484,7 +492,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

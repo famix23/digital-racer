@@ -32,7 +32,7 @@
  "name": "Account 🔥 56 collections 🔥 Glacier lvl 5 🔥 MK Golden 🔥 5 materials",
  "sku": "account-56-collections-glacier-lvl-5-mk-golden-5-materials",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile Account. Glacier lvl 5 5 materials MK Golden MK Baby Neillun Honor costume not gold Raven lvl 1 Emote: Run No information about Google or phone bindings provided Delivery: manual, the seller sends the account details in the order chat (up to 8 hours).",
+ "description": "PUBG Mobile Account. Glacier lvl 5 5 materials MK Golden MK Baby Neillun Honor costume not gold Raven lvl 1 Emote: Run No information about Google or phone bindings provided Delivery: manual, the seller sends the account details (up to 8 hours).",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-account-8116630-01.jpg",
   "https://www.digitalracer.store/images/uploads/digitalracer-account-8116630-02.jpg",
@@ -322,7 +322,16 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>💎 Glacier lvl 5</p><p>💎 5 materials</p><p>💎 MK Golden</p><p>💎 MK Baby Neillun</p><p>💎 Honor costume not gold</p><p>💎 Raven lvl 1</p><p>💎 Emote: Run</p><p>💎 No information about Google or phone bindings provided</p><p>🚚 Delivery: manual, the seller sends the account details in the order chat (up to 8 hours).</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">💎 Glacier lvl 5
+💎 5 materials
+💎 MK Golden
+💎 MK Baby Neillun
+💎 Honor costume not gold
+💎 Raven lvl 1
+💎 Emote: Run
+💎 No information about Google or phone bindings provided
+
+🚚 Delivery: manual, the seller sends the account details (up to 8 hours).</div></div>
       </div>
     </div>
     
@@ -488,7 +497,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

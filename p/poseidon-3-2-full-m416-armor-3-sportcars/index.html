@@ -32,7 +32,7 @@
  "name": "Poseidon 3 🔥 2 Full M416 🔥 Armor 🔥 3 Sportcars",
  "sku": "poseidon-3-2-full-m416-armor-3-sportcars",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile Account. Poseidon 3 Upgradable weapons: M416 Glacier 7 lvl M416 Shoot 7 lvl M416 Seal of Abyss 5 lvl AKM Glacier 4 lvl SCAR-L Powerful Bass 4 lvl Groza Evening Aria 4 lvl M24 Deadly Melody 4 lvl PP-19 Bizon Shining Chameleon 4 lvl UMP45 Glacier 3 lvl AUG Roar of Abyss 3 lvl Delivery: manual, the seller sends the account details in the order chat (up to 8 hours).",
+ "description": "PUBG Mobile Account. Poseidon 3 Upgradable weapons: M416 Glacier 7 lvl M416 Shoot 7 lvl M416 Seal of Abyss 5 lvl AKM Glacier 4 lvl SCAR-L Powerful Bass 4 lvl Groza Evening Aria 4 lvl M24 Deadly Melody 4 lvl PP-19 Bizon Shining Chameleon 4 lvl UMP45 Glacier 3 lvl AUG Roar of Abyss 3 lvl Delivery: manual, the seller sends the account details (up to 8 hours).",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-account-8116590-01.jpg",
   "https://www.digitalracer.store/images/uploads/digitalracer-account-8116590-02.jpg",
@@ -322,7 +322,20 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 Poseidon 3</p><p>🔥 Upgradable weapons:</p><p>🔥 M416 Glacier 7 lvl</p><p>🔥 M416 Shoot 7 lvl</p><p>🔥 M416 Seal of Abyss 5 lvl</p><p>🔥 AKM Glacier 4 lvl</p><p>🔥 SCAR-L Powerful Bass 4 lvl</p><p>🔥 Groza Evening Aria 4 lvl</p><p>🔥 M24 Deadly Melody 4 lvl</p><p>🔥 PP-19 Bizon Shining Chameleon 4 lvl</p><p>🔥 UMP45 Glacier 3 lvl</p><p>🔥 AUG Roar of Abyss 3 lvl</p><p>🚚 Delivery: manual, the seller sends the account details in the order chat (up to 8 hours).</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥 Poseidon 3
+🔥 Upgradable weapons:
+🔥 M416 Glacier 7 lvl
+🔥 M416 Shoot 7 lvl
+🔥 M416 Seal of Abyss 5 lvl
+🔥 AKM Glacier 4 lvl
+🔥 SCAR-L Powerful Bass 4 lvl
+🔥 Groza Evening Aria 4 lvl
+🔥 M24 Deadly Melody 4 lvl
+🔥 PP-19 Bizon Shining Chameleon 4 lvl
+🔥 UMP45 Glacier 3 lvl
+🔥 AUG Roar of Abyss 3 lvl
+
+🚚 Delivery: manual, the seller sends the account details (up to 8 hours).</div></div>
       </div>
     </div>
     
@@ -488,7 +501,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

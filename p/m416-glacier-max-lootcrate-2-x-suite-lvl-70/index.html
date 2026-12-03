@@ -32,7 +32,7 @@
  "name": "M416 Glacier Max (LootCrate) ⸱ 2 X-Suite ⸱ Lvl 70",
  "sku": "m416-glacier-max-lootcrate-2-x-suite-lvl-70",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile Account. M416 Glacier Max(LootCreat) Akm Lvl 4 (KillMsg) Uzi Lvl 4 (KillMsg) Ump Lvl 4 (KillMsg) Scarl Lvl 4(KillMsg) Igneis X-Suite Lvl 2 Anukhra X-Suite Lvl 1 Mythic Fashion Title 87, Lvl 70 Glacier Set, Mythic Helmet/Bag 4 Uza, 2 Daica Skin, Wolf/Loin Pet Rename Card, Mythic Lobby Perm Middle east Rank Platinum Sever/Region Change Possible Login Single Email Fresh Email Changed Possible Feel free to contact in case of any issues Buy now on whatsapp number +923454342911",
+ "description": "PUBG Mobile Account. M416 Glacier Max(LootCreat) Akm Lvl 4 (KillMsg) Uzi Lvl 4 (KillMsg) Ump Lvl 4 (KillMsg) Scarl Lvl 4(KillMsg) Igneis X-Suite Lvl 2 Anukhra X-Suite Lvl 1 Mythic Fashion Title 87, Lvl 70 Glacier Set, Mythic Helmet/Bag 4 Uza, 2 Daica Skin, Wolf/Loin Pet Rename Card, Mythic Lobby Perm Middle east Rank Platinum Sever/Region Change Possible Login Single Email Fresh Email Changed Possible Buy now on whatsapp number +923454342911",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-accounts-only-zx-24591791-20261126-02.webp"
  ],
@@ -318,7 +318,23 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>M416 Glacier Max(LootCreat)</p><p>Akm Lvl 4 (KillMsg)</p><p>Uzi Lvl 4 (KillMsg)</p><p>Ump Lvl 4 (KillMsg)</p><p>Scarl Lvl 4(KillMsg)</p><p>Igneis X-Suite Lvl 2</p><p>Anukhra X-Suite Lvl 1</p><p>Mythic Fashion Title 87&quot;Lvl 70</p><p>Glacier Set&quot;Mythic Helmet/Bag</p><p>4 Uza&quot;2 Daica Skin&quot;Wolf/Loin Pet</p><p>Rename Card&quot;Mythic Lobby Perm</p><p>Middle east Rank Platinum</p><p>Sever/Region Change Possible</p><p>Login Single Email Fresh</p><p>Email Changed Possible</p><p>Feel free to contact in case of any issues</p><p>Buy now on whatsapp number +923454342911</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">M416 Glacier Max(LootCreat)
+Akm Lvl 4 (KillMsg)
+Uzi Lvl 4 (KillMsg)
+Ump Lvl 4 (KillMsg)
+Scarl Lvl 4(KillMsg)
+Igneis X-Suite Lvl 2
+Anukhra X-Suite Lvl 1
+Mythic Fashion Title 87&quot;Lvl 70
+Glacier Set&quot;Mythic Helmet/Bag
+4 Uza&quot;2 Daica Skin&quot;Wolf/Loin Pet
+Rename Card&quot;Mythic Lobby Perm
+Middle east Rank Platinum 
+Sever/Region Change Possible 
+Login Single Email Fresh 
+Email Changed Possible 
+
+Buy now on whatsapp number +923454342911</div></div>
       </div>
     </div>
     
@@ -482,7 +498,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

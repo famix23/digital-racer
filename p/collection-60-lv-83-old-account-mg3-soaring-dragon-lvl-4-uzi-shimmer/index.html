@@ -32,7 +32,7 @@
  "name": "COLLECTION 60 🧬 LV 83 📜 OLD ACCOUNT 🐉 MG3 SOARING DRAGON LVL 4 ✨ UZI SHIMMER LVL 4 🧙‍♂️ WANDERER SET 👕 SET 280 ✨ MF 79/300",
  "sku": "collection-60-lv-83-old-account-mg3-soaring-dragon-lvl-4-uzi-shimmer",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile Account. ACCOUNT SPECIFICATIONS Level: 83 Cloth Set: 280 Collections: 60 Weapon Lab: 10 Royale Pass: S10 S11 S12 S13 S14 S16 S17 S18 S19 M3 M4 M5 M6 M7 M8 M9 M10 M11 M13 M14 M17 M19 A1 A2 A3 A5 A7 MAX EXCLUSIVES MG3 Soaring Dragon Level 4 (Killmess) UZI Shimmer Level 4 (Killmess) Wanderer Set LOGIN DETAILS Login Email Linked Other Login: Empty What You’ll Get: Email Linked & Email Access Full Ownership Control Instant Delivery – Get Your Account Immediately After Purchase No Recovery Risk – Original Owner Cannot Recover The Account If you have any questions or need assistance, feel free to contact us!",
+ "description": "PUBG Mobile Account. ACCOUNT SPECIFICATIONS Level: 83 Cloth Set: 280 Collections: 60 Weapon Lab: 10 Royale Pass: S10 S11 S12 S13 S14 S16 S17 S18 S19 M3 M4 M5 M6 M7 M8 M9 M10 M11 M13 M14 M17 M19 A1 A2 A3 A5 A7 MAX EXCLUSIVES MG3 Soaring Dragon Level 4 (Killmess) UZI Shimmer Level 4 (Killmess) Wanderer Set LOGIN DETAILS Login Email Linked Other Login: Empty What You’ll Get: Email Linked & Email Access Full Ownership Control Instant Delivery – Get Your Account Immediately After Purchase No Recovery Risk – Original Owner Cannot Recover The Account",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-account-24819379-02.webp",
   "https://www.digitalracer.store/images/uploads/digitalracer-account-24819379-03.webp",
@@ -321,7 +321,33 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 ACCOUNT SPECIFICATIONS 🔥</p><p>🎮 Level: 83</p><p>👕 Cloth Set: 280</p><p>📦 Collections: 60</p><p>🔫 Weapon Lab: 10</p><p>👑 Royale Pass: S10 S11 S12 S13 S14 S16 S17 S18 S19 M3 M4 M5 M6 M7 M8 M9 M10 M11 M13 M14 M17 M19 A1 A2 A3 A5 A7 MAX</p><p>💎 EXCLUSIVES 💎</p><p>🐉 MG3 Soaring Dragon Level 4 (Killmess)</p><p>✨ UZI Shimmer Level 4 (Killmess)</p><p>🧙‍♂️ Wanderer Set</p><p>🔒 LOGIN DETAILS 🔒</p><p>📧 Login Email Linked</p><p>⭕ Other Login: Empty</p><p>──────────────────────</p><p>🎁 What You’ll Get:</p><p>✅ Email Linked &amp; Email Access</p><p>🔑 Full Ownership Control</p><p>⚡ Instant Delivery – Get Your Account Immediately After Purchase</p><p>🛡️ No Recovery Risk – Original Owner Cannot Recover The Account</p><p>📩 If you have any questions or need assistance, feel free to contact us!</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">🔥 ACCOUNT SPECIFICATIONS 🔥
+
+🎮 Level: 83
+👕 Cloth Set: 280
+📦 Collections: 60
+🔫 Weapon Lab: 10
+👑 Royale Pass: S10 S11 S12 S13 S14 S16 S17 S18 S19 M3 M4 M5 M6 M7 M8 M9 M10 M11 M13 M14 M17 M19 A1 A2 A3 A5 A7 MAX
+
+💎 EXCLUSIVES 💎
+
+🐉 MG3 Soaring Dragon Level 4 (Killmess)
+✨ UZI Shimmer Level 4 (Killmess)
+🧙‍♂️ Wanderer Set
+
+🔒 LOGIN DETAILS 🔒
+
+📧 Login Email Linked
+⭕ Other Login: Empty
+
+──────────────────────
+
+🎁 What You’ll Get:
+
+✅ Email Linked &amp; Email Access
+🔑 Full Ownership Control
+⚡ Instant Delivery – Get Your Account Immediately After Purchase
+🛡️ No Recovery Risk – Original Owner Cannot Recover The Account</div></div>
       </div>
     </div>
     
@@ -485,7 +511,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

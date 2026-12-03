@@ -32,7 +32,7 @@
  "name": "67 LVL 🔥 Tautara 🔥 Inferno Helmet 🔥 Mummy 🔥 2 M416 🔥 Face/Braids",
  "sku": "67-lvl-tautara-inferno-helmet-mummy-2-m416-face-braids",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile Account. Account level 67 Bindings: / + / Email / Phone (change) X-SUIT Raven Golden suit Ice Bride Mummy Guide to the Afterlife Myth suit Shooter Myth suit Dark Killer Myth helmet Inferno Myth mask Invasion Demonic Horns Angelic Halo Top Ranger White Myth backpack Raven Backpack Jester Pants Urban Walker Face/Braids Tautara Upgradable weapons M416 Rev of the Lizard 7lvl M416 Jester 5lvl with attachments QBZ Glacier 7lvl M762 8-bit Pony 5lvl SCAR Blood Demon 4lvl Bison Shining Chameleon 4lvl Delivery: manual, the seller sends the account details in the order chat (up to 8 hours).",
+ "description": "PUBG Mobile Account. Account level 67 Bindings: / + / Email / Phone (change) X-SUIT Raven Golden suit Ice Bride Mummy Guide to the Afterlife Myth suit Shooter Myth suit Dark Killer Myth helmet Inferno Myth mask Invasion Demonic Horns Angelic Halo Top Ranger White Myth backpack Raven Backpack Jester Pants Urban Walker Face/Braids Tautara Upgradable weapons M416 Rev of the Lizard 7lvl M416 Jester 5lvl with attachments QBZ Glacier 7lvl M762 8-bit Pony 5lvl SCAR Blood Demon 4lvl Bison Shining Chameleon 4lvl Delivery: manual, the seller sends the account details (up to 8 hours).",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-account-8116583-01.jpg",
   "https://www.digitalracer.store/images/uploads/digitalracer-account-8116583-02.jpg",
@@ -321,7 +321,33 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>✨ Account level 67</p><p>✨ Bindings: / + / Email / Phone (change)</p><p>✨ X-SUIT Raven</p><p>✨ Golden suit Ice Bride</p><p>✨ Mummy</p><p>✨ Guide to the Afterlife</p><p>✨ Myth suit Shooter</p><p>✨ Myth suit Dark Killer</p><p>✨ Myth helmet Inferno</p><p>✨ Myth mask Invasion</p><p>✨ Demonic Horns</p><p>✨ Angelic Halo</p><p>✨ Top Ranger White</p><p>✨ Myth backpack Raven</p><p>✨ Backpack Jester</p><p>✨ Pants Urban Walker</p><p>✨ Face/Braids</p><p>✨ Tautara</p><p>✨ Upgradable weapons</p><p>✨ M416 Rev of the Lizard 7lvl</p><p>✨ M416 Jester 5lvl with attachments</p><p>✨ QBZ Glacier 7lvl</p><p>✨ M762 8-bit Pony 5lvl</p><p>✨ SCAR Blood Demon 4lvl</p><p>✨ Bison Shining Chameleon 4lvl</p><p>🚚 Delivery: manual, the seller sends the account details in the order chat (up to 8 hours).</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">✨ Account level 67
+✨ Bindings: / + / Email / Phone (change)
+✨ X-SUIT Raven
+✨ Golden suit Ice Bride
+✨ Mummy
+✨ Guide to the Afterlife
+✨ Myth suit Shooter
+✨ Myth suit Dark Killer
+✨ Myth helmet Inferno
+✨ Myth mask Invasion
+✨ Demonic Horns
+✨ Angelic Halo
+✨ Top Ranger White
+✨ Myth backpack Raven
+✨ Backpack Jester
+✨ Pants Urban Walker
+✨ Face/Braids
+✨ Tautara
+✨ Upgradable weapons
+✨ M416 Rev of the Lizard 7lvl
+✨ M416 Jester 5lvl with attachments
+✨ QBZ Glacier 7lvl
+✨ M762 8-bit Pony 5lvl
+✨ SCAR Blood Demon 4lvl
+✨ Bison Shining Chameleon 4lvl
+
+🚚 Delivery: manual, the seller sends the account details (up to 8 hours).</div></div>
       </div>
     </div>
     
@@ -487,7 +513,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

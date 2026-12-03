@@ -32,7 +32,7 @@
  "name": "Raven 4 🔥 FULL Mk14 Dragon 🔥 3 FULL M416 (final form) 🔥 Braid skins 🔥 Bentley",
  "sku": "raven-4-full-mk14-dragon-3-full-m416-final-form-braid-skins-bentley",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile Account. X Suits Raven 4 X Suits Phoenix 2 X Suits Enchanting Flora 2 X Suits Multicolor 2 Upgradable weapons Mk14 Dragon Domination 6 M416 Silver Guru 6 M416 Smoldering Rage 6 M416 Jester 5 (final form) AKM Codebreaker 4 Mk14 Galactic 4 M762 Bone Carving 4 UMP45 Soul Reaper 4 AWM Requiem of Valor 4 Asiro Mine 4 Thompson Candy Cane 4 M762 8-bit Pony 4 UMP45 EMP 4 Delivery: manual, the seller sends the account details in the order chat (up to 8 hours).",
+ "description": "PUBG Mobile Account. X Suits Raven 4 X Suits Phoenix 2 X Suits Enchanting Flora 2 X Suits Multicolor 2 Upgradable weapons Mk14 Dragon Domination 6 M416 Silver Guru 6 M416 Smoldering Rage 6 M416 Jester 5 (final form) AKM Codebreaker 4 Mk14 Galactic 4 M762 Bone Carving 4 UMP45 Soul Reaper 4 AWM Requiem of Valor 4 Asiro Mine 4 Thompson Candy Cane 4 M762 8-bit Pony 4 UMP45 EMP 4 Delivery: manual, the seller sends the account details (up to 8 hours).",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-account-8116589-bentley-cover.png",
   "https://www.digitalracer.store/images/uploads/digitalracer-account-8116589-01.jpg",
@@ -322,7 +322,25 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>✨ X Suits Raven 4</p><p>✨ X Suits Phoenix 2</p><p>✨ X Suits Enchanting Flora 2</p><p>✨ X Suits Multicolor 2</p><p>✨ Upgradable weapons Mk14 Dragon Domination 6</p><p>✨ M416 Silver Guru 6</p><p>✨ M416 Smoldering Rage 6</p><p>✨ M416 Jester 5 (final form)</p><p>✨ AKM Codebreaker 4</p><p>✨ Mk14 Galactic 4</p><p>✨ M762 Bone Carving 4</p><p>✨ UMP45 Soul Reaper 4</p><p>✨ AWM Requiem of Valor 4</p><p>✨ Asiro Mine 4</p><p>✨ Thompson Candy Cane 4</p><p>✨ M762 8-bit Pony 4</p><p>✨ UMP45 EMP 4</p><p>🚚 Delivery: manual, the seller sends the account details in the order chat (up to 8 hours).</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">✨ X Suits Raven 4
+✨ X Suits Phoenix 2
+✨ X Suits Enchanting Flora 2
+✨ X Suits Multicolor 2
+✨ Upgradable weapons Mk14 Dragon Domination 6
+✨ M416 Silver Guru 6
+✨ M416 Smoldering Rage 6
+✨ M416 Jester 5 (final form)
+✨ AKM Codebreaker 4
+✨ Mk14 Galactic 4
+✨ M762 Bone Carving 4
+✨ UMP45 Soul Reaper 4
+✨ AWM Requiem of Valor 4
+✨ Asiro Mine 4
+✨ Thompson Candy Cane 4
+✨ M762 8-bit Pony 4
+✨ UMP45 EMP 4
+
+🚚 Delivery: manual, the seller sends the account details (up to 8 hours).</div></div>
       </div>
     </div>
     
@@ -488,7 +506,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

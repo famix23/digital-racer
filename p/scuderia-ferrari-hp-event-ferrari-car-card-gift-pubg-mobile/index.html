@@ -32,7 +32,7 @@
  "name": "🎁 Scuderia Ferrari HP Event | Ferrari Car Card Gift | PUBG MOBILE",
  "sku": "scuderia-ferrari-hp-event-ferrari-car-card-gift-pubg-mobile",
  "category": "PUBG Mobile Car Skin Card",
- "description": "PUBG MOBILE New Ferrari Event – Ferrari Car Card Delivery Get your Ferrari Car Card quickly and safely for the latest PUBG MOBILE Ferrari Event. How It Works: Your PUBG MOBILE account will be added to our friend list. A 72-hour (3-day) waiting period is required before gifting, as per PUBG MOBILE's gifting system. After the waiting period ends, your Ferrari Car Card will be sent as a gift immediately. Important: Please provide your correct PUBG UID. Make sure your friend list has an available slot. Do not remove us from your friend list during the 72-hour waiting period. Delivery is guaranteed after the friend timer is completed. If you have any questions, feel free to contact us before placing your order.",
+ "description": "PUBG MOBILE New Ferrari Event – Ferrari Car Card Delivery Get your Ferrari Car Card quickly and safely for the latest PUBG MOBILE Ferrari Event. How It Works: Your PUBG MOBILE account will be added to our friend list. A 72-hour (3-day) waiting period is required before gifting, as per PUBG MOBILE's gifting system. After the waiting period ends, your Ferrari Car Card will be sent as a gift immediately. Important: Please provide your correct PUBG UID. Make sure your friend list has an available slot. Do not remove us from your friend list during the 72-hour waiting period. Delivery is guaranteed after the friend timer is completed.",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-item-576179-01.png"
  ],
@@ -318,7 +318,22 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>PUBG MOBILE New Ferrari Event – Ferrari Car Card Delivery</p><p>Get your Ferrari Car Card quickly and safely for the latest PUBG MOBILE Ferrari Event.</p><p>How It Works:</p><p>Your PUBG MOBILE account will be added to our friend list.</p><p>A 72-hour (3-day) waiting period is required before gifting, as per PUBG MOBILE&#x27;s gifting system.</p><p>After the waiting period ends, your Ferrari Car Card will be sent as a gift immediately.</p><p>Important:</p><p>Please provide your correct PUBG UID.</p><p>Make sure your friend list has an available slot.</p><p>Do not remove us from your friend list during the 72-hour waiting period.</p><p>Delivery is guaranteed after the friend timer is completed.</p><p>If you have any questions, feel free to contact us before placing your order.</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">PUBG MOBILE New Ferrari Event – Ferrari Car Card Delivery
+
+Get your Ferrari Car Card quickly and safely for the latest PUBG MOBILE Ferrari Event.
+
+How It Works:
+
+Your PUBG MOBILE account will be added to our friend list.
+A 72-hour (3-day) waiting period is required before gifting, as per PUBG MOBILE&#x27;s gifting system.
+After the waiting period ends, your Ferrari Car Card will be sent as a gift immediately.
+
+Important:
+
+Please provide your correct PUBG UID.
+Make sure your friend list has an available slot.
+Do not remove us from your friend list during the 72-hour waiting period.
+Delivery is guaranteed after the friend timer is completed.</div></div>
       </div>
     </div>
     
@@ -482,7 +497,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

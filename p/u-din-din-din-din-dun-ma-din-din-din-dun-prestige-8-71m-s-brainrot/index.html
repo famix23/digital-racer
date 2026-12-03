@@ -32,7 +32,7 @@
  "name": "⚡ U Din Din Din Din Dun Ma Din Din Din Dun | Prestige | 8.71M/s |  Brainrot Royale 🔥",
  "sku": "u-din-din-din-din-dun-ma-din-din-din-dun-prestige-8-71m-s-brainrot",
  "category": "PUBG Mobile In-Game Item",
- "description": "Game: PUBG Mobile U Din Din Din Din Dun Ma Din Din Din Dun | Prestige | 8.71M/s | Brainrot Royale U DIN DIN DIN DIN DUN MA DIN DIN DIN DUN Place your order and provide your Game ID (UID) for delivery. Listed delivery time: 1–5 mins. Need any Brainrot from Prestige, Bell, or Laser gallery? Message us with its name or photo and we'll try to get it ASAP! Figures for income or billion-value prices above refer to in-game resources, not real money. The purchase price is the listed USD price. Buy now on whatsapp number +923454342911",
+ "description": "Game: PUBG Mobile U Din Din Din Din Dun Ma Din Din Din Dun | Prestige | 8.71M/s | Brainrot Royale U DIN DIN DIN DIN DUN MA DIN DIN DIN DUN Place your order and provide your Game ID (UID) for delivery. Listed delivery time: 1–5 mins. Figures for income or billion-value prices above refer to in-game resources, not real money. The purchase price is the listed USD price. Buy now on whatsapp number +923454342911",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-pubg-item-u-din-din-din-din-dun-ma-din-din-din-dun-prestige-8-71m-fp-82736070-20261126-01.jpg"
  ],
@@ -318,7 +318,16 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Game: PUBG Mobile</p><p>⚡ U Din Din Din Din Dun Ma Din Din Din Dun | Prestige | 8.71M/s |  Brainrot Royale 🔥</p><p>U DIN DIN DIN DIN DUN MA DIN DIN DIN DUN ⚡</p><p>Place your order and provide your Game ID (UID) for delivery.</p><p>Listed delivery time: 1–5 mins.</p><p>Need any Brainrot from Prestige, Bell, or Laser gallery? Message us with its name or photo and we&#x27;ll try to get it ASAP!</p><p>Figures for income or billion-value prices above refer to in-game resources, not real money. The purchase price is the listed USD price.</p><p>Buy now on whatsapp number +923454342911</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">Game: PUBG Mobile
+
+⚡ U Din Din Din Din Dun Ma Din Din Din Dun | Prestige | 8.71M/s |  Brainrot Royale 🔥
+U DIN DIN DIN DIN DUN MA DIN DIN DIN DUN ⚡
+Place your order and provide your Game ID (UID) for delivery.
+Listed delivery time: 1–5 mins.
+
+Figures for income or billion-value prices above refer to in-game resources, not real money. The purchase price is the listed USD price.
+
+Buy now on whatsapp number +923454342911</div></div>
       </div>
     </div>
     
@@ -482,7 +491,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }

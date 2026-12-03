@@ -12,6 +12,8 @@ from pathlib import Path
 import subprocess
 import sys
 from reseller_descriptions import HASH_FILE, verify_description
+from test_import_quality import PRIVACY_REPAIRS, product_hash
+from catalog_privacy_repairs import verified_repairs
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -93,7 +95,15 @@ def main():
         parser.error(f"Cannot fetch baseline inventory from Git: {exc}")
 
     after = (ROOT / "inventory.json").read_text(encoding="utf-8")
-    added = list(newly_introduced(products_from_json(before), products_from_json(after)))
+    previous_items, current_items = products_from_json(before), products_from_json(after)
+    approved = set()
+    if PRIVACY_REPAIRS.is_file():
+        previous_index = json.loads(subprocess.check_output(
+            ["git", "show", f"{args.base}:p/index.json"], cwd=ROOT))
+        current_index = json.loads((ROOT / "p/index.json").read_bytes())
+        approved = verified_repairs(previous_items, previous_index, current_items, current_index,
+                                     json.loads(PRIVACY_REPAIRS.read_bytes()), product_hash)
+    added = [row for row in newly_introduced(previous_items, current_items) if product_hash(row) not in approved]
     errors = validation_errors(added)
     hashes = json.loads(HASH_FILE.read_text(encoding="utf-8"))
     for product in added:

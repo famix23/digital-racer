@@ -32,7 +32,7 @@
  "name": "MK14 Dragon Dominion (Lv5) 🔥 MK14 Galactic Gilding (Lv3) 🔥 Dark Assassin suit",
  "sku": "mk14-dragon-dominion-lv5-mk14-galactic-gilding-lv3-dark-assassin-suit",
  "category": "PUBG Mobile Account",
- "description": "PUBG Mobile Account. MK14 Dragon Dominion Lv5 MK14 Galactic Gilding Lv3 Dark Assassin suit Neon Lord suit Emerald Punk suit Glacier helmet Demonic Horns Blind Noble mask Bound: email, phone Rebind available immediately Working hours 07:00-00:00 Delivery: manual, the seller sends the account details in the order chat (up to 3 hours).",
+ "description": "PUBG Mobile Account. MK14 Dragon Dominion Lv5 MK14 Galactic Gilding Lv3 Dark Assassin suit Neon Lord suit Emerald Punk suit Glacier helmet Demonic Horns Blind Noble mask Bound: email, phone Rebind available immediately Working hours 07:00-00:00 Delivery: manual, the seller sends the account details (up to 3 hours).",
  "image": [
   "https://www.digitalracer.store/images/uploads/digitalracer-account-7846347-01.jpg",
   "https://www.digitalracer.store/images/uploads/digitalracer-account-7846347-02.jpg",
@@ -322,7 +322,19 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       <!-- Description Card Always Displays Now -->
       <div class="desc-card" id="desc-card-wrapper">
         <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>💎 MK14 Dragon Dominion Lv5</p><p>💎 MK14 Galactic Gilding Lv3</p><p>💎 Dark Assassin suit</p><p>💎 Neon Lord suit</p><p>💎 Emerald Punk suit</p><p>💎 Glacier helmet</p><p>💎 Demonic Horns</p><p>💎 Blind Noble mask</p><p>💎 Bound: email, phone</p><p>💎 Rebind available immediately</p><p>💎 Working hours 07:00-00:00</p><p>🚚 Delivery: manual, the seller sends the account details in the order chat (up to 3 hours).</p></div>
+        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">💎 MK14 Dragon Dominion Lv5
+💎 MK14 Galactic Gilding Lv3
+💎 Dark Assassin suit
+💎 Neon Lord suit
+💎 Emerald Punk suit
+💎 Glacier helmet
+💎 Demonic Horns
+💎 Blind Noble mask
+💎 Bound: email, phone
+💎 Rebind available immediately
+💎 Working hours 07:00-00:00
+
+🚚 Delivery: manual, the seller sends the account details (up to 3 hours).</div></div>
       </div>
     </div>
     
@@ -487,7 +499,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
             : `<p><strong>Buy now on whatsapp number +923454342911</strong></p><br>`);
           
           if (descText && descText.trim() !== "") { 
-            document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
+            if (urlParams.has('item')) document.getElementById('prod-desc').innerHTML = mandatoryLine + parseDescription(descText); 
           } else { 
             document.getElementById('prod-desc').innerHTML = mandatoryLine; 
           }
