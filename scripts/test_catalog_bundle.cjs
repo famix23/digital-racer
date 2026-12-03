@@ -5,10 +5,25 @@ const { resolve } = require('node:path');
 async function test() {
   const { default: entries } = await import('../src/catalog-bundle-index.mjs');
   const { serveCatalogBundle } = await import('../src/catalog-bundle.mjs');
+  const packs = new Map();
   const assets = {
     async fetch(request) {
-      const bytes = await fs.readFile(resolve('.' + new URL(request.url).pathname));
-      if (!this.range) return new Response(bytes);
+      const pathname = new URL(request.url).pathname;
+      if (!packs.has(pathname)) packs.set(pathname, await fs.readFile(resolve('.' + pathname)));
+      const bytes = packs.get(pathname);
+      if (!this.range) {
+        let offset = 0;
+        const chunkSize = 31991;
+        const streaming = new ReadableStream({
+          pull(controller) {
+            const next = Math.min(offset + chunkSize, bytes.length);
+            if (next === offset) return controller.close();
+            controller.enqueue(bytes.subarray(offset, next));
+            offset = next;
+          },
+        });
+        return new Response(streaming, {headers: {"Content-Length": String(bytes.length)}});
+      }
       const bounds = /^bytes=(\d+)-(\d+)$/.exec(request.headers.get('Range'));
       return new Response(bytes.subarray(Number(bounds[1]), Number(bounds[2]) + 1), {status: 206});
     },
