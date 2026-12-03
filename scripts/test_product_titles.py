@@ -17,7 +17,7 @@ manifest = json.loads((ROOT / "p/index.json").read_text(encoding="utf-8"))
 overrides = json.loads((ROOT / "content/product-title-overrides.json").read_text(encoding="utf-8"))
 assert len(products) == len(manifest)
 assert all(isinstance(k, str) and isinstance(v, str) and v.strip() for k, v in overrides.items())
-assert set(overrides).issubset({str(p["title"]).strip() for p in products}), "Override key has no product"
+# Preserve frozen display corrections for temporarily unpublished products, too.
 # Frozen legacy display corrections must never silently alter source inventory fields.
 # The 201 legacy-only mappings must not rename any product or affect future uploads.
 assert len(overrides) == 201, "Unexpected legacy title override count"

@@ -704,7 +704,6 @@ def product_page(p, others):
             f"{distinctive}{edition} – {price_txt}. "
             f"{keyword_safe_description(p)}", 158
         )
-    meta_desc = it.get("seo_description") or meta_desc
     canonical = SITE_URL + p["url"]
     image = p["images"][0] if p["images"] else None
 
