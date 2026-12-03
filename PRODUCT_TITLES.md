@@ -1,5 +1,10 @@
 # DigitalRacer title preservation
 
+Seller privacy takes precedence over verbatim copying. If required, record an
+approved redaction in private source evidence and set both public title fields
+to the sanitized original. Quarantine the offer if that would remove essential
+product information or breach source rights. See the [catalog policy](scripts/CATALOG_PUBLISHING_POLICY.md).
+
 ## Product imports
 
 Use **the original title written by the seller** as the inventory \`title\` for every category. Retain exact wording, capitalization, punctuation, emojis and item counts. Never prepend "PUBG Mobile Account", "Car Card", "UC", keywords, prices or delivery claims just for SEO. Do not remove a PUBG Mobile phrase that already exists in a seller's own title.

@@ -54,3 +54,15 @@ in the import evidence file. Run the quality gate against the previous published
 commit before pushing or deploying. Failed offers stay in private quarantine.
 Reserve a quarantined product's route so another offer cannot inherit it.
 After deploying, check the live catalog card and the individual product page.
+
+
+## Permanent publishing policy and privacy evidence
+
+Follow the [complete catalog publishing policy](CATALOG_PUBLISHING_POLICY.md).
+Run `test_import_quality.py` against the last published inventory. Capture source
+availability, reuse rights, seller-identity matching, OCR, QR and visual review
+in protected private records. Save only the review digest and permitted flags
+in the public attestation. Record `seller_privacy_review` as true publicly and
+privately after review. The private evidence must attest OCR and QR screening for
+each exact published image. Quarantine any product with unresolved findings.
+Use the existing guarded Git pre-push workflow and verify actual live content.

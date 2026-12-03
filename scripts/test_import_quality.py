@@ -7,12 +7,10 @@ import re
 import subprocess
 from collections import Counter
 from pathlib import Path
-from urllib.parse import urlsplit
+from catalog_seller_privacy import findings as privacy_findings
 
 ROOT = Path(__file__).resolve().parents[1]
 ATTESTATIONS = ROOT / "scripts" / "import-quality-evidence.json"
-ESSENTIAL = ("title", "source_title", "description", "price", "category", "region",
-             "thumbnail", "gallery", "seo_title", "seo_description", "supplier_listing_id")
 GENERIC_DESCRIPTION = re.compile(
     r"(?:[0-9]{1,8}|see (?:product )?title|details (?:coming soon|available on request)|"
     r"contact (?:us|seller) for details|check picture.*|don.t miss this great account|"
@@ -34,7 +32,7 @@ def file_hash(path):
 
 
 def product_hash(row):
-    return object_hash({field: row.get(field) for field in ESSENTIAL})
+    return object_hash(row)
 
 
 def products(path):
@@ -63,6 +61,9 @@ def image_hashes(root, row):
     for uri, path in local_images(root, row):
         with Image.open(path) as image:
             image.load()
+            if any(key.lower() in {"exif", "xmp", "xml:com.adobe.xmp", "comment", "photoshop", "iptc"}
+                   or isinstance(value, str) for key, value in image.info.items()):
+                raise ValueError("remove identifying and textual image metadata before review")
             if min(image.size) < 180:
                 raise ValueError("image is too small to review")
             sample = image.convert("RGB").resize((64, 64))
@@ -96,6 +97,11 @@ def issues(root, before, after, evidence, routes):
                 raise ValueError("supplier identity is missing or duplicated")
             if not proof.get("source_verified") or not re.fullmatch(r"[a-f0-9]{64}", proof.get("private_review_sha256", "")):
                 raise ValueError("verified source and private evidence digest required")
+            if proof.get("seller_privacy_review") is not True:
+                raise ValueError("private seller-identity and image privacy review required")
+            problems = sorted(set(privacy_findings(row)))
+            if problems:
+                raise ValueError("public listing contains a potential seller disclosure: " + ", ".join(problems))
             if not row.get("title") or row["title"] != row.get("source_title"):
                 raise ValueError("original source title required")
             description = str(row.get("description") or "").strip()
@@ -116,6 +122,8 @@ def issues(root, before, after, evidence, routes):
                     raise ValueError("the same image content appears in multiple changed products")
                 hashes[digest] = key
             route = routes[index]
+            if list(privacy_findings(route["url"])):
+                raise ValueError("canonical route contains potential seller information")
             if (route["title"], str(route["price"]), route["thumbnail"], route["url"]) != (
                 row["title"], str(row["price"]), row["thumbnail"], proof.get("canonical_path")
             ) or not re.fullmatch(r"/p/[a-z0-9-]+/", route["url"]):
