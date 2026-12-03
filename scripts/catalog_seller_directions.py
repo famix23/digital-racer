@@ -35,8 +35,11 @@ PROMOTION = re.compile(
     r"|\b(?:send (?:me|us) your requirements|purchase my item|select offer and wait for me)\b"
     r"|\b(?:thanks|thank you) for choosing (?:my|our) store\b"
     r"|\b(?:my|our) profile\s+s?\s*items\b|\bthe seller will not respond\b"
-    r"|\b(?:seller|store)\s+(?:maxbarstore|snugscore|euphoriasale)\b"
     r"|\b(?:do not|don t)\s+(?:open|raise|file)\s+(?:a\s+)?dispute\b"
+)
+SELLER_LABEL = re.compile(
+    r"^\W*(?:(?:original\s+)?seller\s+(?:name|id|username)|(?:store|shop)(?:\s+name)?)"
+    r"[ \t]*:[ \t]*(.+)$", re.I
 )
 AUTHORIZED = re.compile(
     r"\b(?:contact|message|reach out to|ask|confirm with)\s+(?:the\s+)?digital\s*racer\b"
@@ -53,6 +56,10 @@ def normalized(text):
 
 
 def seller_directions(text):
+    for line in unicodedata.normalize("NFKC", html.unescape(text)).splitlines():
+        label = SELLER_LABEL.match(line)
+        if label and normalized(label[1]) not in {"digitalracer", "digital racer", "digitalracer store", "digital racer store"}:
+            yield "original seller identity"
     visible = AUTHORIZED.sub("", normalized(text))
     if CONTACT.search(visible):
         yield "seller-directed contact"
