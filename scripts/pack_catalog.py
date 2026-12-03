@@ -52,6 +52,10 @@ def build_catalog_packs(root, products, feature_routes, check_only, changed):
         add(route, page, True)
         add(photo, photo.lstrip("/"), False)
         ignored.update(("/" + page, photo))
+        for image in product["raw"].get("gallery", []):
+            if image.startswith("/images/uploads/catalog-bundle-pubg-mobile-verified-"):
+                add(image, image.lstrip("/"), False)
+                ignored.add(image)
     for route in feature_routes:
         if "/page/" not in route:
             continue
