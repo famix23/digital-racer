@@ -234,7 +234,12 @@ for item in items:
 # changing inventory identities or stripping titles from future imports.
 # Verified original_title/source_title/seller_title always wins, including when
 # the seller genuinely included 'PUBG Mobile Account'.
-products, used = [], set()
+reserved_routes = json.loads(read("content/catalog-reserved-routes.json"))
+if len(reserved_routes) != len(set(reserved_routes)) or any(
+    not re.fullmatch(r"/p/[a-z0-9-]+/", route) for route in reserved_routes
+):
+    raise ValueError("Invalid reserved catalog routes")
+products, used = [], {route.strip("/").rsplit("/", 1)[-1] for route in reserved_routes}
 for it in items:
     title = str(it.get("title") or "")
     if not title.strip():

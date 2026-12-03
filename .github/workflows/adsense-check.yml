@@ -28,6 +28,11 @@ jobs:
         env:
           DR_INVENTORY_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
         run: python3 scripts/test_future_import_titles.py
+      - run: python3 -m pip install "Pillow>=10,<14"
+      - name: Verify source and image quality on catalog imports
+        env:
+          DR_INVENTORY_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: python3 scripts/test_import_quality.py
       - run: python3 scripts/test_shop_hubs.py
       - run: python3 scripts/test_bentley_v47.py
       - run: python3 scripts/audit_product_seo.py

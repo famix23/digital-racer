@@ -1,0 +1,136 @@
+"""Fail-closed checks for new or materially changed catalog offers."""
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+from collections import Counter
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+ATTESTATIONS = ROOT / "scripts" / "import-quality-evidence.json"
+ESSENTIAL = ("title", "source_title", "description", "price", "category", "region",
+             "thumbnail", "gallery", "seo_title", "seo_description", "supplier_listing_id")
+MARKERS = re.compile(r"(?:placeholder|no-image|generic-image|summary-card|coming-soon)", re.I)
+
+
+def object_hash(data):
+    return hashlib.sha256(json.dumps(data, ensure_ascii=False, sort_keys=True,
+                                     separators=(",", ":")).encode()).hexdigest()
+
+
+def file_hash(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def product_hash(row):
+    return object_hash({field: row.get(field) for field in ESSENTIAL})
+
+
+def products(path):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return data if isinstance(data, list) else data["items"]
+
+
+def local_images(root, row):
+    values = [row.get("thumbnail"), *(row.get("gallery") or [])]
+    if not isinstance(row.get("gallery"), list) or not row["gallery"]:
+        raise ValueError("a reviewed source gallery is required")
+    for image in dict.fromkeys(values):
+        if not isinstance(image, str) or not image.startswith("/images/") or MARKERS.search(image):
+            raise ValueError("missing, external, or placeholder image path")
+        relative = Path(image.lstrip("/"))
+        path = (root / relative).resolve()
+        if not path.is_relative_to((root / "images").resolve()) or not path.is_file():
+            raise ValueError("image asset is missing")
+        yield image, path
+
+
+def image_hashes(root, row):
+    from PIL import Image
+
+    result = {}
+    for uri, path in local_images(root, row):
+        with Image.open(path) as image:
+            image.load()
+            if min(image.size) < 180:
+                raise ValueError("image is too small to review")
+            sample = image.convert("RGB").resize((64, 64))
+            values = list(sample.getdata())
+            dark = sum(max(pixel) < 75 for pixel in values) / len(values)
+            neutral = sum(max(pixel) - min(pixel) < 10 for pixel in values) / len(values)
+            size_matches = abs(image.width / image.height - 800 / 560) < 0.015
+            if size_matches and dark > 0.8 and neutral > 0.55:
+                raise ValueError("image resembles a generated catalog summary card")
+        result[uri] = file_hash(path)
+    return result
+
+
+def issues(root, before, after, evidence, routes):
+    older = Counter(product_hash(row) for row in before)
+    ids = Counter(row.get("supplier_listing_id") for row in after if row.get("supplier_listing_id"))
+    paths = Counter(uri for row in after for uri in set([row.get("thumbnail"), *(row.get("gallery") or [])]))
+    hashes = {}
+    for index, row in enumerate(after):
+        fingerprint = product_hash(row)
+        if older[fingerprint]:
+            older[fingerprint] -= 1
+            continue
+        key = row.get("supplier_listing_id")
+        try:
+            proof = evidence.get(key, {})
+            if not key or ids[key] != 1:
+                raise ValueError("supplier identity is missing or duplicated")
+            if not proof.get("source_verified") or not re.fullmatch(r"[a-f0-9]{64}", proof.get("private_review_sha256", "")):
+                raise ValueError("verified source and private evidence digest required")
+            if not row.get("title") or row["title"] != row.get("source_title"):
+                raise ValueError("original source title required")
+            if not row.get("preserve_description") or len(str(row.get("description", "")).strip()) < 12:
+                raise ValueError("original detailed description required")
+            if not row.get("category") or not re.fullmatch(r"\d+(?:\.\d{1,2})?", str(row.get("price"))) or float(row["price"]) <= 0:
+                raise ValueError("positive verified USD price and category required")
+            if not row.get("seo_title") or not row.get("seo_description"):
+                raise ValueError("product SEO fields required")
+            if not proof.get("genuine_image_review") or proof.get("product_sha256") != fingerprint:
+                raise ValueError("visual review must match the exact product")
+            actual = image_hashes(root, row)
+            if actual != proof.get("images") or any(paths[uri] != 1 for uri in actual):
+                raise ValueError("an image was changed or reused between products")
+            for uri, digest in actual.items():
+                if digest in hashes and hashes[digest] != key:
+                    raise ValueError("the same image content appears in multiple changed products")
+                hashes[digest] = key
+            route = routes[index]
+            if (route["title"], str(route["price"]), route["thumbnail"], route["url"]) != (
+                row["title"], str(row["price"]), row["thumbnail"], proof.get("canonical_path")
+            ) or not re.fullmatch(r"/p/[a-z0-9-]+/", route["url"]):
+                raise ValueError("canonical product index does not match the evidence")
+            page = root / route["url"].lstrip("/") / "index.html"
+            if not page.is_file() or f'https://www.digitalracer.store{route["url"]}' not in page.read_text(encoding="utf-8"):
+                raise ValueError("canonical product page is missing or invalid")
+        except (ValueError, TypeError, OSError, KeyError, IndexError) as exc:
+            yield f"{key or 'unknown product'}: {exc}"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", default=os.environ.get("DR_INVENTORY_BASE"), required=not os.environ.get("DR_INVENTORY_BASE"))
+    args = parser.parse_args()
+    baseline = json.loads(subprocess.check_output(["git", "-C", str(ROOT), "show", args.base + ":inventory.json"]))
+    before = baseline if isinstance(baseline, list) else baseline["items"]
+    after = products(ROOT / "inventory.json")
+    routes = json.loads((ROOT / "p/index.json").read_text(encoding="utf-8"))
+    evidence = json.loads(ATTESTATIONS.read_text(encoding="utf-8"))
+    if len(after) != len(routes):
+        raise SystemExit("Inventory and canonical index have different counts")
+    errors = list(issues(ROOT, before, after, evidence, routes))
+    if errors:
+        raise SystemExit("\n".join(errors))
+    print("Catalog quality gate passed")
+
+
+if __name__ == "__main__":
+    main()
+

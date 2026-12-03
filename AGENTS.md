@@ -44,7 +44,9 @@ Reject existing, duplicate, inactive, unavailable and conflicting listings.
 - Remove reseller contact information, private links, private account IDs, credentials, seller branding and seller-specific ordering instructions as specified in repository rules.
 - Never replace detailed descriptions with generic AI-generated paragraphs, invent missing facts or prepend unnecessary SEO keywords to original titles.
 - Follow the repository's existing pricing rules; do not invent a pricing formula if none is documented.
-- Use authorized product images and optimize their file sizes. When original photos are unsuitable, use accurate, clearly labeled DigitalRacer summary images where permitted; do not fabricate screenshots or depict unverified features.
+- Publish only genuine product-specific inventory screenshots from the authorized offer. Generated text cards, placeholders and unrelated photos are prohibited. Working thumbnails and original galleries are required.
+- Verify the original title and detailed description, price, category, supplied region, source listing, duplicate checks, canonical page and SEO metadata. Keep incomplete offers in private quarantine and reserve their routes.
+- Run the catalog import quality gate before pushing or deploying. Verify live catalog cards and product pages after deployment. Quality takes priority over the requested quantity.
 - Keep raw source captures and private import reports outside the public repository.
 
 ## Website architecture and SEO

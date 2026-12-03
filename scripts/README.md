@@ -39,3 +39,18 @@ The public JSON feeds `/inventory.json` and `/p/index.json` are still served for
 The canonical product URL is `/p/<slug>/`. Cloudflare Workers runs `src/worker.mjs` **only** before `/product` and `/product.html` requests, where it permanently redirects exact, unambiguous `?item=<title>` matches to the current canonical `/p/` URL found in `p/index.json`. Three known legacy title aliases are handled explicitly. Unknown, ambiguous or title-less URLs continue using the existing generic noindex fallback. The script never redirects unrelated routes, edits product titles or accepts arbitrary external destinations.
 
 Keep `src` excluded from the public static asset upload via `.assetsignore`. The `assets.binding`/`run_worker_first` Cloudflare configuration is required for server-side redirects. If the site uses a different deploy backend, these redirects must be implemented there separately; a Netlify static preview does not execute the Cloudflare Worker. Verify a real 301 on the production domain after deployment. The Google Search Console `noindex` example count may take time to update because Google must recrawl the old URLs.
+
+## Catalog import quality gate
+
+New or materially changed supplier offers require an exact original title, a reviewed
+source description, positive verified USD price, category, region when supplied,
+canonical product page, SEO fields, and product-specific original images.
+Copy reviewed images to local catalog assets. The thumbnail and gallery must use
+verified images of the same offer. A working URL alone is insufficient.
+Reject placeholders, unrelated images, duplicate offers, and missing source evidence.
+Keep the full source capture and image review private. Record the public-safe
+evidence digest, reviewed asset hashes, product fingerprint and canonical path
+in the import evidence file. Run the quality gate against the previous published
+commit before pushing or deploying. Failed offers stay in private quarantine.
+Reserve a quarantined product's route so another offer cannot inherit it.
+After deploying, check the live catalog card and the individual product page.
