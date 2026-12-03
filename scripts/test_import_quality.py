@@ -13,6 +13,14 @@ ROOT = Path(__file__).resolve().parents[1]
 ATTESTATIONS = ROOT / "scripts" / "import-quality-evidence.json"
 ESSENTIAL = ("title", "source_title", "description", "price", "category", "region",
              "thumbnail", "gallery", "seo_title", "seo_description", "supplier_listing_id")
+GENERIC_DESCRIPTION = re.compile(
+    r"(?:[0-9]{1,8}|see (?:product )?title|details (?:coming soon|available on request)|"
+    r"contact (?:us|seller) for details|check picture.*|don.t miss this great account|"
+    r".+\.jpe?g\s+\+\s*\d+|send (?:your )?(?:ign #|uid after purchase)|"
+    r"instant delivery|all available|uid and come to game|24/7 service\s+ask time active|"
+    r"N/?A|PUBG Mobile Account)[.!]?",
+    re.IGNORECASE,
+)
 MARKERS = re.compile(r"(?:placeholder|no-image|generic-image|category-illustration|summary-card|coming-soon)", re.I)
 
 
@@ -90,7 +98,9 @@ def issues(root, before, after, evidence, routes):
                 raise ValueError("verified source and private evidence digest required")
             if not row.get("title") or row["title"] != row.get("source_title"):
                 raise ValueError("original source title required")
-            if not row.get("preserve_description") or len(str(row.get("description", "")).strip()) < 12:
+            description = str(row.get("description") or "").strip()
+            if (not row.get("preserve_description") or len(description) < 12
+                    or GENERIC_DESCRIPTION.fullmatch(description)):
                 raise ValueError("original detailed description required")
             if not row.get("category") or not re.fullmatch(r"\d+(?:\.\d{1,2})?", str(row.get("price"))) or float(row["price"]) <= 0:
                 raise ValueError("positive verified USD price and category required")
