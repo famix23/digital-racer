@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ATTESTATIONS = ROOT / "scripts" / "import-quality-evidence.json"
 ESSENTIAL = ("title", "source_title", "description", "price", "category", "region",
              "thumbnail", "gallery", "seo_title", "seo_description", "supplier_listing_id")
-MARKERS = re.compile(r"(?:placeholder|no-image|generic-image|summary-card|coming-soon)", re.I)
+MARKERS = re.compile(r"(?:placeholder|no-image|generic-image|category-illustration|summary-card|coming-soon)", re.I)
 
 
 def object_hash(data):
@@ -64,7 +64,10 @@ def image_hashes(root, row):
             size_matches = abs(image.width / image.height - 800 / 560) < 0.015
             if size_matches and dark > 0.8 and neutral > 0.55:
                 raise ValueError("image resembles a generated catalog summary card")
-        result[uri] = file_hash(path)
+        digest = file_hash(path)
+        if digest == "31a1edb2ca3cfee325942e0e98cb5fdea32b0c4d19eec9978107668bb704971c":
+            raise ValueError("image is the retired shared category illustration")
+        result[uri] = digest
     return result
 
 
