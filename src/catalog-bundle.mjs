@@ -1,36 +1,5 @@
 import entries from "./catalog-bundle-index.mjs";
 
-function streamEntry(body, offset, size) {
-  const reader = body.getReader();
-  let skip = offset;
-  let remaining = size;
-  return new ReadableStream({
-    async pull(controller) {
-      while (remaining) {
-        const { done, value } = await reader.read();
-        if (done) {
-          controller.error(new Error("Catalog bundle ended before the requested entry"));
-          return;
-        }
-        const start = Math.min(skip, value.byteLength);
-        skip -= start;
-        const length = Math.min(remaining, value.byteLength - start);
-        if (!length) continue;
-        controller.enqueue(value.subarray(start, start + length));
-        remaining -= length;
-        if (!remaining) {
-          controller.close();
-          void reader.cancel().catch(() => {});
-        }
-        return;
-      }
-    },
-    cancel(reason) {
-      return reader.cancel(reason);
-    },
-  });
-}
-
 export async function serveCatalogBundle(request, assets) {
   const url = new URL(request.url);
   const path = url.pathname;
@@ -67,15 +36,12 @@ export async function serveCatalogBundle(request, assets) {
   const response = await assets.fetch(new Request(packUrl, {
     headers: { Range: "bytes=" + offset + "-" + (offset + size - 1) },
   }));
-  if (!response.ok || !response.body) return new Response(null, { status: 503 });
-  const start = response.status === 206 ? 0 : offset;
-  const available = response.headers.get("Content-Length");
-  if (available !== null && Number(available) < start + size) {
-    void response.body.cancel().catch(() => {});
-    return new Response(null, { status: 503 });
-  }
-  // The static asset binding can return the complete pack even for a range request.
-  const entry = streamEntry(response.body, start, size);
-  const body = isPage ? entry.pipeThrough(new DecompressionStream("gzip")) : entry;
+  if (!response.ok) return new Response(null, { status: 503 });
+  const buffer = await response.arrayBuffer();
+  const entry = response.status === 206 ? buffer : buffer.slice(offset, offset + size);
+  if (entry.byteLength !== size) return new Response(null, { status: 503 });
+  const body = isPage
+    ? new Blob([entry]).stream().pipeThrough(new DecompressionStream("gzip"))
+    : entry;
   return new Response(body, { headers });
 }
