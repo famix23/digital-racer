@@ -43,6 +43,8 @@ for (const file of ['index.html', 'catalog.html', 'product.html']) {
 const description = read('product.html').match(/  function parseDescription\(text\) \{[\s\S]*?\n  \}/)[0];
 vm.runInContext(description, sandbox);
 assert.equal(sandbox.parseDescription(payload + '\n-' + payload).match(/<script>/), null);
+const productsByURL = new Map(products.map(item => [sandbox.matchingProduct(manifest, item).url, item]));
+assert.equal(productsByURL.size, products.length, 'Every inventory row must have a distinct product URL');
 for (const p of manifest) {
   const html = read(p.url.slice(1) + 'index.html');
   assert.ok(html.includes('https://www.digitalracer.store' + p.url));
@@ -50,7 +52,7 @@ for (const p of manifest) {
   const product = blocks.find(b => b['@type'] === 'Product');
   assert.equal(Number(product.offers.price), Number(p.price));
   assert.ok(!/<meta name="robots" content="noindex/.test(html), 'Canonical product pages must stay indexable');
-  const item = products.find(row => sandbox.matchingProduct(manifest, row).url === p.url);
+  const item = productsByURL.get(p.url);
   const referenceOnly = item.reference_only === true;
   const availability = referenceOnly ? 'https://schema.org/OutOfStock' :
     item.availability_unverified === true ? undefined : 'https://schema.org/InStock';
