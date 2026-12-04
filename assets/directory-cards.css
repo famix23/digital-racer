@@ -124,3 +124,14 @@ html[data-dr-theme="light"] .dr-category-page .dr-shop-grid .dr-shop-tile > a.pr
   .dr-category-page .listing-directory .directory-list.dr-shop-grid,
   .dr-category-page .dr-feature-card .dr-shop-grid {grid-template-columns:minmax(0,1fr);}
 }
+
+/* Preserve the category-scoped search shipped on named collection pages. */
+.dr-category-page .dr-feature-search {margin:12px 0 18px;}
+.dr-category-page .dr-feature-search label {display:block;font-weight:600;font-size:.85rem;margin-bottom:5px;}
+.dr-category-page .dr-feature-search > div {display:flex;gap:8px;max-width:560px;}
+.dr-category-page .dr-feature-search :is(input,button) {
+  min-height:44px;border:1px solid var(--line);border-radius:7px;
+  padding:8px;color:var(--text);background:var(--panel);font:inherit;
+}
+.dr-category-page .dr-feature-search input {flex:1;min-width:0;font-size:16px;}
+.dr-category-page .dr-feature-search button {color:var(--gold);font-weight:700;cursor:pointer;}

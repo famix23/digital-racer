@@ -16,8 +16,8 @@
 <script src="/assets/theme.js" defer></script>
 </head><body class="dr-category-page">
 <header><nav aria-label="Main navigation"><a href="/">Digital Racer</a><a href="/catalog">Catalog</a><a href="/shop/pubg-mobile-accounts/">PUBG Mobile accounts</a><a href="/contact/">Contact</a></nav></header>
-<main id="content"><p><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/">PUBG Mobile accounts</a> / %%FEATURE%%</p>
-<h1>%%HEADING%%</h1><p>%%DESCRIPTION%%</p><p>%%ADVICE%% These matches use seller titles; verify actual cosmetics, current availability, linked login and publisher transfer restrictions on the individual product page.</p>
+<main id="content" data-dr-static-feature-shopping="1"><p><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/">PUBG Mobile accounts</a> / %%FEATURE%%</p>
+<h1>%%HEADING%%</h1><form class="dr-feature-search" action="/catalog" method="get" role="search"><input type="hidden" name="category" value="Account"><label for="dr-feature-search">Search all PUBG Mobile accounts</label><div><input id="dr-feature-search" name="search" type="search" placeholder="Weapon, skin or account..." required><button type="submit">Search</button></div></form><p>%%DESCRIPTION%%</p><p>%%ADVICE%% These matches use seller titles; verify actual cosmetics, current availability, linked login and publisher transfer restrictions on the individual product page.</p>
 <p>%%COUNT%% matching catalog listings · Page %%NUMBER%% of %%TOTAL%% · Original seller titles and listed USD prices</p>
 %%PAGINATION%%
 <div class="cards dr-shop-grid">%%CARDS%%</div>
