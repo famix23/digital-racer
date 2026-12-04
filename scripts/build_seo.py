@@ -897,16 +897,33 @@ x += [f"  <url><loc>{SITE_URL}/{page}/</loc></url>" for page in ("about", "conta
 from build_blog import build_blog, load_posts
 from build_related_guides import build_related_guides
 from build_shop_hubs import build_shop_hubs
-shop_slugs = build_shop_hubs(ROOT, products, write, CHECK_ONLY, changed)
 from build_feature_collections import build_feature_collections
-feature_routes = build_feature_collections(ROOT, products, write, CHECK_ONLY, changed)
+from priority_sitemap_images import PRIORITY_FILES, priority_images
+
+priority_markup = {}
+
+
+def write_shop(rel, content):
+    if rel in PRIORITY_FILES:
+        priority_markup[PRIORITY_FILES[rel]] = content
+    write(rel, content)
+
+
+def shop_sitemap_entry(route):
+    images = priority_images(route, priority_markup[route], SITE_URL) if route in priority_markup else []
+    tags = "".join(f"<image:image><image:loc>{esc(url)}</image:loc></image:image>" for url in images)
+    return f"  <url><loc>{SITE_URL}{route}</loc>{tags}</url>"
+
+
+shop_slugs = build_shop_hubs(ROOT, products, write_shop, CHECK_ONLY, changed)
+feature_routes = build_feature_collections(ROOT, products, write_shop, CHECK_ONLY, changed)
 blog_slugs = build_blog(ROOT, write, CHECK_ONLY, changed)
 blog_posts = {p["slug"]: p for p in load_posts(ROOT)}
 build_related_guides(ROOT, write, list(blog_posts.values()))
 for slug in shop_slugs:
-    x.append(f"  <url><loc>{SITE_URL}/shop/{slug}/</loc></url>")
+    x.append(shop_sitemap_entry(f"/shop/{slug}/"))
 for route in feature_routes:
-    x.append(f"  <url><loc>{SITE_URL}{route}</loc></url>")
+    x.append(shop_sitemap_entry(route))
 for slug in blog_slugs:
     post = blog_posts[slug]
     # Only editorial posts have verified date metadata; don't invent product dates.

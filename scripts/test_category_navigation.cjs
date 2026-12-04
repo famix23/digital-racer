@@ -66,7 +66,7 @@ for (const [slug,anchor,label] of collectionPaths) {
     'Feature section needs real product listings: '+anchor);
   for(const url of destinations)assert.ok(manifestLinks.has(url),'Feature points at non-product URL: '+url);
 }
-assert.ok(read('shop/pubg-mobile-car-cards/index.html').includes('PUBG Mobile Car Cards for Sale | Bentley | Digital Racer'),
+assert.ok(read('shop/pubg-mobile-car-cards/index.html').includes('<title>PUBG Mobile Bentley Car Skin Cards for Sale | Digital Racer</title>'),
   'Car card SEO title must match real buying intent without altering product titles');
 assert.ok(home.includes('href="/shop/pubg-mobile-uc-top-ups/">PUBG Mobile UC top-ups</a>'),
   'High-intent UC shoppers must reach canonical UC category');
@@ -83,3 +83,5 @@ const homeProductWhatsApp=[...home.matchAll(/class="dr-card-whatsapp" href="http
 assert.equal(homeProductPreviews.length,homeProductWhatsApp.length,'Homepage preview needs one WhatsApp purchase route per product');
 assert.ok(homeProductPreviews.length >= 20,'Keep all original homepage product previews accessible');
 console.log('Passed: 6 category links, crawlable landing pages and direct WhatsApp sales CTAs.');
+assert.ok(read('shop/pubg-mobile-accounts/index.html').includes('<title>PUBG Mobile Accounts for Sale | Digital Racer</title>'), 'General account title must keep distinct buying intent');
+assert.ok(read('shop/pubg-mobile-accounts/x-suits/index.html').includes('<title>PUBG Mobile X-Suit Accounts for Sale: Pharaoh &amp; More | Digital Racer</title>'), 'X-Suit title must keep distinct named suit intent');
