@@ -48,6 +48,10 @@ canonical product page, SEO fields, and product-specific original images.
 Copy reviewed images to local catalog assets. The thumbnail and gallery must use
 verified images of the same offer. A working URL alone is insufficient.
 Reject placeholders, unrelated images, duplicate offers, and missing source evidence.
+Record reseller stock status privately. Publish otherwise fully verified sold,
+reserved, inactive or unavailable reseller offers as regular website listings with
+the standard Buy Now action and pricing rules. The owner handles fulfillment.
+Verify purchase behavior on both the live catalog card and product page.
 Keep the full source capture and image review private. Record the public-safe
 evidence digest, reviewed asset hashes, product fingerprint and canonical path
 in the import evidence file. Run the quality gate against the previous published

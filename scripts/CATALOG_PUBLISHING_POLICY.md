@@ -363,8 +363,9 @@ Ensure subsequent deployments, inventory synchronization and automated updates c
 
 ## 16. Source listing availability verification
 
-- Confirm that the original listing is still available before importing it.
-- Do not publish products already marked as sold, reserved, unavailable or deleted.
+- Verify the exact reseller offer and record its observed status privately. Sold, reserved, unavailable or inactive status alone does not disqualify an otherwise complete, authorized product.
+- Publish otherwise qualified offers as regular website products with Buy Now and the standard pricing rules. The owner handles fulfillment separately from upstream stock status. Do not use reference or enquiry modes or add a stock-confirmation prompt solely because the reseller shows the product as unavailable. Verify normal purchase behavior on the live catalog card and product page.
+- If a removed listing or inaccessible page leaves the exact offer, required details, price or genuine images unverifiable, keep the product in private quarantine.
 - Never bypass marketplace access restrictions.
 - Do not guess missing prices, availability or product specifications.
 - Apply DigitalRacer's existing pricing and profit-margin rules without introducing unauthorized changes.
@@ -416,7 +417,7 @@ Maintain separate counts for:
 - Products rejected as duplicates.
 - Products rejected because of missing images.
 - Products rejected because of seller information.
-- Products rejected because of unavailable source listings.
+- Verified products published with standard purchase behavior and candidates held because exact source evidence could not be verified.
 - Products successfully validated.
 - Products successfully deployed.
 - Products independently verified on the live website.
@@ -548,12 +549,12 @@ During every subsequent authorized catalog maintenance operation:
 
 - Recheck previously imported products for confirmed availability changes.
 - Identify products that have been sold or removed at their original source.
-- Prevent customers from purchasing products confirmed to be unavailable.
+- Record upstream stock changes privately. Upstream stock status alone does not change how a product is sold on DigitalRacer. The owner manages DigitalRacer fulfillment and stock decisions.
 - Distinguish temporary marketplace access failures from confirmed product unavailability.
 - Prevent outdated source information from overwriting newer verified product information.
 - Preserve existing DigitalRacer pricing and inventory management rules.
 
-Never silently reactivate previously quarantined or unavailable products without fresh validation.
+Revalidate previously quarantined products before publication. Respect explicit DigitalRacer stock or withdrawal decisions.
 
 ## 16. Strict protection against unauthorized modifications
 

@@ -14,7 +14,7 @@ Execute requested catalog operations immediately, from product discovery through
 
 - Read [the complete catalog publishing policy](scripts/CATALOG_PUBLISHING_POLICY.md) before any product import, repair, publication or catalog SEO change. Apply it alongside the existing source, website-only and social publishing safeguards.
 - Prioritize catalog integrity, seller privacy, verified crawlability and canonical/sitemap fixes before catalog growth. Prioritize product metadata, structured data, internal navigation, and reliable mobile performance next.
-- Run the existing release gate on the exact outgoing inventory. Record private evidence for authorization, exact source availability, full gallery and seller privacy review, including OCR and QR inspection of the exact published files. Quarantine unresolved cases.
+- Run the existing release gate on the exact outgoing inventory. Record private evidence for authorization, exact offer verification, observed source availability, full gallery and seller privacy review, including OCR and QR inspection of the exact published files. Quarantine unresolved cases.
 - Retain original titles and descriptions, allowing only documented seller-privacy redactions. Store original source links, seller identities and review material privately.
 - Keep bulk imports paused until mandatory safeguards and critical defects are verified. Use Google Search Console measurements as evidence when available.
 
@@ -35,7 +35,7 @@ Search all four marketplaces for each requested import:
 - Eldorado
 - PlayerAuctions
 
-Prioritize the newest available listings. Verify individual product pages, actual product details, availability and applicable transfer limitations. Only reuse material the owner is authorized to use and respect source access restrictions. If rate-limited, use permitted public browsing alternatives or continue with the other marketplaces; never bypass access controls.
+Prioritize the newest listings, including offers that show as sold, reserved, out of stock or otherwise unavailable at the reseller if the exact product can still be verified. Verify individual product pages, actual product details, availability and applicable transfer limitations. Only reuse material the owner is authorized to use and respect source access restrictions. If rate-limited, use permitted public browsing alternatives or continue with the other marketplaces; never bypass access controls.
 
 Never invent products, misrepresent their availability, or publish unverified offers just to reach a requested quantity. For car-skin/card requests, distinguish standalone transferable items from whole accounts and confirm redemption requirements. Reject conflicting checkout details.
 
@@ -43,7 +43,7 @@ Never invent products, misrepresent their availability, or publish unverified of
 
 Compare candidates against the complete current DigitalRacer inventory using supplier listing IDs, URLs, titles, descriptions, images and distinctive account characteristics. Check for duplicates across sources and within the proposed batch.
 
-Reject existing, duplicate, inactive, unavailable and conflicting listings.
+Reject existing, duplicate and conflicting listings. Reseller stock status alone is not a rejection reason. Publish otherwise qualified products as normal website catalog listings with the standard Buy Now action and established pricing rules, regardless of upstream stock status. The owner handles fulfillment. Do not set `reference_only` or `availability_unverified`, add a stock-confirmation prompt, or reject a product solely because the reseller shows it as unavailable. Keep incomplete or unverifiable offers in private quarantine.
 
 ## Mandatory product content rules
 
