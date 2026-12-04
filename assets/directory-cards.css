@@ -21,7 +21,7 @@
 .dr-category-page .directory-photo-unavailable { font-size:.72rem; }
 .dr-category-page .directory-title { overflow-wrap:anywhere; line-height:1.4; }
 .dr-category-page .directory-product small { font-weight:650; }
-.dr-category-page .directory-pagination { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:12px 0; }
+.dr-category-page .directory-pagination { position:static; inset:auto; z-index:auto; display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:12px 0; }
 .dr-category-page .directory-pagination a,.dr-category-page .directory-pagination summary {
   min-height:44px; display:inline-flex; align-items:center; padding:4px 8px;
 }

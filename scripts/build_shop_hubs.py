@@ -99,7 +99,7 @@ def directory_markup(entries, category, slug, number, total):
     summary = ('Browse the remaining ' + str(len(entries)) + ' ' + esc(category) + ' listings'
                if total == 1 else 'Browse ' + esc(category) + ' listings — page ' + str(number) + ' of ' + str(total))
     return ('<details class="listing-directory"' + (' open' if number > 1 else '') +
-            '><summary>' + summary + '</summary><ul class="directory-list">' +
+            ' data-dr-photos-loading="1"><summary>' + summary + '</summary><ul class="directory-list">' +
             "".join(entries) + '</ul></details>')
 
 def directory_page(hub, entries, number, total):
