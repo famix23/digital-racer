@@ -140,3 +140,5 @@ assert.ok(stylesheet.includes("@container (max-width:150px)"),"Narrow cards must
 assert.ok(stylesheet.includes(".container .prod-img,.catalog-container .prod-img{object-fit:contain"),"Preserve whole product screenshots");
 assert.ok(stylesheet.includes("@media(min-width:1920px)"),"Constrain ultra-wide shopping grids");
 assert.ok(stylesheet.includes('html[data-dr-theme="light"] .dr-integrated-actions .dr-integrated-buy'),"Light theme action contrast");
+
+assert.ok(script.includes('.dr-category-page .dr-shop-tile:not([data-dr-reference-only])'), "Generated shop cards reuse the integrated action bar without offering checkout on reference listings");

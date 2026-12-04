@@ -97,10 +97,10 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
 <p class="lede">%%INTRO%%</p>
 <a class="cta" href="/catalog?category=%%QUERY%%">Browse all %%CATEGORY%% listings</a>
 <a class="cta wa-shop-cta" href="%%WHATSAPP_URL%%" target="_blank" rel="noopener noreferrer">Buy %%CATEGORY%% on WhatsApp ↗</a>
-<section class="listing-head"><h2>Explore available products</h2><p class="count">%%COUNT%% listings in this category. Showing up to 12 examples; visit the full catalog for every entry. Verify current availability and regional eligibility before ordering.</p>
-<div class="cards">%%CARDS%%</div>
-%%FEATURES%%
+<section class="listing-head"><h2>Explore available products</h2><p class="count">%%COUNT%% listings. Compare featured products and browse the rest below. Verify current availability and regional eligibility before ordering.</p>
+<div class="cards dr-shop-grid">%%CARDS%%</div>
 %%DIRECTORY%%
+%%FEATURES%%
 <a href="/catalog?category=%%QUERY%%">See all %%CATEGORY%% entries in the full catalog</a></section>
 <details class="detail dr-buying-advice"><summary>Buying guide and item details</summary>%%SECTIONS%%</details>
 <nav class="directory" aria-label="Other product categories"><h2>Shop other categories</h2>%%HUBLINKS%%</nav>

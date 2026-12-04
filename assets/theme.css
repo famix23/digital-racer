@@ -896,3 +896,11 @@ html[data-dr-theme="light"] .dr-integrated-actions .dr-integrated-buy{background
 .dr-category-page .dr-feature-browse{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--gold);font-weight:700;text-align:center}
 .dr-category-page .dr-feature-browse:hover,.dr-category-page .dr-feature-browse:focus-visible{border-color:var(--gold)}
 @media(max-width:380px){.dr-category-page .dr-feature-card .dr-feature-products{grid-template-columns:minmax(0,1fr)}}
+
+/* Keep complete supplier copy intact; distinguish original details from shop guidance. */
+#prod-desc.desc-content > [data-reseller-body] {max-width:76ch;overflow-wrap:anywhere;}
+#prod-desc.desc-content > .dr-buyer-verification {
+  margin-block:1rem 0;padding-block-start:.85rem;border-block-start:1px solid var(--border,#66542c);
+}
+#prod-desc.desc-content li + li {margin-block-start:.3rem;}
+#prod-desc.desc-content :is(td,th) {vertical-align:top;}

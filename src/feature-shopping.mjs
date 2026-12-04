@@ -9,7 +9,7 @@ function safePhoto(path){return typeof path==="string"&&/^\/images\/[a-zA-Z0-9_.
 function featurePath(path){return /^\/shop\/pubg-mobile-accounts\/(?:m416-glacier|x-suits|mummy|m416-fool)(?:\/page\/[1-9]\d*)?\/$/.test(path)}
 
 function renderFeaturePage(html,feed) {
-  if(!html.includes("SHOP:FEATURE-COLLECTION;")||!Array.isArray(feed))return html;
+  if(!html.includes("SHOP:FEATURE-COLLECTION;")||html.includes('data-dr-static-feature-shopping="1"')||!Array.isArray(feed))return html;
   const photos=new Map(feed.filter(p=>p&&validProductPath(p.url)&&safePhoto(p.thumbnail)).map(p=>[p.url,p.thumbnail]));
   function card(path,title,price,originalPhoto){
     const photo=photos.get(path)||originalPhoto;
@@ -51,7 +51,9 @@ async function serveFeatureCollection(request,assets,serveBundle){
   if(!original.ok||!(original.headers.get("Content-Type")||"").includes("text/html"))return original;
   try{
     const html=await original.clone().text();
-    if(!html.includes("SHOP:FEATURE-COLLECTION;"))return original;
+    if(!html.includes("SHOP:FEATURE-COLLECTION;")||html.includes('data-dr-static-feature-shopping="1"')) {
+      return request.method==="HEAD" ? new Response(null,{status:original.status,headers:original.headers}) : original;
+    }
     const response=await assets.fetch(new Request(new URL("/assets/catalog-index.json",url.origin)));
     if(!response.ok)return original;
     const feed=await response.json();

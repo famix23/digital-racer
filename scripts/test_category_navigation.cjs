@@ -24,8 +24,8 @@ const bentleyHub = read('shop/pubg-mobile-car-cards/index.html');
 assert.ok(home.includes('class="dr-event-primary" href="/shop/pubg-mobile-car-cards/"'), 'Bentley launch banner must lead to its canonical, indexable shop hub, not a JS search URL');
 assert.ok(bentleyHub.includes('November 20, 2026') && bentleyHub.includes('January 12, 2027'), 'Bentley event dates must be visible to international buyers');
 assert.ok(bentleyHub.includes('rel="canonical" href="https://www.digitalracer.store/shop/pubg-mobile-car-cards/"'), 'Bentley shopping hub must retain its self-canonical');
-const bentleyFeatured = (bentleyHub.split('<div class="cards">')[1] || '').split('</div>')[0];
-const featuredCardTitles = [...bentleyFeatured.matchAll(/<strong>([^<]+)<\/strong>/g)].map(m => m[1]);
+const bentleyFeatured = bentleyHub.split('<div class="cards dr-shop-grid">')[1]?.split('<details class="listing-directory"')[0] || '';
+const featuredCardTitles = [...bentleyFeatured.matchAll(/<a class="product-card" href="[^"]+">[\s\S]*?<strong class="prod-title">([^<]+)<\/strong>/g)].map(m => m[1]);
 assert.equal(featuredCardTitles.length, 12, 'Keep twelve fast, real Bentley product cards visible without JS');
 assert.ok(featuredCardTitles.every(t => /bentley/i.test(t)), 'Promoted hub must prioritize Bentley skins over other vehicle brands');
 // Every buyer-facing funnel must have a direct WhatsApp option; no checkout steps required.
@@ -61,10 +61,11 @@ for (const [slug,anchor,label] of collectionPaths) {
   const start=page.indexOf('class="dr-feature-card" id="'+anchor+'"');
   assert.ok(start>0,'Missing collection content: '+anchor);
   const section=page.slice(start,page.indexOf('</section>',start));
-  const destinations=[...section.matchAll(/<a class="product-card dr-feature-preview" href="([^"]+)"/g)].map(m=>m[1]);
+  const destinations=[...section.matchAll(/<a class="product-card dr-feature-product" href="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal((section.match(/class="prod-img-wrap"/g)||[]).length,destinations.length,'Feature samples need actual visual product cards');
   assert.ok(!section.includes('<li><a href="/p/'), 'No plain text product links in collectible previews');
-  assert.equal((section.match(/class="category-thumb dr-feature-preview-image"/g)||[]).length,destinations.length,'Every featured listing needs its existing product image');
   assert.ok(section.includes('class="dr-feature-browse"'), 'Collection browsing link missing');
+  assert.equal((section.match(/class="category-thumb prod-img"/g)||[]).length,destinations.length,'Every named preview needs its existing product image');
   assert.ok(destinations.length>0 && destinations.length<=4,
     'Feature section needs real product listings: '+anchor);
   for(const url of destinations)assert.ok(manifestLinks.has(url),'Feature points at non-product URL: '+url);

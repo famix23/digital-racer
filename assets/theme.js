@@ -137,7 +137,7 @@
   "use strict";
   if (typeof document === "undefined" || typeof document.querySelectorAll !== "function" ||
       typeof MutationObserver !== "function") return;
-  var tileSelector = '.container .dr-product-tile, .catalog-container .dr-product-tile, .dr-category-page .cards > a.product-card[href^="/p/"]';
+  var tileSelector = '.container .dr-product-tile, .catalog-container .dr-product-tile, .dr-category-page .cards > a.product-card[href^="/p/"], .dr-category-page .dr-shop-tile:not([data-dr-reference-only])';
   var recommendationSelector = 'a.rel-card[href^="/p/"], a.dr-discovery-card[href^="/p/"], a.dr-discovery-mini[href^="/p/"]';
   function enhanceRecommendation(node) {
     if (!node || node.nodeType !== 1 || node.dataset.drViewReady) return;
