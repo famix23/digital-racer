@@ -886,6 +886,17 @@ html[data-dr-theme="light"] .dr-integrated-actions .dr-integrated-buy{background
   #prod-desc.desc-content { font-size: .95rem; }
 }
 
+/* Named collectible previews reuse the existing card action component. */
+.dr-category-page .dr-feature-card .dr-feature-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0;align-items:stretch}
+.dr-category-page .dr-feature-card .dr-feature-preview{display:flex;flex-direction:column;min-width:0;gap:8px;text-decoration:none;padding:10px;justify-content:flex-start}
+.dr-category-page .dr-feature-preview .dr-feature-preview-image,.dr-category-page .dr-feature-preview-empty{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;display:block;border-radius:7px;background:var(--surface2,var(--panel))}
+.dr-category-page .dr-feature-preview-empty{display:grid;place-items:center;font-size:.8rem;color:var(--muted)}
+.dr-category-page .dr-feature-preview strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:4.35em;font-size:.87rem;line-height:1.45;overflow-wrap:anywhere}
+.dr-category-page .dr-feature-preview>span:not(.dr-feature-preview-empty){margin-top:auto;overflow-wrap:anywhere}
+.dr-category-page .dr-feature-browse{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--gold);font-weight:700;text-align:center}
+.dr-category-page .dr-feature-browse:hover,.dr-category-page .dr-feature-browse:focus-visible{border-color:var(--gold)}
+@media(max-width:380px){.dr-category-page .dr-feature-card .dr-feature-products{grid-template-columns:minmax(0,1fr)}}
+
 /* Keep complete supplier copy intact; distinguish original details from shop guidance. */
 #prod-desc.desc-content > [data-reseller-body] {max-width:76ch;overflow-wrap:anywhere;}
 #prod-desc.desc-content > .dr-buyer-verification {

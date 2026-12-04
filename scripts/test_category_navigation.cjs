@@ -63,6 +63,9 @@ for (const [slug,anchor,label] of collectionPaths) {
   const section=page.slice(start,page.indexOf('</section>',start));
   const destinations=[...section.matchAll(/<a class="product-card dr-feature-product" href="([^"]+)"/g)].map(m=>m[1]);
   assert.equal((section.match(/class="prod-img-wrap"/g)||[]).length,destinations.length,'Feature samples need actual visual product cards');
+  assert.ok(!section.includes('<li><a href="/p/'), 'No plain text product links in collectible previews');
+  assert.ok(section.includes('class="dr-feature-browse"'), 'Collection browsing link missing');
+  assert.equal((section.match(/class="category-thumb prod-img"/g)||[]).length,destinations.length,'Every named preview needs its existing product image');
   assert.ok(destinations.length>0 && destinations.length<=4,
     'Feature section needs real product listings: '+anchor);
   for(const url of destinations)assert.ok(manifestLinks.has(url),'Feature points at non-product URL: '+url);

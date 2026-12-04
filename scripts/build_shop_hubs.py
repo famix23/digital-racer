@@ -63,6 +63,62 @@ FEATURE_GROUPS = {
     ],
 }
 
+FEATURE_BROWSE = {
+  "glacier-m416": [
+    "/shop/pubg-mobile-accounts/m416-glacier/",
+    "M416 Glacier"
+  ],
+  "x-suits": [
+    "/shop/pubg-mobile-accounts/x-suits/",
+    "X-Suit"
+  ],
+  "conqueror": [
+    "",
+    "Conqueror"
+  ],
+  "mummy-sets": [
+    "/shop/pubg-mobile-accounts/mummy/",
+    "Mummy"
+  ],
+  "bentley-bentayga": [
+    "",
+    "Bentayga"
+  ],
+  "bentley-continental": [
+    "",
+    "Continental"
+  ],
+  "bentley-flying-spur": [
+    "",
+    "Flying Spur"
+  ],
+  "bentley-batur": [
+    "",
+    "Batur"
+  ],
+  "ferrari-car-cards": [
+    "",
+    "Ferrari"
+  ],
+  "karambit-cards": [
+    "",
+    "Karambit"
+  ],
+  "sixtino-seventino": [
+    "",
+    "Sixtino Seventino"
+  ],
+  "taurino-assassino": [
+    "",
+    "Taurino"
+  ],
+  "brainrot-items": [
+    "",
+    "Brainrot"
+  ]
+}
+
+
 def esc(value):
     return html.escape(str(value), quote=True)
 
@@ -178,11 +234,15 @@ def build_shop_hubs(root, products, write, check_only=False, changed=None):
                 if not found:
                     continue
                 items = "".join("<li>" + shop_card(p, image_map, "feature") + "</li>" for p in found[:4])
+                target, query = FEATURE_BROWSE[feature_id]
+                browse = target or ("/catalog?category=" + quote(hub["category"], safe="") +
+                                    "&search=" + quote(query, safe=""))
                 groups.append(
                     '<section class="dr-feature-card" id="' + feature_id + '">'
                     '<h3>' + esc(name) + '</h3><p>' + esc(advice) + '</p>'
                     '<p class="dr-feature-count">' + str(len(found)) +
-                    ' matching catalog titles</p><ul class="dr-shop-grid">' + items + '</ul></section>'
+                    ' matching catalog titles</p><ul class="dr-shop-grid">' + items +
+                    '</ul><a class="dr-feature-browse" href="' + esc(browse) + '">Browse collection</a></section>'
                 )
             if groups:
                 features = (
