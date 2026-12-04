@@ -1,5 +1,6 @@
 import { serveCatalogBundle } from "./catalog-bundle.mjs";
 import { giftRoute } from "./gifting.mjs";
+import { serveFeatureCollection } from "./feature-shopping.mjs";
 export { GiftStore } from "./gifting.mjs";
 /**
  * Canonicalize legacy /product?item= and /product.html?item= links.
@@ -104,6 +105,8 @@ export default {
         }
       }
     }
+    const feature = await serveFeatureCollection(request, env.ASSETS, serveCatalogBundle);
+    if (feature) return feature;
     return (await serveCatalogBundle(request, env.ASSETS)) ?? env.ASSETS.fetch(request);
   },
 };

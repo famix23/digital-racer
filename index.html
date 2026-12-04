@@ -74,6 +74,10 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .logo span { color: var(--accent); }
 .nav-search { display: flex; align-items: center; background: var(--surface2); border: 1px solid var(--border); border-radius: 4px; padding: 6px 12px; width: 300px; max-width: 100%; transition: border-color 0.2s; }
 .nav-search:focus-within { border-color: var(--accent); }
+.nav-search:has(#home-search-scope) { width:clamp(300px,36vw,470px); gap:8px; }
+.nav-search:has(#home-search-scope) input {flex:1 1 100px;min-width:0;width:auto;}
+#home-search-scope {max-width:42%;min-width:0;min-height:36px;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:4px;}
+@media(max-width:850px){.nav-search:has(#home-search-scope){width:100%;}#home-search-scope{min-height:44px;font-size:16px;}}
 .nav-search input { background: transparent; border: none; outline: none; color: var(--text); font-size: 0.85rem; width: 100%; font-family: 'Open Sans', sans-serif; }
 .nav-search input::placeholder { color: #a8a8a8; opacity: 1; }
 .nav-search button { background: transparent; border: none; color: var(--accent); cursor: pointer; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; margin-left: 8px; }
@@ -221,6 +225,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <nav>
   <a href="/" class="logo">Digital<span>.</span>Racer</a>
   <div class="nav-search">
+    <select id="home-search-scope" aria-label="Search in category"><option value="all">All products</option><option value="Account">Accounts</option><option value="Car Card">Car skins</option><option value="In-Game Items">In-game items</option><option value="UC Top-Up">UC top-ups</option><option value="Rank Boosting">Rank boosting</option><option value="Popularity">Popularity</option></select>
     <input type="text" id="search-input" aria-label="Search products" placeholder="Search products, skins, UC...">
     <button id="search-btn">Search</button>
   </div>
@@ -387,7 +392,11 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 
   function handleSearch() {
     const query = document.getElementById('search-input').value.trim();
-    if (query) window.location.href = `/catalog?search=${encodeURIComponent(query)}`;
+    const category = document.getElementById('home-search-scope').value;
+    const params = new URLSearchParams();
+    if (query) params.set('search', query);
+    if (category !== 'all') params.set('category', category);
+    window.location.href = '/catalog' + (params.size ? '?' + params.toString() : '');
   }
   document.getElementById('search-btn').addEventListener('click', handleSearch);
   document.getElementById('search-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') handleSearch(); });
