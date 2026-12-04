@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import quote
 import html
 import json
+import re
 import unicodedata
 
 SITE = "https://www.digitalracer.store"
@@ -77,12 +78,20 @@ def directory_nav(slug, total, current):
     if total <= 1:
         return ""
     base = "/shop/" + slug + "/"
-    links = []
-    for number in range(1, total + 1):
+
+    def link(number, label, relation=""):
         url = base if number == 1 else base + "page/" + str(number) + "/"
         active = ' aria-current="page"' if number == current else ""
-        links.append('<a href="' + url + '"' + active + '>Page ' + str(number) + '</a>')
-    return '<nav class="directory-pagination" aria-label="Listing pages" style="display:flex;flex-wrap:wrap;gap:12px;padding:16px 0">' + " ".join(links) + '</nav>'
+        rel = ' rel="' + relation + '"' if relation else ""
+        return '<a href="' + url + '"' + active + rel + ">" + label + "</a>"
+
+    previous = link(current - 1, "Previous page", "prev") if current > 1 else ""
+    following = link(current + 1, "Next page", "next") if current < total else ""
+    all_pages = "".join(link(number, "Page " + str(number)) for number in range(1, total + 1))
+    return ('<nav class="directory-pagination" aria-label="Listing pages">' + previous +
+            '<span>Page ' + str(current) + ' of ' + str(total) + '</span>' + following +
+            '<details><summary>All pages</summary><div>' + all_pages + '</div></details></nav>')
+
 
 def directory_markup(entries, category, slug, number, total):
     if not entries:
@@ -105,20 +114,32 @@ def directory_page(hub, entries, number, total):
         '<title>' + esc(title) + '</title>\n<meta name="description" content="' + esc(description) + '">\n'
         '<meta name="robots" content="index,follow">\n<link rel="canonical" href="' + canonical + '">\n'
         '<style>body{background:#101010;color:#eee;font:16px/1.55 system-ui;margin:0}main{max-width:1080px;margin:auto;padding:24px}a{color:#e7c661}li{padding:8px;overflow-wrap:anywhere}small{display:block;color:inherit}.directory-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;list-style:none;padding:0}html[data-dr-theme="light"] body{background:#fff;color:#222}html[data-dr-theme="light"] a{color:#795600}</style>\n'
+        '<script>(function(){var t="dark";try{if(localStorage.getItem("digitalracer-theme")==="light")t="light";}catch(e){}document.documentElement.setAttribute("data-dr-theme",t);document.documentElement.style.colorScheme=t;})();</script>\n'
+        '<link rel="stylesheet" href="/assets/directory-cards.css">\n'
         '</head><body class="dr-category-page"><main><p><a href="/">Digital Racer</a> / <a href="/catalog">Catalog</a> / <a href="' + base + '">' + esc(hub["title"]) + '</a></p>'
         '<h1>' + esc(hub["title"]) + ' — Page ' + str(number) + '</h1><p>' + esc(description) + ' Confirm item details and availability before paying.</p>'
         + directory_nav(slug, total, number) + directory_markup(entries, category, slug, number, total) +
         '</main></body></html>\n'
     )
 
-def paginated_directory(root, hub, remaining, write, check_only=False, changed=None):
+def directory_card(product, image_map):
+    images = product.get("images") or []
+    source = images[0] if images else ""
+    thumb = image_map.get(source, {}).get("480", source)
+    if re.fullmatch(r"/images/(?:uploads|optimized)/[A-Za-z0-9._%/-]+\.(?:webp|png|jpe?g)", thumb or "", re.I):
+        photo = ('<img class="directory-thumb" src="' + esc(thumb) +
+                 '" alt="" loading="lazy" decoding="async" width="112" height="72">')
+    else:
+        photo = '<span class="directory-photo-unavailable">No photo available</span>'
+    return ('<li><a class="directory-product" href="' + esc(product["url"]) + '">' + photo +
+            '<span class="directory-title">' + esc(product["display_title"]) +
+            '</span><small>$' + esc(product["price"]) + ' USD</small></a></li>')
+
+
+def paginated_directory(root, hub, remaining, write, check_only=False, changed=None, image_map=None):
     slug = hub["slug"]
     category = hub["category"]
-    entries = [
-        '<li><a class="directory-product" href="' + esc(p["url"]) + '">' +
-        esc(p["display_title"]) + '</a><small>' + chr(36) + esc(p["price"]) +
-        ' USD</small></li>' for p in remaining
-    ]
+    entries = [directory_card(p, image_map or {}) for p in remaining]
     total = max(1, (len(entries) + DIRECTORY_PAGE_SIZE - 1) // DIRECTORY_PAGE_SIZE)
     for number in range(2, total + 1):
         subset = entries[(number - 1) * DIRECTORY_PAGE_SIZE:number * DIRECTORY_PAGE_SIZE]
@@ -155,7 +176,7 @@ def build_shop_hubs(root, products, write, check_only=False, changed=None):
         assert matches, f"Shop category is empty: {slug}"
         featured_urls = {p["url"] for p in chosen}
         remaining = [p for p in matches if p["url"] not in featured_urls]
-        directory = paginated_directory(root, hub, remaining, write, check_only, changed)
+        directory = paginated_directory(root, hub, remaining, write, check_only, changed, image_map=image_map)
         canonical = SITE + "/shop/" + slug + "/"
         schema = {
             "@context": "https://schema.org", "@type": "CollectionPage",

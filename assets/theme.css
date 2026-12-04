@@ -862,3 +862,26 @@ html[data-dr-theme="light"] .dr-integrated-actions .dr-integrated-buy{background
  .dr-integrated-card .dr-integrated-actions{grid-template-columns:repeat(2,minmax(44px,1fr))}
  .dr-integrated-actions .dr-integrated-whatsapp{grid-column:1/-1}
 }
+
+/* DR:PRODUCT-READABILITY */
+#prod-title.main-title {
+  text-transform: none;
+  font-size: clamp(1.18rem, 2.35vw, 1.8rem);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  margin-bottom: 14px;
+}
+#prod-desc.desc-content {
+  color: var(--text);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+#prod-desc.desc-content p { margin: 0 0 .75rem; }
+#prod-desc.desc-content :is(ul, ol) { padding-inline-start: 1.25rem; }
+#prod-desc.desc-content table { display: block; max-width: 100%; overflow-x: auto; }
+@media (max-width: 440px) {
+  #prod-title.main-title { font-size: 1.13rem; margin-bottom: 12px; }
+  #prod-desc.desc-content { font-size: .95rem; }
+}
