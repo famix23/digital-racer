@@ -1,0 +1,56 @@
+/* Scoped to the generated shop listing directory; preserve inherited themes. */
+.dr-category-page .listing-directory .directory-list {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));
+  gap:10px; max-height:none; overflow:visible; padding:0;
+}
+.dr-category-page .listing-directory .directory-list li { padding:0; border:0; min-width:0; }
+.dr-category-page .directory-product {
+  display:grid; grid-template-columns:minmax(70px,112px) minmax(0,1fr);
+  grid-template-rows:auto auto; align-items:center; column-gap:10px;
+  border:1px solid var(--line,#66542c); border-radius:8px; padding:8px;
+  text-decoration:none; color:inherit; min-height:76px;
+}
+.dr-category-page .listing-directory .directory-list a.directory-product { display:grid; }
+.dr-category-page .directory-product:hover,.dr-category-page .directory-product:focus-visible {
+  border-color:var(--gold,#cba74e);
+}
+.dr-category-page .directory-thumb,.dr-category-page .directory-photo-unavailable {
+  display:block; grid-row:1 / span 2; width:100%; aspect-ratio:14/9;
+  height:auto; object-fit:contain; border-radius:4px;
+}
+.dr-category-page .directory-photo-unavailable { font-size:.72rem; }
+.dr-category-page .directory-title { overflow-wrap:anywhere; line-height:1.4; }
+.dr-category-page .directory-product small { font-weight:650; }
+.dr-category-page .directory-pagination { position:static; inset:auto; z-index:auto; display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:12px 0; }
+.dr-category-page .directory-pagination a,.dr-category-page .directory-pagination summary {
+  min-height:44px; display:inline-flex; align-items:center; padding:4px 8px;
+}
+.dr-category-page .directory-pagination details { flex-basis:100%; }
+.dr-category-page .directory-pagination details div { display:flex; gap:6px; flex-wrap:wrap; }
+@media(max-width:420px) {
+  .dr-category-page .directory-product { grid-template-columns:82px minmax(0,1fr); }
+}
+
+/* Link-only pagination documents have no header to hold the shared theme button. */
+.dr-category-page > main:first-child:has(> .directory-pagination) { padding-top:62px; }
+.dr-category-page:has(> main:first-child > .directory-pagination) > .dr-theme-floating {
+  position:absolute;
+}
+@media(max-width:420px) {
+  .dr-category-page > main:first-child:has(> .directory-pagination) {
+    padding-inline:16px;
+  }
+  .dr-category-page > main:first-child:has(> .directory-pagination) > p:first-child {
+    margin-top:0;
+  }
+  .dr-category-page > main:first-child:has(> .directory-pagination) > h1 {
+    font-size:clamp(1.45rem, 7vw, 1.75rem);
+    line-height:1.22;
+    margin:12px 0;
+  }
+  .dr-category-page .directory-pagination {gap:2px 5px;font-size:.86rem;padding-block:4px;}
+  .dr-category-page .directory-pagination a,.dr-category-page .directory-pagination summary {
+    padding-inline:4px;
+  }
+  .dr-category-page .directory-pagination > span {white-space:nowrap;}
+}

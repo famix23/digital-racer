@@ -210,6 +210,13 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .logo span { color: var(--accent); }
 .nav-search { display: flex; align-items: center; background: var(--surface2); border: 1px solid var(--border); border-radius: 4px; padding: 6px 12px; width: 300px; max-width: 100%; transition: border-color 0.2s; }
 .nav-search:focus-within { border-color: var(--accent); }
+.nav-search:has(#catalog-search-scope) { width: clamp(300px,36vw,470px); gap: 8px; }
+.nav-search:has(#catalog-search-scope) input { flex: 1 1 100px; min-width: 0; width: auto; }
+#catalog-search-scope { max-width: 42%; min-height: 36px; color: var(--text); background: var(--surface2); border: 1px solid var(--border); border-radius: 4px; }
+@media(max-width:850px) {
+  .nav-search:has(#catalog-search-scope) { width:100%; }
+  #catalog-search-scope { min-height:44px; font-size:16px; }
+}
 .nav-search input { background: transparent; border: none; outline: none; color: var(--text); font-size: 0.85rem; width: 100%; font-family: 'Open Sans', sans-serif; }
 .nav-search input::placeholder { color: #a8a8a8; opacity: 1; }
 .nav-search button { background: transparent; border: none; color: var(--accent); cursor: pointer; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; margin-left: 8px; }
@@ -334,6 +341,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <nav>
   <a href="/" class="logo">Digital<span>.</span>Racer</a>
   <div class="nav-search">
+    <select id="catalog-search-scope" aria-label="Search in category"><option value="all">All products</option><option value="Account">Accounts</option><option value="Car Card">Car skins</option><option value="In-Game Items">In-game items</option><option value="UC Top-Up">UC top-ups</option><option value="Rank Boosting">Rank boosting</option><option value="Popularity">Popularity</option></select>
     <input type="text" id="search-input" aria-label="Search products" placeholder="Search products, skins, UC...">
     <button id="search-btn">Search</button>
   </div>
@@ -473,10 +481,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
     catalogObserver.observe(loadWrap);
   }
 
+  const categorySearch = document.getElementById('catalog-search-scope');
+  const supportedSearchCategories = new Set(Array.from(categorySearch.options, x => x.value));
   const urlParams = new URLSearchParams(window.location.search);
   if (urlParams.has('search')) { searchQuery = urlParams.get('search').toLowerCase(); document.getElementById('search-input').value = urlParams.get('search'); }
   if (urlParams.has('category')) { 
-    currentCategory = urlParams.get('category'); 
+    currentCategory = urlParams.get('category');
+    if (!supportedSearchCategories.has(currentCategory)) currentCategory = 'all'; 
     document.querySelectorAll('.filter-btn').forEach(b => {
       b.classList.remove('active');
       if (b.getAttribute('data-filter') === currentCategory) { b.classList.add('active'); const g = b.parentElement; if (g.scrollWidth > g.clientWidth) g.scrollLeft = b.offsetLeft - g.offsetLeft - 16; }
@@ -486,12 +497,17 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   function handleNavbarSearch() {
     const query = document.getElementById('search-input').value.trim();
     searchQuery = query.toLowerCase();
+    currentCategory = categorySearch.value;
     const nextUrl = new URL(window.location.href);
+    if (currentCategory === 'all') nextUrl.searchParams.delete('category');
+    else nextUrl.searchParams.set('category', currentCategory);
     if (query) nextUrl.searchParams.set('search', query);
     else nextUrl.searchParams.delete('search');
     window.history.replaceState(null, '', nextUrl.pathname + nextUrl.search);
     refreshCatalog();
   }
+  categorySearch.value = currentCategory;
+  categorySearch.addEventListener('change', handleNavbarSearch);
   document.getElementById('search-btn').addEventListener('click', handleNavbarSearch);
   document.getElementById('search-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') handleNavbarSearch(); });
 
@@ -523,6 +539,24 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>`;
   }
 
+
+  const searchText = value => (value || '').normalize('NFKC').toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+    .replace(/\bm4\b/g, 'm416');
+  function scopedSearchRank(p, query) {
+    const terms = [...new Set(query.split(' ').filter(Boolean))];
+    const title = searchText(productDisplayTitle(p) + ' ' + (p.title || ''));
+    const t = new Set(title.split(' '));
+    if ((' ' + title + ' ').includes(' ' + query + ' ')) return 3;
+    if (terms.every(term => t.has(term))) return 2;
+    const combined = new Set((title + ' ' + searchText(p.description)).split(' '));
+    if (terms.every(term => combined.has(term))) return 1;
+    const lead = terms.slice(0, -1);
+    const last = terms.at(-1);
+    return last && last.length >= 3 && lead.every(term => combined.has(term)) &&
+      [...combined].some(term => term.startsWith(last)) ? 1 : 0;
+  }
+
   function processAndRender() {
     const categoryTitles = {
       all: ['Full','Catalog'], Account: ['PUBG Mobile','Accounts'],
@@ -533,9 +567,18 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
     const parts = categoryTitles[currentCategory] || categoryTitles.all;
     document.getElementById('catalog-heading-prefix').textContent = parts[0];
     document.getElementById('catalog-heading-focus').textContent = parts[1];
-    document.querySelectorAll('.filter-btn').forEach(button => button.setAttribute('aria-pressed', String(button.getAttribute('data-filter') === currentCategory)));
+    document.querySelectorAll('.filter-btn').forEach(button => {
+      const pressed = button.getAttribute('data-filter') === currentCategory;
+      button.setAttribute('aria-pressed', String(pressed));
+      button.classList.toggle('active', pressed);
+    });
     let result = currentCategory === 'all' ? [...allProducts] : allProducts.filter(p => p.category === currentCategory);
-    if (searchQuery) result = result.filter(p => p.title.toLowerCase().includes(searchQuery) || productDisplayTitle(p).toLowerCase().includes(searchQuery) || (p.description && p.description.toLowerCase().includes(searchQuery)));
+    const normalizedQuery = searchText(searchQuery);
+    if (normalizedQuery) {
+      const scored = result.map(p => ({p, level: scopedSearchRank(p, normalizedQuery)})).filter(x => x.level);
+      if (currentSort === 'newest') scored.sort((a, b) => b.level - a.level);
+      result = scored.map(x => x.p);
+    }
     // The compact feed is already in newest-first order; only requested sorts do work.
     if (currentSort === 'oldest') result.reverse();
     else if (currentSort === 'high-low') result.sort((a, b) => parseFloat(b.price || 0) - parseFloat(a.price || 0));
@@ -625,6 +668,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       currentCategory = btn.getAttribute('data-filter');
+      categorySearch.value = currentCategory;
       // Keep shareable URLs synchronized with the selected product filter.
       const nextUrl = new URL(window.location.href);
       if (currentCategory === 'all') nextUrl.searchParams.delete('category');

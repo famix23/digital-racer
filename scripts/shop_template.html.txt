@@ -88,7 +88,8 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
 .dr-feature-card li a{display:block;color:#efd99b;font-weight:650;font-size:.84rem;line-height:1.4;overflow-wrap:anywhere}
 .dr-feature-card li span{font-size:.78rem;color:#d4ded2}
 @media(max-width:750px){.dr-feature-grid{grid-template-columns:1fr}.dr-feature-groups{padding:12px;margin:17px 0}.dr-feature-card{padding:12px}}
-</style><link rel="stylesheet" href="/assets/storefront-polish.css"></head><body class="dr-category-page">
+</style><link rel="stylesheet" href="/assets/storefront-polish.css"><link rel="stylesheet" href="/assets/directory-cards.css">
+</head><body class="dr-category-page">
 <header><a href="/"><strong>Digital Racer</strong></a><nav aria-label="Main navigation"><a href="/catalog">Catalog</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></nav></header>
 <main id="content">
 <p class="crumb"><a href="/">Home</a> / <a href="/catalog">Catalog</a> / %%CATEGORY%%</p>
