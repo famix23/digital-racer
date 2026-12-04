@@ -333,6 +333,15 @@ IMAGE_MAP = json.loads(read("assets/image-map.json")) if os.path.exists(path("as
 def display_image(image, size=480):
     return IMAGE_MAP.get(image, {}).get(str(size), image)
 
+def sitemap_product_images(images):
+    """List the rendered hero image first, retaining existing original image URLs."""
+    originals = [abs_url(image) for image in images[:10]]
+    if not originals:
+        return []
+    hero = abs_url(display_image(images[0], 960))
+    return list(dict.fromkeys([hero, *originals]))
+
+
 def card_html(p, indent, eager=False):
     """Same markup as createCardHTML() in index.html / catalog.html."""
     img = display_image(p["images"][0]) if p["images"] else ""
@@ -904,7 +913,7 @@ for slug in blog_slugs:
     lastmod = post.get("modified", post["published"])
     x.append(f"  <url><loc>{SITE_URL}/blog/{slug}/</loc><lastmod>{lastmod}</lastmod></url>")
 for p in products:
-    imgs = "".join(f"<image:image><image:loc>{esc(abs_url(i))}</image:loc></image:image>" for i in p["images"][:10])
+    imgs = "".join(f"<image:image><image:loc>{esc(i)}</image:loc></image:image>" for i in sitemap_product_images(p["images"]))
     x.append(f"  <url><loc>{esc(SITE_URL + p['url'])}</loc>{imgs}</url>")
 x.append("</urlset>")
 write("sitemap.xml", "\n".join(x) + "\n")
