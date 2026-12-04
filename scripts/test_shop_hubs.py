@@ -103,7 +103,10 @@ def main():
             if linked["slug"] != slug:
                 assert 'href="/shop/' + linked["slug"] + '/">' in page, (slug, "missing canonical category link")
     # Check every collection page against the unchanged seller-title inventory.
-    from build_feature_collections import groups_for, route, PAGE_SIZE
+    from build_feature_collections import groups_for, route, PAGE_SIZE, VISUAL_COUNT, glacier_level
+    assert glacier_level("M416 Glacier Lv4 + UMP Max") == 4
+    assert glacier_level("M416 Glacier + UMP Max") == 0
+    assert glacier_level("M4 Glacier Lv.7") == 7
     overrides = json.loads((ROOT / "content/product-title-overrides.json").read_text(encoding="utf-8"))
     products = []
     for item, entry in zip(items, manifest):
@@ -114,6 +117,8 @@ def main():
     checked = 0
     for collection, matches in groups_for(products):
         slug = collection[0]
+        if slug == "m416-glacier":
+            matches = sorted(matches[:VISUAL_COUNT], key=lambda p: -glacier_level(p["display_title"])) + matches[VISUAL_COUNT:]
         assert 'href="' + route(slug, 1) + '"' in account_hub
         total = (len(matches) + PAGE_SIZE - 1) // PAGE_SIZE
         all_links = []

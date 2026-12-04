@@ -60,6 +60,41 @@ def collection_navigation(products):
             " ".join('<a href="' + route(c[0], 1) + '">' + esc(c[1]) +
                      " accounts (" + str(len(matches)) + ")</a>" for c, matches in groups) + '</nav>')
 
+
+# Do not borrow "Max" or a level from a different weapon in the seller title.
+_GLACIER_LEVEL = re.compile(
+    r"\b(?:(?:m416|m4)[\s-]+glacier|glacier[\s-]+(?:m416|m4))\b"
+    r"\s*(?:(?:lvl?|level)\.?\s*)?(max(?:ed)?|[1-7])\b",
+    re.I | re.ASCII,
+)
+_GLACIER_FIRST_PAGE_ADVICE = (
+    "Start with accounts listed as Max or Level 7, then compare lower listed Glacier levels and other options."
+)
+
+
+def glacier_level(title):
+    text = re.sub(r"[^A-Za-z0-9. -]+", " ", unicodedata.normalize("NFKC", title))
+    match = _GLACIER_LEVEL.search(text)
+    if not match:
+        return 0
+    value = match.group(1).lower()
+    return 7 if value.startswith("max") else int(value)
+
+
+def glacier_group_cards(cards, titles):
+    """Reorder the existing visible cards without rewriting seller copy."""
+    levels = [(glacier_level(t), card) for t, card in zip(titles, cards, strict=True)]
+    rank = sorted(levels, key=lambda pair: -pair[0])
+    groups = [
+        ("listed-max", "Glacier listed as Max or Level 7", [card for level, card in rank if level == 7]),
+        ("related-glacier", "Other M416 Glacier accounts", [card for level, card in rank if level < 7]),
+    ]
+    return "".join(
+        '<h2 id="' + name + '" style="grid-column:1/-1;margin:12px 0 0">' + label + '</h2>' + "".join(c)
+        for name, label, c in groups if c
+    )
+
+
 def build_feature_collections(root, products, write, check_only=False, changed=None):
     root = Path(root)
     template = (root / "scripts/feature_collection_template.html.txt").read_text(encoding="utf-8")
@@ -70,6 +105,8 @@ def build_feature_collections(root, products, write, check_only=False, changed=N
     expected = set()
     for config, matches in groups_for(products):
         slug, feature, pattern, advice = config
+        if slug == "m416-glacier":
+            matches = sorted(matches[:VISUAL_COUNT], key=lambda p: -glacier_level(p["display_title"])) + matches[VISUAL_COUNT:]
         total = (len(matches) + PAGE_SIZE - 1) // PAGE_SIZE
         for number in range(1, total + 1):
             target = route(slug, number)
@@ -101,10 +138,14 @@ def build_feature_collections(root, products, write, check_only=False, changed=N
                       "mainEntity": {"@type": "ItemList", "numberOfItems": len(chunk),
                                      "itemListElement": [{"@type": "ListItem", "position": i+1, "url": SITE + p["url"]} for i, p in enumerate(chunk)]}}
             tokens = {"TITLE": esc(title), "DESCRIPTION": esc(desc), "CANONICAL": SITE + target,
-                      "FEATURE": esc(feature), "HEADING": esc(heading), "ADVICE": esc(advice),
+                      "FEATURE": esc(feature), "HEADING": esc(heading),
+                      "ADVICE": esc(_GLACIER_FIRST_PAGE_ADVICE if slug == "m416-glacier" and number == 1 else advice),
                       "COUNT": str(len(matches)), "NUMBER": str(number), "TOTAL": str(total),
                       "SCHEMA": json.dumps(schema, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
-                      "PAGINATION": pagination, "CARDS": "".join(cards), "DIRECTORY": directory,
+                      "PAGINATION": pagination, "CARDS": (
+                          glacier_group_cards(cards, [p["display_title"] for p in chunk[:VISUAL_COUNT]])
+                          if slug == "m416-glacier" and number == 1 else "".join(cards)
+                      ), "DIRECTORY": directory,
                       "COLLECTIONS": navigation}
             page = template
             for key, value in tokens.items():
