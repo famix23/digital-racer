@@ -135,3 +135,25 @@ html[data-dr-theme="light"] .dr-category-page .dr-shop-grid .dr-shop-tile > a.pr
 }
 .dr-category-page .dr-feature-search input {flex:1;min-width:0;font-size:16px;}
 .dr-category-page .dr-feature-search button {color:var(--gold);font-weight:700;cursor:pointer;}
+
+/* On phones, keep the account search and the actual listings ahead of
+   supplemental prose. The prose contains no interactive controls. */
+@media (max-width:600px) {
+  .dr-category-page main[data-dr-static-feature-shopping] {
+    display:flex; flex-direction:column;
+  }
+  .dr-category-page main[data-dr-static-feature-shopping] > .dr-feature-search {
+    margin:4px 0 12px;
+  }
+  .dr-category-page main[data-dr-static-feature-shopping] > .dr-feature-search + p,
+  .dr-category-page main[data-dr-static-feature-shopping] > .dr-feature-search + p + p {
+    order:1; font-size:.9rem;
+  }
+  .dr-category-page main[data-dr-static-feature-shopping] > .directory,
+  .dr-category-page main[data-dr-static-feature-shopping] > p:last-child {
+    order:2;
+  }
+  .dr-category-page main[data-dr-static-feature-shopping] > .dr-feature-search + p + p + p {
+    font-size:.86rem; margin:0;
+  }
+}
