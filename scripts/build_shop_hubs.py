@@ -10,6 +10,7 @@ import html
 import json
 import re
 import unicodedata
+from shop_product_cards import shop_card, shop_pagination
 
 SITE = "https://www.digitalracer.store"
 
@@ -75,22 +76,7 @@ def load_hubs(root):
 DIRECTORY_PAGE_SIZE = 200
 
 def directory_nav(slug, total, current):
-    if total <= 1:
-        return ""
-    base = "/shop/" + slug + "/"
-
-    def link(number, label, relation=""):
-        url = base if number == 1 else base + "page/" + str(number) + "/"
-        active = ' aria-current="page"' if number == current else ""
-        rel = ' rel="' + relation + '"' if relation else ""
-        return '<a href="' + url + '"' + active + rel + ">" + label + "</a>"
-
-    previous = link(current - 1, "Previous page", "prev") if current > 1 else ""
-    following = link(current + 1, "Next page", "next") if current < total else ""
-    all_pages = "".join(link(number, "Page " + str(number)) for number in range(1, total + 1))
-    return ('<nav class="directory-pagination" aria-label="Listing pages">' + previous +
-            '<span>Page ' + str(current) + ' of ' + str(total) + '</span>' + following +
-            '<details><summary>All pages</summary><div>' + all_pages + '</div></details></nav>')
+    return shop_pagination("/shop/" + slug + "/", total, current)
 
 
 def directory_markup(entries, category, slug, number, total):
@@ -98,8 +84,8 @@ def directory_markup(entries, category, slug, number, total):
         return ""
     summary = ('Browse the remaining ' + str(len(entries)) + ' ' + esc(category) + ' listings'
                if total == 1 else 'Browse ' + esc(category) + ' listings — page ' + str(number) + ' of ' + str(total))
-    return ('<details class="listing-directory"' + (' open' if number > 1 else '') +
-            ' data-dr-photos-loading="1"><summary>' + summary + '</summary><ul class="directory-list">' +
+    return ('<details class="listing-directory" open' +
+            ' data-dr-photos-loading="1"><summary>' + summary + '</summary><ul class="directory-list dr-shop-grid">' +
             "".join(entries) + '</ul></details>')
 
 def directory_page(hub, entries, number, total):
@@ -122,24 +108,10 @@ def directory_page(hub, entries, number, total):
         '</main></body></html>\n'
     )
 
-def directory_card(product, image_map):
-    images = product.get("images") or []
-    source = images[0] if images else ""
-    thumb = image_map.get(source, {}).get("480", source)
-    if re.fullmatch(r"/images/(?:uploads|optimized)/[A-Za-z0-9._%/-]+\.(?:webp|png|jpe?g)", thumb or "", re.I):
-        photo = ('<img class="directory-thumb" src="' + esc(thumb) +
-                 '" alt="" loading="lazy" decoding="async" width="112" height="72">')
-    else:
-        photo = '<span class="directory-photo-unavailable">No photo available</span>'
-    return ('<li><a class="directory-product" href="' + esc(product["url"]) + '">' + photo +
-            '<span class="directory-title">' + esc(product["display_title"]) +
-            '</span><small>$' + esc(product["price"]) + ' USD</small></a></li>')
-
-
 def paginated_directory(root, hub, remaining, write, check_only=False, changed=None, image_map=None):
     slug = hub["slug"]
     category = hub["category"]
-    entries = [directory_card(p, image_map or {}) for p in remaining]
+    entries = ["<li>" + shop_card(p, image_map or {}, "directory") + "</li>" for p in remaining]
     total = max(1, (len(entries) + DIRECTORY_PAGE_SIZE - 1) // DIRECTORY_PAGE_SIZE)
     for number in range(2, total + 1):
         subset = entries[(number - 1) * DIRECTORY_PAGE_SIZE:number * DIRECTORY_PAGE_SIZE]
@@ -196,14 +168,7 @@ def build_shop_hubs(root, products, write, check_only=False, changed=None):
             "".join("<p>" + esc(para) + "</p>" for para in section["paragraphs"]) +
             "</section>" for section in hub["sections"]
         )
-        cards = "\n".join(
-            '<a class="product-card" href="' + esc(p["url"]) + '">' +
-            ('<img class="category-thumb" src="' + esc(image_map.get(p["images"][0], {}).get("480", p["images"][0])) +
-             '" alt="' + esc(p["display_title"]) +
-             '" loading="lazy" decoding="async" width="360" height="225">' if p["images"] else '') +
-            '<strong>' + esc(p["display_title"]) + '</strong><span>$' +
-            esc(p["price"]) + ' USD</span></a>' for p in chosen
-        )
+        cards = "\n".join(shop_card(p, image_map, "featured") for p in chosen)
         features = ""
         if slug in FEATURE_GROUPS:
             groups = []
@@ -212,16 +177,12 @@ def build_shop_hubs(root, products, write, check_only=False, changed=None):
                          if title_matches(p["display_title"].casefold())]
                 if not found:
                     continue
-                items = "".join(
-                    '<li><a href="' + esc(p["url"]) + '">' +
-                    esc(p["display_title"]) + '</a><span>$' + esc(p["price"]) +
-                    ' USD</span></li>' for p in found[:4]
-                )
+                items = "".join("<li>" + shop_card(p, image_map, "feature") + "</li>" for p in found[:4])
                 groups.append(
                     '<section class="dr-feature-card" id="' + feature_id + '">'
                     '<h3>' + esc(name) + '</h3><p>' + esc(advice) + '</p>'
                     '<p class="dr-feature-count">' + str(len(found)) +
-                    ' matching catalog titles</p><ul>' + items + '</ul></section>'
+                    ' matching catalog titles</p><ul class="dr-shop-grid">' + items + '</ul></section>'
                 )
             if groups:
                 features = (
@@ -290,28 +251,18 @@ def build_shop_hubs(root, products, write, check_only=False, changed=None):
                 entry = by_url.get(target)
                 if not entry:
                     continue
-                message = ("Hello Digital Racer. I am interested in " + entry["display_title"] +
-                           " (" + SITE + entry["url"] + ") listed at $" + str(entry["price"]) +
-                           " USD. Please confirm the model, finish, region eligibility and final price.")
-                chat = "https://wa.me/923454342911?text=" + quote(message, safe="")
-                fast_cards.append(
-                    '<article class="dr-bentley-fast-card"><a class="dr-bentley-fast-title" href="' +
-                    esc(entry["url"]) + '">' + esc(entry["display_title"]) +
-                    '</a><div class="dr-bentley-fast-details"><span>$' + esc(entry["price"]) +
-                    ' USD</span><a href="' + esc(chat) +
-                    '" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></div></article>'
-                )
+                fast_cards.append(shop_card(entry, image_map, "campaign"))
             if fast_cards:
                 fast_section = (
                     '<section class="dr-bentley-fast" aria-labelledby="dr-bentley-fast-heading">'
                     '<h2 id="dr-bentley-fast-heading">Explore Bentley 4.7 car cards by model</h2>'
                     '<p>Compare exact vehicle finishes and USD listing prices, or ask about a specific '
                     'card directly on WhatsApp. Confirm gifting and regional eligibility before paying.</p>'
-                    '<div class="dr-bentley-fast-grid">' + "".join(fast_cards) +
+                    '<div class="dr-bentley-fast-grid dr-shop-grid">' + "".join(fast_cards) +
                     '</div></section>'
                 )
-                page = page.replace('<section class="listing-head">',
-                                    fast_section + '<section class="listing-head">', 1)
+                page = page.replace('<details class="detail dr-buying-advice">',
+                                    fast_section + '<details class="detail dr-buying-advice">', 1)
                 page = page.replace('</style>', ".dr-bentley-fast{margin:24px 0 14px;padding:17px;border:1px solid #65512d;border-radius:11px;background:#12100c}.dr-bentley-fast h2{margin:0 0 7px;font-size:1.19rem}.dr-bentley-fast>p{font-size:.9rem;margin-bottom:12px}.dr-bentley-fast-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.dr-bentley-fast-card{display:flex;flex-direction:column;justify-content:space-between;gap:9px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:13px}.dr-bentley-fast-title{color:#f0d797;text-decoration:underline;text-underline-offset:3px;font-weight:700;font-size:.88rem;line-height:1.4;overflow-wrap:anywhere}.dr-bentley-fast-details{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.dr-bentley-fast-details span{font-size:.9rem;color:var(--gold);font-weight:750}.dr-bentley-fast-details a{display:inline-flex;min-height:42px;align-items:center;justify-content:center;border-radius:5px;background:#166a43;color:#fff;text-decoration:none;font-size:.83rem;font-weight:750;padding:7px 10px}.dr-bentley-fast-details a:hover,.dr-bentley-fast-details a:focus-visible{background:#228b57;color:#fff;outline:2px solid var(--gold);outline-offset:2px}@media(max-width:800px){.dr-bentley-fast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dr-bentley-fast{padding:12px;margin:16px 0 10px}.dr-bentley-fast-card{padding:11px}}@media(max-width:370px){.dr-bentley-fast-grid{grid-template-columns:1fr}}" + '</style>', 1)
         write("shop/" + slug + "/index.html", page)
         slugs.append(slug)

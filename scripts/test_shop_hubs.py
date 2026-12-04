@@ -72,7 +72,7 @@ def main():
         all_category = [manifest[i] for i, item in enumerate(items) if item["category"] == hub["category"]]
         featured_set = set(expected)
         remaining = [x for x in all_category if x["url"] not in featured_set]
-        directory_urls = re.findall(r'<a class="directory-product" href="([^"]+)"', page)
+        directory_urls = re.findall(r'<a class="product-card directory-product" href="([^"]+)"', page)
         from build_shop_hubs import DIRECTORY_PAGE_SIZE
         total_pages = max(1, (len(remaining) + DIRECTORY_PAGE_SIZE - 1) // DIRECTORY_PAGE_SIZE)
         assert len(directory_urls) <= DIRECTORY_PAGE_SIZE, (slug, "oversized first directory")
@@ -83,16 +83,18 @@ def main():
             assert '<link rel="canonical" href="' + HOST + route + '">' in subpage
             assert '<meta name="robots" content="index,follow">' in subpage
             assert 'href="' + target + '"' in subpage
-            sublinks = re.findall(r'<a class="directory-product" href="([^"]+)"', subpage)
+            sublinks = re.findall(r'<a class="product-card directory-product" href="([^"]+)"', subpage)
             assert 0 < len(sublinks) <= DIRECTORY_PAGE_SIZE, (slug, number, "invalid page size")
             directory_urls.extend(sublinks)
         assert directory_urls == [x["url"] for x in remaining], (slug, "paginated directory out of date")
         assert len(set(expected + directory_urls)) == len(all_category), (slug, "directory missing product")
         actual = re.findall(r'<a class="product-card" href="([^"]+)"', page)
         assert expected == actual, (slug, "stale product list", expected, actual)
-        thumbnails = re.findall(r'<img class="category-thumb" src="([^"]+)" alt="([^"]+)" loading="lazy"', page)
+        featured_section = page.split('<div class="cards dr-shop-grid">', 1)[1].split('<details class="listing-directory"', 1)[0].split('class="dr-feature-groups"', 1)[0]
+        thumbnails = re.findall(r'<img class="category-thumb prod-img" src="([^"]+)" alt="([^"]+)" loading="lazy"', featured_section)
         assert thumbnails and len(thumbnails) <= len(expected), (slug, "visible product images")
         assert all(source.startswith(("/images/", "https://")) and label.strip() for source, label in thumbnails), (slug, "image URL and alt")
+        assert page.count('class="dr-product-tile dr-shop-tile"') >= len(expected), (slug, "catalog card contract")
         schema_urls = [x["url"] for x in schema["mainEntity"]["itemListElement"]]
         assert schema_urls == [HOST + route for route in expected], (slug, "structured links")
         body = page.split("<main", 1)[1].split("</main>", 1)[0]
@@ -132,10 +134,16 @@ def main():
             assert 'href="/shop/pubg-mobile-accounts/"' in page
             for other_number in range(1, total + 1):
                 assert 'href="' + route(slug, other_number) + '"' in page
-            links = re.findall(r'<a class="collection-(?:product|link)" href="([^"]+)"', page)
+            links = re.findall(r'<a class="product-card collection-(?:product|link)" href="([^"]+)"', page)
             chunk = matches[(number-1)*PAGE_SIZE:number*PAGE_SIZE]
             assert links == [p["url"] for p in chunk], (target, "wrong or missing listing links")
             assert len(set(links)) == len(links)
+            assert page.count('class="dr-product-tile dr-shop-tile"') == len(links), (target, "all listings must be tiles")
+            assert page.count('class="prod-img-wrap"') == len(links), (target, "photo or honest missing-photo state")
+            assert page.count('class="prod-price"') == len(links), (target, "all cards expose price")
+            if total > 1:
+                assert "<summary>All pages</summary>" in page, (target, "compact navigation")
+
             schema = json.loads(re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, flags=re.S)[0])
             assert schema["url"] == HOST + target and schema["mainEntity"]["numberOfItems"] == len(links)
             assert [item["url"] for item in schema["mainEntity"]["itemListElement"]] == [HOST + link for link in links]

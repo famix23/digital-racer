@@ -885,3 +885,11 @@ html[data-dr-theme="light"] .dr-integrated-actions .dr-integrated-buy{background
   #prod-title.main-title { font-size: 1.13rem; margin-bottom: 12px; }
   #prod-desc.desc-content { font-size: .95rem; }
 }
+
+/* Keep complete supplier copy intact; distinguish original details from shop guidance. */
+#prod-desc.desc-content > [data-reseller-body] {max-width:76ch;overflow-wrap:anywhere;}
+#prod-desc.desc-content > .dr-buyer-verification {
+  margin-block:1rem 0;padding-block-start:.85rem;border-block-start:1px solid var(--border,#66542c);
+}
+#prod-desc.desc-content li + li {margin-block-start:.3rem;}
+#prod-desc.desc-content :is(td,th) {vertical-align:top;}

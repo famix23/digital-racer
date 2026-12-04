@@ -5,6 +5,7 @@ import html
 import json
 import re
 import unicodedata
+from shop_product_cards import shop_card, shop_pagination
 SITE = "https://www.digitalracer.store"
 PARENT = "/shop/pubg-mobile-accounts/"
 PAGE_SIZE = 100
@@ -117,22 +118,15 @@ def build_feature_collections(root, products, write, check_only=False, changed=N
             if slug == "x-suits" and number == 1:
                 title = "PUBG Mobile X-Suit Accounts for Sale: Pharaoh & More | Digital Racer"
                 desc = "Compare PUBG Mobile X-Suit accounts with Pharaoh, Blood Raven, Anukhra or Dravion. See listed star levels, screenshots, USD prices and transfer risks."
-            pagination = '<nav class="pages" aria-label="Collection pages">' + " ".join(
-                '<a href="' + route(slug, i) + '"' + (' aria-current="page"' if i == number else '') + '>Page ' + str(i) + '</a>'
-                for i in range(1, total + 1)) + '</nav>'
-            cards = []
-            for p in chunk[:VISUAL_COUNT]:
-                raw = p["raw"].get("thumbnail") or ""
-                image = image_map.get(raw, {}).get("480") or raw
-                safe = isinstance(image, str) and image.startswith("/images/") and not any(ord(ch) < 32 or ch == "\\" for ch in image)
-                photo = '<img src="' + esc(image) + '" alt="' + esc(p["display_title"]) + '" loading="lazy" decoding="async" width="360" height="225">' if safe else ""
-                cards.append('<a class="collection-product" href="' + esc(p["url"]) + '">' + photo +
-                             '<strong>' + esc(p["display_title"]) + '</strong><span>$' + esc(p["price"]) + ' USD</span></a>')
+            pagination = shop_pagination(route(slug, 1), total, number, "Collection pages")
+            cards = [
+                shop_card(p, image_map, "collection", preferred=p["raw"].get("thumbnail"))
+                for p in chunk[:VISUAL_COUNT]
+            ]
             directory = ""
             if len(chunk) > VISUAL_COUNT:
-                directory = '<h2>More matching accounts</h2><ul class="compact">' + "".join(
-                    '<li><a class="collection-link" href="' + esc(p["url"]) + '">' + esc(p["display_title"]) +
-                    '</a><small>$' + esc(p["price"]) + ' USD</small></li>' for p in chunk[VISUAL_COUNT:]) + '</ul>'
+                directory = ('<h2>More matching accounts</h2><div class="dr-shop-grid">' +
+                             "".join(shop_card(p, image_map, "collection-more") for p in chunk[VISUAL_COUNT:]) + '</div>')
             schema = {"@context": "https://schema.org", "@type": "CollectionPage",
                       "name": heading, "url": SITE + target, "description": desc,
                       "mainEntity": {"@type": "ItemList", "numberOfItems": len(chunk),
