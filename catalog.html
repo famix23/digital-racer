@@ -486,7 +486,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   const urlParams = new URLSearchParams(window.location.search);
   if (urlParams.has('search')) { searchQuery = urlParams.get('search').toLowerCase(); document.getElementById('search-input').value = urlParams.get('search'); }
   if (urlParams.has('category')) { 
-    currentCategory = supportedSearchCategories.has(urlParams.get('category')) ? urlParams.get('category') : 'all'; 
+    currentCategory = urlParams.get('category');
+    if (!supportedSearchCategories.has(currentCategory)) currentCategory = 'all'; 
     document.querySelectorAll('.filter-btn').forEach(b => {
       b.classList.remove('active');
       if (b.getAttribute('data-filter') === currentCategory) { b.classList.add('active'); const g = b.parentElement; if (g.scrollWidth > g.clientWidth) g.scrollLeft = b.offsetLeft - g.offsetLeft - 16; }

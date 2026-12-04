@@ -80,6 +80,10 @@ class Element {
 async function scenario(search){
   const ids=Object.fromEntries(["catalog-load-wrap","catalog-load-more","full-catalog","catalog-count",
     "search-input","search-btn","sort-select","catalog-heading-prefix","catalog-heading-focus"].map(x=>[x,new Element()]));
+  ids["catalog-search-scope"]=new Element();
+  ids["catalog-search-scope"].options=[...html.matchAll(/<select id="catalog-search-scope"[^>]*>([\s\S]*?)<\/select>/g)][0]?.[1]
+    .match(/<option value="[^"]+"/g).map(option=>({value:option.split('"')[1]}));
+  assert.ok(ids["catalog-search-scope"].options?.some(option=>option.value==="all"));
   ids["full-catalog"].innerHTML=preview; // Model the server-rendered first 24 cards.
   const filters=["all","Account","Car Card","Popularity","UC Top-Up","In-Game Items","Rank Boosting"].map(x=>{
     const n=new Element();n.attrs["data-filter"]=x;return n;
@@ -134,10 +138,19 @@ async function scenario(search){
   const query=await scenario("?category=Car%20Card&search=Bentley");
   assert.equal(query.feedLoads,1,"One compact initial feed");
   assert.equal(query.descriptionLoads(),1,"Fetch descriptions only for keyword searches");
+  assert.equal(query.ids["catalog-search-scope"].value,"Car Card","Deep-link and search selector must agree");
   const markup=query.ids["full-catalog"].innerHTML;
   assert.ok(markup.includes("Bentley"),"Bentley deep link should reveal Bentley products");
   const categories=[...markup.matchAll(/class="product-card item-card" data-category="([^"]+)"/g)].map(x=>x[1]);
   assert.ok(categories.length && categories.every(x=>x==="Car Card"),"Deep-linked filter must apply");
+  query.ids["catalog-search-scope"].change("Account");
+  for(let i=0;i<8;i++)await new Promise(r=>setImmediate(r));
+  const accountResults=[...query.ids["full-catalog"].innerHTML.matchAll(/class="product-card item-card" data-category="([^"]+)"/g)].map(x=>x[1]);
+  assert.ok(accountResults.length && accountResults.every(x=>x==="Account"),"Switching search scope keeps the term and shows Accounts only");
+  assert.equal(query.descriptionLoads(),1,"Changing scope reuses the existing search feed");
+  const glacier=await scenario("?category=Account&search=M4+Glacier+max+PUBG+account");
+  const glacierMarkup=glacier.ids["full-catalog"].innerHTML;
+  assert.ok(/M416/i.test(glacierMarkup)&&/Glacier/i.test(glacierMarkup),"M4 query should find M416 Glacier results");
   console.log("Passed mobile catalog: "+inventory.length+" products, "+staticCards.length+
     " initial cards, "+Buffer.byteLength(html,"utf8")+" HTML bytes, "+Buffer.byteLength(feedRaw,"utf8")+
     " feed bytes, searchable Bentley deep links and working show-more.");
