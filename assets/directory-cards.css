@@ -30,3 +30,27 @@
 @media(max-width:420px) {
   .dr-category-page .directory-product { grid-template-columns:82px minmax(0,1fr); }
 }
+
+/* Link-only pagination documents have no header to hold the shared theme button. */
+.dr-category-page > main:first-child:has(> .directory-pagination) { padding-top:62px; }
+.dr-category-page:has(> main:first-child > .directory-pagination) > .dr-theme-floating {
+  position:absolute;
+}
+@media(max-width:420px) {
+  .dr-category-page > main:first-child:has(> .directory-pagination) {
+    padding-inline:16px;
+  }
+  .dr-category-page > main:first-child:has(> .directory-pagination) > p:first-child {
+    margin-top:0;
+  }
+  .dr-category-page > main:first-child:has(> .directory-pagination) > h1 {
+    font-size:clamp(1.45rem, 7vw, 1.75rem);
+    line-height:1.22;
+    margin:12px 0;
+  }
+  .dr-category-page .directory-pagination {gap:2px 5px;font-size:.86rem;padding-block:4px;}
+  .dr-category-page .directory-pagination a,.dr-category-page .directory-pagination summary {
+    padding-inline:4px;
+  }
+  .dr-category-page .directory-pagination > span {white-space:nowrap;}
+}
