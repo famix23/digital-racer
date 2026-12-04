@@ -62,6 +62,62 @@ FEATURE_GROUPS = {
     ],
 }
 
+FEATURE_BROWSE = {
+  "glacier-m416": [
+    "/shop/pubg-mobile-accounts/m416-glacier/",
+    "M416 Glacier"
+  ],
+  "x-suits": [
+    "/shop/pubg-mobile-accounts/x-suits/",
+    "X-Suit"
+  ],
+  "conqueror": [
+    "",
+    "Conqueror"
+  ],
+  "mummy-sets": [
+    "/shop/pubg-mobile-accounts/mummy/",
+    "Mummy"
+  ],
+  "bentley-bentayga": [
+    "",
+    "Bentayga"
+  ],
+  "bentley-continental": [
+    "",
+    "Continental"
+  ],
+  "bentley-flying-spur": [
+    "",
+    "Flying Spur"
+  ],
+  "bentley-batur": [
+    "",
+    "Batur"
+  ],
+  "ferrari-car-cards": [
+    "",
+    "Ferrari"
+  ],
+  "karambit-cards": [
+    "",
+    "Karambit"
+  ],
+  "sixtino-seventino": [
+    "",
+    "Sixtino Seventino"
+  ],
+  "taurino-assassino": [
+    "",
+    "Taurino"
+  ],
+  "brainrot-items": [
+    "",
+    "Brainrot"
+  ]
+}
+
+
 def esc(value):
     return html.escape(str(value), quote=True)
 
@@ -212,24 +268,33 @@ def build_shop_hubs(root, products, write, check_only=False, changed=None):
                          if title_matches(p["display_title"].casefold())]
                 if not found:
                     continue
-                items = "".join(
-                    '<li><a href="' + esc(p["url"]) + '">' +
-                    esc(p["display_title"]) + '</a><span>$' + esc(p["price"]) +
-                    ' USD</span></li>' for p in found[:4]
-                )
+                items = []
+                for p in found[:4]:
+                    raw_image = p["images"][0] if p["images"] else ""
+                    image = image_map.get(raw_image, {}).get("480", raw_image)
+                    photo = ('<img class="category-thumb dr-feature-preview-image" src="' + esc(image) +
+                             '" alt="' + esc(p["display_title"]) +
+                             '" loading="lazy" decoding="async" width="480" height="360">') if image else (
+                             '<span class="dr-feature-preview-empty">Image unavailable</span>')
+                    items.append('<a class="product-card dr-feature-preview" href="' + esc(p["url"]) + '">' +
+                                 photo + '<strong>' + esc(p["display_title"]) + '</strong><span>$' +
+                                 esc(p["price"]) + ' USD</span></a>')
+                target, query = FEATURE_BROWSE[feature_id]
+                browse = target or ("/catalog?category=" + quote(hub["category"], safe="") +
+                                    "&search=" + quote(query, safe=""))
                 groups.append(
                     '<section class="dr-feature-card" id="' + feature_id + '">'
                     '<h3>' + esc(name) + '</h3><p>' + esc(advice) + '</p>'
                     '<p class="dr-feature-count">' + str(len(found)) +
-                    ' matching catalog titles</p><ul>' + items + '</ul></section>'
+                    ' matching catalog titles</p><div class="cards dr-feature-products">' +
+                    "".join(items) + '</div><a class="dr-feature-browse" href="' + esc(browse) +
+                    '">Browse collection</a></section>'
                 )
             if groups:
                 features = (
                     '<section class="dr-feature-groups" aria-labelledby="dr-feature-title">'
                     '<h2 id="dr-feature-title">Browse by named PUBG Mobile collectible</h2>'
-                    '<p>These links lead to product pages whose listing titles mention '
-                    'the named feature. Check screenshots, levels, price and current availability '
-                    'before ordering.</p><div class="dr-feature-grid">' +
+                    '<p>Browse real listings by collectible. Compare screenshots and listed prices, then open a product for its full inventory and current availability.</p><div class="dr-feature-grid">' +
                     "".join(groups) + '</div></section>'
                 )
         if slug == "pubg-mobile-accounts":
