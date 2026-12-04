@@ -105,6 +105,8 @@ def build_feature_collections(root, products, write, check_only=False, changed=N
     expected = set()
     for config, matches in groups_for(products):
         slug, feature, pattern, advice = config
+        if slug == "m416-glacier":
+            matches = sorted(matches[:VISUAL_COUNT], key=lambda p: -glacier_level(p["display_title"])) + matches[VISUAL_COUNT:]
         total = (len(matches) + PAGE_SIZE - 1) // PAGE_SIZE
         for number in range(1, total + 1):
             target = route(slug, number)
