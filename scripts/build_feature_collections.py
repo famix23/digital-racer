@@ -77,6 +77,9 @@ def build_feature_collections(root, products, write, check_only=False, changed=N
             heading = "PUBG Mobile " + feature + " Accounts for Sale" + ("" if number == 1 else " — Page " + str(number))
             title = "PUBG Mobile " + feature + " Accounts for Sale" + ("" if number == 1 else " | Page " + str(number)) + " | Digital Racer"
             desc = "Browse " + feature + " PUBG Mobile account listings. Compare original seller titles, listed USD prices and item details." + ("" if number == 1 else " Page " + str(number) + " of " + str(total) + ".")
+            if slug == "x-suits" and number == 1:
+                title = "PUBG Mobile X-Suit Accounts for Sale: Pharaoh & More | Digital Racer"
+                desc = "Compare PUBG Mobile X-Suit accounts with Pharaoh, Blood Raven, Anukhra or Dravion. See listed star levels, screenshots, USD prices and transfer risks."
             pagination = '<nav class="pages" aria-label="Collection pages">' + " ".join(
                 '<a href="' + route(slug, i) + '"' + (' aria-current="page"' if i == number else '') + '>Page ' + str(i) + '</a>'
                 for i in range(1, total + 1)) + '</nav>'
