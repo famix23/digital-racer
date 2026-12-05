@@ -120,7 +120,7 @@ def main():
     for collection, matches in groups_for(products):
         slug = collection[0]
         if slug == "m416-glacier":
-            matches = sorted(matches[:VISUAL_COUNT], key=lambda p: -glacier_level(p["display_title"])) + matches[VISUAL_COUNT:]
+            matches = sorted(matches[:PAGE_SIZE], key=lambda p: -glacier_level(p["display_title"])) + matches[PAGE_SIZE:]
         assert 'href="' + route(slug, 1) + '"' in account_hub
         total = (len(matches) + PAGE_SIZE - 1) // PAGE_SIZE
         all_links = []
@@ -137,6 +137,11 @@ def main():
             links = re.findall(r'<a class="product-card collection-(?:product|link)" href="([^"]+)"', page)
             chunk = matches[(number-1)*PAGE_SIZE:number*PAGE_SIZE]
             assert links == [p["url"] for p in chunk], (target, "wrong or missing listing links")
+            if slug == "m416-glacier" and number == 1:
+                featured = re.findall(r'<a class="product-card collection-product" href="([^"]+)"', page)
+                level_by_url = {p["url"]: glacier_level(p["display_title"]) for p in chunk}
+                featured_max = sum(level_by_url[url] == 7 for url in featured)
+                assert featured_max == min(VISUAL_COUNT, sum(level == 7 for level in level_by_url.values()))
             assert len(set(links)) == len(links)
             assert page.count('class="dr-product-tile dr-shop-tile"') == len(links), (target, "all listings must be tiles")
             assert page.count('class="prod-img-wrap"') == len(links), (target, "photo or honest missing-photo state")
