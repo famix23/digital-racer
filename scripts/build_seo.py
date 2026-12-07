@@ -631,6 +631,28 @@ else:
     raise ValueError("Cannot resolve SEO title collisions")
 
 
+# Verified, page-specific metadata for the December 7 product sample.
+# Preserve seller copy; skip stale overrides or any proposed duplicate title.
+RECENT_PRODUCT_TITLE_REFINEMENTS = {
+    "/p/pubg-mobile-listing-lv69-49-collection-23-gunlabs-duo-gc-lv6-m416-akm-aug-naruto-lv6-fool/": ("🔥 LV69 | 49 COLLECTION | 23 GUNLABS | DUO GC LV6… | Digital Racer", "🔥 LV69 | 49 COLLECTION | 23 GUNLABS | DUO GC LV6 M416 + AKM | AUG NARUTO LV6 | FOOL + YELLOW + FIRE MUMMY | NARUTO ULTIMATE | 4 FERRARI SPORTS CARS 🚗 | AUTO S", "M416 Glacier Lv6, Ferrari Cars, Mummy Sets | PUBG Mobile Account"),
+    "/p/pubg-mobile-listing-86-mythics-3-sports-cars-auto-showroom-lobby-m416-crimson-lv6-m416/": ("🔥 86 MYTHICS | 3 SPORTS CARS | AUTO SHOWROOM LOBBY… | Digital Racer", "🔥 86 MYTHICS | 3 SPORTS CARS | AUTO SHOWROOM LOBBY | M416 CRIMSON LV6 | M416 FOOL LV5 | AKM LV5 HIT EFFECT | SCAR-L LV4 | S4 FACE + HAIR OPEN | 7 UNSUCCESSFUL", "M416 Crimson Lv6, Fool Lv5, 86 Mythics | PUBG Mobile Account"),
+    "/p/pubg-mobile-listing-pubg-mobile-level-75-glacier-level-5-and-much-more-check-description/": ("⚡PUBG MOBILE LEVEL 75⚡ Glacier level 5⚡ and much… | Digital Racer", "⚡PUBG MOBILE LEVEL 75⚡ Glacier level 5⚡ and much more check description and photos shared⚡", "M416 Glacier Lv5, Level 75 | PUBG Mobile Account"),
+    "/p/pubg-mobile-listing-m146-glacier-lvl-4-ump-max-akm-bunny-3-9-materials-44-mythics/": ("M146 GLACIER LVL 4 🔥 UMP MAX 🔥 AKM BUNNY 🔥 3.9… | Digital Racer", "M146 GLACIER LVL 4 🔥 UMP MAX 🔥 AKM BUNNY 🔥 3.9 MATERIALS 🔥 44 MYTHICS 🔥", "M416 Glacier Lv4, UMP Marine MAX, 44 Mythics | PUBG Mobile Account"),
+    "/p/pubg-mobile-listing-m416-glacier-lvl-4-3-guns-max-80-level-53-mythics/": ("M416 GLACIER LVL 4 🔥 3 GUNS MAX 🔥 80 LEVEL 🔥 53… | Digital Racer", "M416 GLACIER LVL 4 🔥 3 GUNS MAX 🔥 80 LEVEL 🔥 53 MYTHICS", "M416 Glacier Lv4, 53 Mythics, Level 80 | PUBG Mobile Account"),
+    "/p/pubg-mobile-listing-70-mythics-2-conqueror-frames-anukhra-x-suit-lvl-2-sandslph-wild-soul/": ("👑 70 MYTHICS 🔥 2 CONQUEROR FRAMES 🏆 ANUKHRA X-SUIT… | Digital Racer", "👑 70 MYTHICS 🔥 2 CONQUEROR FRAMES 🏆 ANUKHRA X-SUIT LVL 2 ⭐ SANDSLPH + WILD SOUL ULTIMATES ✨ M4 GLACI MAX 7 ☠️ 27 GUN LAB 🔫 BLOOD RAVEN BACKPACK 🎒 300 UC 💎", "M416 Glacier MAX, 70 Mythics, X-Suit | PUBG Mobile Account"),
+    "/p/pubg-mobile-listing-s2-og-account-55-mythic-fashion-m416-glacier-lv5-16-gunlabs-s7-beard/": ("👑 S2 OG ACCOUNT | 55 MYTHIC FASHION 💎 | M416… | Digital Racer", "👑 S2 OG ACCOUNT | 55 MYTHIC FASHION 💎 | M416 GLACIER LV5 ❄️ | 16 GUNLABS 🔥 | S7 BEARD + OLD RP COLLECTION", "M416 Glacier Lv5, S2 OG, S7 Beard | PUBG Mobile Account"),
+    "/p/pubg-mobile-listing-lv76-97-mf-61-collection-phoenixtra-x-suit-36-gunlabs-m416-tidal-lv5/": ("🔥 LV76 | 97 MF | 61 COLLECTION | PHOENIXTRA X-SUIT… | Digital Racer", "🔥 LV76 | 97 MF | 61 COLLECTION | PHOENIXTRA X-SUIT | 36 GUNLABS | M416 TIDAL LV5 | AKM BUNNY LV5 HIT EFFECT | AUG NARUTO LV4 + AKM CODE LV4 | TRIPLE MAX GUNS |", "Phoenixtra X-Suit, M416 Tidal Lv5, 36 Gun Labs | PUBG Mobile Account"),
+    "/p/pubg-mobile-listing-s11-conqueror-old-conqueror-frame-title-14-rare-gunlabs-5-mythic/": ("👑 S11 CONQUEROR | OLD CONQUEROR FRAME + TITLE | 14… | Digital Racer", "👑 S11 CONQUEROR | OLD CONQUEROR FRAME + TITLE | 14 RARE GUNLABS 🔥 | 5 MYTHIC HELMETS | 4 MYTHIC BACKPACKS 💎", "S11 Conqueror, M416 Glacier Lv5, 14 Gun Labs | PUBG Mobile Account"),
+    "/p/pubg-mobile-listing-68-collection-127-mf-1-uf-4-red-max-gunlabs-m416-gc-max-fire-max-akm/": ("🔥 68 COLLECTION | 127 MF | 1 UF | 4 RED MAX… | Digital Racer", "🔥 68 COLLECTION | 127 MF | 1 UF | 4 RED MAX GUNLABS | M416 GC MAX + FIRE MAX | AKM DESERT FOSSIL MAX | M416 FOOL LV6 | RARE BAGS + S3 EMOTES", "M416 Fool Lv6, AKM Desert Fossil MAX, 127 MF | PUBG Mobile Account"),
+}
+for p in products:
+    refinement = RECENT_PRODUCT_TITLE_REFINEMENTS.get(p["url"])
+    if (refinement and SEO_META_TITLES[p["url"]] == refinement[0]
+            and p["display_title"] == refinement[1]
+            and len(refinement[2]) <= MAX_SEARCH_TITLE_LENGTH
+            and refinement[2] not in SEO_META_TITLES.values()):
+        SEO_META_TITLES[p["url"]] = refinement[2]
+
 # Human-useful on-page buyer checks for very brief reseller descriptions.
 # Keep the original supplier description and title exactly as provided.
 def buyer_verification_notes(p):
