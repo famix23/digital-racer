@@ -70,15 +70,15 @@ else:
     pages = list(ROOT.rglob("*.html"))
     pages = [p for p in pages if not any(x in p.parts for x in (".git", "node_modules", ".wrangler", "dropzone"))]
     # DropZone is a noindex, non-commercial presentation demo (no AdSense or checkout).
-    # Checkout preview is deliberately ad-free and excluded from indexing.
+    # Checkout preview and the standalone gifting utility must remain ad-free and noindex.
     for page in pages:
         label = page.relative_to(ROOT).as_posix()
         html = page.read_text(encoding="utf-8")
-        if label == "checkout-preview/index.html":
+        if label in {"checkout-preview/index.html", "gifting-studio-v2/index.html"}:
             parser = HeadCheck()
             parser.feed(html)
-            assert not parser.loaders, (label, "checkout preview must remain ad-free")
-            assert 'name="robots" content="noindex,nofollow,noarchive"' in html, (label, "checkout preview must remain noindex")
+            assert not parser.loaders, (label, "utility must remain ad-free")
+            assert 'name="robots" content="noindex,nofollow,noarchive"' in html, (label, "utility must remain noindex")
             continue
         check_html(html, label)
     assert (ROOT / "ads.txt").read_text().strip() == RECORD
