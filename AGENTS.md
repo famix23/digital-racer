@@ -115,3 +115,18 @@ Whenever the owner says **"same old drill"**, execute this complete operating pr
 Website imports are website-only unless the owner explicitly requests Facebook or other social media publication.
 
 Perform the work immediately rather than scheduling it for another day. If fewer qualifying products exist than requested, publish only verified qualifying products and explain the shortfall. Do not invent results or claim successful actions that were not verified.
+
+## Permanent project continuity — before performing any work
+
+This repository's handover documents are the authoritative operational knowledge base. Assume no conversation memory. Before performing any work, complete these steps in order.
+
+1. Read [DIGITALRACER_MASTER_HANDOVER.md](DIGITALRACER_MASTER_HANDOVER.md).
+2. Read [DIGITALRACER_CURRENT_STATUS.md](DIGITALRACER_CURRENT_STATUS.md).
+3. Read [DIGITALRACER_WORK_LOG.md](DIGITALRACER_WORK_LOG.md).
+4. Read [DIGITALRACER_OPERATING_RULES.md](DIGITALRACER_OPERATING_RULES.md).
+5. Read [DIGITALRACER_REINSTALL_RESTORE.md](DIGITALRACER_REINSTALL_RESTORE.md).
+6. Inspect Git status, branch tracking, current upstream heads, relevant PRs, uncommitted work and deployment evidence without discarding local changes.
+7. Determine what has already been completed. Check the actual current implementation, live state and private checkpoints before resuming. Never repeat completed work unnecessarily.
+8. Identify outstanding tasks, evidence gaps and blockers. Respect all permanent instructions in new conversations. Continue only work the owner has authorized.
+
+Keep all existing rules above, the complete catalog policy, product title and description requirements, and the owner's private safeguards in force. Historical assignments, quantities and deferred designs do not authorize new activity. Protect private data. Preserve current status and append verified outcomes to the work log. Read the documentation branch separately from the production release. Never deploy it just to restore context.
