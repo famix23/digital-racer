@@ -236,6 +236,20 @@ function displayImage(path, size = 480) {
 if (typeof document !== 'undefined' && typeof window !== 'undefined' && window.location) {
   const route = window.location.pathname;
   if (/^\/p\/[^/]+\/?$/.test(route) || route === '/product' || route === '/product.html') {
+    // Use the final product layout before first paint. Keep the two main
+    // columns in place while the optional desktop recommendations load.
+    if (document.documentElement && document.documentElement.classList &&
+        /^\/p\/[a-z0-9-]+\/$/.test(route)) {
+      const page = document.documentElement;
+      page.classList.add('dr-product-showcase');
+      const reserve = document.createElement('style');
+      reserve.textContent = '@media(min-width:1251px){html.dr-product-showcase .product-grid-layout>.left-column:first-child{grid-column:2}}';
+      document.head.appendChild(reserve);
+      window.addEventListener('load', () => {
+        if (!document.querySelector('.dr-discovery-rail')) page.classList.remove('dr-product-showcase');
+        reserve.remove();
+      }, {once:true});
+    }
     if (!document.querySelector('link[href="/assets/mobile-shopping.css"]')) {
       const style = document.createElement('link');
       style.rel = 'stylesheet';
