@@ -61,6 +61,59 @@
    visitor identifiers or prefilled WhatsApp message text are collected here. */
 (function () {
   "use strict";
+  var listing = /^\/p\/[a-z0-9-]+\/$/;
+  var route = window.location && window.location.pathname;
+  var path = listing.test(route) && !new URLSearchParams(window.location.search).has("item") ? route : "";
+  function report(name, product) {
+    if (!listing.test(product) || typeof window.gtag !== "function") return;
+    try {
+      window.gtag("event", name, {product_path: product, items: [{item_id: product.slice(3, -1)}]});
+    } catch (_) { /* Analytics must never prevent navigation. */ }
+  }
+  function prepareProduct() {
+    if (!path || !window.DR_PRESET) return;
+    var category = document.getElementById("bread-cat");
+    var seller = document.getElementById("buy-btn");
+    var floating = document.getElementById("wa-float");
+    var isCard = category && category.textContent.trim() === "Car Card";
+    report("view_item", path);
+    if (isCard) {
+      var tag = document.getElementById("prod-tag");
+      if (tag && /^bentley(?: v4\.7)?$/i.test(tag.textContent.trim()) && tag.previousElementSibling) {
+        tag.previousElementSibling.textContent = "Collection";
+      }
+      // The legacy product renderer resets this link after loading inventory.
+      var hub = "/shop/pubg-mobile-car-cards/";
+      function linkHub() {
+        if (category.getAttribute("href") !== hub) category.setAttribute("href", hub);
+      }
+      linkHub();
+      new MutationObserver(linkHub).observe(category, {attributes:true, attributeFilter:["href"]});
+    }
+    if (!seller || !seller.href.startsWith("https://wa.me/923454342911?")) return;
+    var permalink = "https://www.digitalracer.store" + path;
+    function syncDraft() {
+      if (!seller.href.startsWith("https://wa.me/923454342911?")) return;
+      var url = new URL(seller.href);
+      var draft = url.searchParams.get("text") || "";
+      if (!draft.includes(permalink)) {
+        url.searchParams.set("text", draft + "\n" + permalink +
+          (isCard ? "\nPlease confirm the model, finish, card count, region eligibility and gifting time." : ""));
+        seller.href = url.href;
+      }
+      if (floating) floating.href = seller.href;
+    }
+    syncDraft();
+    new MutationObserver(syncDraft).observe(seller, {attributes:true, attributeFilter:["href"]});
+    var instructions = document.querySelector(".buy-card .guarantee-box div");
+    if (isCard && instructions && instructions.textContent.includes("Order directly from Digital Racer using Buy Now")) {
+      instructions.textContent = "Before paying, ask on WhatsApp whether the listed USD price covers your chosen finish. Include your game version and region to check gifting eligibility and timing.";
+    }
+  }
+  if (typeof MutationObserver === "function") {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", prepareProduct);
+    else prepareProduct();
+  }
   function findWhatsApp(el) {
     if (!el || !el.closest) return null;
     var a = el.closest("a[href]");
@@ -73,8 +126,18 @@
   }
   document.addEventListener("click", function (e) {
     var a = findWhatsApp(e.target);
-    if (!a || typeof window.gtag !== "function") return;
-    var tile = a.closest(".dr-product-tile");
+    if (!a) {
+      var link = e.target && e.target.closest && e.target.closest("a[href]");
+      if (!link) return;
+      var href = link.getAttribute("href");
+      if (listing.test(href)) report("select_item", href);
+      if (link.id === "dr-usdt-buy" || link.classList.contains("dr-integrated-buy")) {
+        report("buy_now_click", new URL(link.href).searchParams.get("product"));
+      }
+      return;
+    }
+    if (typeof window.gtag !== "function") return;
+    var tile = a.closest(".dr-product-tile") || a.closest(".dr-integrated-card");
     var detail = tile && tile.querySelector('a.product-card[href^="/p/"]');
     var productPath = detail ? detail.getAttribute("href") :
       (/^\/p\/[^/]+\/$/.test(window.location.pathname) ? window.location.pathname : "");
@@ -177,6 +240,7 @@
     var seller = node === detail ? null : node.querySelector('a.dr-card-whatsapp[href^="https://wa.me/923454342911"]');
     var view = makeAction(path, "View", "dr-integrated-view", path);
     var buy = makeAction(path, "Buy Now", "dr-integrated-buy", "/checkout-preview/?product=" + encodeURIComponent(path));
+    buy.rel = "nofollow";
     if (!seller) {
       seller = makeAction(path, "Chat with Seller on WhatsApp", "dr-card-whatsapp", "https://wa.me/923454342911?text=" + encodeURIComponent("Hello DigitalRacer, I am interested in this product: https://www.digitalracer.store" + path));
       seller.target = "_blank";
@@ -201,6 +265,7 @@
     }
   }
   function scan(root) {
+    if (root.id === "dr-usdt-buy" && root.matches('a[href^="/checkout-preview/?product="]')) root.rel = "nofollow";
     if (root.nodeType === 1 && root.matches(tileSelector)) enhanceTile(root);
     if (root.querySelectorAll) root.querySelectorAll(tileSelector).forEach(enhanceTile);
     if (root.nodeType === 1 && root.matches(recommendationSelector)) enhanceRecommendation(root);
