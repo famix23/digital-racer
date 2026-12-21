@@ -35,16 +35,16 @@ FEATURE_GROUPS = {
          "Browse Bentayga vehicle finishes and confirm the exact car card before ordering.",
          lambda t: "bentayga" in t),
         ("bentley-continental", "Bentley Continental GTC Mulliner cards",
-         "Compare the stated GTC and Continental finishes and listed prices.",
+         "For the Continental GTC, check whether the listing names Holocrystal or Silver Flash. A model name alone does not specify the finish.",
          lambda t: "gtc" in t or "continental" in t),
         ("bentley-flying-spur", "Bentley Flying Spur cards",
-         "Inspect the named Flying Spur finishes, screenshots and details.",
+         "Match the Flying Spur finish in the screenshot to the listing title. Check whether the quoted price covers that finish or a choice of models.",
          lambda t: "flying spur" in t),
         ("bentley-batur", "Bentley Batur car cards",
          "Compare the listed Batur variants, including named finishes, and confirm in-game gifting eligibility.",
          lambda t: "batur" in t),
         ("ferrari-car-cards", "Ferrari car cards",
-         "Compare the exact Ferrari model, card quantity and listed USD price; check current gifting eligibility.",
+         "Check the Ferrari model and card count. A single card and a three-card offer have different totals. Confirm the gifting window before paying.",
          lambda t: "ferrari" in t),
     ],
     "pubg-mobile-in-game-items": [
@@ -228,11 +228,23 @@ def build_shop_hubs(root, products, write, check_only=False, changed=None):
         features = ""
         if slug in FEATURE_GROUPS:
             groups = []
+            shortcuts = []
             for feature_id, name, advice, title_matches in FEATURE_GROUPS[slug]:
                 found = [p for p in reversed(matches)
                          if title_matches(p["display_title"].casefold())]
                 if not found:
                     continue
+                shortcuts.append('<a href="#' + feature_id + '">' + esc(name) + '</a>')
+                # Price ranges describe exactly the pictured examples, never
+                # a promised minimum or stock status for the whole collection.
+                examples = found[:4]
+                prices = [p.get("price_num") for p in examples
+                          if not p["raw"].get("reference_only") and not p["raw"].get("availability_unverified")]
+                price_note = ""
+                if len(prices) == len(examples) and all(v and float(v) > 0 for v in prices):
+                    low, high = min(prices, key=float), max(prices, key=float)
+                    span = "$" + low + ("–$" + high if low != high else "")
+                    price_note = " · Pictured listings " + esc(span) + " USD"
                 items = "".join("<li>" + shop_card(p, image_map, "feature") + "</li>" for p in found[:4])
                 target, query = FEATURE_BROWSE[feature_id]
                 browse = target or ("/catalog?category=" + quote(hub["category"], safe="") +
@@ -241,7 +253,7 @@ def build_shop_hubs(root, products, write, check_only=False, changed=None):
                     '<section class="dr-feature-card" id="' + feature_id + '">'
                     '<h3>' + esc(name) + '</h3><p>' + esc(advice) + '</p>'
                     '<p class="dr-feature-count">' + str(len(found)) +
-                    ' matching catalog titles</p><ul class="dr-shop-grid">' + items +
+                    ' matching catalog titles' + price_note + '</p><ul class="dr-shop-grid">' + items +
                     '</ul><a class="dr-feature-browse" href="' + esc(browse) + '">Browse collection</a></section>'
                 )
             if groups:
@@ -280,6 +292,16 @@ def build_shop_hubs(root, products, write, check_only=False, changed=None):
                  ". Please confirm available listings, the USD price and delivery."), safe=""))
         }
         page = template
+        if slug in FEATURE_GROUPS and shortcuts:
+            jump = ('<div class="collection-jumps" role="navigation" aria-label="Compare by item">' +
+                    "".join(shortcuts) + '</div>')
+            page = page.replace('<section class="listing-head">', jump + '\n<section class="listing-head">', 1)
+            page = page.replace('</style>', """
+.collection-jumps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.collection-jumps a{display:inline-flex;align-items:center;min-height:40px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;font-size:.86rem;color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.collection-jumps a:hover,.collection-jumps a:focus-visible{border-color:currentColor}
+@media(max-width:640px){.collection-jumps{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}.collection-jumps a{flex:none}}
+</style>""", 1)
         for key, value in tokens.items():
             page = page.replace("%%" + key + "%%", value)
         if "%%" in page:

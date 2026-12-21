@@ -36,9 +36,9 @@ WHATSAPP = "923454342911"
 HOME_TITLE = "PUBG Mobile Accounts, Car Cards & UC | Digital Racer"
 HOME_DESC = ("Browse PUBG Mobile accounts, car cards, UC top-ups, in-game items and "
              "rank boosting. See USD prices and product photos. Buy directly on WhatsApp.")
-CATALOG_TITLE = "PUBG Mobile Accounts, Car Cards & More | Digital Racer"
-CATALOG_DESC = ("Browse PUBG Mobile accounts, Bentley car cards, UC top-ups, in-game items and boosting. "
-                "Compare USD prices and product photos at Digital Racer.")
+CATALOG_TITLE = "PUBG Mobile Item Catalog & USD Prices | Digital Racer"
+CATALOG_DESC = ("Search PUBG Mobile listings by item, model or weapon. Compare Bentley and Ferrari car cards, "
+                "M416 Glacier accounts, UC packs and in-game items by USD price.")
 LOGO_PATH = "/images/icons/icon-512.png"
 CATEGORY_LABELS = {"Account": "PUBG Mobile Account", "Car Card": "PUBG Mobile Car Skin Card",
                    "UC Top-Up": "PUBG Mobile UC Top-Up", "In-Game Items": "PUBG Mobile In-Game Item",
