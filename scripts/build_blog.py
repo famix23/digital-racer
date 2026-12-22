@@ -112,6 +112,35 @@ def article_context(page, post):
     return page.replace(h1, h1 + "\n" + byline, 1)
 
 
+# Only link a collection when it helps answer a question about the item.
+SHOPPING_NOTES = {
+    "pubg-mobile-47-bentley-collab-car-skin-guide": (
+        "Which Bentley card do you need?",
+        'Compare <a href="/shop/pubg-mobile-car-cards/#bentley-continental">Continental GTC</a> and '
+        '<a href="/shop/pubg-mobile-car-cards/#bentley-bentayga">Bentayga Azure cards</a> by finish and USD price. '
+        'Before ordering, confirm the exact model, card quantity and gifting eligibility for your game region.'
+    ),
+    "pubg-mobile-4-7-x-suit-glacier-gilt-bentley-godzilla-rewards": (
+        "Does the listing include an account or a card?",
+        'For <a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit accounts</a>, check the suit and its upgrade level. '
+        'For <a href="/shop/pubg-mobile-car-cards/">Bentley car cards</a>, check which vehicle the offer covers '
+        'and whether the card can be sent to your existing account.'
+    ),
+    "pubg-mobile-metro-royale-seal-city-boss-encounters-guide": (
+        "Looking for a Metro Royale knife skin?",
+        'The <a href="/shop/pubg-mobile-in-game-items/#karambit-cards">Karambit listings</a> are separate from '
+        'this boss guide. Check the skin name and transfer method before ordering. A cosmetic listing does '
+        'not establish that a boss drops the item.'
+    ),
+    "pubg-mobile-metro-royale-seal-city-pve-november-2026": (
+        "Comparing Metro Royale cosmetics?",
+        'Check <a href="/shop/pubg-mobile-in-game-items/#karambit-cards">Karambit card prices in USD</a> '
+        'and ask whether the offer covers the finish you want in your game version. Confirm any gifting '
+        'requirements before paying.'
+    ),
+}
+
+
 def article_body(post):
     parts = ['<p class="lede">' + html.escape(post["intro"]) + '</p>']
     for section in post["sections"]:
@@ -120,6 +149,9 @@ def article_body(post):
             parts.append("<p>" + html.escape(p) + "</p>")
         if section.get("points"):
             parts.append("<ul>" + "".join("<li>" + html.escape(p) + "</li>" for p in section["points"]) + "</ul>")
+    if post["slug"] in SHOPPING_NOTES:
+        heading, note = SHOPPING_NOTES[post["slug"]]
+        parts.append(f'<aside class="more"><h2>{html.escape(heading)}</h2><p>{note}</p></aside>')
     parts.append('<section class="more"><h2>Explore more on Digital Racer</h2><p><a href="/blog/">More gaming articles</a> · <a href="/guides/">Gaming guides</a> · <a href="/catalog">Gaming catalog</a></p></section>')
     return "\n".join(parts)
 
