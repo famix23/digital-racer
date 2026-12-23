@@ -157,6 +157,8 @@ def main():
             # Decorative symbols may intentionally be normalized in schema.
             if ld.get("url") != url or not ld.get("name"):
                 failures.append(f"{label}: incomplete Product JSON-LD name or URL")
+        if len(str(ld.get("name", ""))) > 150:
+            failures.append(f"{label}: Product JSON-LD name exceeds 150 characters")
         if not ld.get("description"):
             failures.append(f"{label}: missing Product JSON-LD description")
         images = ld.get("image", [])

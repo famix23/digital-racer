@@ -723,7 +723,7 @@ def product_page(p, others):
     if p["price_num"]:
         offer["price"] = p["price_num"]
     product_ld = {"@context": "https://schema.org", "@type": "Product", "@id": canonical + "#product",
-                  "name": p["display_title"], "sku": p["slug"], "category": p["cat_label"],
+                  "name": truncate(p["display_title"], 150), "sku": p["slug"], "category": p["cat_label"],
                   "description": truncate(keyword_safe_description(p), 4900),
                   "image": [abs_url(i) for i in p["images"]], "url": canonical, "offers": offer}
     if not product_ld["image"]:
