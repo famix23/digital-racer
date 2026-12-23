@@ -30,7 +30,7 @@ The CMS dependency is version-pinned with an SRI hash in `admin/index.html`. Upd
 
 ## SEO-only product metadata policy
 
-Keep the public catalog layout, category controls, supplier titles, prices and purchase flow unchanged when adjusting search visibility. `scripts/build_seo.py` now bounds HTML `<title>` (and the matching Open Graph/Twitter title) to about 78 characters for search snippets, while keeping the full verified seller name in visible H1s, cards and Product JSON-LD. Listings with otherwise identical shortened search titles retain unique listing numbers. This is **not** permission to shorten or rewrite supplier titles in `inventory.json`.
+Keep the public catalog layout, category controls, supplier titles, prices and purchase flow unchanged when adjusting search visibility. `scripts/build_seo.py` now bounds HTML `<title>` (and the matching Open Graph/Twitter title) to about 78 characters for search snippets, while keeping the full verified seller name in visible H1s and cards. Product JSON-LD names are limited to 150 Unicode characters. Wrangler applies the same rule to legacy pages and compressed copies at build time. Listings with otherwise identical shortened search titles retain unique listing numbers. This is **not** permission to shorten or rewrite supplier titles in `inventory.json`.
 
 The public JSON feeds `/inventory.json` and `/p/index.json` are still served for the storefront but carry `X-Robots-Tag: noindex`, so their raw data is not presented as a substitute for canonical HTML product pages. When editing this metadata, regenerate canonical pages and validate `scripts/test_indexing.py`, `scripts/audit_product_seo.py`, and `scripts/build_seo.py --check`. Never add hidden keyword text or invent product attributes for indexing.
 

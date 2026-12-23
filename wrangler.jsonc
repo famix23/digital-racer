@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "digital-racer",
   "compatibility_date": "2026-10-19",
+  "build": {"command": "node scripts/merchant-names.mjs"},
   "main": "src/worker.mjs",
   "observability": {
     "enabled": true
