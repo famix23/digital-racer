@@ -16,7 +16,7 @@ Execute requested catalog operations immediately, from product discovery through
 - Prioritize catalog integrity, seller privacy, verified crawlability and canonical/sitemap fixes before catalog growth. Prioritize product metadata, structured data, internal navigation, and reliable mobile performance next.
 - Run the existing release gate on the exact outgoing inventory. Record private evidence for authorization, exact offer verification, observed source availability, full gallery and seller privacy review, including OCR and QR inspection of the exact published files. Quarantine unresolved cases.
 - Retain original titles and descriptions, allowing only documented seller-privacy redactions. Store original source links, seller identities and review material privately.
-- Keep bulk imports paused until mandatory safeguards and critical defects are verified. Use Google Search Console measurements as evidence when available.
+- Proceed immediately with requested bulk imports in verified batches without a blanket pause while addressing unrelated catalog and SEO defects in parallel. This supersedes only the blanket bulk-import pause and sequencing restriction in the referenced catalog publishing policy; all mandatory product verification, seller-privacy, quality, release-gate, technical and deployment safeguards remain unchanged. Quarantine failing or unresolved products and publish only batches that pass all applicable mandatory checks. Use Google Search Console measurements as evidence when available.
 
 ## Initialization
 
