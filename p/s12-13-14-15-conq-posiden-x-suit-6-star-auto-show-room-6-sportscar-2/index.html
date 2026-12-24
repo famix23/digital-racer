@@ -171,7 +171,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -188,10 +188,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -228,13 +232,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -249,7 +255,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -302,7 +309,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/m416-glacier/">M416 Glacier</a> / <span>S12,13,14,15 CONQ POSIDEN X-SUIT(6-STAR) AUTO SHOW-ROOM 6…</span></div>
-    
+    <h1 class="main-title" id="prod-title">S12,13,14,15 CONQ♥️POSIDEN X-SUIT(6-STAR)⭐AUTO SHOW-ROOM⭐6 SPORTSCAR(2-DROP CAR)⭐84 LVL⭐135 MYTHIC⭐RARE &amp; OLD MYTHIC⭐RARE LAB⭐M416 GLACIER MAX⭐M16A4 BLOOD MAX⭐</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -313,8 +320,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">S12,13,14,15 CONQ♥️POSIDEN X-SUIT(6-STAR)⭐AUTO SHOW-ROOM⭐6 SPORTSCAR(2-DROP CAR)⭐84 LVL⭐135 MYTHIC⭐RARE &amp; OLD MYTHIC⭐RARE LAB⭐M416 GLACIER MAX⭐M16A4 BLOOD MAX⭐</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -326,14 +331,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap" style="display: none;"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>X-SUIT MAX + 2 DROP CARS | 6 x SPORT CARS | 5 LOOT CRATES | AUTO SHOWROOM | 04 OLD CONQOURERS</p><p>ACC LVL 84</p><p>135 MYTHIC</p><p>02 ULTIMATE</p><p>02 ULTIMATES</p><p>POSIDIEN X-SUIT SET</p><p>POSIDIEN X-SUIT 6-STAR</p><p>05x CONQOURER</p><p>S12 CONQOURER</p><p>S13 CONQOURER</p><p>S14 CONQOURER</p><p>S15 CONQOURER</p><p>06 SPORTS CARS</p><p>AUTO SHOWROOM</p><p>KOENIGSEGG JESKO</p><p>DROP CAR</p><p>KOENIGSEG GEMERA</p><p>DROP CAR</p><p>KOENIGSEGG BLACK</p><p>SPORT CAR</p><p>KOENIGSEGG DAWN</p><p>SPORT CAR</p><p>LAMBORGHINI GREEN</p><p>SPORT CAR</p><p>HEAVY RARE LAB</p><p>02 LAB MATERIAL</p><p>M416 GLACIER LVL (7)</p><p>M16A4 BLOOD LVL (7)</p><p>AKM GLACIER LVL (7)</p><p>GROZA SUKAN LVL (7)</p><p>SCRAL OPERATION (7)</p><p>AWM COMNDER LV 5</p><p>M762 DEADLY LEVL 4</p><p>DP28 ENGMTIC LVL 4</p><p>M249 QUEEN LEVL 4</p><p>M24 BUTERFLY LVL 4</p><p>TOMI CANDY LEVL 4</p><p>VECTOR BLOOD LV 4</p><p>MG3 SOARING LVL 4</p><p>UZI SHIMMER LEVL 4</p><p>UMP EMPFIRE LVL 4</p><p>UMP EVOLTION LV 3</p><p>S187 SPLEIND LVL 3</p><p>PAN ROSE LEVEL 3</p><p>PAN LUSTER LEVL 3</p><p>MACHTI RPS LEVL 3</p><p>MORE LAB</p><p>EXTRA INVENTORY</p><p>68.4 COLLECTION</p><p>AUTO SHOWROOM</p><p>S4 FACE UNLOCK</p><p>6 GUN SLOT OPEN</p><p>3 CAR SLOT OPEN</p><p>4 MYTHIC HELMET</p><p>4 MYTHIC BAGPACK</p><p>1 ANYVERSIRY BAG</p><p>EXTRA MYTH + (E)</p><p>Buy now on whatsapp number +923454342911</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/m416-glacier/">M416 Glacier</a><a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a><a href="/shop/pubg-mobile-accounts/sports-car/">Sports Car</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -351,6 +348,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>X-SUIT MAX + 2 DROP CARS | 6 x SPORT CARS | 5 LOOT CRATES | AUTO SHOWROOM | 04 OLD CONQOURERS</p><p>ACC LVL 84</p><p>135 MYTHIC</p><p>02 ULTIMATE</p><p>02 ULTIMATES</p><p>POSIDIEN X-SUIT SET</p><p>POSIDIEN X-SUIT 6-STAR</p><p>05x CONQOURER</p><p>S12 CONQOURER</p><p>S13 CONQOURER</p><p>S14 CONQOURER</p><p>S15 CONQOURER</p><p>06 SPORTS CARS</p><p>AUTO SHOWROOM</p><p>KOENIGSEGG JESKO</p><p>DROP CAR</p><p>KOENIGSEG GEMERA</p><p>DROP CAR</p><p>KOENIGSEGG BLACK</p><p>SPORT CAR</p><p>KOENIGSEGG DAWN</p><p>SPORT CAR</p><p>LAMBORGHINI GREEN</p><p>SPORT CAR</p><p>HEAVY RARE LAB</p><p>02 LAB MATERIAL</p><p>M416 GLACIER LVL (7)</p><p>M16A4 BLOOD LVL (7)</p><p>AKM GLACIER LVL (7)</p><p>GROZA SUKAN LVL (7)</p><p>SCRAL OPERATION (7)</p><p>AWM COMNDER LV 5</p><p>M762 DEADLY LEVL 4</p><p>DP28 ENGMTIC LVL 4</p><p>M249 QUEEN LEVL 4</p><p>M24 BUTERFLY LVL 4</p><p>TOMI CANDY LEVL 4</p><p>VECTOR BLOOD LV 4</p><p>MG3 SOARING LVL 4</p><p>UZI SHIMMER LEVL 4</p><p>UMP EMPFIRE LVL 4</p><p>UMP EVOLTION LV 3</p><p>S187 SPLEIND LVL 3</p><p>PAN ROSE LEVEL 3</p><p>PAN LUSTER LEVL 3</p><p>MACHTI RPS LEVL 3</p><p>MORE LAB</p><p>EXTRA INVENTORY</p><p>68.4 COLLECTION</p><p>AUTO SHOWROOM</p><p>S4 FACE UNLOCK</p><p>6 GUN SLOT OPEN</p><p>3 CAR SLOT OPEN</p><p>4 MYTHIC HELMET</p><p>4 MYTHIC BAGPACK</p><p>1 ANYVERSIRY BAG</p><p>EXTRA MYTH + (E)</p><p>Buy now on whatsapp number +923454342911</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/m416-glacier/">M416 Glacier</a><a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a><a href="/shop/pubg-mobile-accounts/sports-car/">Sports Car</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

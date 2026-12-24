@@ -178,7 +178,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -195,10 +195,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -235,13 +239,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -256,7 +262,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -309,7 +316,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/sports-car/">Sports Car</a> / <span>𝐌𝐘𝐓𝐇𝐂 𝐅𝐀𝐒𝐇ION 198/300 ULTIMATE FASHION 02/30 COLLECTIION…</span></div>
-    
+    <h1 class="main-title" id="prod-title">*𝐌𝐘𝐓𝐇𝐂 𝐅𝐀𝐒𝐇ION 198/300*
+*ULTIMATE FASHION 02/30*
+*COLLECTIION LVL 74 HGH*
+*ACCOUNT LVL 87 V HGHH*
+*PARTNER POSE RRAREST*
+*02X SPORT CAR  COMBO*
+*PAGANI</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -320,14 +333,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">*𝐌𝐘𝐓𝐇𝐂 𝐅𝐀𝐒𝐇ION 198/300*
-*ULTIMATE FASHION 02/30*
-*COLLECTIION LVL 74 HGH*
-*ACCOUNT LVL 87 V HGHH*
-*PARTNER POSE RRAREST*
-*02X SPORT CAR  COMBO*
-*PAGANI</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -369,14 +374,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 *PARTNER POSE RRAREST*
 *02X SPORT CAR  COMBO*
 *PAGANI image 2" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(1)"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>*𝐌𝐘𝐓𝐇𝐂 𝐅𝐀𝐒𝐇ION 198/300*</p><p>*ULTIMATE FASHION 02/30*</p><p>*COLLECTIION LVL 74 HGH*</p><p>*ACCOUNT LVL 87 V HGHH*</p><p>*PARTNER POSE RRAREST*</p><p>*02X SPORT CAR  COMBO*</p><p>*PAGANI×GHOST SPORTS*</p><p>*11x X SUIT COMBINTION*</p><p>*PHAROAH X SUIT 5STAR*</p><p>*BL RAVEN X SUIT 5STAR*</p><p>*DULA MUMMY OUTFIITS*</p><p>*02x ULTIMATE OUTFIITS*</p><p>*M416 KILL COUNTER ON*</p><p>*64x DEMANDIIG GUNLAB*</p><p>*10X MAX | 11X KILL MSG*</p><p>*PSYCHO MUMMY ULTMT*</p><p>*YELLOW MUMMY SET RA*</p><p>*ARMORED HUNTER SETT*</p><p>*BLOODHAWK MALANG R*</p><p>*KILLING MACHINE R SET*</p><p>*09X MYTHIC HELMTTTT*</p><p>*08X MYTHIC BAGPACKK*</p><p>*05X MYTHIIIIC LOBBESR*</p><p>*06X GUN SLOT UNLOIICK*</p><p>*02X CAR SLOT UNILCKID*</p><p>*9850 ACHEVIMNT POINT*</p><p>*LVL 5 PINKK-POPULRITY*</p><p>*3X BUDDIES UNLOCK RA*</p><p>*DEMNDIIING ACCOUNTT*</p><p>*C4S10 CONQER TIITAL*</p><p>*OVERACHIVERR TIITLE*</p><p>*UNIQUE DESTNY TITLE*</p><p>*SIX LNEAGESSS TIITLE*</p><p>*64x GUNLAB*</p><p>*SLR NAUTICAL MAX* - RPS</p><p>*S1897 SPLEND MAX* - RPS</p><p>*UMP MARINE E MAX* - RPS</p><p>*DAGGAR TUND MAX* - RPS</p><p>*BLADE KUSAGI MAX* - RPS</p><p>*M416 CRIMSON MAX* (LV.8)</p><p>*M416 ROARING  MAX*</p><p>*M416 GLACIIER  MAX*</p><p>*SCARL THIIORN  MAX*</p><p>*M762 REBLLION LVL 6*</p><p>*AKM PULSING L LVL 4*</p><p>*AKM CODIDBRK LVL 4*</p><p>*AUG ABYASSAL LVL 4*</p><p>*DP28 DRAGOIIN LVL 4*</p><p>*UMP SOULEATE LVL 4*</p><p>*MG3 HUNTRES  LVL 4*</p><p>*MG3 SOARNGG LVL 4*</p><p>*UZI ROMANTIC  LVL 4*</p><p>*M24 SAVEN SEI LVL 4*</p><p>*VECTOR BLOOD LVL 4*</p><p>*MORE GUNS LVL 1/2/3*</p><p>*MYTHICS/OUTFITS*</p><p>*PHAROAH X SUIT 5 STAR*</p><p>*BL RAVEN X SUIIT 5 STAR*</p><p>*GALAFRIA X SUIT 3 STAR*</p><p>*IGNIS LIO  X SUIIT 2 STAR*</p><p>*DRAVION  X SUIIT 2 STAR*</p><p>*AVALANIH X SUIT 1 STAR*</p><p>*SILVANUS X SUIIT 1 STAR*</p><p>*IREDESEN X SUIIT 1 STAR*</p><p>*FIORE LAD X SUIT 1 STAR*</p><p>*PHOENIXT X SUIT 1 STAR*</p><p>*ANUKARA X SUIIT 1 STAR*</p><p>*PSYCHO MUMMY SET (U)*</p><p>*WILDSOUL WARN SET (U)*</p><p>*YELLOW MUMMY SETT (M)*</p><p>*ARMORED HUNTR  SET (M)*</p><p>*BLOODHAWK MLG  SET (M)*</p><p>*SMOOTH HIITMAN SET (M)*</p><p>*KILLING MACHNEE SET (M)*</p><p>*THE INVADEEESRR SET (M)*</p><p>*THE GUNSLINGEER SET (M)*</p><p>*VIOLET HAALOOOO SET (M)*</p><p>*STEEL SOLEIDERRR SET (M)*</p><p>*SNOWFLAKEE GIIRL SET (M)*</p><p>*WARRIIOR OF RAAA SET (M)*</p><p>*BLACK WIING RARE SET (M)*</p><p>*VIOLET BLOSSOMM SET (M)*</p><p>*DRACONIC PALADN SET (M)*</p><p>*NETHER BRINGER</p><p>Buy now on whatsapp number +923454342911</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/sports-car/">Sports Car</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -394,6 +391,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>*𝐌𝐘𝐓𝐇𝐂 𝐅𝐀𝐒𝐇ION 198/300*</p><p>*ULTIMATE FASHION 02/30*</p><p>*COLLECTIION LVL 74 HGH*</p><p>*ACCOUNT LVL 87 V HGHH*</p><p>*PARTNER POSE RRAREST*</p><p>*02X SPORT CAR  COMBO*</p><p>*PAGANI×GHOST SPORTS*</p><p>*11x X SUIT COMBINTION*</p><p>*PHAROAH X SUIT 5STAR*</p><p>*BL RAVEN X SUIT 5STAR*</p><p>*DULA MUMMY OUTFIITS*</p><p>*02x ULTIMATE OUTFIITS*</p><p>*M416 KILL COUNTER ON*</p><p>*64x DEMANDIIG GUNLAB*</p><p>*10X MAX | 11X KILL MSG*</p><p>*PSYCHO MUMMY ULTMT*</p><p>*YELLOW MUMMY SET RA*</p><p>*ARMORED HUNTER SETT*</p><p>*BLOODHAWK MALANG R*</p><p>*KILLING MACHINE R SET*</p><p>*09X MYTHIC HELMTTTT*</p><p>*08X MYTHIC BAGPACKK*</p><p>*05X MYTHIIIIC LOBBESR*</p><p>*06X GUN SLOT UNLOIICK*</p><p>*02X CAR SLOT UNILCKID*</p><p>*9850 ACHEVIMNT POINT*</p><p>*LVL 5 PINKK-POPULRITY*</p><p>*3X BUDDIES UNLOCK RA*</p><p>*DEMNDIIING ACCOUNTT*</p><p>*C4S10 CONQER TIITAL*</p><p>*OVERACHIVERR TIITLE*</p><p>*UNIQUE DESTNY TITLE*</p><p>*SIX LNEAGESSS TIITLE*</p><p>*64x GUNLAB*</p><p>*SLR NAUTICAL MAX* - RPS</p><p>*S1897 SPLEND MAX* - RPS</p><p>*UMP MARINE E MAX* - RPS</p><p>*DAGGAR TUND MAX* - RPS</p><p>*BLADE KUSAGI MAX* - RPS</p><p>*M416 CRIMSON MAX* (LV.8)</p><p>*M416 ROARING  MAX*</p><p>*M416 GLACIIER  MAX*</p><p>*SCARL THIIORN  MAX*</p><p>*M762 REBLLION LVL 6*</p><p>*AKM PULSING L LVL 4*</p><p>*AKM CODIDBRK LVL 4*</p><p>*AUG ABYASSAL LVL 4*</p><p>*DP28 DRAGOIIN LVL 4*</p><p>*UMP SOULEATE LVL 4*</p><p>*MG3 HUNTRES  LVL 4*</p><p>*MG3 SOARNGG LVL 4*</p><p>*UZI ROMANTIC  LVL 4*</p><p>*M24 SAVEN SEI LVL 4*</p><p>*VECTOR BLOOD LVL 4*</p><p>*MORE GUNS LVL 1/2/3*</p><p>*MYTHICS/OUTFITS*</p><p>*PHAROAH X SUIT 5 STAR*</p><p>*BL RAVEN X SUIIT 5 STAR*</p><p>*GALAFRIA X SUIT 3 STAR*</p><p>*IGNIS LIO  X SUIIT 2 STAR*</p><p>*DRAVION  X SUIIT 2 STAR*</p><p>*AVALANIH X SUIT 1 STAR*</p><p>*SILVANUS X SUIIT 1 STAR*</p><p>*IREDESEN X SUIIT 1 STAR*</p><p>*FIORE LAD X SUIT 1 STAR*</p><p>*PHOENIXT X SUIT 1 STAR*</p><p>*ANUKARA X SUIIT 1 STAR*</p><p>*PSYCHO MUMMY SET (U)*</p><p>*WILDSOUL WARN SET (U)*</p><p>*YELLOW MUMMY SETT (M)*</p><p>*ARMORED HUNTR  SET (M)*</p><p>*BLOODHAWK MLG  SET (M)*</p><p>*SMOOTH HIITMAN SET (M)*</p><p>*KILLING MACHNEE SET (M)*</p><p>*THE INVADEEESRR SET (M)*</p><p>*THE GUNSLINGEER SET (M)*</p><p>*VIOLET HAALOOOO SET (M)*</p><p>*STEEL SOLEIDERRR SET (M)*</p><p>*SNOWFLAKEE GIIRL SET (M)*</p><p>*WARRIIOR OF RAAA SET (M)*</p><p>*BLACK WIING RARE SET (M)*</p><p>*VIOLET BLOSSOMM SET (M)*</p><p>*DRACONIC PALADN SET (M)*</p><p>*NETHER BRINGER</p><p>Buy now on whatsapp number +923454342911</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/sports-car/">Sports Car</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

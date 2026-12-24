@@ -172,7 +172,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -189,10 +189,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -229,13 +233,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -250,7 +256,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -303,7 +310,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/sports-car/">Sports Car</a> / <span>OG COLLECTION | LOADED INVENTORY | DOUBLE M416 MAXED | 4×…</span></div>
-    
+    <h1 class="main-title" id="prod-title">🔥 OG COLLECTION | LOADED INVENTORY | ❄️ DOUBLE M416 MAXED | 🚗 4× SPORTS CARS | 🔫 HEAVY GUN LAB | 💎 RARE ITEMS | ⚔️ TDM INVENTORY | 👑 ULTIMATE SETS | 🔐 FUL</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -314,8 +321,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">🔥 OG COLLECTION | LOADED INVENTORY | ❄️ DOUBLE M416 MAXED | 🚗 4× SPORTS CARS | 🔫 HEAVY GUN LAB | 💎 RARE ITEMS | ⚔️ TDM INVENTORY | 👑 ULTIMATE SETS | 🔐 FUL</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -327,14 +332,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap"><img src="/images/uploads/digitalracer-accounts-only-eld-6bfc226c-3e83-49bd-2cdc-08df08c2e8df-20261126-01.png" alt="🔥 OG COLLECTION | LOADED INVENTORY | ❄️ DOUBLE M416 MAXED | 🚗 4× SPORTS CARS | 🔫 HEAVY GUN LAB | 💎 RARE ITEMS | ⚔️ TDM INVENTORY | 👑 ULTIMATE SETS | 🔐 FUL — image 1" role="button" tabindex="0" aria-label="Show 🔥 OG COLLECTION | LOADED INVENTORY | ❄️ DOUBLE M416 MAXED | 🚗 4× SPORTS CARS | 🔫 HEAVY GUN LAB | 💎 RARE ITEMS | ⚔️ TDM INVENTORY | 👑 ULTIMATE SETS | 🔐 FUL image 1" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb active" loading="lazy" decoding="async" onclick="changeMainImage(0)"><img src="/images/uploads/digitalracer-accounts-only-eld-6bfc226c-3e83-49bd-2cdc-08df08c2e8df-20261126-02.png" alt="🔥 OG COLLECTION | LOADED INVENTORY | ❄️ DOUBLE M416 MAXED | 🚗 4× SPORTS CARS | 🔫 HEAVY GUN LAB | 💎 RARE ITEMS | ⚔️ TDM INVENTORY | 👑 ULTIMATE SETS | 🔐 FUL — image 2" role="button" tabindex="0" aria-label="Show 🔥 OG COLLECTION | LOADED INVENTORY | ❄️ DOUBLE M416 MAXED | 🚗 4× SPORTS CARS | 🔫 HEAVY GUN LAB | 💎 RARE ITEMS | ⚔️ TDM INVENTORY | 👑 ULTIMATE SETS | 🔐 FUL image 2" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(1)"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 ACCOUNT HIGHLIGHTS 🔥</p><p>🚗 RAREST VEHICLE COLLECTION — 4× SPORTS CARS</p><p>🐺 UAZ Sports Car — Robust Wild</p><p>🔵 UAZ Sports Car — Aston Martin Quasar Blue</p><p>💜 Sedan Sports Car — Ghost Violet</p><p>🏎️ Coupe Skin — Aston Martin Valkyrie</p><p>🔫 GUN SKIN COLLECTION 🔫</p><p>❄️ 8× M416 Skins</p><p>🔥 13× AKM Skins</p><p>⭐ 16× Gun Lab Upgrades</p><p>🏆 4× MAXED GUNS</p><p>❄️ M416 Glacier — MAX Level 7</p><p>🥷 M416 Shinobi — MAX Level 7</p><p>🌊 UMP Marine — MAX Level</p><p>💥 DBS — MAX Level</p><p>🔥 HIGH-LEVEL GUN LAB SKINS</p><p>🔥 AKM Decisive Day — Level 5</p><p>🌲 Groza Forest Raider — Level 4</p><p>🐉 MG3 Soaring Dragon — Level 4</p><p>✨ ADDITIONAL UPGRADED GUN LAB SKINS</p><p>🔹 UZI</p><p>🔹 Thompson</p><p>🔹 Knives</p><p>🔹 Other Weapon Skins — Levels 1–5</p><p>👑 MYTHIC FASHION — 101/300 👑</p><p>💎 EXTREMELY RARE FASHION INVENTORY</p><p>✨ Winter Highness Ultimate Gilt Suit</p><p>❄️ Glacier Set</p><p>🩸 Fiend Huntress Set</p><p>🧊 Arctic Witch Set</p><p>⚡ VI Suit</p><p>🔮 Jayce Suit</p><p>🤖 Evangelion Mythic Set</p><p>🌈 Neon Vixen Set</p><p>☠️ Deadly Sickle Set</p><p>🌀 Jujutsu Kaisen Sets</p><p>🐵 Wukong Prime Set</p><p>🔥 Dragonflame Berserker Set</p><p>👻 Specter Slayer Set — Lv. 2</p><p>🌙 Midnight Muse Set</p><p>⚡ Dawning Surge Set</p><p>🧪 Dread Doc Set</p><p>🖤 Gothic Nurse PDP Set</p><p>🥷 Shadow Assassin Outfit</p><p>🛡️ Dauntless Leader Set</p><p>🏆 PMSL 2024 Dark Arts Esports Set</p><p>🦈 Baby Shark Set</p><p>🧡 Orange Jumpsuit Outfit</p><p>⚽ Liverpool FC Home Kit</p><p>✨ PLUS 100+ OTHER RARE &amp; MYTHIC ITEMS!</p><p>🪖 RARE HELMET COLLECTION</p><p>❄️ Glacier Helmet</p><p>💎 Pearl Hunter Helmet</p><p>🐿️ Squirrel Helmet</p><p>🪲 Crimson Beetle Helmet</p><p>☠️ Mutant Warlord Helmet</p><p>🤖 Evangelion Unit-01 Helmet</p><p>🎒 RARE BACKPACK COLLECTION</p><p>🐬 Dolphin Backpack</p><p>❄️ Mythic Frosty Snowglobe</p><p>🧚 Snowflake Fairy</p><p>⚡ Jinx&#x27;s Backpack</p><p>🦴 Bone Gala Backpack</p><p>🐯 Red Battlecat Backpack</p><p>👕 RARE CLOTHING ITEMS</p><p>🎵 Alan Walker Black Hoodie</p><p>🖤 Rare Black Pants</p><p>🎭 Mythic Carnival Celebration Bottom</p><p>🎉 EXTRAS &amp; COLLECTIBLES</p><p>💃 Rare OG Emotes</p><p>🏅 Old Season Rewards</p><p>🎁 Various Rare &amp; Limited-Time Items</p><p>Full Access - Global Acc</p><p>Buy now on whatsapp number +923454342911</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/sports-car/">Sports Car</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -352,6 +349,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 ACCOUNT HIGHLIGHTS 🔥</p><p>🚗 RAREST VEHICLE COLLECTION — 4× SPORTS CARS</p><p>🐺 UAZ Sports Car — Robust Wild</p><p>🔵 UAZ Sports Car — Aston Martin Quasar Blue</p><p>💜 Sedan Sports Car — Ghost Violet</p><p>🏎️ Coupe Skin — Aston Martin Valkyrie</p><p>🔫 GUN SKIN COLLECTION 🔫</p><p>❄️ 8× M416 Skins</p><p>🔥 13× AKM Skins</p><p>⭐ 16× Gun Lab Upgrades</p><p>🏆 4× MAXED GUNS</p><p>❄️ M416 Glacier — MAX Level 7</p><p>🥷 M416 Shinobi — MAX Level 7</p><p>🌊 UMP Marine — MAX Level</p><p>💥 DBS — MAX Level</p><p>🔥 HIGH-LEVEL GUN LAB SKINS</p><p>🔥 AKM Decisive Day — Level 5</p><p>🌲 Groza Forest Raider — Level 4</p><p>🐉 MG3 Soaring Dragon — Level 4</p><p>✨ ADDITIONAL UPGRADED GUN LAB SKINS</p><p>🔹 UZI</p><p>🔹 Thompson</p><p>🔹 Knives</p><p>🔹 Other Weapon Skins — Levels 1–5</p><p>👑 MYTHIC FASHION — 101/300 👑</p><p>💎 EXTREMELY RARE FASHION INVENTORY</p><p>✨ Winter Highness Ultimate Gilt Suit</p><p>❄️ Glacier Set</p><p>🩸 Fiend Huntress Set</p><p>🧊 Arctic Witch Set</p><p>⚡ VI Suit</p><p>🔮 Jayce Suit</p><p>🤖 Evangelion Mythic Set</p><p>🌈 Neon Vixen Set</p><p>☠️ Deadly Sickle Set</p><p>🌀 Jujutsu Kaisen Sets</p><p>🐵 Wukong Prime Set</p><p>🔥 Dragonflame Berserker Set</p><p>👻 Specter Slayer Set — Lv. 2</p><p>🌙 Midnight Muse Set</p><p>⚡ Dawning Surge Set</p><p>🧪 Dread Doc Set</p><p>🖤 Gothic Nurse PDP Set</p><p>🥷 Shadow Assassin Outfit</p><p>🛡️ Dauntless Leader Set</p><p>🏆 PMSL 2024 Dark Arts Esports Set</p><p>🦈 Baby Shark Set</p><p>🧡 Orange Jumpsuit Outfit</p><p>⚽ Liverpool FC Home Kit</p><p>✨ PLUS 100+ OTHER RARE &amp; MYTHIC ITEMS!</p><p>🪖 RARE HELMET COLLECTION</p><p>❄️ Glacier Helmet</p><p>💎 Pearl Hunter Helmet</p><p>🐿️ Squirrel Helmet</p><p>🪲 Crimson Beetle Helmet</p><p>☠️ Mutant Warlord Helmet</p><p>🤖 Evangelion Unit-01 Helmet</p><p>🎒 RARE BACKPACK COLLECTION</p><p>🐬 Dolphin Backpack</p><p>❄️ Mythic Frosty Snowglobe</p><p>🧚 Snowflake Fairy</p><p>⚡ Jinx&#x27;s Backpack</p><p>🦴 Bone Gala Backpack</p><p>🐯 Red Battlecat Backpack</p><p>👕 RARE CLOTHING ITEMS</p><p>🎵 Alan Walker Black Hoodie</p><p>🖤 Rare Black Pants</p><p>🎭 Mythic Carnival Celebration Bottom</p><p>🎉 EXTRAS &amp; COLLECTIBLES</p><p>💃 Rare OG Emotes</p><p>🏅 Old Season Rewards</p><p>🎁 Various Rare &amp; Limited-Time Items</p><p>Full Access - Global Acc</p><p>Buy now on whatsapp number +923454342911</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/sports-car/">Sports Car</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

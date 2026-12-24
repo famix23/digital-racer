@@ -172,7 +172,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -189,10 +189,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -229,13 +233,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -250,7 +256,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -303,7 +310,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/mummy/">Mummy</a> / <span>TRIO MUMMY SETS With Ultimate + M416 Sealed Nether Kill…</span></div>
-    
+    <h1 class="main-title" id="prod-title">⚡ TRIO MUMMY SETS With Ultimate + M416 Sealed Nether Kill Msg Cambo 90+ Mythics • Old S3 ACC IN CHEAP</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -314,8 +321,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">⚡ TRIO MUMMY SETS With Ultimate + M416 Sealed Nether Kill Msg Cambo 90+ Mythics • Old S3 ACC IN CHEAP</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -327,14 +332,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap"><img src="/images/uploads/digitalracer-account-24436483-02.jpg" alt="⚡ TRIO MUMMY SETS With Ultimate + M416 Sealed Nether Kill Msg Cambo 90+ Mythics • Old S3 ACC IN CHEAP — image 1" role="button" tabindex="0" aria-label="Show ⚡ TRIO MUMMY SETS With Ultimate + M416 Sealed Nether Kill Msg Cambo 90+ Mythics • Old S3 ACC IN CHEAP image 1" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb active" loading="lazy" decoding="async" onclick="changeMainImage(0)"><img src="/images/uploads/digitalracer-account-24436483-03.jpg" alt="⚡ TRIO MUMMY SETS With Ultimate + M416 Sealed Nether Kill Msg Cambo 90+ Mythics • Old S3 ACC IN CHEAP — image 2" role="button" tabindex="0" aria-label="Show ⚡ TRIO MUMMY SETS With Ultimate + M416 Sealed Nether Kill Msg Cambo 90+ Mythics • Old S3 ACC IN CHEAP image 2" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(1)"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>⚡ TRIO MUMMY SETS With Ultimate + M416 Sealed Nether lv4 Cambo 90+ Mythics • Old S3 ACC IN CHEAP With Glacier Halmet Dacia Rare care Skin 👑 MYTHIC SUITS •Ultimate Fire Mummy Set •Yellow Mummy Set •White Mummy Set •Invader Set •Fiend Huntress Set •Megumi Fushiguro Cosplay Set •Nobara Kugisaki Set •Fallen Spirit Set •Night Dancer Set •Lilac Finesse Set •Dread Doc Set •Wave Whisperer Set •Rebel Roughfox Set •Seadream Melody Set •Sonic Siren Set •Static Maverick Set •Nightscape Gladiator Set •Graceful Watcher Set •Feral Witchdoctor Set ⭐ LEGENDARY &amp; RARE SUITS •Naruto Outfit Set •Rare Aoi Todo Set + Emote •Antelope Scout Set •Winter Vanguard Set •Sky Hunter — Rare Season 9 Set •Bestial Instinct Set •Present Set •PMGC Rare Set •Legendary Warrior Set •Virtual Pilgrim Set •Naughty Christmas Set •Carnival Set •Happy Beat Set •Wavebreaker Set •Wasteland Survivor Set •Ultimate Trendsetter Set •Mecha Sanctum Set •Rhythm Junkie Set •Dracostride Set •Wasteland Samurai Set •Dawn Academy Set •Eternal Restore Set •Urban Petrol Set •🪖 RARE HELMETS •Glacier Helmet •Gladria Helmet •Cute Baddie Helmet •Elite Helmet •Dracostride Helmet •Sonicshock Helmet •Soaring Eagle Helmet •And many more rare items 💎 VALUABLE ASSETS 13× Mini Red Materials 5× Mini Materials 113× Star Forging Blueprints 60× Popularity Crystals 5,641× Season Tokens 3× 7-Day Room Cards 374× Home Votes 🔥 WHY THIS COLLECTION? • Huge Mythic &amp; Rare Suit Collection • Multiple Exclusive/Crossover Sets • Rare &amp; Collectible Helmets •Large Stock of Valuable Assets • Excellent Collection for Collectors • One-stop premium inventory 📩 Message Immediately After Perchase We Can Do Linking Process Thanks.</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing (currently listed as GLOBAL). Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/mummy/">Mummy</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -352,6 +349,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>⚡ TRIO MUMMY SETS With Ultimate + M416 Sealed Nether lv4 Cambo 90+ Mythics • Old S3 ACC IN CHEAP With Glacier Halmet Dacia Rare care Skin 👑 MYTHIC SUITS •Ultimate Fire Mummy Set •Yellow Mummy Set •White Mummy Set •Invader Set •Fiend Huntress Set •Megumi Fushiguro Cosplay Set •Nobara Kugisaki Set •Fallen Spirit Set •Night Dancer Set •Lilac Finesse Set •Dread Doc Set •Wave Whisperer Set •Rebel Roughfox Set •Seadream Melody Set •Sonic Siren Set •Static Maverick Set •Nightscape Gladiator Set •Graceful Watcher Set •Feral Witchdoctor Set ⭐ LEGENDARY &amp; RARE SUITS •Naruto Outfit Set •Rare Aoi Todo Set + Emote •Antelope Scout Set •Winter Vanguard Set •Sky Hunter — Rare Season 9 Set •Bestial Instinct Set •Present Set •PMGC Rare Set •Legendary Warrior Set •Virtual Pilgrim Set •Naughty Christmas Set •Carnival Set •Happy Beat Set •Wavebreaker Set •Wasteland Survivor Set •Ultimate Trendsetter Set •Mecha Sanctum Set •Rhythm Junkie Set •Dracostride Set •Wasteland Samurai Set •Dawn Academy Set •Eternal Restore Set •Urban Petrol Set •🪖 RARE HELMETS •Glacier Helmet •Gladria Helmet •Cute Baddie Helmet •Elite Helmet •Dracostride Helmet •Sonicshock Helmet •Soaring Eagle Helmet •And many more rare items 💎 VALUABLE ASSETS 13× Mini Red Materials 5× Mini Materials 113× Star Forging Blueprints 60× Popularity Crystals 5,641× Season Tokens 3× 7-Day Room Cards 374× Home Votes 🔥 WHY THIS COLLECTION? • Huge Mythic &amp; Rare Suit Collection • Multiple Exclusive/Crossover Sets • Rare &amp; Collectible Helmets •Large Stock of Valuable Assets • Excellent Collection for Collectors • One-stop premium inventory 📩 Message Immediately After Perchase We Can Do Linking Process Thanks.</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing (currently listed as GLOBAL). Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/mummy/">Mummy</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

@@ -171,7 +171,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -188,10 +188,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -228,13 +232,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -249,7 +255,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -302,7 +309,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a> / <span>TRIO M416 COMBO | 2X LOOT CRATE | 4X RARE X-SUIT&#x27;S | RAVEN…</span></div>
-    
+    <h1 class="main-title" id="prod-title">♥️TRIO M416 COMBO | 2X LOOT CRATE | 4X RARE X-SUIT&#x27;S | RAVEN | ANUKHRA &amp; DRAVION [2-STAR] | ARCTIC CONQUEROR SET [ULTIMATE] | KILLING MACHINE SET | EXTREME PUNK SET | GUNSLINGER SET | STEEL SOLIDER SET | 40+ RARE EXTRA MYTHIC&#x27;S | 50X HEAVY ULTIMATE LAB | M416 TIDAL &amp; ROARING MAX | CRIMSON [LV 4] | AKM TIGER [LV 4] | SCAR-L OPERATION [LV 4] | KAR-98 THORN [LV 4] | UMP ANUKHRA [LV 4] | M762 UNICORN [LV 4] | M24 SEVEN [LV 4] | MG3 DRAGON [LV 3] | UMP BLAST [LV 4] | VECTOR ROSE [LV 4] | 20X MAIN GUN&#x27;S [KILL MSG] | PSYCHIC HELMET | PHARAOH &amp; RAVEN BAG | 3X RARE MYTHIC LOBBY | ALL IN ONE FULLY HEAVY ULTIMATE LAB WITH RARE X-SUIT&#x27;S &amp; RARE ULTIMATE INVENTORY LOVER&#x27;S🔥</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -313,8 +320,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">♥️TRIO M416 COMBO | 2X LOOT CRATE | 4X RARE X-SUIT&#x27;S | RAVEN | ANUKHRA &amp; DRAVION [2-STAR] | ARCTIC CONQUEROR SET [ULTIMATE] | KILLING MACHINE SET | EXTREME PUNK SET | GUNSLINGER SET | STEEL SOLIDER SET | 40+ RARE EXTRA MYTHIC&#x27;S | 50X HEAVY ULTIMATE LAB | M416 TIDAL &amp; ROARING MAX | CRIMSON [LV 4] | AKM TIGER [LV 4] | SCAR-L OPERATION [LV 4] | KAR-98 THORN [LV 4] | UMP ANUKHRA [LV 4] | M762 UNICORN [LV 4] | M24 SEVEN [LV 4] | MG3 DRAGON [LV 3] | UMP BLAST [LV 4] | VECTOR ROSE [LV 4] | 20X MAIN GUN&#x27;S [KILL MSG] | PSYCHIC HELMET | PHARAOH &amp; RAVEN BAG | 3X RARE MYTHIC LOBBY | ALL IN ONE FULLY HEAVY ULTIMATE LAB WITH RARE X-SUIT&#x27;S &amp; RARE ULTIMATE INVENTORY LOVER&#x27;S🔥</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -326,14 +331,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap" style="display: none;"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>♥️TRIO M416 COMBO | 2X LOOT CRATE | 4X RARE X-SUIT&#x27;S | RAVEN | ANUKHRA &amp; DRAVION [2-STAR] | ARCTIC CONQUEROR SET [ULTIMATE] | KILLING MACHINE SET | EXTREME PUNK SET | GUNSLINGER SET | STEEL SOLIDER SET | 40+ RARE EXTRA MYTHIC&#x27;S | 50X HEAVY ULTIMATE LAB | M416 TIDAL &amp; ROARING MAX | CRIMSON [LV 4] | AKM TIGER [LV 4] | SCAR-L OPERATION [LV 4] | KAR-98 THORN [LV 4] | UMP ANUKHRA [LV 4] | M762 UNICORN [LV 4] | M24 SEVEN [LV 4] | MG3 DRAGON [LV 3] | UMP BLAST [LV 4] | VECTOR ROSE [LV 4] | 20X MAIN GUN&#x27;S [KILL MSG] | PSYCHIC HELMET | PHARAOH &amp; RAVEN BAG | 3X RARE MYTHIC LOBBY | ALL IN ONE FULLY HEAVY ULTIMATE LAB WITH RARE X-SUIT&#x27;S &amp; RARE ULTIMATE INVENTORY LOVER&#x27;S🔥</p><p>♥️ACCOUNT LVL 84   [V.HIGH]</p><p>♥️TOTAL MYTHIC&#x27;S [123/300]</p><p>♥️TOTAL ULTIMATE     [01/10]</p><p>♥️COLLECTION 64      [V.HIGH]</p><p>♥️4X RARE X-SUIT&#x27;S:✨</p><p>♦️BLOOD RAVEN [2-STAR]</p><p>♦️ANUKHRA X-SUIT [2-STAR]</p><p>♦️DRAVION X-SUIT [2-STAR]</p><p>♦️PHOENIXTRA X-SUIT [1-STAR]</p><p>♥️ULTIMATE SET:✨</p><p>♦️ARCTIC CONQUEROR [ULTIMATE]</p><p>🔥3X RARE MYTHIC LOBBY</p><p>♦️[ETERNAL DUNE THEME]</p><p>🔥4X OP COMPANION MAX</p><p>🔥201 EXTRA FORD TOKEN</p><p>• MASK PSYCHIC HELMET</p><p>• PHARAOH &amp; RAVEN BAG</p><p>• BLD.RAVEN PARACHUTE</p><p>♦️5X MYTHIC HELMET</p><p>♦️5X MYTHIC BAGPCK</p><p>♦️3X MYTHIC GLIDERS</p><p>♦️2.6X BIG MATERIAL</p><p>♥️EXTRA MYTHIC&#x27;S:✨</p><p>KILLING MACHINE SET</p><p>EXTREME PUNK SET</p><p>THE GUNSLINGER SET</p><p>STEEL SOLIDER SET</p><p>SNOWFLAKE FAIRY SET</p><p>SEA SERPENT&#x27;S SET</p><p>MEGUMI FUSHIGRO SET</p><p>NOBARA KUGISAKI SET</p><p>MEOWFUL TIME SET</p><p>DRAGON EMPEROR SET</p><p>MIDNIGHT RAVEN SET</p><p>UNDERWORLD ARS SET</p><p>SWIFT PHANTOM SET</p><p>MIDNIGHT ENIGMA SET</p><p>NIGHT BLOSSOM SET</p><p>NIGHT PHANTASMA SET</p><p>ELYSIAN BLOOM SET</p><p>GOLDEN PRIESTESS SET</p><p>GOLDEN NOBLE SET</p><p>LEVI CHARACTER&#x27;S SET</p><p>ARIA MADAIN SET</p><p>GOLDH.R STEWARD SET</p><p>KEENH.R SENTRY SET</p><p>SPECTRAL WEAVER SET</p><p>SPECTRAL BRIDE SET</p><p>THOMAS SHELBY R SET</p><p>SERAPHIC DIVA SET</p><p>TH ARTHUR SHELBY SET</p><p>WHITEOUT APEX SET</p><p>THE LOORI YAGAMI SET</p><p>LUXE OVERLOD SET</p><p>MOONRISE SERNDE SET</p><p>NOCTURNE DIVA SET</p><p>MOONRISE WARTZ SET</p><p>SUNSHINE VIGOR SET</p><p>FIEND HUNTRESSS SET</p><p>ALL CYCLE OUTFIT&#x27;S</p><p>MANY MORE IN ACCNT...</p><p>♥️50X HEAVY GUNLAB:✨</p><p>M416 TIDAL EMBRIC MAX</p><p>M416 THE ROARIING MAX</p><p>M416 CRIMSON&#x27; FIRE LV 4</p><p>AKM ROARING TIGER LV 4</p><p>SCAR-L OPERATIONS LV 4</p><p>KAR-98 THORN-&#x27;MKR LV 4</p><p>UMP VOID&#x27;S SOULITR LV 4</p><p>M762 THE- UNICORN LV 4</p><p>M24 -7 SEVENS SEAS LV 4</p><p>UMP 8-BIIT BLASTER LV 4</p><p>VECTOR MIDNIGHT&#x27;S LV 4</p><p>MG3 SOAR DRAGONs LV 3</p><p>DP-28 REBEL ROGUE MAX</p><p>M16A4 THORN RoSE MAX</p><p>KAR-98 NIGHT SCAP MAX</p><p>TOMY LILAC FINACE MAX</p><p>UZI SPIRIT SENTERY MAX</p><p>PP-BZN NIGHTS SCP MAX</p><p>S1897 SPC ASSAULT MAX</p><p>PAN FAERIIE LUSTER MAX</p><p>NS2K RUSTBORN ST MAX</p><p>SCAR-L PHOENIX RIS LV 2</p><p>M249 GRAFFITI STER LV 2</p><p>SCAR-L CH&#x27; BLASTER LV 2</p><p>ABAKAN BL-D RAVEN LV 1</p><p>H-B SACRED WIITHER LV 1</p><p>MORE GUNLAB LV 3/2/1...</p><p>♥️LOGIN&#x27;S:✨</p><p>SINGLE 3RD MAIL</p><p>NUMBER EMPTY</p><p>Buy now on whatsapp number +923454342911</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a><a href="/shop/pubg-mobile-accounts/conqueror/">Conqueror</a><a href="/shop/pubg-mobile-accounts/m762/">M762</a><a href="/shop/pubg-mobile-accounts/pharaoh/">Pharaoh</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -351,6 +348,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>♥️TRIO M416 COMBO | 2X LOOT CRATE | 4X RARE X-SUIT&#x27;S | RAVEN | ANUKHRA &amp; DRAVION [2-STAR] | ARCTIC CONQUEROR SET [ULTIMATE] | KILLING MACHINE SET | EXTREME PUNK SET | GUNSLINGER SET | STEEL SOLIDER SET | 40+ RARE EXTRA MYTHIC&#x27;S | 50X HEAVY ULTIMATE LAB | M416 TIDAL &amp; ROARING MAX | CRIMSON [LV 4] | AKM TIGER [LV 4] | SCAR-L OPERATION [LV 4] | KAR-98 THORN [LV 4] | UMP ANUKHRA [LV 4] | M762 UNICORN [LV 4] | M24 SEVEN [LV 4] | MG3 DRAGON [LV 3] | UMP BLAST [LV 4] | VECTOR ROSE [LV 4] | 20X MAIN GUN&#x27;S [KILL MSG] | PSYCHIC HELMET | PHARAOH &amp; RAVEN BAG | 3X RARE MYTHIC LOBBY | ALL IN ONE FULLY HEAVY ULTIMATE LAB WITH RARE X-SUIT&#x27;S &amp; RARE ULTIMATE INVENTORY LOVER&#x27;S🔥</p><p>♥️ACCOUNT LVL 84   [V.HIGH]</p><p>♥️TOTAL MYTHIC&#x27;S [123/300]</p><p>♥️TOTAL ULTIMATE     [01/10]</p><p>♥️COLLECTION 64      [V.HIGH]</p><p>♥️4X RARE X-SUIT&#x27;S:✨</p><p>♦️BLOOD RAVEN [2-STAR]</p><p>♦️ANUKHRA X-SUIT [2-STAR]</p><p>♦️DRAVION X-SUIT [2-STAR]</p><p>♦️PHOENIXTRA X-SUIT [1-STAR]</p><p>♥️ULTIMATE SET:✨</p><p>♦️ARCTIC CONQUEROR [ULTIMATE]</p><p>🔥3X RARE MYTHIC LOBBY</p><p>♦️[ETERNAL DUNE THEME]</p><p>🔥4X OP COMPANION MAX</p><p>🔥201 EXTRA FORD TOKEN</p><p>• MASK PSYCHIC HELMET</p><p>• PHARAOH &amp; RAVEN BAG</p><p>• BLD.RAVEN PARACHUTE</p><p>♦️5X MYTHIC HELMET</p><p>♦️5X MYTHIC BAGPCK</p><p>♦️3X MYTHIC GLIDERS</p><p>♦️2.6X BIG MATERIAL</p><p>♥️EXTRA MYTHIC&#x27;S:✨</p><p>KILLING MACHINE SET</p><p>EXTREME PUNK SET</p><p>THE GUNSLINGER SET</p><p>STEEL SOLIDER SET</p><p>SNOWFLAKE FAIRY SET</p><p>SEA SERPENT&#x27;S SET</p><p>MEGUMI FUSHIGRO SET</p><p>NOBARA KUGISAKI SET</p><p>MEOWFUL TIME SET</p><p>DRAGON EMPEROR SET</p><p>MIDNIGHT RAVEN SET</p><p>UNDERWORLD ARS SET</p><p>SWIFT PHANTOM SET</p><p>MIDNIGHT ENIGMA SET</p><p>NIGHT BLOSSOM SET</p><p>NIGHT PHANTASMA SET</p><p>ELYSIAN BLOOM SET</p><p>GOLDEN PRIESTESS SET</p><p>GOLDEN NOBLE SET</p><p>LEVI CHARACTER&#x27;S SET</p><p>ARIA MADAIN SET</p><p>GOLDH.R STEWARD SET</p><p>KEENH.R SENTRY SET</p><p>SPECTRAL WEAVER SET</p><p>SPECTRAL BRIDE SET</p><p>THOMAS SHELBY R SET</p><p>SERAPHIC DIVA SET</p><p>TH ARTHUR SHELBY SET</p><p>WHITEOUT APEX SET</p><p>THE LOORI YAGAMI SET</p><p>LUXE OVERLOD SET</p><p>MOONRISE SERNDE SET</p><p>NOCTURNE DIVA SET</p><p>MOONRISE WARTZ SET</p><p>SUNSHINE VIGOR SET</p><p>FIEND HUNTRESSS SET</p><p>ALL CYCLE OUTFIT&#x27;S</p><p>MANY MORE IN ACCNT...</p><p>♥️50X HEAVY GUNLAB:✨</p><p>M416 TIDAL EMBRIC MAX</p><p>M416 THE ROARIING MAX</p><p>M416 CRIMSON&#x27; FIRE LV 4</p><p>AKM ROARING TIGER LV 4</p><p>SCAR-L OPERATIONS LV 4</p><p>KAR-98 THORN-&#x27;MKR LV 4</p><p>UMP VOID&#x27;S SOULITR LV 4</p><p>M762 THE- UNICORN LV 4</p><p>M24 -7 SEVENS SEAS LV 4</p><p>UMP 8-BIIT BLASTER LV 4</p><p>VECTOR MIDNIGHT&#x27;S LV 4</p><p>MG3 SOAR DRAGONs LV 3</p><p>DP-28 REBEL ROGUE MAX</p><p>M16A4 THORN RoSE MAX</p><p>KAR-98 NIGHT SCAP MAX</p><p>TOMY LILAC FINACE MAX</p><p>UZI SPIRIT SENTERY MAX</p><p>PP-BZN NIGHTS SCP MAX</p><p>S1897 SPC ASSAULT MAX</p><p>PAN FAERIIE LUSTER MAX</p><p>NS2K RUSTBORN ST MAX</p><p>SCAR-L PHOENIX RIS LV 2</p><p>M249 GRAFFITI STER LV 2</p><p>SCAR-L CH&#x27; BLASTER LV 2</p><p>ABAKAN BL-D RAVEN LV 1</p><p>H-B SACRED WIITHER LV 1</p><p>MORE GUNLAB LV 3/2/1...</p><p>♥️LOGIN&#x27;S:✨</p><p>SINGLE 3RD MAIL</p><p>NUMBER EMPTY</p><p>Buy now on whatsapp number +923454342911</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a><a href="/shop/pubg-mobile-accounts/conqueror/">Conqueror</a><a href="/shop/pubg-mobile-accounts/m762/">M762</a><a href="/shop/pubg-mobile-accounts/pharaoh/">Pharaoh</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

@@ -172,7 +172,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -189,10 +189,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -229,13 +233,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -250,7 +256,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -303,7 +310,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/m416-glacier/">M416 Glacier</a> / <span>Glacier Core + AKM Combo | M416 Glacier (Level 5) | 17×…</span></div>
-    
+    <h1 class="main-title" id="prod-title">Glacier Core + AKM Combo | ❄️ M416 Glacier (Level 5) | 💣 17× Gun Labs | 👘 Yellow Mummy Outfit</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -314,8 +321,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">Glacier Core + AKM Combo | ❄️ M416 Glacier (Level 5) | 💣 17× Gun Labs | 👘 Yellow Mummy Outfit</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -327,14 +332,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap"><img src="/images/uploads/digitalracer-accounts-only-zx-24593429-20261125-01.webp" alt="Glacier Core + AKM Combo | ❄️ M416 Glacier (Level 5) | 💣 17× Gun Labs | 👘 Yellow Mummy Outfit — image 1" role="button" tabindex="0" aria-label="Show Glacier Core + AKM Combo | ❄️ M416 Glacier (Level 5) | 💣 17× Gun Labs | 👘 Yellow Mummy Outfit image 1" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb active" loading="lazy" decoding="async" onclick="changeMainImage(0)"><img src="/images/uploads/digitalracer-accounts-only-zx-24593429-20261125-02.webp" alt="Glacier Core + AKM Combo | ❄️ M416 Glacier (Level 5) | 💣 17× Gun Labs | 👘 Yellow Mummy Outfit — image 2" role="button" tabindex="0" aria-label="Show Glacier Core + AKM Combo | ❄️ M416 Glacier (Level 5) | 💣 17× Gun Labs | 👘 Yellow Mummy Outfit image 2" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(1)"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Player Level: 68</p><p>Mythic Fashion: 46 / 50</p><p>Royale Pass: Season M12 → A10 fully maxed</p><p>🌹 Mythic Lobby Theme: Strange Town</p><p>👑 Special Highlights</p><p>GC + AKM Weapon Combo</p><p>M24 Kill Effect Skin</p><p>Extra Mythic Outfit with Emote</p><p>2 Companion Pets</p><p>Yellow Mummy Outfit</p><p>Bonus Lab Materials Included</p><p>🔫 Weapon Lab Inventory — 17 Active Labs</p><p>Top Upgrades</p><p>❄️ M416 Glacier — Level 5</p><p>🎯 M24 Killer Tune — Level 4</p><p>🌊 UMP Marine — Level 3</p><p>💥 DBS Prime — Level 3</p><p>⚡ PP-Bizon — Level 3</p><p>🎵 SLR Melody — Level 3</p><p>🍭 UZI Juicer — Level 2</p><p>Additional Lab Skins</p><p>AKM Bunny — L1</p><p>M762 Unicorn — L1</p><p>Groza Forest — L1</p><p>MG3 Soaring — L1</p><p>AWM Commander — L1</p><p>Vector Blood — L1</p><p>Pan Luster — L1</p><p>Thompson Lilac — L1</p><p>UZI Spirit — L1</p><p>RP Dagger — L1</p><p>Materials Available: 1.5</p><p>👗 Outfit &amp; Fashion Collection</p><p>Yellow Mummy Set (Rare)</p><p>Feline Fighter Outfit + Emote</p><p>Angry Teddy Suit</p><p>Lion Champion Set</p><p>Cupcake Cutie Costume</p><p>Battle Puppy Set</p><p>Zen Mang Loppy Set</p><p>🎒 Backpack</p><p>Luminous Muse (Mythic)</p><p>🚘 Vehicle Skins</p><p>Season 6 Soaring Eagle — Dacia</p><p>Roaring Grizzly — Bus</p><p>🐾 Pet Companions</p><p>Zan Mang Buddy</p><p>Falcon (Max Level)</p><p>💎 Extra Inventory</p><p>Permanent Mythic Lobby</p><p>Myriad Prism Glider (Mythic)</p><p>Mythic Backpack</p><p>Red Crystals: 1.24</p><p>Gun Slots Open: 2</p><p>Pets: 2</p><p>🔐 Account Transfer</p><p>Login via Email + Phone</p><p>No social links connected</p><p>Buy now on whatsapp number +923454342911</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/m416-glacier/">M416 Glacier</a><a href="/shop/pubg-mobile-accounts/mummy/">Mummy</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -352,6 +349,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>Player Level: 68</p><p>Mythic Fashion: 46 / 50</p><p>Royale Pass: Season M12 → A10 fully maxed</p><p>🌹 Mythic Lobby Theme: Strange Town</p><p>👑 Special Highlights</p><p>GC + AKM Weapon Combo</p><p>M24 Kill Effect Skin</p><p>Extra Mythic Outfit with Emote</p><p>2 Companion Pets</p><p>Yellow Mummy Outfit</p><p>Bonus Lab Materials Included</p><p>🔫 Weapon Lab Inventory — 17 Active Labs</p><p>Top Upgrades</p><p>❄️ M416 Glacier — Level 5</p><p>🎯 M24 Killer Tune — Level 4</p><p>🌊 UMP Marine — Level 3</p><p>💥 DBS Prime — Level 3</p><p>⚡ PP-Bizon — Level 3</p><p>🎵 SLR Melody — Level 3</p><p>🍭 UZI Juicer — Level 2</p><p>Additional Lab Skins</p><p>AKM Bunny — L1</p><p>M762 Unicorn — L1</p><p>Groza Forest — L1</p><p>MG3 Soaring — L1</p><p>AWM Commander — L1</p><p>Vector Blood — L1</p><p>Pan Luster — L1</p><p>Thompson Lilac — L1</p><p>UZI Spirit — L1</p><p>RP Dagger — L1</p><p>Materials Available: 1.5</p><p>👗 Outfit &amp; Fashion Collection</p><p>Yellow Mummy Set (Rare)</p><p>Feline Fighter Outfit + Emote</p><p>Angry Teddy Suit</p><p>Lion Champion Set</p><p>Cupcake Cutie Costume</p><p>Battle Puppy Set</p><p>Zen Mang Loppy Set</p><p>🎒 Backpack</p><p>Luminous Muse (Mythic)</p><p>🚘 Vehicle Skins</p><p>Season 6 Soaring Eagle — Dacia</p><p>Roaring Grizzly — Bus</p><p>🐾 Pet Companions</p><p>Zan Mang Buddy</p><p>Falcon (Max Level)</p><p>💎 Extra Inventory</p><p>Permanent Mythic Lobby</p><p>Myriad Prism Glider (Mythic)</p><p>Mythic Backpack</p><p>Red Crystals: 1.24</p><p>Gun Slots Open: 2</p><p>Pets: 2</p><p>🔐 Account Transfer</p><p>Login via Email + Phone</p><p>No social links connected</p><p>Buy now on whatsapp number +923454342911</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/m416-glacier/">M416 Glacier</a><a href="/shop/pubg-mobile-accounts/mummy/">Mummy</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

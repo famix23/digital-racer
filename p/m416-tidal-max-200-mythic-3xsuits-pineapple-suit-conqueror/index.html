@@ -172,7 +172,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -189,10 +189,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -229,13 +233,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -250,7 +256,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -303,7 +310,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/conqueror/">Conqueror</a> / <span>M416 TIDAL MAX 200+MYTHIC 3XSUITS PINEAPPLE SUIT CONQUEROR</span></div>
-    
+    <h1 class="main-title" id="prod-title">M416 TIDAL MAX⚜️200+MYTHIC⚜️3XSUITS⚜️PINEAPPLE SUIT⚜️CONQUEROR</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -314,8 +321,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">M416 TIDAL MAX⚜️200+MYTHIC⚜️3XSUITS⚜️PINEAPPLE SUIT⚜️CONQUEROR</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -327,14 +332,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap"><img src="/images/uploads/digitalracer-accounts-only-eld-b7348453-7e16-455e-f4fa-08df35b9a83e-20261123c-02.jpg" alt="M416 TIDAL MAX⚜️200+MYTHIC⚜️3XSUITS⚜️PINEAPPLE SUIT⚜️CONQUEROR — image 1" role="button" tabindex="0" aria-label="Show M416 TIDAL MAX⚜️200+MYTHIC⚜️3XSUITS⚜️PINEAPPLE SUIT⚜️CONQUEROR image 1" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb active" loading="lazy" decoding="async" onclick="changeMainImage(0)"><img src="/images/uploads/digitalracer-accounts-only-eld-b7348453-7e16-455e-f4fa-08df35b9a83e-20261123c-03.jpg" alt="M416 TIDAL MAX⚜️200+MYTHIC⚜️3XSUITS⚜️PINEAPPLE SUIT⚜️CONQUEROR — image 2" role="button" tabindex="0" aria-label="Show M416 TIDAL MAX⚜️200+MYTHIC⚜️3XSUITS⚜️PINEAPPLE SUIT⚜️CONQUEROR image 2" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(1)"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>╭━━━ ⚜️ 𝙋𝙐𝘽𝙂 𝙈𝙊𝘽𝙄𝙇𝙀 ⚜️ ━━━╮</p><p>◈ 𝘼𝘾𝘾𝙊𝙐𝙉𝙏 𝙁𝙊𝙍 𝙎𝘼𝙇𝙀 ◈</p><p>╰━━━━━━━━━━━━━━━━━━━━╯</p><p>✰𝙓-𝙎𝙐𝙄𝙏𝙎</p><p>⚜️DRAVION (1-⭐)</p><p>⚜️PHONENIXTRA (1-⭐)</p><p>⚜️GALADRIA (2-⭐)</p><p>✰𝙐𝙇𝙏𝙄𝙈𝘼𝙏𝙀 𝙎𝙐𝙄𝙏</p><p>⚜️SANDSYLPH SCION</p><p>✰𝘾𝙊𝙉𝙌𝙐𝙀𝙍𝙊𝙍</p><p>⚜️C6S18</p><p>✰200+ MYTHICS</p><p>✰72 COLLECTION LEVEL</p><p>✰PINEAPPLE COMPLETE SUIT</p><p>✰SEASON 4 FACE &amp; HAIRS</p><p>✰4× RARE LOBBIES</p><p>✰39 ROYAL PASS PURCHASED</p><p>✰𝙀𝙓𝙏𝙍𝘼 𝙈𝙔𝙏𝙃𝙄𝘾 𝙎𝙀𝙏𝙎</p><p>⚜️SMOOTH HITMAN</p><p>⚜️JESTER</p><p>⚜️INAVANDER</p><p>⚜️FIEND HUNTER</p><p>⚜️STEEL SOLIDER</p><p>⚜️ARCTIC EITCH</p><p>⚜️DARK ASSASSIN</p><p>⚜️FROZEN GUARDIAN</p><p>⚜️INFERNAL CHEIF</p><p>⚜️FALLEN SPIRIT</p><p>⚜️KAZUYA</p><p>⚜️UNDERWORLD</p><p>⚜️SWEET SONGBIRD</p><p>⚜️TRANSFROMERS</p><p>⚜️SPECTRAL DREAMWEAVER</p><p>⚜️MOONFIRE WALTZ</p><p>⚜️NARUTO</p><p>⚜️EQUINOX</p><p>⚜️DARK MOON CURVYS</p><p>━━━━━━━ ◈ ━━━━━━━</p><p>⚜️𝙂𝙐𝙉 𝙇𝘼𝘽</p><p>━━━━━━━ ◈ ━━━━━━━</p><p>⚜️TIDAL EMBRACE LEVEL-7</p><p>⚜️DECISIVE DAY AKM LEVEL-4</p><p>⚜️SEALED NETHER MR16 LEVEL-2</p><p>⚜️FOREST RIDER GROZA</p><p>⚜️PANTHERA PRIME DBS</p><p>⚜️FATAL FOIL QBZ</p><p>⚜️PRIMORDIAL REMNANT</p><p>⚜️SKY HUBTRESS MG3</p><p>⚜️ONYX BLIZZARD AMR</p><p>⚜️EMPYREAN CHARM</p><p>⚜️SANDSINGER DBS</p><p>⚜️HOLLOW WAKE</p><p>⚜️CRIMSON PERSL AW.</p><p>⚜️REBEL ROGUEFOX</p><p>⚜️CHOW BLASTER SCAR-L</p><p>⚜️LILAC FINESSE</p><p>⚜️KITTY KADENCE KAR98K</p><p>⚜️WAVESONG SPIRIT KAR98K</p><p>⚜️NAUTICAL WARRIOR SLR</p><p>✰MANY GERNADE,MOLI,PAINTS ,SHIRTS SKINS</p><p>✰100+EMOTES</p><p>✰100+ PARACHUTES</p><p>━━━━━━━ ◈ ━━━━━━━</p><p>⚜️ 𝙑𝙀𝙃𝙄𝘾𝙇𝙀 𝙎𝙆𝙄𝙉𝙎</p><p>━━━━━━━ ◈ ━━━━━━━</p><p>✰𝙎𝙀𝘿𝘼𝙉</p><p>⚜️DIMESHIONAL</p><p>⚜️SWEET RAVERUA</p><p>⚜️ANNIVERSARY</p><p>⚜️CART TITAN</p><p>⚜️INFECTED GRIZZLY</p><p>⚜️GOLDEN JAWS</p><p>⚜️DUNSHINE</p><p>✰𝙐𝘼𝙕</p><p>⚜️KAISEN</p><p>⚜️SUGAR PLUSH</p><p>⚜️LAUREL</p><p>⚜️STEAMCLAD</p><p>⚜️MERRY YETI</p><p>⚜️EMERALD PUNK</p><p>⚜️NIGHT OHANTASMA</p><p>⚜️SON GOKU</p><p>✰𝘽𝙐𝙂𝙂𝙔</p><p>⚜️GOLDENSANDS</p><p>⚜️DRAGON ASCENTS</p><p>⚜️SWIFT SOUL</p><p>⚜️GOLDEN WINGS</p><p>⚜️SKLETON TRAILS</p><p>⚜️LIFE SAVER</p><p>⚜️BLACKMAGNA</p><p>✰LOGIN DETAILS</p><p>⚜️EMAIL &amp; NUMBER ONLY</p><p>⚜️OTHER LOGINS EMPTY</p><p>𝙉𝙊𝙏𝙄𝘾𝙀</p><p>AFTER PURCHASE WE WILL LINK YOUR EMAIL AND NUMBER WITH YOUR ACCOUNT FOR YOUR SAFE AND EASY ACCESS</p><p>Buy now on whatsapp number +923454342911</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/conqueror/">Conqueror</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -352,6 +349,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>╭━━━ ⚜️ 𝙋𝙐𝘽𝙂 𝙈𝙊𝘽𝙄𝙇𝙀 ⚜️ ━━━╮</p><p>◈ 𝘼𝘾𝘾𝙊𝙐𝙉𝙏 𝙁𝙊𝙍 𝙎𝘼𝙇𝙀 ◈</p><p>╰━━━━━━━━━━━━━━━━━━━━╯</p><p>✰𝙓-𝙎𝙐𝙄𝙏𝙎</p><p>⚜️DRAVION (1-⭐)</p><p>⚜️PHONENIXTRA (1-⭐)</p><p>⚜️GALADRIA (2-⭐)</p><p>✰𝙐𝙇𝙏𝙄𝙈𝘼𝙏𝙀 𝙎𝙐𝙄𝙏</p><p>⚜️SANDSYLPH SCION</p><p>✰𝘾𝙊𝙉𝙌𝙐𝙀𝙍𝙊𝙍</p><p>⚜️C6S18</p><p>✰200+ MYTHICS</p><p>✰72 COLLECTION LEVEL</p><p>✰PINEAPPLE COMPLETE SUIT</p><p>✰SEASON 4 FACE &amp; HAIRS</p><p>✰4× RARE LOBBIES</p><p>✰39 ROYAL PASS PURCHASED</p><p>✰𝙀𝙓𝙏𝙍𝘼 𝙈𝙔𝙏𝙃𝙄𝘾 𝙎𝙀𝙏𝙎</p><p>⚜️SMOOTH HITMAN</p><p>⚜️JESTER</p><p>⚜️INAVANDER</p><p>⚜️FIEND HUNTER</p><p>⚜️STEEL SOLIDER</p><p>⚜️ARCTIC EITCH</p><p>⚜️DARK ASSASSIN</p><p>⚜️FROZEN GUARDIAN</p><p>⚜️INFERNAL CHEIF</p><p>⚜️FALLEN SPIRIT</p><p>⚜️KAZUYA</p><p>⚜️UNDERWORLD</p><p>⚜️SWEET SONGBIRD</p><p>⚜️TRANSFROMERS</p><p>⚜️SPECTRAL DREAMWEAVER</p><p>⚜️MOONFIRE WALTZ</p><p>⚜️NARUTO</p><p>⚜️EQUINOX</p><p>⚜️DARK MOON CURVYS</p><p>━━━━━━━ ◈ ━━━━━━━</p><p>⚜️𝙂𝙐𝙉 𝙇𝘼𝘽</p><p>━━━━━━━ ◈ ━━━━━━━</p><p>⚜️TIDAL EMBRACE LEVEL-7</p><p>⚜️DECISIVE DAY AKM LEVEL-4</p><p>⚜️SEALED NETHER MR16 LEVEL-2</p><p>⚜️FOREST RIDER GROZA</p><p>⚜️PANTHERA PRIME DBS</p><p>⚜️FATAL FOIL QBZ</p><p>⚜️PRIMORDIAL REMNANT</p><p>⚜️SKY HUBTRESS MG3</p><p>⚜️ONYX BLIZZARD AMR</p><p>⚜️EMPYREAN CHARM</p><p>⚜️SANDSINGER DBS</p><p>⚜️HOLLOW WAKE</p><p>⚜️CRIMSON PERSL AW.</p><p>⚜️REBEL ROGUEFOX</p><p>⚜️CHOW BLASTER SCAR-L</p><p>⚜️LILAC FINESSE</p><p>⚜️KITTY KADENCE KAR98K</p><p>⚜️WAVESONG SPIRIT KAR98K</p><p>⚜️NAUTICAL WARRIOR SLR</p><p>✰MANY GERNADE,MOLI,PAINTS ,SHIRTS SKINS</p><p>✰100+EMOTES</p><p>✰100+ PARACHUTES</p><p>━━━━━━━ ◈ ━━━━━━━</p><p>⚜️ 𝙑𝙀𝙃𝙄𝘾𝙇𝙀 𝙎𝙆𝙄𝙉𝙎</p><p>━━━━━━━ ◈ ━━━━━━━</p><p>✰𝙎𝙀𝘿𝘼𝙉</p><p>⚜️DIMESHIONAL</p><p>⚜️SWEET RAVERUA</p><p>⚜️ANNIVERSARY</p><p>⚜️CART TITAN</p><p>⚜️INFECTED GRIZZLY</p><p>⚜️GOLDEN JAWS</p><p>⚜️DUNSHINE</p><p>✰𝙐𝘼𝙕</p><p>⚜️KAISEN</p><p>⚜️SUGAR PLUSH</p><p>⚜️LAUREL</p><p>⚜️STEAMCLAD</p><p>⚜️MERRY YETI</p><p>⚜️EMERALD PUNK</p><p>⚜️NIGHT OHANTASMA</p><p>⚜️SON GOKU</p><p>✰𝘽𝙐𝙂𝙂𝙔</p><p>⚜️GOLDENSANDS</p><p>⚜️DRAGON ASCENTS</p><p>⚜️SWIFT SOUL</p><p>⚜️GOLDEN WINGS</p><p>⚜️SKLETON TRAILS</p><p>⚜️LIFE SAVER</p><p>⚜️BLACKMAGNA</p><p>✰LOGIN DETAILS</p><p>⚜️EMAIL &amp; NUMBER ONLY</p><p>⚜️OTHER LOGINS EMPTY</p><p>𝙉𝙊𝙏𝙄𝘾𝙀</p><p>AFTER PURCHASE WE WILL LINK YOUR EMAIL AND NUMBER WITH YOUR ACCOUNT FOR YOUR SAFE AND EASY ACCESS</p><p>Buy now on whatsapp number +923454342911</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/conqueror/">Conqueror</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

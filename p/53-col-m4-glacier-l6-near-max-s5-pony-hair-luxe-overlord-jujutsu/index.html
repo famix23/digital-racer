@@ -174,7 +174,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -191,10 +191,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -231,13 +235,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -252,7 +258,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -305,7 +312,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/m416-glacier/">M416 Glacier</a> / <span>53+ COL M4 GLACIER (L6 NEAR MAX) S5 PONY HAIR LUXE…</span></div>
-    
+    <h1 class="main-title" id="prod-title">📈 53+ COL ❄️ M4 GLACIER (L6 NEAR MAX) 🐴 S5 PONY HAIR 👑 LUXE OVERLORD ⚡ JUJUTSU KAISEN 🔫 18X GUNLAB 🏰 MYTHIC LOBBY 🎮 LVL 72 🔒 SAFE CHEAP 💰</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -316,8 +323,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">📈 53+ COL ❄️ M4 GLACIER (L6 NEAR MAX) 🐴 S5 PONY HAIR 👑 LUXE OVERLORD ⚡ JUJUTSU KAISEN 🔫 18X GUNLAB 🏰 MYTHIC LOBBY 🎮 LVL 72 🔒 SAFE CHEAP 💰</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -329,14 +334,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap"><img src="/images/uploads/digitalracer-accounts-only-eld-0bbb9c36-085a-4424-2ad8-08df34e348e6-20261125-01.png" alt="📈 53+ COL ❄️ M4 GLACIER (L6 NEAR MAX) 🐴 S5 PONY HAIR 👑 LUXE OVERLORD ⚡ JUJUTSU KAISEN 🔫 18X GUNLAB 🏰 MYTHIC LOBBY 🎮 LVL 72 🔒 SAFE CHEAP 💰 — image 1" role="button" tabindex="0" aria-label="Show 📈 53+ COL ❄️ M4 GLACIER (L6 NEAR MAX) 🐴 S5 PONY HAIR 👑 LUXE OVERLORD ⚡ JUJUTSU KAISEN 🔫 18X GUNLAB 🏰 MYTHIC LOBBY 🎮 LVL 72 🔒 SAFE CHEAP 💰 image 1" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb active" loading="lazy" decoding="async" onclick="changeMainImage(0)"><img src="/images/uploads/digitalracer-accounts-only-eld-0bbb9c36-085a-4424-2ad8-08df34e348e6-20261125-02.png" alt="📈 53+ COL ❄️ M4 GLACIER (L6 NEAR MAX) 🐴 S5 PONY HAIR 👑 LUXE OVERLORD ⚡ JUJUTSU KAISEN 🔫 18X GUNLAB 🏰 MYTHIC LOBBY 🎮 LVL 72 🔒 SAFE CHEAP 💰 — image 2" role="button" tabindex="0" aria-label="Show 📈 53+ COL ❄️ M4 GLACIER (L6 NEAR MAX) 🐴 S5 PONY HAIR 👑 LUXE OVERLORD ⚡ JUJUTSU KAISEN 🔫 18X GUNLAB 🏰 MYTHIC LOBBY 🎮 LVL 72 🔒 SAFE CHEAP 💰 image 2" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(1)"><img src="/images/uploads/digitalracer-accounts-only-eld-0bbb9c36-085a-4424-2ad8-08df34e348e6-20261125-03.png" alt="📈 53+ COL ❄️ M4 GLACIER (L6 NEAR MAX) 🐴 S5 PONY HAIR 👑 LUXE OVERLORD ⚡ JUJUTSU KAISEN 🔫 18X GUNLAB 🏰 MYTHIC LOBBY 🎮 LVL 72 🔒 SAFE CHEAP 💰 — image 3" role="button" tabindex="0" aria-label="Show 📈 53+ COL ❄️ M4 GLACIER (L6 NEAR MAX) 🐴 S5 PONY HAIR 👑 LUXE OVERLORD ⚡ JUJUTSU KAISEN 🔫 18X GUNLAB 🏰 MYTHIC LOBBY 🎮 LVL 72 🔒 SAFE CHEAP 💰 image 3" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(2)"><img src="/images/uploads/digitalracer-accounts-only-eld-0bbb9c36-085a-4424-2ad8-08df34e348e6-20261125-05.png" alt="📈 53+ COL ❄️ M4 GLACIER (L6 NEAR MAX) 🐴 S5 PONY HAIR 👑 LUXE OVERLORD ⚡ JUJUTSU KAISEN 🔫 18X GUNLAB 🏰 MYTHIC LOBBY 🎮 LVL 72 🔒 SAFE CHEAP 💰 — image 4" role="button" tabindex="0" aria-label="Show 📈 53+ COL ❄️ M4 GLACIER (L6 NEAR MAX) 🐴 S5 PONY HAIR 👑 LUXE OVERLORD ⚡ JUJUTSU KAISEN 🔫 18X GUNLAB 🏰 MYTHIC LOBBY 🎮 LVL 72 🔒 SAFE CHEAP 💰 image 4" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(3)"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>✨ EXCLUSIVE PUBG MOBILE (GLOBAL) ACCOUNT FOR SALE</p><p>✅ FULL ACCESS 📥 EMAIL AVAILABLE ♻️ ALL CHANGEABLE</p><p>🎮 ACCOUNT LVL 72</p><p>💥 POPULARITY: 387.75K (LVL 4)</p><p>✨ EXCLUSIVES  ✨</p><p>👑 53.2 COLLECTION LVL</p><p>👑 M416 GLACIER FINAL FORM ACC</p><p>👑 M416 GLACIER X M762 CONCERTO COMBO 🥵</p><p>👑 LUXE OVERLORD SET</p><p>👑 LOBSTER AVENGER SET</p><p>👑 S5 PONY HAIR UNLOCKED</p><p>👑 BAY EXCLUSIVE MYTHIC LOBBY</p><p>🔥 M416 GLACIER FINAL FORM ACC 🥵</p><p>🔫 18X GUNLAB SKINS</p><p>🎒 01X MYTHIC BACKPACK</p><p>👗 38X MYTHIC OUTFITS</p><p>💃 28X MYTHIC EMOTES</p><p>💀 03X KILL MSG</p><p>〽 GILDER RARE (1X)</p><ul><li>ARCADE VS</li></ul><p>🪂 PARACHUTE RARE (4X)</p><ul><li>ENIGMATIC NOMAD</li><li>FREE ROAM</li><li>BLACK MAGMA</li><li>MASTER OF LAND</li></ul><p>COMPANIONS:</p><p>🐷 CATHY</p><p>✨ 18X GUNLAB ✨</p><p>🔫 M416 GLACIER (LVL 6)-(KILL MSG) -(FINAL FORM)</p><p>🔫 UMP MARINE EVOLUTION (MAXX) - KILL MSG</p><p>🔫 GODZILLA TOMAHAWK (MAXX) - KILL MSG</p><p>🔫 S1897 SPLENDID (LVL 2) -TEAM BROADCAST</p><p>🔫 GROZA FOREST RIDER (LVL 1)</p><p>🔫 M762 CONCERTO (LVL 1)</p><p>MANY MORE AT LV...1</p><p>✨ ROYAL PASS MAXED ✨ A2 TO A18 MAXXX SOME SKIP</p><p>✨ EXTRA MYTHICS ✨</p><p>👕 INVADER</p><p>👕 FRIEND HUNTRESS</p><p>👕 MEGUMI FUSHIGURO</p><p>👕 NOBARA KIGUSAKI</p><p>👕 GODZILLA COSTUME</p><p>👕 BURNING GODZILLA</p><p>👕 LORI YAGAMI</p><p>👕 LUXE OVERLORD</p><p>👕 MARINE MARAUDER</p><p>👕 DARK REGIN</p><p>👕 VOGUE SURFER</p><p>👕 SERENE RAPTURE</p><p>👕 LUNAHOWL</p><p>👕 NITRO MANIC</p><p>👕 PANTHERA PRIME</p><p>👕 CRYPTIC HUNTER</p><p>👕 CYBERFIGHTER</p><p>👕 TUNDRA KNIGHT</p><p>👕 GLACIAL MIRAGE</p><p>👕 ROSE SPECTER</p><p>👕 MIDNIGHT REVENANT</p><p>👕 PATCHMETAL BUNNY</p><p>👕 MISS MARIONETTE</p><p>👕 ABERRANT SURGEON</p><p>👕 SNOWPAW SCOUT</p><p>👕 TUNDRAWALK AGENT</p><p>👕 SUGARSPELL</p><p>👕 REBEL ROGUEFOX</p><p>👕 FERAL WITCHDOCTOR</p><p>👕 STATIC MAVERICK</p><p>👕 SONIC SIREN</p><p>👕 .. MANY MORE RARE SUITS</p><p>✨ CAR SKINS ✨</p><p>🚘 01X UAZ SKINS</p><p>‎🚖 01X DACIA SKINS</p><p>‎🏍️ 05X BIKE SKINS</p><p>‎🏎️ 05X BUGGY SKIN</p><p>‎🚌 04X OTHERS SKINS</p><p>✨ OTHER ✨</p><p>📅 07X ROOM CARD (7 DAY)</p><p>📅 06X ROOM CARD (1 DAY)</p><p>Buy now on whatsapp number +923454342911</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/m416-glacier/">M416 Glacier</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -354,6 +351,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>✨ EXCLUSIVE PUBG MOBILE (GLOBAL) ACCOUNT FOR SALE</p><p>✅ FULL ACCESS 📥 EMAIL AVAILABLE ♻️ ALL CHANGEABLE</p><p>🎮 ACCOUNT LVL 72</p><p>💥 POPULARITY: 387.75K (LVL 4)</p><p>✨ EXCLUSIVES  ✨</p><p>👑 53.2 COLLECTION LVL</p><p>👑 M416 GLACIER FINAL FORM ACC</p><p>👑 M416 GLACIER X M762 CONCERTO COMBO 🥵</p><p>👑 LUXE OVERLORD SET</p><p>👑 LOBSTER AVENGER SET</p><p>👑 S5 PONY HAIR UNLOCKED</p><p>👑 BAY EXCLUSIVE MYTHIC LOBBY</p><p>🔥 M416 GLACIER FINAL FORM ACC 🥵</p><p>🔫 18X GUNLAB SKINS</p><p>🎒 01X MYTHIC BACKPACK</p><p>👗 38X MYTHIC OUTFITS</p><p>💃 28X MYTHIC EMOTES</p><p>💀 03X KILL MSG</p><p>〽 GILDER RARE (1X)</p><ul><li>ARCADE VS</li></ul><p>🪂 PARACHUTE RARE (4X)</p><ul><li>ENIGMATIC NOMAD</li><li>FREE ROAM</li><li>BLACK MAGMA</li><li>MASTER OF LAND</li></ul><p>COMPANIONS:</p><p>🐷 CATHY</p><p>✨ 18X GUNLAB ✨</p><p>🔫 M416 GLACIER (LVL 6)-(KILL MSG) -(FINAL FORM)</p><p>🔫 UMP MARINE EVOLUTION (MAXX) - KILL MSG</p><p>🔫 GODZILLA TOMAHAWK (MAXX) - KILL MSG</p><p>🔫 S1897 SPLENDID (LVL 2) -TEAM BROADCAST</p><p>🔫 GROZA FOREST RIDER (LVL 1)</p><p>🔫 M762 CONCERTO (LVL 1)</p><p>MANY MORE AT LV...1</p><p>✨ ROYAL PASS MAXED ✨ A2 TO A18 MAXXX SOME SKIP</p><p>✨ EXTRA MYTHICS ✨</p><p>👕 INVADER</p><p>👕 FRIEND HUNTRESS</p><p>👕 MEGUMI FUSHIGURO</p><p>👕 NOBARA KIGUSAKI</p><p>👕 GODZILLA COSTUME</p><p>👕 BURNING GODZILLA</p><p>👕 LORI YAGAMI</p><p>👕 LUXE OVERLORD</p><p>👕 MARINE MARAUDER</p><p>👕 DARK REGIN</p><p>👕 VOGUE SURFER</p><p>👕 SERENE RAPTURE</p><p>👕 LUNAHOWL</p><p>👕 NITRO MANIC</p><p>👕 PANTHERA PRIME</p><p>👕 CRYPTIC HUNTER</p><p>👕 CYBERFIGHTER</p><p>👕 TUNDRA KNIGHT</p><p>👕 GLACIAL MIRAGE</p><p>👕 ROSE SPECTER</p><p>👕 MIDNIGHT REVENANT</p><p>👕 PATCHMETAL BUNNY</p><p>👕 MISS MARIONETTE</p><p>👕 ABERRANT SURGEON</p><p>👕 SNOWPAW SCOUT</p><p>👕 TUNDRAWALK AGENT</p><p>👕 SUGARSPELL</p><p>👕 REBEL ROGUEFOX</p><p>👕 FERAL WITCHDOCTOR</p><p>👕 STATIC MAVERICK</p><p>👕 SONIC SIREN</p><p>👕 .. MANY MORE RARE SUITS</p><p>✨ CAR SKINS ✨</p><p>🚘 01X UAZ SKINS</p><p>‎🚖 01X DACIA SKINS</p><p>‎🏍️ 05X BIKE SKINS</p><p>‎🏎️ 05X BUGGY SKIN</p><p>‎🚌 04X OTHERS SKINS</p><p>✨ OTHER ✨</p><p>📅 07X ROOM CARD (7 DAY)</p><p>📅 06X ROOM CARD (1 DAY)</p><p>Buy now on whatsapp number +923454342911</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/m416-glacier/">M416 Glacier</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

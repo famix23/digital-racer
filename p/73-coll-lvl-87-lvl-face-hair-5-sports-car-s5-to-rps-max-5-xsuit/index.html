@@ -171,7 +171,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -188,10 +188,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -228,13 +232,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -249,7 +255,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -302,7 +309,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a> / <span>73 COLL LVL 87 LVL FACE &amp; HAIR 5 SPORTS CAR S5 TO RPS MAX…</span></div>
-    
+    <h1 class="main-title" id="prod-title">73 COLL LVL⭐87 LVL⭐FACE &amp; HAIR⭐5 SPORTS CAR⭐S5 TO RPS MAX⭐5 XSUIT♥️IRIDENSE X-SUIT(3⭐️⭐️⭐)-2 ULTIMATE⭐206 MYTHIC⭐FIREMAN SET(R)⭐BLACK SHORT &amp; JERSY(R)⭐60 LAB⭐</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -313,8 +320,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">73 COLL LVL⭐87 LVL⭐FACE &amp; HAIR⭐5 SPORTS CAR⭐S5 TO RPS MAX⭐5 XSUIT♥️IRIDENSE X-SUIT(3⭐️⭐️⭐)-2 ULTIMATE⭐206 MYTHIC⭐FIREMAN SET(R)⭐BLACK SHORT &amp; JERSY(R)⭐60 LAB⭐</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -326,14 +331,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap" style="display: none;"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>FIREMAN SET + 73 COLLECTION + 5x SPORTS CARS + LUSH OLD s5 TO MAXX</p><p>♥️206 TOTAL MYTHICS</p><p>♥️73 COLLECTION</p><p>♥️87 ACC LEVEL</p><p>♥️s4 FACES + HAIR</p><p>♥️s5 PONY + BEARD</p><p>♥️s5 TO RPS MAXX</p><p>♥️LUSH TDM STUFF</p><p>♥️GODZILLA SHIRT</p><p>♥️BLACK JERSEY</p><p>♥️BLACK SHORTS</p><p>♥️FIREMAN SET ( RR )</p><p>♥️CREW UNIFORM</p><p>♥️PINEAPPLE SET</p><p>♥️WHITE COMMANDER</p><p>♥️NEW X-SUIT LUCK ( 185 )</p><p>♥️ULTIMATE LEGEND + F</p><p>♥️5x X-SUIT IN ACC</p><p>♥️IRIDENSE X-SUIT⭐️⭐️⭐️</p><p>♥️ANUKRA X-SUIT⭐️⭐️</p><p>♥️PHAROHA X-SUIT⭐️</p><p>♥️DRAVION X-SUIT⭐️</p><p>♥️PHOENIX X-SUIT⭐️</p><p>♥️PRISM ASEDANT SET( U )</p><p>♥️FOXY FLARE SET ( U )</p><p>🔫60x GUNLAB</p><p>30 + KILL MSG</p><p>🔫M416 GLACIER MAXX</p><p>( 3x Scope )</p><p>🔫M416 SLYBLADE LVL 4</p><p>🔫AKM SAND-SPR LVL 5</p><p>🔫M24 INDUSTRY LVL 5</p><p>🔫KAR98K GLACIER LVL 4</p><p>🔫AWM V-REQUIEM LVL 4</p><p>🔫M249 MAJESTYY LVL 4</p><p>🔫SCARL THE FOOL LVL 4</p><p>🔫M762 UNICORNN LVL 4</p><p>🔫M24 SEVEN SEA LVL 4</p><p>🔫GROZA FOREST LVL 4</p><p>🔫UZI SAVAREGYY LVL 4</p><p>🔫UMP THE EMPP LVL 4</p><p>🔫MG-3 DRAGON LVL 4</p><p>🔫S12K ATOMICC LVL 4</p><p>🔫AMR BLIZZARD LVL 4</p><p>🔫P-90 GOLDEN-T LVL 4</p><p>🔫15x RP GUNS KILL MSG</p><p>🔫MORE GUNS LVL 1/2</p><p>👘ULTIMATES</p><p>👘PRISM ASEDANT SET( U )</p><p>👘FOXY FLARE SET ( U )</p><p>👕MYTHICS / OUTFITS</p><p>👕FIREMAN SET</p><p>👕FIREHAWK ( MALANG )</p><p>👕SMOOTH HITMAN SET</p><p>👕KILLING MACHINE SET</p><p>👕RED COMMANDER SET</p><p>👕FLORALITH MUSE SET</p><p>👕SHARK DIVING SET</p><p>👕ARCTIC WITCH SET</p><p>👕VIOLET HALOO SET</p><p>👕ONSIDAN EAGLE SET</p><p>👕LOBSTER AVENGER</p><p>👕CANDLE GUARD SET</p><p>👕NINA WILLIAMS SET</p><p>👕THE GLACIERR SET</p><p>👕MIDNIGHT ENIGMA</p><p>👕THE PHANTASMA SET</p><p>👕ELYSIAN BLOOM SET</p><p>👕GOLDEN SANDS SET</p><p>👕GODZILLA COSTUME</p><p>👕BURNING GODZILLA</p><p>👕LEVI CHARACTER</p><p>👕LORI YAGAMI SET</p><p>👕LUXE OVERLORD SET</p><p>🚗5x SPORTS CARS</p><p>🚗ALL TYPE OF CARS</p><p>🚗PORSHE 911 CARERA</p><p>( Mirado )</p><p>🚗PORSHE TURBO GT</p><p>( UAZ )</p><p>🚗OPTIMUS PRIME TRUCK</p><p>( Monster Truck )</p><p>🚗LOTUS EMYA GOLDEN</p><p>( 2 Seater )</p><p>🚗LOTUS EMIRA GROVE</p><p>( Dacia )</p><p>Buy now on whatsapp number +923454342911</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a><a href="/shop/pubg-mobile-accounts/sports-car/">Sports Car</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -351,6 +348,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>FIREMAN SET + 73 COLLECTION + 5x SPORTS CARS + LUSH OLD s5 TO MAXX</p><p>♥️206 TOTAL MYTHICS</p><p>♥️73 COLLECTION</p><p>♥️87 ACC LEVEL</p><p>♥️s4 FACES + HAIR</p><p>♥️s5 PONY + BEARD</p><p>♥️s5 TO RPS MAXX</p><p>♥️LUSH TDM STUFF</p><p>♥️GODZILLA SHIRT</p><p>♥️BLACK JERSEY</p><p>♥️BLACK SHORTS</p><p>♥️FIREMAN SET ( RR )</p><p>♥️CREW UNIFORM</p><p>♥️PINEAPPLE SET</p><p>♥️WHITE COMMANDER</p><p>♥️NEW X-SUIT LUCK ( 185 )</p><p>♥️ULTIMATE LEGEND + F</p><p>♥️5x X-SUIT IN ACC</p><p>♥️IRIDENSE X-SUIT⭐️⭐️⭐️</p><p>♥️ANUKRA X-SUIT⭐️⭐️</p><p>♥️PHAROHA X-SUIT⭐️</p><p>♥️DRAVION X-SUIT⭐️</p><p>♥️PHOENIX X-SUIT⭐️</p><p>♥️PRISM ASEDANT SET( U )</p><p>♥️FOXY FLARE SET ( U )</p><p>🔫60x GUNLAB</p><p>30 + KILL MSG</p><p>🔫M416 GLACIER MAXX</p><p>( 3x Scope )</p><p>🔫M416 SLYBLADE LVL 4</p><p>🔫AKM SAND-SPR LVL 5</p><p>🔫M24 INDUSTRY LVL 5</p><p>🔫KAR98K GLACIER LVL 4</p><p>🔫AWM V-REQUIEM LVL 4</p><p>🔫M249 MAJESTYY LVL 4</p><p>🔫SCARL THE FOOL LVL 4</p><p>🔫M762 UNICORNN LVL 4</p><p>🔫M24 SEVEN SEA LVL 4</p><p>🔫GROZA FOREST LVL 4</p><p>🔫UZI SAVAREGYY LVL 4</p><p>🔫UMP THE EMPP LVL 4</p><p>🔫MG-3 DRAGON LVL 4</p><p>🔫S12K ATOMICC LVL 4</p><p>🔫AMR BLIZZARD LVL 4</p><p>🔫P-90 GOLDEN-T LVL 4</p><p>🔫15x RP GUNS KILL MSG</p><p>🔫MORE GUNS LVL 1/2</p><p>👘ULTIMATES</p><p>👘PRISM ASEDANT SET( U )</p><p>👘FOXY FLARE SET ( U )</p><p>👕MYTHICS / OUTFITS</p><p>👕FIREMAN SET</p><p>👕FIREHAWK ( MALANG )</p><p>👕SMOOTH HITMAN SET</p><p>👕KILLING MACHINE SET</p><p>👕RED COMMANDER SET</p><p>👕FLORALITH MUSE SET</p><p>👕SHARK DIVING SET</p><p>👕ARCTIC WITCH SET</p><p>👕VIOLET HALOO SET</p><p>👕ONSIDAN EAGLE SET</p><p>👕LOBSTER AVENGER</p><p>👕CANDLE GUARD SET</p><p>👕NINA WILLIAMS SET</p><p>👕THE GLACIERR SET</p><p>👕MIDNIGHT ENIGMA</p><p>👕THE PHANTASMA SET</p><p>👕ELYSIAN BLOOM SET</p><p>👕GOLDEN SANDS SET</p><p>👕GODZILLA COSTUME</p><p>👕BURNING GODZILLA</p><p>👕LEVI CHARACTER</p><p>👕LORI YAGAMI SET</p><p>👕LUXE OVERLORD SET</p><p>🚗5x SPORTS CARS</p><p>🚗ALL TYPE OF CARS</p><p>🚗PORSHE 911 CARERA</p><p>( Mirado )</p><p>🚗PORSHE TURBO GT</p><p>( UAZ )</p><p>🚗OPTIMUS PRIME TRUCK</p><p>( Monster Truck )</p><p>🚗LOTUS EMYA GOLDEN</p><p>( 2 Seater )</p><p>🚗LOTUS EMIRA GROVE</p><p>( Dacia )</p><p>Buy now on whatsapp number +923454342911</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a><a href="/shop/pubg-mobile-accounts/sports-car/">Sports Car</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

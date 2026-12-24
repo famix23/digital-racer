@@ -105,10 +105,6 @@
     }
     syncDraft();
     new MutationObserver(syncDraft).observe(seller, {attributes:true, attributeFilter:["href"]});
-    var instructions = document.querySelector(".buy-card .guarantee-box div");
-    if (isCard && instructions && instructions.textContent.includes("Order directly from Digital Racer using Buy Now")) {
-      instructions.textContent = "Before paying, ask on WhatsApp whether the listed USD price covers your chosen finish. Include your game version and region to check gifting eligibility and timing.";
-    }
   }
   if (typeof MutationObserver === "function") {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", prepareProduct);

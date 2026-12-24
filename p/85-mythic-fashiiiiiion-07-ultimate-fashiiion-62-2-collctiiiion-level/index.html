@@ -177,7 +177,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -194,10 +194,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -234,13 +238,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -255,7 +261,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -308,7 +315,12 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/sports-car/">Sports Car</a> / <span>85 Mythic Fashiiiiiion 07 Ultimate Fashiiion 62.2…</span></div>
-    
+    <h1 class="main-title" id="prod-title">*🥈 85 Mythic Fashiiiiiion🥈*
+*🥈 07 Ultimate Fashiiion🥈*
+*🥈 62.2 Collctiiiion Level🥈*
+*🥈 75 Account Level V.H🥈*
+*🥈 05x Sport Car  In Acc🥈*
+*🥈 Porsche 9</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -319,13 +331,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">*🥈 85 Mythic Fashiiiiiion🥈*
-*🥈 07 Ultimate Fashiiion🥈*
-*🥈 62.2 Collctiiiion Level🥈*
-*🥈 75 Account Level V.H🥈*
-*🥈 05x Sport Car  In Acc🥈*
-*🥈 Porsche 9</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -362,14 +367,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 *🥈 75 Account Level V.H🥈*
 *🥈 05x Sport Car  In Acc🥈*
 *🥈 Porsche 9 image 2" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(1)"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>*🥈 85 Mythic Fashiiiiiion🥈*</p><p>*🥈 07 Ultimate Fashiiion🥈*</p><p>*🥈 62.2 Collctiiiion Level🥈*</p><p>*🥈 75 Account Level V.H🥈*</p><p>*🥈 05x Sport Car  In Acc🥈*</p><p>*🥈 Porsche 911 Cr Drop🥈*</p><p>*🥈 02x X-Sut in Account🥈*</p><p>*🥈 Ankhr X-Suit (5-Star)🥈*</p><p>*🥈 45x Demandiiing Lab🥈*</p><p>*🥈 09x Max | 19x Kill Ms🥈*</p><p>*🥈 06x Mythic Bagpck R🥈*</p><p>*🥈 03x Mythic Helemt R🥈*</p><p>*🥈 03x Mythic Lobbes R🥈*</p><p>*🥈 S5 Pony Hairs Unlk R🥈*</p><p>*🥈 02x Charactir Unlock🥈*</p><p>*🥈 Demandng Inventory🥈*</p><p>*🥈 The Foooooool Set R🥈*</p><p>*🥈 Smooth Htman Set R🥈*</p><p>*🥈 Forest Elffffffff Set R🥈*</p><p>*🏆C9S25 Ult Ryl Title*</p><p>*(Top 500 No. 342)*</p><p>*🏆C9S25 Ult Ryl Title*</p><p>*🏆Unique Dstiny Title*</p><p>*🏆Overachiiever Title*</p><p>*✨ LVL 5 Popularity*</p><p>*🔫45x GUN-LAB🔫*</p><p>🔫 *ACE32 PAPIILLON MAX* 7</p><p>🔫 *KAR98K FROSTBI MAX* 7</p><p>🔫 *M416 THE FOOOL MAX*</p><p>🔫 *AKM DESRT FOSII MAX*</p><p>🔫 *M16A4 SKELTAIIL MAX*</p><p>🔫 *M762 SOULSPEC MAX*</p><p>🔫 *GROZA GDZLLAA MAX*</p><p>🔫 *UMP ANNIVERSA MAX*</p><p>🔫 *TUNDRA DAGGIR MAX*</p><p>🔫 *M416 ROARIING LVL 4*</p><p>🔫 *AKM SANDSPRI LVL 4*</p><p>🔫 *M762 8-BIT UNI LVL 4*</p><p>🔫 *M762 NOCTUMI LVL 4*</p><p>🔫 *SCAR-L DROP T LVL 4*</p><p>🔫 *UZI GLACIER HII LVL 4*</p><p>🔫 *UZI JUCERRRRR LVL 4*</p><p>🔫 *UMP VOID SOUL LVL 4*</p><p>🔫 *M24 PHAROAHI LVL 4*</p><p>🔫 *M249 MALUS M LVL 4*</p><p>🔫 *MORE GUNS LVL 3/2/1*</p><p>*👕 ANKHR X-SUIT (5-STAR)*</p><p>*👕 IRIDECS X-SUT (1-STAR)*</p><p>*👕 BLOODBANE V (ULT)*</p><p>*👕 WINTERGLIOW (ULT)*</p><p>*👕 HERMIT’S CHR (ULT)*</p><p>*👕 FOREST ELFF SET (M)*</p><p>*👕 SMOOTH HIT SET (M)*</p><p>*👕 ARTIC WTCH SET (M)*</p><p>*👕 MALING BLD SET (M)*</p><p>*👕 CHATI ARMD SET (M)*</p><p>*👕 THE FOOOIIL SET (M)*</p><p>*👕 FIRST ANNIV SET (M)*</p><p>*👕 GOLDEN SPII SET (M)*</p><p>*👕 FIEND HUNTI SET (M)*</p><p>*👕 ELITE FORCE SET (M)*</p><p>*👕 DEEP FRIIIED SET (M)*</p><p>*👕 FROZEN GUR SET (M)*</p><p>*👕 DESERT WAR SET (M)*</p><p>*👕 SEADREAMM SET (M)*</p><p>*👕 WAVE WHISP SET (M)*</p><p>*👕 BELLE THINKI SET (M)*</p><p>*👕 FINESSE LILA SET (M)*</p><p>*👕 SUGARPLUSI SET (M)*</p><p>*👕 DIVA FROTUII SET (M)*</p><p>*👕 THE DIVERRR SET (M)*</p><p>*👕 DVA FORTUN SET (M)*</p><p>*👕 DREAM IDOIL SET (M)*</p><p>*👕 NIGHT PHNTI SET (M)*</p><p>❕More Rare Mythics</p><p>*🚘 PORSCHE 911 CARRERA 4*</p><p>*(DROP CAR)*</p><p>*🚘 BUGATTI LA VOITUREEEE*</p><p>*(ALLOY)*</p><p>*🚘 MO</p><p>Buy now on whatsapp number +923454342911</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/sports-car/">Sports Car</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -387,6 +384,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>*🥈 85 Mythic Fashiiiiiion🥈*</p><p>*🥈 07 Ultimate Fashiiion🥈*</p><p>*🥈 62.2 Collctiiiion Level🥈*</p><p>*🥈 75 Account Level V.H🥈*</p><p>*🥈 05x Sport Car  In Acc🥈*</p><p>*🥈 Porsche 911 Cr Drop🥈*</p><p>*🥈 02x X-Sut in Account🥈*</p><p>*🥈 Ankhr X-Suit (5-Star)🥈*</p><p>*🥈 45x Demandiiing Lab🥈*</p><p>*🥈 09x Max | 19x Kill Ms🥈*</p><p>*🥈 06x Mythic Bagpck R🥈*</p><p>*🥈 03x Mythic Helemt R🥈*</p><p>*🥈 03x Mythic Lobbes R🥈*</p><p>*🥈 S5 Pony Hairs Unlk R🥈*</p><p>*🥈 02x Charactir Unlock🥈*</p><p>*🥈 Demandng Inventory🥈*</p><p>*🥈 The Foooooool Set R🥈*</p><p>*🥈 Smooth Htman Set R🥈*</p><p>*🥈 Forest Elffffffff Set R🥈*</p><p>*🏆C9S25 Ult Ryl Title*</p><p>*(Top 500 No. 342)*</p><p>*🏆C9S25 Ult Ryl Title*</p><p>*🏆Unique Dstiny Title*</p><p>*🏆Overachiiever Title*</p><p>*✨ LVL 5 Popularity*</p><p>*🔫45x GUN-LAB🔫*</p><p>🔫 *ACE32 PAPIILLON MAX* 7</p><p>🔫 *KAR98K FROSTBI MAX* 7</p><p>🔫 *M416 THE FOOOL MAX*</p><p>🔫 *AKM DESRT FOSII MAX*</p><p>🔫 *M16A4 SKELTAIIL MAX*</p><p>🔫 *M762 SOULSPEC MAX*</p><p>🔫 *GROZA GDZLLAA MAX*</p><p>🔫 *UMP ANNIVERSA MAX*</p><p>🔫 *TUNDRA DAGGIR MAX*</p><p>🔫 *M416 ROARIING LVL 4*</p><p>🔫 *AKM SANDSPRI LVL 4*</p><p>🔫 *M762 8-BIT UNI LVL 4*</p><p>🔫 *M762 NOCTUMI LVL 4*</p><p>🔫 *SCAR-L DROP T LVL 4*</p><p>🔫 *UZI GLACIER HII LVL 4*</p><p>🔫 *UZI JUCERRRRR LVL 4*</p><p>🔫 *UMP VOID SOUL LVL 4*</p><p>🔫 *M24 PHAROAHI LVL 4*</p><p>🔫 *M249 MALUS M LVL 4*</p><p>🔫 *MORE GUNS LVL 3/2/1*</p><p>*👕 ANKHR X-SUIT (5-STAR)*</p><p>*👕 IRIDECS X-SUT (1-STAR)*</p><p>*👕 BLOODBANE V (ULT)*</p><p>*👕 WINTERGLIOW (ULT)*</p><p>*👕 HERMIT’S CHR (ULT)*</p><p>*👕 FOREST ELFF SET (M)*</p><p>*👕 SMOOTH HIT SET (M)*</p><p>*👕 ARTIC WTCH SET (M)*</p><p>*👕 MALING BLD SET (M)*</p><p>*👕 CHATI ARMD SET (M)*</p><p>*👕 THE FOOOIIL SET (M)*</p><p>*👕 FIRST ANNIV SET (M)*</p><p>*👕 GOLDEN SPII SET (M)*</p><p>*👕 FIEND HUNTI SET (M)*</p><p>*👕 ELITE FORCE SET (M)*</p><p>*👕 DEEP FRIIIED SET (M)*</p><p>*👕 FROZEN GUR SET (M)*</p><p>*👕 DESERT WAR SET (M)*</p><p>*👕 SEADREAMM SET (M)*</p><p>*👕 WAVE WHISP SET (M)*</p><p>*👕 BELLE THINKI SET (M)*</p><p>*👕 FINESSE LILA SET (M)*</p><p>*👕 SUGARPLUSI SET (M)*</p><p>*👕 DIVA FROTUII SET (M)*</p><p>*👕 THE DIVERRR SET (M)*</p><p>*👕 DVA FORTUN SET (M)*</p><p>*👕 DREAM IDOIL SET (M)*</p><p>*👕 NIGHT PHNTI SET (M)*</p><p>❕More Rare Mythics</p><p>*🚘 PORSCHE 911 CARRERA 4*</p><p>*(DROP CAR)*</p><p>*🚘 BUGATTI LA VOITUREEEE*</p><p>*(ALLOY)*</p><p>*🚘 MO</p><p>Buy now on whatsapp number +923454342911</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/sports-car/">Sports Car</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

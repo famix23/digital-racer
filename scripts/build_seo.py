@@ -825,14 +825,14 @@ def buyer_verification_notes(p):
         if "sixtino" in name or "taurino" in name:
             questions.append("For this named collectible, verify its variant and upgrade level.")
     entries = "".join("<li>" + esc(q) + "</li>" for q in questions)
-    return ('<section class="dr-buyer-verification" aria-label="Listing verification questions">'
-            '<h3>Before buying this listing</h3>'
+    return ('<details class="dr-buyer-checklist">'
+            '<summary>Checklist for this listing</summary>'
             '<p><strong>Listed item:</strong> ' + esc(p["display_title"]) +
             ' · <strong>Listed price:</strong> $' + esc(p["price"]) +
             ' USD. This is supplier-provided listing information, not verified current stock.</p>'
             '<ul>' + entries + '</ul>'
             '<p>Review product photographs and confirm availability, region and delivery terms '
-            'with Digital Racer before payment.</p></section>')
+            'with Digital Racer before payment.</p></details>')
 
 
 def listing_region_tag(item):
@@ -845,13 +845,20 @@ def listing_region_tag(item):
 
 def before_you_order_html(p):
     region = listing_region_tag(p["raw"])
+    extra = ""
+    if p["category"] == "Car Card":
+        extra = (" Ask whether the listed USD price covers your chosen finish, "
+                 "and include your game version and region to check gifting eligibility.")
+    checklist = buyer_verification_notes(p)
     return (
-        "<h2>Before you order</h2>"
+        "<h2>Buyer / order info</h2>"
         "<p>Confirm the PUBG Mobile server/region for this listing"
         + (" (currently listed as " + esc(region) + ")" if region != "Confirm region" else "")
         + ". Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm "
-        "listing compatibility, delivery steps and accepted payment options before you pay. "
-        'See the <a href="/contact/">international buyer checklist</a>.</p>'
+        "listing compatibility, delivery steps and accepted payment options before you pay."
+        + extra
+        + ' See the <a href="/contact/">international buyer checklist</a>.</p>'
+        + checklist
     )
 
 
@@ -954,7 +961,7 @@ def product_page(p, others):
         s = s.replace(assignment, "if (urlParams.has('item')) " + assignment, 1)
     else:
         body_html = parse_description(p["desc_raw"])
-    desc_html = ("" if reference_only else desc_prefix) + body_html + buyer_verification_notes(p)
+    desc_html = ("" if reference_only else desc_prefix) + body_html
     s = replace_one(s, r'(<div class="desc-content" id="prod-desc">)(</div>)',
                     lambda m: m.group(1) + desc_html + m.group(2), f, "description")
     if image:
@@ -994,8 +1001,15 @@ def product_page(p, others):
                         lambda m: m.group(1) + similar + m.group(2), f, "browse similar")
     buyer = before_you_order_html(p)
     if 'id="before-order"' in s:
-        s = replace_one(s, r'(<section class="dr-before-order" id="before-order"[^>]*>).*?(</section>)',
-                        lambda m: m.group(1) + buyer + m.group(2), f, "before you order")
+        brief = len(re.sub(r"\s+", " ", html.unescape(p["desc_raw"])).strip()) < 100
+        section_open = (
+            '<section class="dr-buyer-info dr-before-order dr-buyer-verification" id="before-order" '
+            'aria-label="Buyer and order info">'
+            if brief else
+            '<section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info">'
+        )
+        s = replace_one(s, r'<section class="[^"]*" id="before-order"[^>]*>.*?</section>',
+                        lambda m: section_open + buyer + "</section>", f, "before you order")
     preset = json.dumps({"title": p["title"], "price": p["price"], "thumbnail": it.get("thumbnail")}, ensure_ascii=False).replace("</", "<\\/")
     s = replace_one(s, r'\n<script>\n  const urlParams', lambda m: f"\n<script>window.DR_PRESET = {preset};</script>" + m.group(0), f, "main script")
     if it.get("supplier_listing_id"):

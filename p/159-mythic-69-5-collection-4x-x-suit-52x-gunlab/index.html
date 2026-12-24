@@ -172,7 +172,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -189,10 +189,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -229,13 +233,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -250,7 +256,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -303,7 +310,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a> / <span>159 Mythic | 69.5 Collection | 4X X-Suit | 52X Gunlab</span></div>
-    
+    <h1 class="main-title" id="prod-title">🌷 159 Mythic | 69.5 Collection | 4X X-Suit | 52X Gunlab 🔥</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -314,8 +321,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">🌷 159 Mythic | 69.5 Collection | 4X X-Suit | 52X Gunlab 🔥</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -327,14 +332,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap"><img src="/images/uploads/digitalracer-accounts-only-eld-4c88de21-ba26-4622-929f-08df25155906-20261126-01.jpg" alt="🌷 159 Mythic | 69.5 Collection | 4X X-Suit | 52X Gunlab 🔥 — image 1" role="button" tabindex="0" aria-label="Show 🌷 159 Mythic | 69.5 Collection | 4X X-Suit | 52X Gunlab 🔥 image 1" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb active" loading="lazy" decoding="async" onclick="changeMainImage(0)"><img src="/images/uploads/digitalracer-accounts-only-eld-4c88de21-ba26-4622-929f-08df25155906-20261126-02.jpg" alt="🌷 159 Mythic | 69.5 Collection | 4X X-Suit | 52X Gunlab 🔥 — image 2" role="button" tabindex="0" aria-label="Show 🌷 159 Mythic | 69.5 Collection | 4X X-Suit | 52X Gunlab 🔥 image 2" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(1)"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🌷 PREMIUM COLLECTION ACCOUNT 🌷</p><p>👑 ACCOUNT OVERVIEW</p><p>🌷 ID Level 80 HIGH</p><p>🌷 Collection Level 69.5 PRO HIGH</p><p>🌷 159/300 Mythic Fashion</p><p>🌷 1× Ultimate Fashion</p><p>🌷 S7 Beard Open</p><p>🌷 4× X-Suits</p><p>🌷 52× Gunlabs</p><p>🌷 1× Sports Car</p><p>🌷 Loaded Inventory</p><p>🌷 1× Big Material</p><p>🌷 2× Red Emblems</p><p>🌷 8× Mythic Helmets</p><p>🌷 7× Mythic Backpacks</p><p>🥋 X-SUIT COLLECTION</p><p>🌟 Pyre Druvaen X-Suit — Lv.4 ⭐⭐⭐⭐</p><p>🌟 Blood Raven X-Suit — Lv.3 ⭐⭐⭐</p><p>🌟 Dravion X-Suit — Lv.2 ⭐⭐</p><p>🌟 Phoenixtra X-Suit — Lv.1 ⭐</p><p>👑 ULTIMATE &amp; MYTHIC SETS</p><p>🔥 Prism Ascendant Ultimate Set</p><p>❤️ Smooth Hitman Set</p><p>❤️ Malang Set</p><p>❤️ Anniversary Unicorn Set</p><p>❤️ Fiend Huntress Set</p><p>❤️ Masked Physic Set</p><p>❤️ Adventure Set</p><p>🚘 SPORTS CAR</p><p>🏎️ Ford Mustang GTD — White</p><p>🔫 52× GUNLABS</p><p>🔥 M4 The Lizard Roar — Lv.7 MAX</p><p>🔥 M4 The Crimson — Lv.2</p><p>🔥 M4 The Tidal Embrace — Lv.1</p><p>🔥 AKM Defensive Day — Lv.4</p><p>🔥 M762 Soulspecter — Lv.4</p><p>🔥 SCAR-L Phoenix Rising — Lv.4</p><p>🔥 AUG Nine Tail Boost — Lv.4</p><p>🔥 AWM Valor&#x27;s Requiem — Lv.3</p><p>🔥 SCAR-L Operation Tomorrow — Lv.3</p><p>🔥 M762 8-Bit Unicorn — Lv.4</p><p>🔥 M24 Seven Seas — Lv.4</p><p>🔥 Groza Forest Raider — Lv.4</p><p>🔥 MG3 Soaring Dragon — Lv.4</p><p>🔥 DP28 Data Kitten — Lv.3</p><p>🔥 Kar98K Frostbite Fang — Lv.2</p><p>🎯 Kill Message Gunlabs:</p><p>UMP Marine Evolution • UZI Spirit Sentry • S1897 Splendid Assault • SLR Nautical Expert</p><p>🔫 Additional Gunlabs:</p><p>Vector Golden Earl • M762 Concentro Love • M24 Circle Life • AUG Wondering Circus • M16A4 Skeleton Core • S12K Atomic Trigger • M249 Graffiti Street • AMR Onyx Blizzard • SCAR-L Soulbound Prism • AWM Crimson Petal + More Lv.1 RPs</p><p>🎒 INVENTORY</p><p>💎 1× Big Material</p><p>❤️ 2× Red Emblems</p><p>🪖 8× Mythic Helmets</p><p>🎒 7× Mythic Backpacks</p><p>📦 Loaded Inventory</p><p>🔐 LOGIN INFORMATION</p><p>🔗 Both Socials Empty</p><p>📧 3rd Email Linked</p><p>📱 Number Change — 7D</p><p>🤍 LUCCIA — Your Trusted Gaming Store 🤍</p><p>Buy now on whatsapp number +923454342911</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -352,6 +349,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🌷 PREMIUM COLLECTION ACCOUNT 🌷</p><p>👑 ACCOUNT OVERVIEW</p><p>🌷 ID Level 80 HIGH</p><p>🌷 Collection Level 69.5 PRO HIGH</p><p>🌷 159/300 Mythic Fashion</p><p>🌷 1× Ultimate Fashion</p><p>🌷 S7 Beard Open</p><p>🌷 4× X-Suits</p><p>🌷 52× Gunlabs</p><p>🌷 1× Sports Car</p><p>🌷 Loaded Inventory</p><p>🌷 1× Big Material</p><p>🌷 2× Red Emblems</p><p>🌷 8× Mythic Helmets</p><p>🌷 7× Mythic Backpacks</p><p>🥋 X-SUIT COLLECTION</p><p>🌟 Pyre Druvaen X-Suit — Lv.4 ⭐⭐⭐⭐</p><p>🌟 Blood Raven X-Suit — Lv.3 ⭐⭐⭐</p><p>🌟 Dravion X-Suit — Lv.2 ⭐⭐</p><p>🌟 Phoenixtra X-Suit — Lv.1 ⭐</p><p>👑 ULTIMATE &amp; MYTHIC SETS</p><p>🔥 Prism Ascendant Ultimate Set</p><p>❤️ Smooth Hitman Set</p><p>❤️ Malang Set</p><p>❤️ Anniversary Unicorn Set</p><p>❤️ Fiend Huntress Set</p><p>❤️ Masked Physic Set</p><p>❤️ Adventure Set</p><p>🚘 SPORTS CAR</p><p>🏎️ Ford Mustang GTD — White</p><p>🔫 52× GUNLABS</p><p>🔥 M4 The Lizard Roar — Lv.7 MAX</p><p>🔥 M4 The Crimson — Lv.2</p><p>🔥 M4 The Tidal Embrace — Lv.1</p><p>🔥 AKM Defensive Day — Lv.4</p><p>🔥 M762 Soulspecter — Lv.4</p><p>🔥 SCAR-L Phoenix Rising — Lv.4</p><p>🔥 AUG Nine Tail Boost — Lv.4</p><p>🔥 AWM Valor&#x27;s Requiem — Lv.3</p><p>🔥 SCAR-L Operation Tomorrow — Lv.3</p><p>🔥 M762 8-Bit Unicorn — Lv.4</p><p>🔥 M24 Seven Seas — Lv.4</p><p>🔥 Groza Forest Raider — Lv.4</p><p>🔥 MG3 Soaring Dragon — Lv.4</p><p>🔥 DP28 Data Kitten — Lv.3</p><p>🔥 Kar98K Frostbite Fang — Lv.2</p><p>🎯 Kill Message Gunlabs:</p><p>UMP Marine Evolution • UZI Spirit Sentry • S1897 Splendid Assault • SLR Nautical Expert</p><p>🔫 Additional Gunlabs:</p><p>Vector Golden Earl • M762 Concentro Love • M24 Circle Life • AUG Wondering Circus • M16A4 Skeleton Core • S12K Atomic Trigger • M249 Graffiti Street • AMR Onyx Blizzard • SCAR-L Soulbound Prism • AWM Crimson Petal + More Lv.1 RPs</p><p>🎒 INVENTORY</p><p>💎 1× Big Material</p><p>❤️ 2× Red Emblems</p><p>🪖 8× Mythic Helmets</p><p>🎒 7× Mythic Backpacks</p><p>📦 Loaded Inventory</p><p>🔐 LOGIN INFORMATION</p><p>🔗 Both Socials Empty</p><p>📧 3rd Email Linked</p><p>📱 Number Change — 7D</p><p>🤍 LUCCIA — Your Trusted Gaming Store 🤍</p><p>Buy now on whatsapp number +923454342911</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

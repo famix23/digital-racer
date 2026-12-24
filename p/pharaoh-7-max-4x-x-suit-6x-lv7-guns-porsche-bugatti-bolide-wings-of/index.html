@@ -171,7 +171,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -188,10 +188,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -228,13 +232,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -249,7 +255,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -302,7 +309,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a> / <span>PHARAOH 7 MAX | 4X X-SUIT | 6X LV7 GUNS | PORSCHE +…</span></div>
-    
+    <h1 class="main-title" id="prod-title">🔥 PHARAOH 7★ MAX | 4X X-SUIT | 6X LV7 GUNS | PORSCHE + BUGATTI BOLIDE | WINGS OF FATE PLANE 🔥</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -313,8 +320,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">🔥 PHARAOH 7★ MAX | 4X X-SUIT | 6X LV7 GUNS | PORSCHE + BUGATTI BOLIDE | WINGS OF FATE PLANE 🔥</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -326,14 +331,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap" style="display: none;"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>NEAR TO 90 COLLECTION IN CHEAP | ULTIMATE TAG VALUE TO MONEY | 626 MF - 60 ULT | 155 LAB- 27X LOOTCLREATE MAX | PHAROAH 7 | 20X SPORTS 1X DROP | PURE GIRL INVENTORY | FULLY LOADED DREAM INVENTORY</p><p>COLLECTION MYTHIC 626 / 1000</p><p>SNGLE MTHIC FASHION 520 / 1000</p><p>ULTIMATE FASHIONNNN 60 / 100</p><p>COLLECTION LEVEL 89.6</p><p>ACCOUNT LEVELLLLL 94</p><p>HOMEEEE LEVELLLLLL 30</p><p>ULTIMATE FASHION TITLE RA</p><p>35X TOTALL ULTIMATE SETS</p><p>VICTORY STATUE TITLE RARE</p><p>4X MYTHIC PARTNERR POSE</p><p>ALL ALL BASIC EMOTES RARE</p><p>17X RARE MYTHIC LOBBYS RA</p><p>14X CONQUERORS FRAMEEE</p><p>20X SPORTS + 1X DROP CAR</p><p>13X X-SUIT OPEN IN ACCOUNT</p><p>27X LOOT CRATE MAX FULLY</p><p>1X PK-BATTLE WINNER RARE</p><p>RARE BLACK AND PINK DRESS</p><p>INFERNO + YELLOW HAIR RRA</p><p>GOLDENSANDS GLOVES RARE</p><p>ULTIMATE HEADGEARS RARE</p><p>22X+ BUDDY&#x27;S + MYTHICS RA</p><p>TOTAL 13X X-SUITS IN ACC</p><p>G-PHAROH X-SUIT 7 STAR</p><p>THE STYGIAN X-SUT 5 STAR</p><p>THE DRAVION X-SUT 4 STAR</p><p>MARMORS X-SUT 4 STAR</p><p>RARE ITEMS</p><p>INFECTED PATIENT SET</p><p>HONORABLE WARRI SET</p><p>DINO PARK SET RARE</p><p>FOREST ELF SET RAREE</p><p>WEEDING GIRL DRESS R</p><p>ANGEL WINGS SET RARE</p><p>DEVIL WINGS SET RARE</p><p>OPERATION TOMO SET</p><p>SPACE GUARDIAN SET R</p><p>CITY DEFENDER JACKET</p><p>PINEAPPLE SET RAREE</p><p>CREW SHIRT OLD RARE</p><p>CARNIAL CELEBRATION</p><p>WALKER JACKET RARE</p><p>ARMED MAID SET RARE</p><p>GUARDIAN OF NOR SET</p><p>YELLOW MUMMY SET R</p><p>WHITE MUMMY SET RA</p><p>GHILLE LION SET RARE</p><p>BETWITCHING ENC SET</p><p>CUTE BADDI SET RAREEE</p><p>GENTLEMEN MAGIC SET</p><p>MODERN LORD SET RAR</p><p>IRON TORTOISE SET RAR</p><p>SPEED BUNNY SET RARE</p><p>OCCULTSCORCERER SET</p><p>BONDS OF BLOOD SET R</p><p>BLACK &amp; PINK SET&#x27;S RA</p><p>AURORA FLASH SET RA</p><p>STUDENTS SOVE SET</p><p>CRAZY CADET SET RA</p><p>INTERSTELLAR C SET</p><p>SCARED EMINEN SET</p><p>YELLOW HAIR RARE OLD</p><p>INFERNO RIDER HELMET</p><p>INVADER RA BACKPACK</p><p>ILLUSION BACKPACK</p><p>MANY MORE RARE</p><p>155X GUNLAB</p><p>27X RED LOOTCRATE 7,8</p><p>M416 MASTER COUNTER</p><p>AKM KILL COUNTER ON</p><p>SCAR-L KILL COUNTER ON</p><p>UMP45 KILL COUNTER ON</p><p>M416 THE GLACIER LEVEL 7</p><p>M416 THE FOOOOL LEVEL 7</p><p>M416 ROAR LIZARD LEVEL 7</p><p>M416 SILVER GURU LEVEL 7</p><p>M416 TIDAL EMBRA LEVEL 7</p><p>M416 SHINOBI KAM LEVEL 7</p><p>M7</p><p>Buy now on whatsapp number +923454342911</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a><a href="/shop/pubg-mobile-accounts/sports-car/">Sports Car</a><a href="/shop/pubg-mobile-accounts/pharaoh/">Pharaoh</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -351,6 +348,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>NEAR TO 90 COLLECTION IN CHEAP | ULTIMATE TAG VALUE TO MONEY | 626 MF - 60 ULT | 155 LAB- 27X LOOTCLREATE MAX | PHAROAH 7 | 20X SPORTS 1X DROP | PURE GIRL INVENTORY | FULLY LOADED DREAM INVENTORY</p><p>COLLECTION MYTHIC 626 / 1000</p><p>SNGLE MTHIC FASHION 520 / 1000</p><p>ULTIMATE FASHIONNNN 60 / 100</p><p>COLLECTION LEVEL 89.6</p><p>ACCOUNT LEVELLLLL 94</p><p>HOMEEEE LEVELLLLLL 30</p><p>ULTIMATE FASHION TITLE RA</p><p>35X TOTALL ULTIMATE SETS</p><p>VICTORY STATUE TITLE RARE</p><p>4X MYTHIC PARTNERR POSE</p><p>ALL ALL BASIC EMOTES RARE</p><p>17X RARE MYTHIC LOBBYS RA</p><p>14X CONQUERORS FRAMEEE</p><p>20X SPORTS + 1X DROP CAR</p><p>13X X-SUIT OPEN IN ACCOUNT</p><p>27X LOOT CRATE MAX FULLY</p><p>1X PK-BATTLE WINNER RARE</p><p>RARE BLACK AND PINK DRESS</p><p>INFERNO + YELLOW HAIR RRA</p><p>GOLDENSANDS GLOVES RARE</p><p>ULTIMATE HEADGEARS RARE</p><p>22X+ BUDDY&#x27;S + MYTHICS RA</p><p>TOTAL 13X X-SUITS IN ACC</p><p>G-PHAROH X-SUIT 7 STAR</p><p>THE STYGIAN X-SUT 5 STAR</p><p>THE DRAVION X-SUT 4 STAR</p><p>MARMORS X-SUT 4 STAR</p><p>RARE ITEMS</p><p>INFECTED PATIENT SET</p><p>HONORABLE WARRI SET</p><p>DINO PARK SET RARE</p><p>FOREST ELF SET RAREE</p><p>WEEDING GIRL DRESS R</p><p>ANGEL WINGS SET RARE</p><p>DEVIL WINGS SET RARE</p><p>OPERATION TOMO SET</p><p>SPACE GUARDIAN SET R</p><p>CITY DEFENDER JACKET</p><p>PINEAPPLE SET RAREE</p><p>CREW SHIRT OLD RARE</p><p>CARNIAL CELEBRATION</p><p>WALKER JACKET RARE</p><p>ARMED MAID SET RARE</p><p>GUARDIAN OF NOR SET</p><p>YELLOW MUMMY SET R</p><p>WHITE MUMMY SET RA</p><p>GHILLE LION SET RARE</p><p>BETWITCHING ENC SET</p><p>CUTE BADDI SET RAREEE</p><p>GENTLEMEN MAGIC SET</p><p>MODERN LORD SET RAR</p><p>IRON TORTOISE SET RAR</p><p>SPEED BUNNY SET RARE</p><p>OCCULTSCORCERER SET</p><p>BONDS OF BLOOD SET R</p><p>BLACK &amp; PINK SET&#x27;S RA</p><p>AURORA FLASH SET RA</p><p>STUDENTS SOVE SET</p><p>CRAZY CADET SET RA</p><p>INTERSTELLAR C SET</p><p>SCARED EMINEN SET</p><p>YELLOW HAIR RARE OLD</p><p>INFERNO RIDER HELMET</p><p>INVADER RA BACKPACK</p><p>ILLUSION BACKPACK</p><p>MANY MORE RARE</p><p>155X GUNLAB</p><p>27X RED LOOTCRATE 7,8</p><p>M416 MASTER COUNTER</p><p>AKM KILL COUNTER ON</p><p>SCAR-L KILL COUNTER ON</p><p>UMP45 KILL COUNTER ON</p><p>M416 THE GLACIER LEVEL 7</p><p>M416 THE FOOOOL LEVEL 7</p><p>M416 ROAR LIZARD LEVEL 7</p><p>M416 SILVER GURU LEVEL 7</p><p>M416 TIDAL EMBRA LEVEL 7</p><p>M416 SHINOBI KAM LEVEL 7</p><p>M7</p><p>Buy now on whatsapp number +923454342911</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a><a href="/shop/pubg-mobile-accounts/sports-car/">Sports Car</a><a href="/shop/pubg-mobile-accounts/pharaoh/">Pharaoh</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

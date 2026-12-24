@@ -175,7 +175,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -192,10 +192,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -232,13 +236,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -253,7 +259,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -306,7 +313,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/mummy/">Mummy</a> / <span>LV 85 MYTHIC FASHION RARE, CONQUEROR S6 &amp;S7 OLD M4 THE…</span></div>
-    
+    <h1 class="main-title" id="prod-title">LV 85 MYTHIC FASHION RARE, CONQUEROR S6 &amp;S7 OLD M4 THE FOOL MAXX, MUMMY, ROYAL PASS SEASON 3,4,5,6,7,8,9 MAXX, Check Description</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -317,8 +324,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">LV 85 MYTHIC FASHION RARE, CONQUEROR S6 &amp;S7 OLD M4 THE FOOL MAXX, MUMMY, ROYAL PASS SEASON 3,4,5,6,7,8,9 MAXX, Check Description</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -330,14 +335,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap"><img src="/images/uploads/digitalracer-account-24796354-01.jpg" alt="LV 85 MYTHIC FASHION RARE, CONQUEROR S6 &amp;S7 OLD M4 THE FOOL MAXX, MUMMY, ROYAL PASS SEASON 3,4,5,6,7,8,9 MAXX, Check Description — image 1" role="button" tabindex="0" aria-label="Show LV 85 MYTHIC FASHION RARE, CONQUEROR S6 &amp;S7 OLD M4 THE FOOL MAXX, MUMMY, ROYAL PASS SEASON 3,4,5,6,7,8,9 MAXX, Check Description image 1" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb active" loading="lazy" decoding="async" onclick="changeMainImage(0)"><img src="/images/uploads/digitalracer-account-24796354-02.jpg" alt="LV 85 MYTHIC FASHION RARE, CONQUEROR S6 &amp;S7 OLD M4 THE FOOL MAXX, MUMMY, ROYAL PASS SEASON 3,4,5,6,7,8,9 MAXX, Check Description — image 2" role="button" tabindex="0" aria-label="Show LV 85 MYTHIC FASHION RARE, CONQUEROR S6 &amp;S7 OLD M4 THE FOOL MAXX, MUMMY, ROYAL PASS SEASON 3,4,5,6,7,8,9 MAXX, Check Description image 2" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(1)"><img src="/images/uploads/digitalracer-account-24796354-03.jpg" alt="LV 85 MYTHIC FASHION RARE, CONQUEROR S6 &amp;S7 OLD M4 THE FOOL MAXX, MUMMY, ROYAL PASS SEASON 3,4,5,6,7,8,9 MAXX, Check Description — image 3" role="button" tabindex="0" aria-label="Show LV 85 MYTHIC FASHION RARE, CONQUEROR S6 &amp;S7 OLD M4 THE FOOL MAXX, MUMMY, ROYAL PASS SEASON 3,4,5,6,7,8,9 MAXX, Check Description image 3" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(2)"><img src="/images/uploads/digitalracer-account-24796354-04.jpg" alt="LV 85 MYTHIC FASHION RARE, CONQUEROR S6 &amp;S7 OLD M4 THE FOOL MAXX, MUMMY, ROYAL PASS SEASON 3,4,5,6,7,8,9 MAXX, Check Description — image 4" role="button" tabindex="0" aria-label="Show LV 85 MYTHIC FASHION RARE, CONQUEROR S6 &amp;S7 OLD M4 THE FOOL MAXX, MUMMY, ROYAL PASS SEASON 3,4,5,6,7,8,9 MAXX, Check Description image 4" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(3)"><img src="/images/uploads/digitalracer-account-24796354-05.jpg" alt="LV 85 MYTHIC FASHION RARE, CONQUEROR S6 &amp;S7 OLD M4 THE FOOL MAXX, MUMMY, ROYAL PASS SEASON 3,4,5,6,7,8,9 MAXX, Check Description — image 5" role="button" tabindex="0" aria-label="Show LV 85 MYTHIC FASHION RARE, CONQUEROR S6 &amp;S7 OLD M4 THE FOOL MAXX, MUMMY, ROYAL PASS SEASON 3,4,5,6,7,8,9 MAXX, Check Description image 5" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(4)"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>LEVEL 85</p><p>CONQUEROR SEASON 6 (rare)</p><p>CONQUEROR SESON 7 (rare)</p><p>OPEN ALL FACE, HAIR, BEARD</p><p>SPECIAL SUIT :</p><p>X - SUIT SILVANUS LV 1</p><p>SET STYX SOVEREIGN</p><p>MUMMY WHITE</p><p>FLAMEWRAITH</p><p>WANDERE SET</p><p>EMPEROR PINGUIN SUIT</p><p>DAWN GODDESS</p><p>HEART OF JADE</p><p>WUKONG PRIME</p><p>ORANGE JUMPSUIT</p><p>MONKEY BUSSINES</p><p>SUMMER BREZZE SUIT</p><p>EMPEROR PINGUIN SUIT</p><p>TROPICAL ISLAND SET (s3)</p><p>REAPER SET (s3)</p><p>WESTERN OUTLAW SET (s3)</p><p>LUCKY RABBIT (S6)</p><p>20 LAB WEAPON:</p><p>M4 THE FOOL LV MAXX</p><p>Bizon Nightscape Gladiator LV MAXXX</p><p>Uzi Spirit Sentry LV MAXXX</p><p>BERYL STRAY REBELION LV4</p><p>AKM GLACIER LV 4</p><p>SNIPER M24 PHARAOS MIGHT  LV 4</p><p>UMP 8-BIT Blast LV 3</p><p>MG3 Soaring Dragon LV 1</p><p>M164 SKLETAL CORE LV 1</p><p>SKS LADY CARMINE LV 1</p><p>QBZ DAZLIN SUN LV 1</p><p>SLR Sea Dream Melody Lv 1</p><p>M249 WINTER QUEEN LV 1</p><p>VSS LV 1</p><p>UZI ETHEREAL EMBLEM LV 1</p><p>AWM MAUVE AVENGER LV 1</p><p>BIZON BLAZZING CHAMELEON LV 1</p><p>SCAR-L OPERATION TOMORROW LV 1</p><p>THOMPSON CANDY CANE LV 1</p><p>VECTOR BLOOD TOOTH LV 1</p><p>VEHICLE :</p><p>Lamborghini Urus</p><p>UAZ OFF ROAD</p><p>ALL VEHICLE SKINS</p><p>ROYAL PASS OLD SEASON 3,4,5,6,7,8,9 MAXX</p><p>HELM 12</p><p>BAG 14</p><p>80++  SKIN WEAPON</p><p>Change Name Ready</p><p>TITTLE : PERFECTIONIST,WELL-LIKED,PACIFIST,COLLECTOR,VETERAN</p><p>ALL DATA LOGIN (SAFE AND SECURE)</p><p>{LIFETIME GUARANTEE ALWAYS}</p><p>*Please confirm availability before making a purchase, as some of our customers are located outside of this marketplace.</p><p>**Complete account information will be delivered to you automatically as soon as you make a purchase, and an email will be sent to me after purchase, and i will be notified of your purchase and will be online to respond to you.</p><p>***our accounts are purchased in a very safe way and by receiving identity documents and legal guarantees to prevent account recovery from the original owners of the accounts, and because i can file a legal complaint, they will not disturb for accounts after selling them</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing (currently listed as GLOBAL). Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/mummy/">Mummy</a><a href="/shop/pubg-mobile-accounts/m416-fool/">M416 Fool</a><a href="/shop/pubg-mobile-accounts/conqueror/">Conqueror</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -355,6 +352,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>LEVEL 85</p><p>CONQUEROR SEASON 6 (rare)</p><p>CONQUEROR SESON 7 (rare)</p><p>OPEN ALL FACE, HAIR, BEARD</p><p>SPECIAL SUIT :</p><p>X - SUIT SILVANUS LV 1</p><p>SET STYX SOVEREIGN</p><p>MUMMY WHITE</p><p>FLAMEWRAITH</p><p>WANDERE SET</p><p>EMPEROR PINGUIN SUIT</p><p>DAWN GODDESS</p><p>HEART OF JADE</p><p>WUKONG PRIME</p><p>ORANGE JUMPSUIT</p><p>MONKEY BUSSINES</p><p>SUMMER BREZZE SUIT</p><p>EMPEROR PINGUIN SUIT</p><p>TROPICAL ISLAND SET (s3)</p><p>REAPER SET (s3)</p><p>WESTERN OUTLAW SET (s3)</p><p>LUCKY RABBIT (S6)</p><p>20 LAB WEAPON:</p><p>M4 THE FOOL LV MAXX</p><p>Bizon Nightscape Gladiator LV MAXXX</p><p>Uzi Spirit Sentry LV MAXXX</p><p>BERYL STRAY REBELION LV4</p><p>AKM GLACIER LV 4</p><p>SNIPER M24 PHARAOS MIGHT  LV 4</p><p>UMP 8-BIT Blast LV 3</p><p>MG3 Soaring Dragon LV 1</p><p>M164 SKLETAL CORE LV 1</p><p>SKS LADY CARMINE LV 1</p><p>QBZ DAZLIN SUN LV 1</p><p>SLR Sea Dream Melody Lv 1</p><p>M249 WINTER QUEEN LV 1</p><p>VSS LV 1</p><p>UZI ETHEREAL EMBLEM LV 1</p><p>AWM MAUVE AVENGER LV 1</p><p>BIZON BLAZZING CHAMELEON LV 1</p><p>SCAR-L OPERATION TOMORROW LV 1</p><p>THOMPSON CANDY CANE LV 1</p><p>VECTOR BLOOD TOOTH LV 1</p><p>VEHICLE :</p><p>Lamborghini Urus</p><p>UAZ OFF ROAD</p><p>ALL VEHICLE SKINS</p><p>ROYAL PASS OLD SEASON 3,4,5,6,7,8,9 MAXX</p><p>HELM 12</p><p>BAG 14</p><p>80++  SKIN WEAPON</p><p>Change Name Ready</p><p>TITTLE : PERFECTIONIST,WELL-LIKED,PACIFIST,COLLECTOR,VETERAN</p><p>ALL DATA LOGIN (SAFE AND SECURE)</p><p>{LIFETIME GUARANTEE ALWAYS}</p><p>*Please confirm availability before making a purchase, as some of our customers are located outside of this marketplace.</p><p>**Complete account information will be delivered to you automatically as soon as you make a purchase, and an email will be sent to me after purchase, and i will be notified of your purchase and will be online to respond to you.</p><p>***our accounts are purchased in a very safe way and by receiving identity documents and legal guarantees to prevent account recovery from the original owners of the accounts, and because i can file a legal complaint, they will not disturb for accounts after selling them</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing (currently listed as GLOBAL). Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/mummy/">Mummy</a><a href="/shop/pubg-mobile-accounts/m416-fool/">M416 Fool</a><a href="/shop/pubg-mobile-accounts/conqueror/">Conqueror</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

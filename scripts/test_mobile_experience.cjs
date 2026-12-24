@@ -60,4 +60,30 @@ for(const entry of manifest.slice(0,2).concat(manifest.slice(-2))){
   const productHTML = read(entry.url.slice(1)+'index.html');
   assert.ok(productHTML.includes('/assets/storefront.js'), 'Generated product page must load shared mobile enhancement script.');
 }
+const ferrari = read('p/pubg-mobile-listing-ferrari-car-card-available/index.html');
+const titleAt = ferrari.indexOf('id="prod-title"');
+const imageAt = ferrari.indexOf('id="prod-img-container"');
+const priceAt = ferrari.indexOf('id="prod-price"');
+const buyAt = ferrari.indexOf('id="buy-btn"');
+const descAt = ferrari.indexOf('id="prod-desc"');
+const buyerAt = ferrari.indexOf('id="before-order"');
+const similarAt = ferrari.indexOf('id="browse-similar"');
+assert.ok(titleAt > 0 && imageAt > titleAt, 'Product image must follow the H1 title.');
+assert.ok(priceAt > imageAt && buyAt > priceAt, 'Price and Buy Now must follow the product image.');
+assert.ok(descAt > buyAt, 'Description must follow the buy actions.');
+assert.ok(buyerAt > descAt && similarAt > buyerAt, 'One buyer note and browse-similar links must follow the description.');
+assert.equal((ferrari.match(/id="before-order"/g) || []).length, 1, 'Keep a single buyer note on the product page.');
+assert.ok(!ferrari.includes('Before buying this listing'), 'Do not repeat the old pre-purchase warning box.');
+assert.ok(!ferrari.includes('Before you order'), 'Do not keep the old above-the-fold warning heading.');
+assert.ok(ferrari.includes('.dr-buyer-info, .dr-before-order { order: 5; }') || ferrari.includes('order: 5'), 'Mobile CSS must keep buyer notes after the product.');
+const homeGrid = home.indexOf('id="grid-accounts"');
+const homeSafety = home.indexOf('Player <span>Guides');
+assert.ok(homeGrid > 0 && homeSafety > homeGrid, 'Homepage safety guides must stay below product listings.');
+for (const hub of JSON.parse(read('content/shop-hubs.json'))) {
+  const page = read('shop/' + hub.slug + '/index.html');
+  const gridAt = page.indexOf('class="cards dr-shop-grid"');
+  const faqAt = page.indexOf('class="dr-shop-faq"');
+  const buyersAt = page.indexOf('class="dr-international-buyers"');
+  assert.ok(gridAt > 0 && faqAt > gridAt && buyersAt > gridAt, hub.slug + ' must show products before FAQ and buyer notes.');
+}
 console.log('Passed mobile UX checks: responsive controls, mobile CSS, incremental catalog and all ' + inventory.length + ' crawlable product links.');
