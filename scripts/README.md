@@ -10,15 +10,22 @@ For every **new reseller listing**, save the exact source heading in **both** `t
 
 Pull-request and main-branch checks run `scripts/test_future_import_titles.py` against the previous inventory; newly imported reseller titles that do not exactly equal `source_title` fail validation. The check verifies preservation of the recorded source title; a human or importer must still verify that text against the actual reseller page. Existing listings are grandfathered and never bulk-renamed. `PRODUCT_TITLES.md` has the full policy. After updating inventory, regenerate static pages as noted below.
 
-After assembling the outgoing inventory or template changes, run the required generation and release checks from the repository root for the release candidate, rather than for each individual listing. Follow the [controlling release-efficiency policy](CATALOG_PUBLISHING_POLICY.md):
+After assembling the outgoing inventory or template changes, run the required generation and release checks from the repository root for the release candidate, rather than for each individual listing. Routine imports follow the Fast Routine Import Checklist in `AGENTS.md`. Local core gates for a routine release candidate:
 
 ```sh
-python scripts/build_images.py
-python scripts/build_seo.py
-python scripts/build_seo.py --check
-node scripts/test_storefront.cjs
-node scripts/test_legacy_product_redirects.cjs
+python3 scripts/fast_screen_batch.py --batch /tmp/digitalracer-batch/candidates.json --dedupe-only
+python3 scripts/fast_screen_batch.py --batch /tmp/digitalracer-batch/staged.json --image-root /tmp/digitalracer-batch/images --require-images
+DR_INVENTORY_BASE=<published-sha> python3 scripts/test_future_import_titles.py
+python3 scripts/test_reseller_descriptions.py
+python3 scripts/test_catalog_seller_privacy.py
+DR_INVENTORY_BASE=<published-sha> python3 scripts/test_import_quality.py
+python3 scripts/build_images.py
+python3 scripts/build_seo.py
+python3 scripts/build_seo.py --check
+python3 scripts/test_fast_screen_batch.py
 ```
+
+GitHub Actions CI then runs the full storefront, SEO, indexing, mobile, privacy and deterministic rebuild suite on the pull request. Do not locally duplicate that entire CI suite during a routine import unless a core gate or CI failure requires it.
 
 The image step requires Pillow. It creates content-addressed 480px and 960px WebP copies for primary product photos and never overwrites originals. Enlarged photos use originals. The SEO step uses only Python's standard library (Python 3.12 or later), preserves existing product routes, and generates product pages, homepage/catalog cards, metadata, structured data and the sitemap. Commit generated files with source changes.
 
@@ -30,9 +37,11 @@ The CMS dependency is version-pinned with an SRI hash in `admin/index.html`. Upd
 
 ## Efficient routine catalog releases
 
-Follow the [controlling release-efficiency policy](CATALOG_PUBLISHING_POLICY.md). Use existing scripts on the assembled verified batch, maintain a private source/review and candidate/test-result checkpoint, and resume from the first incomplete or invalidated step. A test mentioned in multiple sections is one obligation per exact candidate and prescribed stage, not multiple manual executions. Reuse only a verified pass with identical relevant inputs, baseline, artifacts, test version and environment. Preserve required pre-push, CI, staging, intentional deterministic rebuilds and fresh live checks. Inspect compact results; retain full logs privately. On failure, resolve the blocker or quarantine invalid products, rerun failed/invalidated checks and hold the affected release until mandatory gates pass.
+Follow the Fast Routine Import Checklist in `AGENTS.md`. Use `scripts/fast_screen_batch.py` on the staged private batch: first `--dedupe-only` before image download, then full OCR/QR/privacy screening after images exist. The script writes a private `apply_reviewed_batch`-ready JSON and a quarantine report under `/tmp/digitalracer-fast-screen` by default. Flagged images need quarantine or targeted contact-sheet review; clean images do not need one-by-one manual inspection.
 
-Do not conduct unrelated audits, repairs, SEO research, redesigns or additional test development before publishing compliant routine imports. Preserve all mandatory quality, source, title/body, image/OCR/QR, seller privacy, technical and deployment safeguards. Deploy as soon as the required pre-release gates pass; verify the entire new batch in production.
+Maintain a private source/review and candidate/test-result checkpoint, and resume from the first incomplete or invalidated step. A test mentioned in multiple sections is one obligation per exact candidate and prescribed stage, not multiple manual executions. Reuse only a verified pass with identical relevant inputs, baseline, artifacts, test version and environment. Preserve required CI and fresh live checks. Inspect compact results; retain full logs privately. On failure, resolve the blocker or quarantine invalid products, rerun failed/invalidated checks and hold the affected release until mandatory gates pass.
+
+Do not conduct unrelated audits, repairs, SEO research, redesigns or additional test development before publishing compliant routine imports. Preserve all mandatory quality, source, title/body, image/OCR/QR, seller privacy, technical and deployment safeguards. After CI passes and the change is merged, deploy and verify the entire new batch in production.
 
 Use the existing repository workspace and an exact published comparison revision; do not fetch full history when only the current candidate and exact baseline are required. The CI checkout fetches the event baseline on demand and still runs every required check. The post-deployment AdSense job only checks out its three input files, then verifies every required live URL. The redirect regression test reuses the immutable parsed fixture for the exhaustive loop and performs real JSON-response tests for the critical paths; the per-title redirect assertions and production behavior are unchanged.
 
@@ -70,14 +79,16 @@ After deploying, check the live catalog card and the individual product page.
 
 ## Permanent publishing policy and privacy evidence
 
-Follow the [complete catalog publishing policy](CATALOG_PUBLISHING_POLICY.md).
+Follow the Fast Routine Import Checklist in `AGENTS.md`. Use
+[CATALOG_PUBLISHING_POLICY.md](CATALOG_PUBLISHING_POLICY.md) for edge cases.
 Run `test_import_quality.py` against the last published inventory. Capture source
 availability, reuse rights, seller-identity matching, OCR, QR and visual review
-in protected private records. Save only the review digest and permitted flags
+in protected private records. `scripts/fast_screen_batch.py` performs the
+automated OCR, QR and regex screen. Save only the review digest and permitted flags
 in the public attestation. Record `seller_privacy_review` as true publicly and
 privately after review. The private evidence must attest OCR and QR screening for
 each exact published image. Quarantine any product with unresolved findings.
-Use the existing guarded Git pre-push workflow and verify actual live content.
+Verify actual live content after deployment.
 
 
 Run `test_catalog_public_privacy.py` on regenerated inventory, catalog feeds,
