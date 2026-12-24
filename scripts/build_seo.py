@@ -320,24 +320,108 @@ def keyword_safe_description(p):
     return source
 
 
-def original_product_meta(p):
-    """Write factual, buyer-readable search snippets without editing source listings.
+def _privacy_clean_meta(text):
+    """Keep generated snippets free of seller contact details."""
+    from catalog_seller_privacy import findings
+    cleaned = strip_symbols(text)
+    if any(True for _ in findings(cleaned)):
+        return ""
+    return cleaned
 
-    Put the supported game/product category first (except unrelated in-game
-    items), then the actual price, fulfillment context, and supplier facts.
-    When supplier copy is very short, the authentic product title supplies
-    concrete item names/levels rather than fabricated generic SEO filler.
-    """
+
+def _listing_specs(p):
+    blob = " ".join([
+        p.get("clean_display_title") or "",
+        p.get("desc_clean") or "",
+        str(p["raw"].get("account_level") or ""),
+        str(p["raw"].get("highest_tier") or ""),
+    ])
+    specs = []
+    level = p["raw"].get("account_level")
+    if not level:
+        match = re.search(r"\b(?:account\s+)?(?:lv|lvl|level)\.?\s*(\d{1,3})\b", blob, re.I)
+        if match:
+            level = match.group(1)
+    if level:
+        specs.append("Lv " + str(level).strip())
+    labs = re.search(r"\b(\d+)\s*(?:x\s*)?(?:gun[\s-]*labs?|gunlabs?)\b", blob, re.I)
+    if labs:
+        specs.append(labs.group(1) + " Gun Labs")
+    mythics = re.search(r"\b(\d+)\s*(?:x\s*)?mythics?\b", blob, re.I)
+    if mythics:
+        specs.append(mythics.group(1) + " Mythics")
+    return specs
+
+
+def original_product_meta(p):
+    """Write factual 120-155 character snippets from real listing facts only."""
     price_text = f"${p['price']} USD"
     delivery = "Last listed price" if p["raw"].get("reference_only") is True else "Order on WhatsApp"
-    summary = p["desc_clean"] or p["clean_display_title"]
-    if len(summary) < 100 and p["clean_display_title"].casefold() not in summary.casefold():
-        summary = f"{p['clean_display_title']} — {summary}"
-    lead = f"{p['cat_label']} · {price_text} · {delivery}. "
-    return truncate(lead + summary, 158)
+    specs = _listing_specs(p)
+    lead = f"{p['cat_label']} · {price_text}"
+    if specs:
+        lead += " · " + ", ".join(specs)
+    lead += f" · {delivery}."
+    summary = _privacy_clean_meta(p["desc_clean"] or p["clean_display_title"])
+    title = _privacy_clean_meta(p["clean_display_title"]) or p["cat_label"]
+    if summary and title.casefold() not in summary.casefold():
+        summary = f"{title}. {summary}"
+    elif not summary:
+        summary = title
+    text = (lead + " " + summary).strip()
+    if len(text) < 120:
+        extra = " Confirm server and delivery on WhatsApp before payment."
+        text = (text + extra).strip()
+    if len(text) < 120:
+        text = (text + " " + title).strip()
+    if len(text) > 155:
+        text = truncate(text, 155)
+    return fit_meta_length(text)
 
 
-META_BASES = {p["url"]: p["raw"].get("seo_description") or original_product_meta(p) for p in products}
+def fit_meta_length(text):
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(text) > 155:
+        text = truncate(text, 155)
+    pad = " Confirm region and delivery on WhatsApp."
+    guard = 0
+    while len(text) < 120 and guard < 4:
+        text = (text.rstrip("… ") + pad).strip()
+        if len(text) > 155:
+            text = truncate(text, 155)
+        guard += 1
+    if len(text) < 120:
+        text = (text + " USD listing details.").strip()
+    return text[:155]
+
+
+def product_meta_base(p):
+    supplied = p["raw"].get("seo_description")
+    if isinstance(supplied, str) and supplied.strip():
+        cleaned = _privacy_clean_meta(supplied)
+        if cleaned:
+            fitted = fit_meta_length(cleaned)
+            if 120 <= len(fitted) <= 155:
+                return fitted
+    return original_product_meta(p)
+
+
+META_BASES = {p["url"]: product_meta_base(p) for p in products}
+# Keep every generated snippet unique and inside the 120-155 character window.
+_used_meta = {}
+for _index, _product in enumerate(products):
+    _text = fit_meta_length(META_BASES[_product["url"]])
+    if _text in _used_meta:
+        _suffix = f" · Listing {_index + 1}"
+        _text = fit_meta_length(truncate(_text, 155 - len(_suffix)) + _suffix)
+        _n = 2
+        _base = _text
+        while _text in _used_meta:
+            _extra = f" · {_n}"
+            _text = fit_meta_length(truncate(_base, 155 - len(_extra)) + _extra)
+            _n += 1
+    _used_meta[_text] = _product["url"]
+    META_BASES[_product["url"]] = _text
 META_COUNTS = Counter(META_BASES.values())
 
 IMAGE_MAP = json.loads(read("assets/image-map.json")) if os.path.exists(path("assets/image-map.json")) else {}
@@ -374,7 +458,7 @@ def card_html(p, indent, eager=False):
               'aria-label="Chat about this product on WhatsApp">Chat to Buy on WhatsApp ↗</a></div>')
 
 
-def head_tags(title, desc, canonical, image=None, og_type="website", extra_meta="", ld=()):
+def head_tags(title, desc, canonical, image=None, og_type="website", extra_meta="", ld=(), image_alt=None):
     lines = [
         f"<title>{esc(title)}</title>",
         f'<meta name="description" content="{esc(desc)}">',
@@ -395,6 +479,8 @@ def head_tags(title, desc, canonical, image=None, og_type="website", extra_meta=
         lines.append(f'<meta property="og:url" content="{esc(canonical)}">')
     if image:
         lines.append(f'<meta property="og:image" content="{esc(abs_url(image))}">')
+        if image_alt:
+            lines.append(f'<meta property="og:image:alt" content="{esc(image_alt)}">')
     lines += [
         f'<meta name="twitter:card" content="{"summary_large_image" if image else "summary"}">',
         f'<meta name="twitter:title" content="{esc(title)}">',
@@ -417,9 +503,11 @@ ORG = {
     "logo": SITE_URL + LOGO_PATH,
     "contactPoint": {"@type": "ContactPoint", "telephone": "+" + WHATSAPP,
                      "contactType": "customer service", "availableLanguage": ["English"]},
+    "areaServed": ["US", "GB", "EU", "AU", "NZ"],
 }
 WEBSITE = {"@type": "WebSite", "@id": SITE_URL + "/#website", "name": SITE_NAME,
-           "url": SITE_URL + "/", "publisher": {"@id": SITE_URL + "/#organization"}}
+           "url": SITE_URL + "/", "inLanguage": "en",
+           "publisher": {"@id": SITE_URL + "/#organization"}}
 default_image = next((p["images"][0] for p in products if p["images"]), None)
 
 
@@ -747,6 +835,41 @@ def buyer_verification_notes(p):
             'with Digital Racer before payment.</p></section>')
 
 
+def listing_region_tag(item):
+    for key in ("region", "tag"):
+        value = str(item.get(key) or "").strip()
+        if value and value.casefold() not in {"not specified", "n/a", "na", "-", "unknown"}:
+            return value
+    return "Confirm region"
+
+
+def before_you_order_html(p):
+    region = listing_region_tag(p["raw"])
+    return (
+        "<h2>Before you order</h2>"
+        "<p>Confirm the PUBG Mobile server/region for this listing"
+        + (" (currently listed as " + esc(region) + ")" if region != "Confirm region" else "")
+        + ". Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm "
+        "listing compatibility, delivery steps and accepted payment options before you pay. "
+        'See the <a href="/contact/">international buyer checklist</a>.</p>'
+    )
+
+
+def browse_similar_html(matched):
+    if not matched:
+        return "<h2>Browse similar</h2><p>Compare more listings in the matching shop category.</p>"
+    links = "".join(
+        '<a href="' + esc(collection_route_safe(item["slug"])) + '">' + esc(item["feature"]) + "</a>"
+        for item in matched
+    )
+    return "<h2>Browse similar</h2><p>" + links + "</p>"
+
+
+def collection_route_safe(slug):
+    from build_feature_collections import route as collection_route
+    return collection_route(slug, 1)
+
+
 # ---------------------------------------------------------------- product pages
 def product_page(p, others):
     it = p["raw"]
@@ -757,18 +880,6 @@ def product_page(p, others):
     delivery = "Last listed price" if reference_only else "Order on WhatsApp"
     lead = f"{p['cat_label']} · {price_txt} · {delivery}. "
     meta_desc = META_BASES[p["url"]]
-    if META_COUNTS[meta_desc] > 1:
-        # Some distinct listings share supplier copy and price. Keep supplier
-        # descriptions unchanged, but identify the specific product in the
-        # SEO summary to avoid multiple unrelated pages competing with the
-        # same generic text.
-        same_name = TITLE_PEERS[p["clean_title"]]
-        edition = f" · Listing {TITLE_POSITION[p['url']] + 1}" if len(same_name) > 1 else ""
-        distinctive = truncate(p["clean_title"], 82)
-        meta_desc = truncate(
-            f"{distinctive}{edition} – {price_txt}. "
-            f"{keyword_safe_description(p)}", 158
-        )
     canonical = SITE_URL + p["url"]
     image = p["images"][0] if p["images"] else None
 
@@ -786,8 +897,14 @@ def product_page(p, others):
         del product_ld["image"]
     org_ld = {"@context": "https://schema.org", **ORG}
     hub = category_hub_path(p["category"])
-    bc = crumbs(("Home", SITE_URL + "/"), ("Catalog", SITE_URL + "/catalog"),
-                (p["category"], SITE_URL + hub), (short, None))
+    from build_feature_collections import matching_collections, route as collection_route
+    matched = matching_collections(p)
+    crumb_pairs = [("Home", SITE_URL + "/"), (p["category"], SITE_URL + hub)]
+    if matched:
+        primary = matched[0]
+        crumb_pairs.append((primary["feature"], SITE_URL + collection_route(primary["slug"], 1)))
+    crumb_pairs.append((short, None))
+    bc = crumbs(*crumb_pairs)
     extra = ""
     if p["price_num"]:
         extra = (f'<meta property="product:price:amount" content="{p["price_num"]}">\n'
@@ -795,17 +912,23 @@ def product_page(p, others):
     s = replace_block(template, "<!-- SEO:HEAD:BEGIN (generated by scripts/build_seo.py; do not edit by hand) -->",
                       "<!-- SEO:HEAD:END -->",
                       head_tags(page_title, meta_desc, canonical, image, "product", extra,
-                                [product_ld, bc, org_ld]), p["url"])
+                                [product_ld, bc, org_ld], image_alt=p["display_title"]), p["url"])
     f = p["url"]
     # --- body: same elements the page's JavaScript fills in, so it looks identical before/after JS
-    s = replace_one(s, r'(<a href="/catalog" id="bread-cat">).*?(</a>)',
-                    lambda m: f'<a href="{esc(category_hub_path(p["category"]))}" id="bread-cat">{esc(p["category"])}</a>', f, "breadcrumb")
+    crumb_html = '<a href="/">Home</a> / <a href="' + esc(hub) + '" id="bread-cat">' + esc(p["category"]) + "</a>"
+    if matched:
+        primary = matched[0]
+        crumb_html += (' / <a href="' + esc(collection_route(primary["slug"], 1)) + '">'
+                       + esc(primary["feature"]) + "</a>")
+    crumb_html += " / <span>" + esc(short) + "</span>"
+    s = replace_one(s, r'(<div class="breadcrumb">).*?(</div>)',
+                    lambda m: m.group(1) + crumb_html + m.group(2), f, "breadcrumb")
     s = replace_one(s, r'(<h1 class="main-title" id="prod-title">).*?(</h1>)',
                     lambda m: m.group(1) + esc(p["display_title"]) + m.group(2), f, "title h1")
     s = replace_one(s, r'(<div class="buy-price" id="prod-price">).*?(</div>)',
                     lambda m: m.group(1) + esc(price_txt) + m.group(2), f, "price")
     s = replace_one(s, r'(<span id="prod-tag">).*?(</span>)',
-                    lambda m: m.group(1) + esc(it.get("tag") or "GLOBAL") + m.group(2), f, "tag")
+                    lambda m: m.group(1) + esc(listing_region_tag(it)) + m.group(2), f, "tag")
     specs = ""
     if it.get("account_level"):
         specs += f'\n          <div class="mini-spec" data-extra><span>Account Level</span><span>{esc(it["account_level"])}</span></div>'
@@ -865,6 +988,14 @@ def product_page(p, others):
         for o in others) or '<p style="color: var(--muted);">No other products available.</p>'
     s = replace_one(s, r'(<div class="related-grid" id="related-grid">).*?(</div>\n</div>)',
                     lambda m: m.group(1) + rel + m.group(2), f, "related grid")
+    similar = browse_similar_html(matched)
+    if 'id="browse-similar"' in s:
+        s = replace_one(s, r'(<nav class="dr-browse-similar" id="browse-similar"[^>]*>).*?(</nav>)',
+                        lambda m: m.group(1) + similar + m.group(2), f, "browse similar")
+    buyer = before_you_order_html(p)
+    if 'id="before-order"' in s:
+        s = replace_one(s, r'(<section class="dr-before-order" id="before-order"[^>]*>).*?(</section>)',
+                        lambda m: m.group(1) + buyer + m.group(2), f, "before you order")
     preset = json.dumps({"title": p["title"], "price": p["price"], "thumbnail": it.get("thumbnail")}, ensure_ascii=False).replace("</", "<\\/")
     s = replace_one(s, r'\n<script>\n  const urlParams', lambda m: f"\n<script>window.DR_PRESET = {preset};</script>" + m.group(0), f, "main script")
     if it.get("supplier_listing_id"):

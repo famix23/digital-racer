@@ -11,11 +11,11 @@ assert.ok(nav, 'Missing premium shopping category navigation');
 const hrefs = [...nav[0].matchAll(/class="dr-shop-tile" href="([^"]+)"/g)].map(m => m[1]);
 assert.equal(hrefs.length, hubs.length, 'Unexpected number of shopping buttons');
 for(const hub of hubs){
-  const href = '/catalog?category=' + encodeURIComponent(hub.category);
+  const href = '/shop/' + hub.slug + '/';
   assert.ok(hrefs.includes(href), 'Bad category destination: ' + href);
   assert.ok(catalog.includes('data-filter="' + hub.category + '"'), 'Missing working catalog category button');
 }
-assert.ok(!nav[0].includes('/shop/'), 'Shop buttons must not navigate to editorial overviews');
+assert.ok(nav[0].includes('/shop/'), 'Shop buttons must navigate to canonical category hubs');
 assert.ok(!catalog.includes('aria-label="Browse dedicated PUBG Mobile categories"'), 'Obsolete editorial links still displayed');
 assert.ok(home.includes('/assets/category-nav.css') && catalog.includes('/assets/category-nav.css'), 'Missing category design');
 assert.ok(catalog.includes("currentCategory = urlParams.get('category')"), 'Catalog should read deep-link category');
@@ -42,10 +42,10 @@ for (const hub of hubs) {
 // Homepage links to real, crawlable collection sections rather than inventing
 // a separate keyword landing page for every variant.
 const collectionPaths = [
-  ['pubg-mobile-accounts','glacier-m416','Glacier M416 accounts'],
+  ['pubg-mobile-accounts','m416-glacier','Glacier M416 accounts'],
   ['pubg-mobile-accounts','x-suits','X-Suit collections'],
   ['pubg-mobile-accounts','conqueror','Conqueror accounts'],
-  ['pubg-mobile-accounts','mummy-sets','Mummy outfits'],
+  ['pubg-mobile-accounts','mummy','Mummy outfits'],
   ['pubg-mobile-car-cards','bentley-bentayga','Bentley Bentayga cards'],
   ['pubg-mobile-car-cards','bentley-continental','Continental GTC cards'],
   ['pubg-mobile-car-cards','bentley-flying-spur','Flying Spur cards'],
@@ -54,13 +54,25 @@ const collectionPaths = [
   ['pubg-mobile-in-game-items','taurino-assassino','Taurino Assassino items'],
 ];
 const manifestLinks = new Set(JSON.parse(read('assets/catalog-index.json')).map(p=>p.url));
+const accountSubhubs = {
+  'm416-glacier': '/shop/pubg-mobile-accounts/m416-glacier/',
+  'x-suits': '/shop/pubg-mobile-accounts/x-suits/',
+  'conqueror': '/shop/pubg-mobile-accounts/conqueror/',
+  'mummy': '/shop/pubg-mobile-accounts/mummy/',
+};
 for (const [slug,anchor,label] of collectionPaths) {
-  assert.ok(home.includes('href="/shop/'+slug+'/#'+anchor+'">'+label+'</a>'),
+  const dest = accountSubhubs[anchor] || ('/shop/'+slug+'/#'+anchor);
+  assert.ok(home.includes('href="'+dest+'">'+label+'</a>'),
     'Missing homepage high-intent inventory path: '+anchor);
-  const page=read('shop/'+slug+'/index.html');
-  const start=page.indexOf('class="dr-feature-card" id="'+anchor+'"');
+  const page=read((accountSubhubs[anchor] || ('/shop/'+slug+'/')).replace(/^\//,'')+'index.html');
+  if (accountSubhubs[anchor]) {
+    assert.ok(page.includes('<h1>'), 'Missing collection sub-hub: '+anchor);
+    continue;
+  }
+  const hubPage=read('shop/'+slug+'/index.html');
+  const start=hubPage.indexOf('class="dr-feature-card" id="'+anchor+'"');
   assert.ok(start>0,'Missing collection content: '+anchor);
-  const section=page.slice(start,page.indexOf('</section>',start));
+  const section=hubPage.slice(start,hubPage.indexOf('</section>',start));
   const destinations=[...section.matchAll(/<a class="product-card dr-feature-product" href="([^"]+)"/g)].map(m=>m[1]);
   assert.equal((section.match(/class="prod-img-wrap"/g)||[]).length,destinations.length,'Feature samples need actual visual product cards');
   assert.ok(!section.includes('<li><a href="/p/'), 'No plain text product links in collectible previews');

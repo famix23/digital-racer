@@ -22,13 +22,23 @@ UA = "DigitalRacer-DeployWait/1.0 (public HTTP health check)"
 TIMEOUT = 12
 MAX_WAIT_SECONDS = 12 * 60
 POLL_SECONDS = 15
+# HTML probes only need the status and a short body. The live sitemap is ~3.7 MB,
+# so a 200 KB cap hid newer URLs near the end of sitemap.xml and made the wait loop
+# until the 12-minute timeout.
+HTML_FETCH_LIMIT = 200_000
+SITEMAP_FETCH_LIMIT = 20_000_000
 
 
-def fetch(url: str) -> tuple[int | None, str]:
+def fetch_limit_for(url: str) -> int:
+    return SITEMAP_FETCH_LIMIT if url.rstrip("/").endswith("/sitemap.xml") else HTML_FETCH_LIMIT
+
+
+def fetch(url: str, limit: int | None = None) -> tuple[int | None, str]:
     request = Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+    max_bytes = fetch_limit_for(url) if limit is None else limit
     try:
         with urlopen(request, timeout=TIMEOUT) as response:
-            return response.status, response.read(200000).decode("utf-8", "replace")
+            return response.status, response.read(max_bytes).decode("utf-8", "replace")
     except HTTPError as exc:
         return exc.code, exc.read(2000).decode("utf-8", "replace")
     except (URLError, TimeoutError, OSError):

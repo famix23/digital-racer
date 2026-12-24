@@ -73,7 +73,7 @@ FEATURE_BROWSE = {
     "X-Suit"
   ],
   "conqueror": [
-    "",
+    "/shop/pubg-mobile-accounts/conqueror/",
     "Conqueror"
   ],
   "mummy-sets": [
@@ -97,7 +97,7 @@ FEATURE_BROWSE = {
     "Batur"
   ],
   "ferrari-car-cards": [
-    "",
+    "/shop/pubg-mobile-car-cards/ferrari/",
     "Ferrari"
   ],
   "karambit-cards": [
@@ -158,7 +158,7 @@ def directory_page(hub, entries, number, total):
         '<style>body{background:#101010;color:#eee;font:16px/1.55 system-ui;margin:0}main{max-width:1080px;margin:auto;padding:24px}a{color:#e7c661}li{padding:8px;overflow-wrap:anywhere}small{display:block;color:inherit}.directory-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;list-style:none;padding:0}html[data-dr-theme="light"] body{background:#fff;color:#222}html[data-dr-theme="light"] a{color:#795600}</style>\n'
         '<script>(function(){var t="dark";try{if(localStorage.getItem("digitalracer-theme")==="light")t="light";}catch(e){}document.documentElement.setAttribute("data-dr-theme",t);document.documentElement.style.colorScheme=t;})();</script>\n'
         '<link rel="stylesheet" href="/assets/directory-cards.css">\n'
-        '</head><body class="dr-category-page"><main><p><a href="/">Digital Racer</a> / <a href="/catalog">Catalog</a> / <a href="' + base + '">' + esc(hub["title"]) + '</a></p>'
+        '</head><body class="dr-category-page"><main><p><a href="/">Digital Racer</a> / <a href="' + base + '">' + esc(hub["title"]) + '</a></p>'
         '<h1>' + esc(hub["title"]) + ' — Page ' + str(number) + '</h1><p>' + esc(description) + ' Confirm item details and availability before paying.</p>'
         + directory_nav(slug, total, number) + directory_markup(entries, category, slug, number, total) +
         '</main></body></html>\n'
@@ -209,19 +209,23 @@ def build_shop_hubs(root, products, write, check_only=False, changed=None):
         faqs = hub.get("faqs") or []
         if len(faqs) < 3:
             raise ValueError(f"Shop hub needs at least three FAQs: {slug}")
+        from build_feature_collections import aggregate_offer, collection_navigation
         collection = {
             "@type": "CollectionPage",
             "name": hub["title"], "url": canonical, "description": hub["description"],
+            "inLanguage": "en",
             "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
-                {"@type": "ListItem", "position": 2, "name": "Catalog", "item": SITE + "/catalog"},
-                {"@type": "ListItem", "position": 3, "name": hub["category"], "item": canonical}]},
+                {"@type": "ListItem", "position": 2, "name": hub["category"], "item": canonical}]},
             "mainEntity": {"@type": "ItemList", "numberOfItems": len(chosen),
                 "itemListElement": [
                     {"@type": "ListItem", "position": i + 1,
                      "name": p["display_title"], "url": SITE + p["url"]}
                     for i, p in enumerate(chosen)]}
         }
+        offer = aggregate_offer(matches)
+        if offer:
+            collection["offers"] = offer
         faq_schema = {
             "@type": "FAQPage",
             "url": canonical,
@@ -288,9 +292,8 @@ def build_shop_hubs(root, products, write, check_only=False, changed=None):
                     'before ordering.</p><div class="dr-feature-grid">' +
                     "".join(groups) + '</div></section>'
                 )
-        if slug == "pubg-mobile-accounts":
-            from build_feature_collections import collection_navigation
-            features += collection_navigation(products)
+        if slug in ("pubg-mobile-accounts", "pubg-mobile-car-cards"):
+            features += collection_navigation(products, "/shop/" + slug + "/")
         # The canonical category hubs are independently indexable; a filter
         # query on /catalog is not a distinct indexable category landing page.
         links = " ".join(

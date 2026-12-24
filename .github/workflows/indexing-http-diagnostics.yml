@@ -7,6 +7,7 @@ on:
       - 'scripts/audit_product_seo.py'
       - 'scripts/report_priority_product_seo.py'
       - 'scripts/wait_for_production_deploy.py'
+      - 'scripts/test_wait_for_production_deploy.py'
       - '.github/workflows/indexing-http-diagnostics.yml'
   workflow_dispatch:
   push:
@@ -19,6 +20,7 @@ on:
       - 'scripts/audit_live_sitemap.py'
       - 'scripts/report_priority_product_seo.py'
       - 'scripts/wait_for_production_deploy.py'
+      - 'scripts/test_wait_for_production_deploy.py'
       - '.github/workflows/indexing-http-diagnostics.yml'
   schedule:
     - cron: '19 5 * * 1,3'  # Monday and Wednesday; includes Nov 25 and Dec 2
