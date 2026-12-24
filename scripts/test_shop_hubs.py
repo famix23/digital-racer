@@ -45,10 +45,8 @@ def main():
             assert '<meta property="og:image" content="https://www.digitalracer.store/images/' in page, "Bentley social image missing"
             assert '<meta name="twitter:card" content="summary_large_image">' in page, "Bentley Twitter preview missing"
 
-        # Visible shopping categories must open actual filtered product listings.
-        from urllib.parse import quote
-        real_category = "/catalog?category=" + quote(hub["category"], safe="")
-        assert 'href="' + real_category + '"' in home, (slug, "category link should open catalog")
+        # Homepage shopping categories must open the matching canonical /shop/ hub.
+        assert 'href="' + target + '"' in home, (slug, "category link should open shop hub")
         assert 'data-filter="' + hub["category"] + '"' in catalog, (slug, "catalog filter missing")
         scripts = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, flags=re.S)
         assert len(scripts) == 1, (slug, "schema")
@@ -58,9 +56,15 @@ def main():
         faq = next(item for item in graph if item.get("@type") == "FAQPage")
         assert schema["url"] == canonical
         breadcrumb = schema.get("breadcrumb", {}).get("itemListElement", [])
-        assert [part.get("name") for part in breadcrumb] == ["Home", "Catalog", hub["category"]], (slug, "breadcrumb schema")
-        assert breadcrumb[0].get("item") == HOST + "/" and breadcrumb[1].get("item") == HOST + "/catalog", (slug, "breadcrumb URLs")
-        assert breadcrumb[2].get("item") == canonical, (slug, "hub breadcrumb URL")
+        assert [part.get("name") for part in breadcrumb] == ["Home", hub["category"]], (slug, "breadcrumb schema")
+        assert breadcrumb[0].get("item") == HOST + "/", (slug, "breadcrumb URLs")
+        assert breadcrumb[1].get("item") == canonical, (slug, "hub breadcrumb URL")
+        assert schema.get("inLanguage") == "en", (slug, "inLanguage")
+        offer = schema.get("offers") or {}
+        assert offer.get("@type") == "AggregateOffer", (slug, "AggregateOffer")
+        assert offer.get("priceCurrency") == "USD" and offer.get("offerCount", 0) > 0, (slug, "offer counts")
+        assert "AggregateRating" not in page and '"Review"' not in page, (slug, "no fabricated ratings")
+        assert "Ordering from the USA, UK, Europe, Australia, or New Zealand?" in page, (slug, "international buyers")
         faqs = hub.get("faqs") or []
         assert len(faqs) >= 3, (slug, "faq count")
         assert 'class="dr-shop-faq"' in page and "Frequently asked questions" in page, (slug, "visible FAQ")
@@ -116,7 +120,7 @@ def main():
             if linked["slug"] != slug:
                 assert 'href="/shop/' + linked["slug"] + '/">' in page, (slug, "missing canonical category link")
     # Check every collection page against the unchanged seller-title inventory.
-    from build_feature_collections import groups_for, route, PAGE_SIZE, VISUAL_COUNT, glacier_level
+    from build_feature_collections import groups_for, route, PAGE_SIZE, VISUAL_COUNT, glacier_level, COLLECTIONS
     assert glacier_level("M416 Glacier Lv4 + UMP Max") == 4
     assert glacier_level("M416 Glacier + UMP Max") == 0
     assert glacier_level("M4 Glacier Lv.7") == 7
@@ -125,14 +129,17 @@ def main():
     for item, entry in zip(items, manifest):
         supplied = next((item.get(key) for key in ("original_title", "source_title", "seller_title")
                          if isinstance(item.get(key), str) and item.get(key).strip()), None)
-        products.append({"category": item["category"], "display_title": supplied if supplied is not None else overrides.get(item["title"], item["title"]), "url": entry["url"]})
-    account_hub = (ROOT / "shop/pubg-mobile-accounts/index.html").read_text(encoding="utf-8")
+        products.append({"category": item["category"], "display_title": supplied if supplied is not None else overrides.get(item["title"], item["title"]), "url": entry["url"], "price": item.get("price"), "raw": item})
     checked = 0
+    expected_slugs = {item["slug"] for item in COLLECTIONS}
+    assert expected_slugs >= {"m416-glacier", "x-suits", "mummy", "m416-fool", "conqueror", "sports-car", "m762", "pharaoh", "ace", "old-accounts", "ferrari"}
     for collection, matches in groups_for(products):
-        slug = collection[0]
+        slug = collection["slug"]
+        parent = collection["parent"]
+        parent_page = (ROOT / parent.lstrip("/") / "index.html").read_text(encoding="utf-8")
         if slug == "m416-glacier":
             matches = sorted(matches[:PAGE_SIZE], key=lambda p: -glacier_level(p["display_title"])) + matches[PAGE_SIZE:]
-        assert 'href="' + route(slug, 1) + '"' in account_hub
+        assert 'href="' + route(slug, 1) + '"' in parent_page
         total = (len(matches) + PAGE_SIZE - 1) // PAGE_SIZE
         all_links = []
         for number in range(1, total + 1):
@@ -142,7 +149,14 @@ def main():
             assert '<link rel="canonical" href="' + HOST + target + '">' in page
             assert '<meta name="robots" content="index,follow">' in page
             assert page.count("<h1>") == 1
-            assert 'href="/shop/pubg-mobile-accounts/"' in page
+            assert 'href="' + parent + '"' in page
+            if number == 1:
+                title = re.search(r"<title>(.*?)</title>", page, flags=re.S)
+                summary = re.search(r'<meta name="description" content="([^"]+)"', page)
+                assert title and collection["seo_title"].replace("&", "&amp;") in title.group(1), (target, "buyer-intent title")
+                assert summary and 140 <= len(unescape(summary.group(1))) <= 170, (target, "meta description length")
+                assert 'FAQPage' in page and 'BreadcrumbList' in page and 'AggregateOffer' in page, (target, "collection schema")
+                assert "AggregateRating" not in page, (target, "no fabricated ratings")
             for other_number in range(1, total + 1):
                 assert 'href="' + route(slug, other_number) + '"' in page
             links = re.findall(r'<a class="product-card collection-(?:product|link)" href="([^"]+)"', page)
@@ -160,9 +174,16 @@ def main():
             if total > 1:
                 assert "<summary>All pages</summary>" in page, (target, "compact navigation")
 
-            schema = json.loads(re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, flags=re.S)[0])
+            payload = json.loads(re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, flags=re.S)[0])
+            graph = payload.get("@graph") or [payload]
+            schema = next(item for item in graph if item.get("@type") == "CollectionPage")
+            crumbs = next(item for item in graph if item.get("@type") == "BreadcrumbList")
             assert schema["url"] == HOST + target and schema["mainEntity"]["numberOfItems"] == len(links)
             assert [item["url"] for item in schema["mainEntity"]["itemListElement"]] == [HOST + link for link in links]
+            assert crumbs["itemListElement"][0]["item"] == HOST + "/"
+            assert crumbs["itemListElement"][1]["item"] == HOST + parent
+            offer = schema.get("offers") or {}
+            assert offer.get("@type") == "AggregateOffer" and offer.get("priceCurrency") == "USD"
             all_links.extend(links)
             checked += 1
         assert all_links == [p["url"] for p in matches]

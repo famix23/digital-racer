@@ -6,7 +6,7 @@ function validProductPath(path){return /^\/p\/[a-z0-9-]+\/$/.test(path)}
 
 function safePhoto(path){return typeof path==="string"&&/^\/images\/[a-zA-Z0-9_./%\-]+$/.test(path)&&!path.includes("..")}
 
-function featurePath(path){return /^\/shop\/pubg-mobile-accounts\/(?:m416-glacier|x-suits|mummy|m416-fool)(?:\/page\/[1-9]\d*)?\/$/.test(path)}
+function featurePath(path){return /^\/shop\/pubg-mobile-(?:accounts\/(?:m416-glacier|x-suits|mummy|m416-fool|conqueror|sports-car|m762|pharaoh|ace|old-accounts)|car-cards\/ferrari)(?:\/page\/[1-9]\d*)?\/$/.test(path)}
 
 function renderFeaturePage(html,feed) {
   if(!html.includes("SHOP:FEATURE-COLLECTION;")||html.includes('data-dr-static-feature-shopping="1"')||!Array.isArray(feed))return html;
