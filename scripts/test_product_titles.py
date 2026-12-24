@@ -44,7 +44,16 @@ for p, mapping in zip(products, manifest):
     blocks = re.findall(r'<script type="application/ld\+json">([\s\S]*?)</script>', page)
     jsonld = [json.loads(block) for block in blocks]
     product_schema = next((item for item in jsonld if item.get("@type") == "Product"), None)
-    assert product_schema and product_schema["name"] == displayed, (mapping["url"], "schema title")
+    # The visible heading above remains verbatim. Only the merchant name has a 150-character cap.
+    expected_name = displayed
+    if len(displayed) > 150:
+        prefix = displayed[:149]
+        boundary = prefix.rfind(" ", 75)
+        if boundary >= 0:
+            prefix = prefix[:boundary]
+        expected_name = prefix.rstrip(" ,|-\u00b7") + "\u2026"
+    assert product_schema and product_schema["name"] == expected_name, (mapping["url"], "schema title")
+    assert 0 < len(product_schema["name"]) <= 150, (mapping["url"], "merchant name length")
     description = str(p.get("description") or "")
     category = p.get("category")
     schema_description = product_schema["description"]
