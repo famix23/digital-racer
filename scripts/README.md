@@ -34,6 +34,8 @@ Follow the [controlling release-efficiency policy](CATALOG_PUBLISHING_POLICY.md)
 
 Do not conduct unrelated audits, repairs, SEO research, redesigns or additional test development before publishing compliant routine imports. Preserve all mandatory quality, source, title/body, image/OCR/QR, seller privacy, technical and deployment safeguards. Deploy as soon as the required pre-release gates pass; verify the entire new batch in production.
 
+Use the existing repository workspace and an exact published comparison revision; do not fetch full history when only the current candidate and exact baseline are required. The CI checkout fetches the event baseline on demand and still runs every required check. The post-deployment AdSense job only checks out its three input files, then verifies every required live URL. The redirect regression test reuses the immutable parsed fixture for the exhaustive loop and performs real JSON-response tests for the critical paths; the per-title redirect assertions and production behavior are unchanged.
+
 ## SEO-only product metadata policy
 
 Keep the public catalog layout, category controls, supplier titles, prices and purchase flow unchanged when adjusting search visibility. `scripts/build_seo.py` now bounds HTML `<title>` (and the matching Open Graph/Twitter title) to about 78 characters for search snippets, while keeping the full verified seller name in visible H1s and cards. Product JSON-LD names are limited to 150 Unicode characters. Wrangler applies the same rule to legacy pages and compressed copies at build time. Listings with otherwise identical shortened search titles retain unique listing numbers. This is **not** permission to shorten or rewrite supplier titles in `inventory.json`.

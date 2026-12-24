@@ -27,7 +27,7 @@ Execute requested catalog operations immediately, from product discovery through
 
 ## Initialization
 
-- Clone or synchronize the latest main branch. Check for local changes first; never discard unpublished work.
+- Synchronize the latest main branch in the existing primary workspace; do not clone the complete repository/history again for each batch. Fetch the exact required release baseline and current files; check for local changes first and never discard unpublished work.
 - Inspect the relevant current repository documentation, scripts, inventory and deployment configuration; reuse verified unchanged context rather than re-discovering the entire architecture on every batch or resumed session.
 - Strictly follow PRODUCT_TITLES.md and PRODUCT_DESCRIPTIONS.md, including their detailed verification and source-capture requirements.
 - Read scripts/README.md and reuse existing working scripts rather than unnecessarily rebuilding the system.
@@ -42,7 +42,7 @@ Search all four marketplaces for each requested import:
 - Eldorado
 - PlayerAuctions
 
-Prioritize the newest listings, including offers that show as sold, reserved, out of stock or otherwise unavailable at the reseller if the exact product can still be verified. Verify individual product pages, actual product details, availability and applicable transfer limitations. Only reuse material the owner is authorized to use and respect source access restrictions. If rate-limited, use permitted public browsing alternatives or continue with the other marketplaces; never bypass access controls.
+Use authorized official marketplace APIs, seller-provided feeds/exports or permitted structured public extraction first. Discover candidate IDs in batches, deduplicate against the indexed current inventory before expensive offer/gallery work, and checkpoint each source cursor and reviewed offer. Use a browser for necessary fields or exceptions only; do not restart completed discovery or repeatedly open already verified unchanged offers. Respect source access restrictions and rate limits; never assume an API provides reuse rights or skip exact-offer, gallery and privacy verification. Prioritize the newest listings, including offers that show as sold, reserved, out of stock or otherwise unavailable at the reseller if the exact product can still be verified. Verify individual product pages, actual product details, availability and applicable transfer limitations. Only reuse material the owner is authorized to use and respect source access restrictions. If rate-limited, use permitted public browsing alternatives or continue with the other marketplaces; never bypass access controls.
 
 Never invent products, misrepresent their availability, or publish unverified offers just to reach a requested quantity. For car-skin/card requests, distinguish standalone transferable items from whole accounts and confirm redemption requirements. Reject conflicting checkout details.
 

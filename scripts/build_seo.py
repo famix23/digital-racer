@@ -18,7 +18,7 @@ The output is deterministic: running it twice without changing inventory.json pr
 no diff. Everything inside p/ is owned by this script and is deleted and rebuilt on
 every run. Use `--check` to exit non-zero if any file would change (handy in CI).
 """
-from collections import Counter
+from collections import Counter, defaultdict
 from reseller_descriptions import HASH_FILE, render_source, verify_description
 import html
 import json
@@ -495,6 +495,27 @@ write("product.html", generic)
 template = generic
 
 
+# These immutable-in-build indexes preserve inventory order and exact matching.
+# Previously, the related links and metadata helpers rescanned all products for
+# each page. Build the lookup tables once, without changing any rendered output.
+CATEGORY_PEERS = defaultdict(list)
+CATEGORY_POSITION = {}
+TITLE_PEERS = defaultdict(list)
+TITLE_POSITION = {}
+PRODUCT_BY_URL = {}
+GLOBAL_POSITION = {}
+for _position, _product in enumerate(products):
+    _url = _product["url"]
+    _category = _product["category"]
+    _title = _product["clean_title"]
+    CATEGORY_POSITION[_url] = len(CATEGORY_PEERS[_category])
+    CATEGORY_PEERS[_category].append(_product)
+    TITLE_POSITION[_url] = len(TITLE_PEERS[_title])
+    TITLE_PEERS[_title].append(_product)
+    PRODUCT_BY_URL[_url] = _product
+    GLOBAL_POSITION[_url] = _position
+
+
 def related_choices(product, all_products, limit=4):
     """Spread crawlable related-product links across real, same-category items.
 
@@ -505,12 +526,18 @@ def related_choices(product, all_products, limit=4):
     """
     if len(all_products) < 2:
         return []
-    peers = [p for p in all_products if p["category"] == product["category"]]
-    idx = next(i for i, item in enumerate(peers) if item is product)
+    if all_products is products and PRODUCT_BY_URL.get(product["url"]) is product:
+        peers = CATEGORY_PEERS[product["category"]]
+        idx = CATEGORY_POSITION[product["url"]]
+    else:
+        peers = [p for p in all_products if p["category"] == product["category"]]
+        idx = next(i for i, item in enumerate(peers) if item is product)
     chosen = [peers[(idx + step) % len(peers)]
               for step in range(1, min(len(peers), limit + 1))]
     if len(chosen) < limit:
-        global_idx = next(i for i, item in enumerate(all_products) if item is product)
+        global_idx = (GLOBAL_POSITION[product["url"]]
+                      if all_products is products and PRODUCT_BY_URL.get(product["url"]) is product
+                      else next(i for i, item in enumerate(all_products) if item is product))
         for step in range(1, len(all_products)):
             other = all_products[(global_idx + step) % len(all_products)]
             if other["category"] != product["category"]:
@@ -527,10 +554,10 @@ MAX_SEARCH_TITLE_LENGTH = 78
 
 def _short_product_title(p):
     short = truncate(p["clean_display_title"], 60)
-    peers = [o for o in products if o["clean_title"] == p["clean_title"]]
+    peers = TITLE_PEERS[p["clean_title"]]
     if len(peers) > 1:
         short = (f"{truncate(p['clean_title'], 42)} · Listing "
-                 f"{1 + peers.index(p)} (${p['price']})")
+                 f"{1 + TITLE_POSITION[p['url']]} (${p['price']})")
     return short
 
 
@@ -612,12 +639,12 @@ for _ in range(len(products)):
         break
     before = tuple(SEO_META_TITLES[url] for url in colliding)
     for url in colliding:
-        item = next(p for p in products if p["url"] == url)
-        peers = [p for p in products if p["clean_title"] == item["clean_title"]]
+        item = PRODUCT_BY_URL[url]
+        peers = TITLE_PEERS[item["clean_title"]]
         if len(peers) > 1:
             # Retain the genuine product's distinguishing listing number in
             # the metadata suffix, never alter its supplier-written H1.
-            number = 1 + peers.index(item)
+            number = 1 + TITLE_POSITION[url]
             suffix = f" · Listing {number} | {SITE_NAME}"
             SEO_META_TITLES[url] = (
                 truncate(item["clean_display_title"], MAX_SEARCH_TITLE_LENGTH - len(suffix))
@@ -706,8 +733,8 @@ def product_page(p, others):
         # descriptions unchanged, but identify the specific product in the
         # SEO summary to avoid multiple unrelated pages competing with the
         # same generic text.
-        same_name = [o for o in products if o["clean_title"] == p["clean_title"]]
-        edition = f" · Listing {same_name.index(p) + 1}" if len(same_name) > 1 else ""
+        same_name = TITLE_PEERS[p["clean_title"]]
+        edition = f" · Listing {TITLE_POSITION[p['url']] + 1}" if len(same_name) > 1 else ""
         distinctive = truncate(p["clean_title"], 82)
         meta_desc = truncate(
             f"{distinctive}{edition} – {price_txt}. "
