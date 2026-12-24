@@ -20,9 +20,9 @@ node scripts/test_storefront.cjs
 node scripts/test_legacy_product_redirects.cjs
 ```
 
-The image step requires Pillow. It creates content-addressed 480px and 960px WebP copies for primary product photos and never overwrites originals. Enlarged photos use originals. The SEO step uses only Python's standard library (Python 3.12 or later), preserves existing product routes, and generates product pages, homepage/catalog cards, metadata, structured data and the sitemap. Commit generated files with source changes.
+The image step maps each catalog thumbnail to its canonical inventory file and removes generated `images/optimized/` copies so the Workers Free asset count stays under 20,000 files. It never overwrites originals. The SEO step uses only Python's standard library (Python 3.12 or later), preserves existing product routes, and generates product pages, homepage/catalog cards, metadata, structured data and the sitemap. Commit generated files with source changes.
 
-CMS-only additions render in the browser, but their canonical pages and optimized images need this build before deployment. Configure the hosting build pipeline to run it when a suitable Python/Pillow runtime is available; the checked-in output remains deployable without that runtime.
+CMS-only additions render in the browser, but their canonical pages and image map need this build before deployment. The checked-in output remains deployable without a separate image runtime.
 
 `test_storefront.cjs` uses only Node built-ins. It checks malicious text/image inputs, JavaScript syntax, unique product lookup, price agreement and canonical-page indexability. Also verify search, filters, gallery keyboard controls and Buy Now links in a browser before publishing template changes.
 
