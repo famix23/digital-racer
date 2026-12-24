@@ -5,7 +5,13 @@ const fs = require('node:fs');
 
 async function main() {
   const root = path.resolve(__dirname, '..');
-  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'p/index.json'), 'utf8'));
+  const manifestJSON = fs.readFileSync(path.join(root, 'p/index.json'), 'utf8');
+  const manifest = Object.freeze(JSON.parse(manifestJSON).map(row => Object.freeze(row)));
+  // The asset fixture is identical for every request. Use real Response.json()
+  // for the first regular redirect and all focused alias/fallback probes, but
+  // reuse the immutable parsed fixture in the exhaustive per-title loop. Every
+  // title still invokes the actual worker and asserts status and location.
+  let reuseParsedFixture = false;
   const { default: worker, canonicalProductRoute } = await import('../src/worker.mjs');
   const canonicalURL = value => 'https://www.digitalracer.store' + value;
   const assetCalls = [];
@@ -15,7 +21,10 @@ async function main() {
         const u = new URL(request.url);
         assetCalls.push(u.pathname);
         if (u.pathname === '/p/index.json') {
-          return new Response(JSON.stringify(manifest), { status: 200, headers: { 'Content-Type': 'application/json' } });
+          if (reuseParsedFixture) {
+            return { ok: true, status: 200, json: async () => manifest };
+          }
+          return new Response(manifestJSON, { status: 200, headers: { 'Content-Type': 'application/json' } });
         }
         return new Response('Generic product fallback', { status: 200, headers: { 'Content-Type': 'text/html' } });
       }
@@ -37,11 +46,13 @@ async function main() {
       continue;
     }
     assert.equal(route, entries[0].url, 'Product manifest must be the source of canonical URLs');
+    reuseParsedFixture = unique > 0;
     const r = await get(rootURL + '/product?item=' + encodeURIComponent(title));
     assert.equal(r.status, 301, title);
     assert.equal(r.headers.get('location'), canonicalURL(route), title);
     unique++;
   }
+  reuseParsedFixture = false;
   const aliasCases = [
     ['X ULTIMATES 👑 ANUKHARA X-SUIT (⭐⭐⭐) ❄️ M416 ROARING IMMOLATION MAXX + UMP ANIVERSARRY COMBO (2x LOOT CRATE) 🏎️ LOTUS EMIRA SPORTS',
      '/p/pubg-mobile-account-anukhara-x-suit-3-m416-roaring-immolation-max/'],

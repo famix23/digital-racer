@@ -11,7 +11,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          # Current release plus its parent(s), not every historical branch and image.
+          fetch-depth: 2
+      - name: Ensure exact previous inventory is available
+        env:
+          DR_INVENTORY_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ ! "$DR_INVENTORY_BASE" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Missing or invalid exact comparison commit" >&2
+            exit 1
+          fi
+          if ! git cat-file -e "${DR_INVENTORY_BASE}^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$DR_INVENTORY_BASE"
+          fi
+          # Both mandatory import validators continue to use the exact event baseline.
+          git cat-file -e "${DR_INVENTORY_BASE}:inventory.json"
+          git cat-file -e "${DR_INVENTORY_BASE}:p/index.json"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -62,6 +77,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          # --live reads only these files, then performs HTTP checks on every URL.
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/test_adsense.py
+            /p/index.json
+            /content/shop-hubs.json
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
