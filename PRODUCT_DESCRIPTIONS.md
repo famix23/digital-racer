@@ -15,3 +15,7 @@ Regenerate product pages after inventory changes and verify that the live descri
 Before assembling catalog rows, call `apply_reviewed_batch` in `scripts/reseller_descriptions.py` on the selected supplier records. Supply their exact `supplier_listing_id` and `url`, and a private JSON array of source captures. Each capture records `supplier_listing_id`, `source_url`, `original_description`, its UTF-8 `original_sha256`, and any reviewed `removals`. Each removal specifies a half-open character range (`start`, `end`) and a reason accepted by the helper. Keep raw captures and private data outside the repository.
 
 Use the resulting `description` and `preserve_description` fields for the inventory. Commit the updated `scripts/reseller-description-hashes.json` alongside it. The import check requires a matching hash for each new reseller listing. The page builder checks the entire reviewed body before rendering.
+
+## Efficient execution of description checks
+
+Follow the [release-efficiency policy](scripts/CATALOG_PUBLISHING_POLICY.md). Batch the existing reviewed-description helper; preserve complete source comparisons, privacy redactions and hashes. Reuse only matching current evidence for unchanged inputs within the required stage. Reverify changed, stale, missing or uncertain evidence. Do not individually rebuild each product or repeat passing checks on identical inputs. Keep all required release and fresh live full-body checks intact.

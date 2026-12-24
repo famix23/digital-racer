@@ -25,6 +25,10 @@ The pre-existing 645-product inventory is grandfathered; no existing title, pric
 
 SEO category names, descriptions and structured metadata may contain relevant game words **separately**. Do not insert marketing or SEO words into a supplied title. New products still need a static regeneration (`python3 scripts/build_seo.py`) and a published build before their canonical pages reflect the title.
 
+## Efficient execution of title checks
+
+Follow the [release-efficiency policy](scripts/CATALOG_PUBLISHING_POLICY.md): verify exact titles and private source evidence for all new or changed offers, then batch regeneration and run required title checks once per unchanged candidate in each prescribed stage. Reuse only current matching evidence; recheck changed, stale, missing or uncertain evidence. No bypass of pre-push, CI, exact-title, seller privacy or live checks; no unrelated historical title or SEO audit for routine imports.
+
 ## Correcting an older title in the admin editor
 
 The `/admin/` catalog editor includes an optional **Original Reseller Title** field. For a product that already has an established canonical link, keep its existing internal `title` unchanged and enter the verified seller's exact text in `original_title`. The storefront and next static generation use `original_title` for the visible display. The internal title remains the lookup key, so the existing URL, product price, photos and order mapping are unaffected.

@@ -13,15 +13,22 @@ Execute requested catalog operations immediately, from product discovery through
 ## Permanent publishing policy
 
 - Read [the complete catalog publishing policy](scripts/CATALOG_PUBLISHING_POLICY.md) before any product import, repair, publication or catalog SEO change. Apply it alongside the existing source, website-only and social publishing safeguards.
-- Prioritize catalog integrity, seller privacy, verified crawlability and canonical/sitemap fixes before catalog growth. Prioritize product metadata, structured data, internal navigation, and reliable mobile performance next.
+- In routine imports, prioritize verified new listings and complete the applicable mandatory product and release safeguards. Sitewide catalog remediation and SEO improvements retain their stated priorities as separate work, not extra prerequisites for an otherwise compliant batch. Use Google Search Console measurements as evidence when available for relevant work; do not start an unrelated investigation.
 - Run the existing release gate on the exact outgoing inventory. Record private evidence for authorization, exact offer verification, observed source availability, full gallery and seller privacy review, including OCR and QR inspection of the exact published files. Quarantine unresolved cases.
 - Retain original titles and descriptions, allowing only documented seller-privacy redactions. Store original source links, seller identities and review material privately.
-- Proceed immediately with requested bulk imports in verified batches without a blanket pause while addressing unrelated catalog and SEO defects in parallel. This supersedes only the blanket bulk-import pause and sequencing restriction in the referenced catalog publishing policy; all mandatory product verification, seller-privacy, quality, release-gate, technical and deployment safeguards remain unchanged. Quarantine failing or unresolved products and publish only batches that pass all applicable mandatory checks. Use Google Search Console measurements as evidence when available.
+- Proceed immediately with requested bulk imports in verified batches. Do not expand a routine import into unrelated catalog remediation, sitewide SEO research or other maintenance before publication. Follow the release-efficiency rule below and the authoritative execution details in the catalog publishing policy. All mandatory verification, seller-privacy, quality, release-gate, technical and deployment safeguards remain unchanged. Quarantine failing or unresolved products and publish only batches that pass all applicable mandatory checks.
+
+## Routine import and release efficiency (mandatory)
+
+- Limit routine imports to discovery, source/content/gallery/privacy verification, full-inventory duplicate checks, preparation, required build and release checks, deployment and live verification. Do not start unrelated audits, SEO/competitor research, legacy repairs, redesigns or other maintenance unless expressly requested or needed to resolve an applicable mandatory release blocker.
+- Prepare a complete batch, generate required artifacts and run each required check once per unchanged release candidate in its prescribed stage. Reuse an evidenced pass only for the identical relevant inputs, baseline, outputs, test version and environment. Changes, stale or missing evidence, failure or uncertainty require affected checks to run again. Never bypass mandatory pre-push, CI, staging, determinism or live checks.
+- Maintain private offer/image-review and release checkpoints (hashes, evidence, commands, exit statuses); resume incomplete work after interruptions instead of repeating verified work. Do not reread unchanged policy files or manually rescan unchanged products; required automated full-catalog checks still run. Use the current policy and current source/availability evidence.
+- Use existing scripts, concise outcomes and preserved private logs; examine real failures, avoid redundant manual tests and excessive polling. An unresolved mandatory failure blocks the affected release; quarantine invalid offers and revalidate affected checks. Once all mandatory pre-release gates pass, deploy immediately and verify the entire new batch live. See the controlling scope and timing rule in the catalog policy. All safeguards remain mandatory.
 
 ## Initialization
 
 - Clone or synchronize the latest main branch. Check for local changes first; never discard unpublished work.
-- Inspect repository documentation, scripts, inventory, architecture and deployment configuration.
+- Inspect the relevant current repository documentation, scripts, inventory and deployment configuration; reuse verified unchanged context rather than re-discovering the entire architecture on every batch or resumed session.
 - Strictly follow PRODUCT_TITLES.md and PRODUCT_DESCRIPTIONS.md, including their detailed verification and source-capture requirements.
 - Read scripts/README.md and reuse existing working scripts rather than unnecessarily rebuilding the system.
 - Verify GitHub and Cloudflare connectivity through existing authorized access. Never commit secrets or private source captures.
@@ -75,7 +82,7 @@ For every requested operation:
 4. Prepare complete product records and authorized images.
 5. Update the inventory using the existing reviewed reseller import process.
 6. Regenerate catalog packs, product pages, metadata and sitemap.
-7. Run existing storefront, SEO, inventory and content validation tests, including the catalog build consistency check.
+7. Run all applicable existing storefront, SEO, inventory, content and catalog build consistency release gates following the routine import and release-efficiency rule. Record the result once for each required stage and exact release candidate; do not start duplicate manual executions.
 8. Commit and push verified changes to GitHub using the existing authorized workflow.
 9. Deploy using the existing authorized Cloudflare workflow.
 10. Verify newly published products on the production website and confirm the deployed inventory count.
@@ -85,7 +92,7 @@ Do not report successful deployment solely because a GitHub commit succeeded. If
 ## Technical safeguards
 
 - Investigate and resolve inconsistent generated catalog packs. Verify deterministic builds, including python3 scripts/build_seo.py --check.
-- Investigate HTTP 503 responses and indexing accessibility issues. Distinguish transient audit failures from persistent production failures using reasonable retries and request rates.
+- Investigate HTTP 503 responses and indexing accessibility issues when a required gate or live verification identifies them, or as a separate requested remediation task. Distinguish transient audit failures from persistent production failures using reasonable retries and request rates; do not repeatedly retry unchanged successful checks.
 - Do not disable or weaken validation tests merely to obtain passing results.
 - Do not publish a broken catalog. Preserve existing product URLs and SEO value.
 - Distinguish local tests, GitHub workflow results and production verification.

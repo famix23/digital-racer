@@ -10,7 +10,7 @@ For every **new reseller listing**, save the exact source heading in **both** `t
 
 Pull-request and main-branch checks run `scripts/test_future_import_titles.py` against the previous inventory; newly imported reseller titles that do not exactly equal `source_title` fail validation. The check verifies preservation of the recorded source title; a human or importer must still verify that text against the actual reseller page. Existing listings are grandfathered and never bulk-renamed. `PRODUCT_TITLES.md` has the full policy. After updating inventory, regenerate static pages as noted below.
 
-After changing inventory or templates, run from the repository root:
+After assembling the outgoing inventory or template changes, run the required generation and release checks from the repository root for the release candidate, rather than for each individual listing. Follow the [controlling release-efficiency policy](CATALOG_PUBLISHING_POLICY.md):
 
 ```sh
 python scripts/build_images.py
@@ -27,6 +27,12 @@ CMS-only additions render in the browser, but their canonical pages and optimize
 `test_storefront.cjs` uses only Node built-ins. It checks malicious text/image inputs, JavaScript syntax, unique product lookup, price agreement and canonical-page indexability. Also verify search, filters, gallery keyboard controls and Buy Now links in a browser before publishing template changes.
 
 The CMS dependency is version-pinned with an SRI hash in `admin/index.html`. Update its version and integrity together, then verify the sign-in screen and normal editing workflow. Never commit access tokens. `_headers` supplies baseline Cloudflare security headers and admin noindex directives; it does not replace authentication or a complete CSP that restricts script sources.
+
+## Efficient routine catalog releases
+
+Follow the [controlling release-efficiency policy](CATALOG_PUBLISHING_POLICY.md). Use existing scripts on the assembled verified batch, maintain a private source/review and candidate/test-result checkpoint, and resume from the first incomplete or invalidated step. A test mentioned in multiple sections is one obligation per exact candidate and prescribed stage, not multiple manual executions. Reuse only a verified pass with identical relevant inputs, baseline, artifacts, test version and environment. Preserve required pre-push, CI, staging, intentional deterministic rebuilds and fresh live checks. Inspect compact results; retain full logs privately. On failure, resolve the blocker or quarantine invalid products, rerun failed/invalidated checks and hold the affected release until mandatory gates pass.
+
+Do not conduct unrelated audits, repairs, SEO research, redesigns or additional test development before publishing compliant routine imports. Preserve all mandatory quality, source, title/body, image/OCR/QR, seller privacy, technical and deployment safeguards. Deploy as soon as the required pre-release gates pass; verify the entire new batch in production.
 
 ## SEO-only product metadata policy
 

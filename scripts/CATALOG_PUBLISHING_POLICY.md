@@ -6,6 +6,16 @@ Repository: `famix23/digital-racer`
 
 Production website: `https://www.digitalracer.store`
 
+# ROUTINE IMPORT EXECUTION AND VALIDATION EFFICIENCY (CONTROLLING SCOPE AND TIMING RULE)
+
+For a routine new-product request, including “same old drill,” do only authorized discovery, exact-offer and full-gallery verification, seller privacy, duplicate checks, preparation, required build and release validation, deployment and live verification. The historical repair, SEO, competitor-research and sitewide audit directives below govern separately requested work or actual mandatory release blockers; they do not independently start or prolong unrelated work before publication. This rule supersedes only contrary sequencing, repetitive execution and scope-expansion wording, not any safeguard.
+
+1. **Checkpoint and resume.** Maintain a private ledger keyed by exact offer ID, authorized source, observed availability, title/body, reviewed asset hashes and evidence version. Reuse only current, applicable evidence for the exact offer and bytes; reverify missing, stale, changed or uncertain evidence. Check the entire current inventory and batch for duplicates using an index, not repeated model reads. All automated full-catalog privacy and quality gates remain mandatory.
+2. **Build a release candidate once.** Assemble qualifying records and assets, regenerate all required catalog outputs together, and run the prescribed deterministic build procedure (including intentional rebuilds). Do not regenerate for each row or repeat successful builds on unchanged inputs. Preserve backups, guarded pre-push and rollback requirements.
+3. **One result per required stage and unchanged candidate.** Privately record candidate/commit or artifact fingerprint, comparison baseline, relevant dependencies, test version, environment, command, time, exit status and required evidence. Reuse a confirmed pass only within the same prescribed stage and identical relevant inputs; invalidate on changes, stale evidence, failure or uncertainty. Never substitute a local result for required CI, a previous release for a new candidate, or pre-release results for fresh live verification. Allow required native CI, pre-push, staging and deterministic rebuild checks as configured; do not trigger extra manual copies.
+4. **Fail closed and conserve context.** Investigate specific failures, quarantine affected offers or fix the real blocker, rerun failed/invalidated checks, and hold the affected release until all mandatory checks pass. Use reasonable retries/backoff only for transient faults. Read applicable current policies once per unchanged context, retain full logs privately, report compact pass/fail/count/duration summaries and avoid repeatedly feeding unchanged inventories, captures, images or logs into the model. Resume the first incomplete or invalidated step after interruptions.
+5. **Publish, don't expand scope.** Do not perform unrelated sitewide audits, competitor/SEO research, Search Console investigations, old-product repairs, layout changes, new test development or performance projects before publishing a compliant routine batch. Keep every prescribed title/body, source/image, OCR/QR, privacy, duplicate, SEO/indexing, mobile/desktop, performance, checkout, redirect, build, and deployment check intact. Do not wait for Google indexing. Once pre-release gates pass, promptly commit/push/deploy through the authorized workflow and complete required live checks for the entire new batch, including catalog cards and purchase behavior. Report accurate discovered, verified, rejected, published and live-confirmed counts. Do not claim success without evidence.
+
 # CONTINUATION OF CURRENT ACTIVE WORK
 
 You are already executing the previously submitted instruction titled:
@@ -32,7 +42,7 @@ Do not treat these instructions as optional recommendations.
 
 Do not merely acknowledge this prompt.
 
-Continue implementing the necessary corrections immediately.
+Continue implementing the necessary corrections immediately when they are part of the requested operation or necessary to unblock an applicable mandatory release gate; otherwise follow the controlling routine-import scope above.
 
 ---
 
@@ -42,7 +52,7 @@ Continue implementing the necessary corrections immediately.
 
 Immediately stop publishing incomplete products.
 
-Audit the entire DigitalRacer.store catalog, including all previously imported products from ZeusX, GameBoost, Eldorado, PlayerAuctions and other authorized reseller sources.
+For a dedicated catalog-repair operation, audit the entire DigitalRacer.store catalog, including all previously imported products from ZeusX, GameBoost, Eldorado, PlayerAuctions and other authorized reseller sources. During routine imports, retain every existing applicable automated full-catalog gate without restarting this separate manual remediation audit.
 
 Identify and correct:
 
@@ -215,7 +225,7 @@ Where automated detection is uncertain, quarantine the product instead of riskin
 
 ## 7. Repair all previously published products
 
-Audit the entire existing catalog, not just the latest imported batch.
+For dedicated catalog-repair work, audit the entire existing catalog, not just the latest imported batch. Routine imports retain required full-catalog automated validation without launching a separate manual repair audit.
 
 Recover genuine original images and detailed product descriptions wherever available and authorized.
 
@@ -1069,7 +1079,7 @@ Google specifically recommends crawlable navigation, correct canonical URLs, hel
 
 All previously established policies remain mandatory.
 
-Execute repairs and SEO improvements in the following priority order. These priorities govern remediation work; they do not impose a blanket hold or prerequisite completion of unrelated sitewide improvements on requested bulk imports. Start requested bulk imports immediately and run them in parallel with remediation, subject to all applicable mandatory quality and release checks.
+Execute requested repairs and SEO improvements in the following priority order. These priorities govern separate remediation work; they do not impose a blanket hold or prerequisite completion of unrelated sitewide improvements on bulk imports. Start requested bulk imports immediately, subject to all applicable mandatory quality and release checks. Do not initiate unrelated remediation in the routine import task; use the controlling scope and timing rule above.
 
 ## P0 — Critical
 
@@ -1089,19 +1099,19 @@ Execute repairs and SEO improvements in the following priority order. These prio
 
 ## Requested bulk imports — Concurrent operational priority
 
-11. Continue requested bulk product imports immediately in verified batches while investigating and repairing catalog quality and SEO problems in parallel. Do not wait for completion of unrelated P0 or P1 repairs, sitewide audits, or Google indexing before importing and publishing compliant batches.
+11. Continue requested bulk product imports immediately in verified batches. Do not start or wait for unrelated P0 or P1 repairs, sitewide audits, or Google indexing before importing and publishing compliant batches; remediation is separate unless explicitly requested or necessary for a mandatory gate.
 
 Never prioritize product quantity over mandatory product quality, seller privacy, technical integrity, or SEO eligibility. Keep every existing mandatory quality gate, source verification, privacy review, deployment safeguard, and production verification requirement intact. Quarantine failing or unresolved products, and continue with other qualifying products and batches. When a required build, release, or production-safety check fails, resolve the failure before publishing the affected batch; never bypass or weaken a check.
 
 Do not wait for Google to finish indexing the entire catalog. If an applicable mandatory safeguard fails or the outgoing batch cannot be verified, hold the affected publication; unrelated unresolved work is not a blanket import pause.
 
-Implement all actionable improvements immediately rather than merely documenting recommendations or scheduling future work.
+Implement actionable improvements immediately when requested or necessary for the applicable mandatory release gate; do not add unrelated work to a routine import or schedule work without authorization.
 
 Preserve all existing seller privacy rules, original product descriptions, genuine product images, pricing rules, website design and checkout functionality.
 
 Save this execution priority permanently in the repository's AGENTS.md and operational workflow documentation.
 
-Report the implementation and verification status of every priority individually. Never claim that a requirement has been completed without supporting evidence.
+For a separately requested remediation or SEO operation, report the implementation and verification status of each relevant priority. For a routine import, report the concise verified release results and any genuine blockers. Never claim that a requirement has been completed without supporting evidence.
 
 ---
 
@@ -1177,7 +1187,7 @@ Use AGENTS.md to direct future sessions to the complete policy documentation and
 
 Implement automated regression tests that prove the established requirements cannot be silently bypassed.
 
-Continue remediation work until every feasible P0 and P1 requirement has been implemented, tested and appropriately verified. Carry out requested bulk imports concurrently under Part E; do not defer compliant batches solely because unrelated remediation remains open.
+Continue explicitly requested remediation work until the applicable feasible P0 and P1 requirements have been implemented, tested and appropriately verified. Carry out routine bulk imports under the controlling scope and Part E; do not start unrelated remediation in the import task or defer compliant batches solely because unrelated remediation remains open.
 
 Do not substitute another recommendations-only report for implementation.
 
