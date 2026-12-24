@@ -17,12 +17,14 @@
 </head><body class="dr-category-page">
 <header><nav aria-label="Main navigation"><a href="/">Digital Racer</a><a href="/catalog">Catalog</a><a href="%%PARENT_URL%%">%%PARENT_LABEL%%</a><a href="/contact/">Contact</a></nav></header>
 <main id="content" data-dr-static-feature-shopping="1"><p><a href="/">Home</a> / <a href="%%PARENT_URL%%">%%PARENT_LABEL%%</a> / %%FEATURE%%</p>
-<h1>%%HEADING%%</h1><form class="dr-feature-search" action="/catalog" method="get" role="search"><input type="hidden" name="category" value="%%CATEGORY%%"><label for="dr-feature-search">%%SEARCH_LABEL%%</label><div><input id="dr-feature-search" name="search" type="search" placeholder="%%SEARCH_PLACEHOLDER%%" required><button type="submit">Search</button></div></form><p>%%INTRO%%</p><p>%%ADVICE%% These matches use seller titles; verify actual cosmetics, current availability, linked login and publisher transfer restrictions on the individual product page.</p>
+<h1>%%HEADING%%</h1>
 <p>%%COUNT%% matching catalog listings · Page %%NUMBER%% of %%TOTAL%% · Original seller titles and listed USD prices</p>
 %%PAGINATION%%
 <div class="cards dr-shop-grid">%%CARDS%%</div>
 %%DIRECTORY%%
 %%PAGINATION%%
+<form class="dr-feature-search" action="/catalog" method="get" role="search"><input type="hidden" name="category" value="%%CATEGORY%%"><label for="dr-feature-search">%%SEARCH_LABEL%%</label><div><input id="dr-feature-search" name="search" type="search" placeholder="%%SEARCH_PLACEHOLDER%%" required><button type="submit">Search</button></div></form>
+<p>%%INTRO%%</p><p>%%ADVICE%% These matches use seller titles; verify actual cosmetics, current availability, linked login and publisher transfer restrictions on the individual product page.</p>
 %%FAQS%%
 <section class="dr-international-buyers" aria-labelledby="dr-international-title"><h2 id="dr-international-title">International buyers</h2><p>%%INTERNATIONAL%% <a href="/contact/">Contact Digital Racer</a>.</p></section>
 %%COLLECTIONS%%

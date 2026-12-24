@@ -175,7 +175,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -192,10 +192,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -232,13 +236,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -253,7 +259,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -306,7 +313,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/conqueror/">Conqueror</a> / <span>Lv83 | Collection 73 | Mythic Fashion V | Inferno Helmet…</span></div>
-    
+    <h1 class="main-title" id="prod-title">Lv83 | Collection 73 | Mythic Fashion V | Inferno Helmet | White Commander Set | Pharaoh 5-Star | Blood Raven 4-Star | S14 Conqueror | AKM Kill Counter</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -317,8 +324,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">Lv83 | Collection 73 | Mythic Fashion V | Inferno Helmet | White Commander Set | Pharaoh 5-Star | Blood Raven 4-Star | S14 Conqueror | AKM Kill Counter</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -330,19 +335,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap"><img src="/images/uploads/catalog-bundle-pubg-mobile-verified-lv83-collection-73-mythic-fashion-v-inferno-helmet-21c636bae859d6c0974f.webp" alt="Lv83 | Collection 73 | Mythic Fashion V | Inferno Helmet | White Commander Set | Pharaoh 5-Star | Blood Raven 4-Star | S14 Conqueror | AKM Kill Counter — image 1" role="button" tabindex="0" aria-label="Show Lv83 | Collection 73 | Mythic Fashion V | Inferno Helmet | White Commander Set | Pharaoh 5-Star | Blood Raven 4-Star | S14 Conqueror | AKM Kill Counter image 1" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb active" loading="lazy" decoding="async" onclick="changeMainImage(0)"><img src="/images/uploads/catalog-bundle-pubg-mobile-verified-lv83-collection-73-mythic-fashion-v-inferno-helmet-a7b77dd6d3153ec12302.webp" alt="Lv83 | Collection 73 | Mythic Fashion V | Inferno Helmet | White Commander Set | Pharaoh 5-Star | Blood Raven 4-Star | S14 Conqueror | AKM Kill Counter — image 2" role="button" tabindex="0" aria-label="Show Lv83 | Collection 73 | Mythic Fashion V | Inferno Helmet | White Commander Set | Pharaoh 5-Star | Blood Raven 4-Star | S14 Conqueror | AKM Kill Counter image 2" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(1)"><img src="/images/uploads/catalog-bundle-pubg-mobile-verified-lv83-collection-73-mythic-fashion-v-inferno-helmet-733a2faec6006b88566f.webp" alt="Lv83 | Collection 73 | Mythic Fashion V | Inferno Helmet | White Commander Set | Pharaoh 5-Star | Blood Raven 4-Star | S14 Conqueror | AKM Kill Counter — image 3" role="button" tabindex="0" aria-label="Show Lv83 | Collection 73 | Mythic Fashion V | Inferno Helmet | White Commander Set | Pharaoh 5-Star | Blood Raven 4-Star | S14 Conqueror | AKM Kill Counter image 3" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(2)"><img src="/images/uploads/catalog-bundle-pubg-mobile-verified-lv83-collection-73-mythic-fashion-v-inferno-helmet-423a1bd07bd2eeb0deda.webp" alt="Lv83 | Collection 73 | Mythic Fashion V | Inferno Helmet | White Commander Set | Pharaoh 5-Star | Blood Raven 4-Star | S14 Conqueror | AKM Kill Counter — image 4" role="button" tabindex="0" aria-label="Show Lv83 | Collection 73 | Mythic Fashion V | Inferno Helmet | White Commander Set | Pharaoh 5-Star | Blood Raven 4-Star | S14 Conqueror | AKM Kill Counter image 4" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(3)"><img src="/images/uploads/catalog-bundle-pubg-mobile-verified-lv83-collection-73-mythic-fashion-v-inferno-helmet-b247405f7d7932775d70.webp" alt="Lv83 | Collection 73 | Mythic Fashion V | Inferno Helmet | White Commander Set | Pharaoh 5-Star | Blood Raven 4-Star | S14 Conqueror | AKM Kill Counter — image 5" role="button" tabindex="0" aria-label="Show Lv83 | Collection 73 | Mythic Fashion V | Inferno Helmet | White Commander Set | Pharaoh 5-Star | Blood Raven 4-Star | S14 Conqueror | AKM Kill Counter image 5" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(4)"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">PERSONAL ASSISTANT ON, AKM KILL COUNTER, 83 ACCOUNT LEVEL, 151/300 MYTHICS FASTION, 73 COLLECTION, OLD CONQUER SEASON 14, INFERNO HELMET RARE, 6x LOBBIES OPENED, DEVIL HORN x ANGEL HALO, RED NOSE x EMOJI SET, CAPTAIN BONES TOP R, GODZILLA T-SHIRT WHITE, WHITE COMMADER SET, FAKE MUMMY SET, ALL FACES HAIRS BEARD
-XSUIT: PHARAOH X SUIT LVL 5, BLOOD RAVEN X SUIT LVL 4, ANUKHRA X SUIT LVL 1
-MYTHICS: WHITE COMMADER SET, CAPTION BONE TOP R, FAKE MUMMY SET, VAMPIRE SET, WHITE MUMMY SET, YELLOW MUMMY SET, HONORABLE WARRIOR SET, ENVOY OF DEATH DROP SET, ARMORED HUNTER SET, KILLING MACHINE SET, VIOLET HALO SET, MOON DANCER SET, WARRIOR OF RA SET, LADY OF BLOOD SET, GHILLIE DRAGON SET, LUCKY MASOT SET, LOBSTER AVENGER SET, NETHERBRINGER SET, GODZILLA COST x BURN SET, GOLDEN SANDS SET, MANY MORE SETS
-GUNS LAB TOTAL 80 GUNS LAB: M416 LIZARD LEVEL 7, M416 CALL WILD LEVEL 7, AKM DESERT FOSSIL LEVEL 7, AWM MAUVE AVENGER LEVEL 7, AKM GLACIER LEVEL 4, AKM GOLD PIRATE LEVEL 4, VECTOR GOLDEN LEVEL 4, AWM FIELD COMM LEVEL 4, GROZA FOREST LEVEL 5, M762 8-BIT UNI LEVEL 5, UMP EMP LEVEL 4, PP-19 BLAZING LEVEL 4, KAR98 KUKULKAN LEVEL 4, VECTOR MIDNIGHT LEVEL 4, M24 PHARAOH LEVEL 4, UZI ETHEREAL LEVEL 5, VSS CROW LEVEL 5, AKM JACK LAN LEVEL 4, M429 WINTER QUEEN LEVEL 4, UZI ROMANTIC LEVEL 4, AKM GHILLE DRAGON LEVEL 4, SCAR-L DROP BASS LEVEL 4, AWM GODZILLA LEVEL 4, DP-28 JADE DRAGON LEVEL 4, QBZ FATAL STRIKE LEVEL 4, M416 TECHNO CORE LEVEL 4, M762 DEADLY PRECISION LEVEL 4, MG3 SOARING DRAGON LEVEL 4, S12K ATOMIC TRIGGER LEVEL 4, OTHERS BASIC OR LEVEL 2 AND 3
-SPORT CARS: AEGIS LVL 4 UAZ, ANNIVERSARY CELE UAZ, SHARK DACIA, ANNIVERSARY CELE DACIA, GOLDEN SANDS BUGGY
-LOGINS INSTANT CHANGEBLE</div></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/conqueror/">Conqueror</a><a href="/shop/pubg-mobile-accounts/pharaoh/">Pharaoh</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -360,6 +352,18 @@ LOGINS INSTANT CHANGEBLE</div></div>
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><div data-reseller-body style="white-space:pre-wrap">PERSONAL ASSISTANT ON, AKM KILL COUNTER, 83 ACCOUNT LEVEL, 151/300 MYTHICS FASTION, 73 COLLECTION, OLD CONQUER SEASON 14, INFERNO HELMET RARE, 6x LOBBIES OPENED, DEVIL HORN x ANGEL HALO, RED NOSE x EMOJI SET, CAPTAIN BONES TOP R, GODZILLA T-SHIRT WHITE, WHITE COMMADER SET, FAKE MUMMY SET, ALL FACES HAIRS BEARD
+XSUIT: PHARAOH X SUIT LVL 5, BLOOD RAVEN X SUIT LVL 4, ANUKHRA X SUIT LVL 1
+MYTHICS: WHITE COMMADER SET, CAPTION BONE TOP R, FAKE MUMMY SET, VAMPIRE SET, WHITE MUMMY SET, YELLOW MUMMY SET, HONORABLE WARRIOR SET, ENVOY OF DEATH DROP SET, ARMORED HUNTER SET, KILLING MACHINE SET, VIOLET HALO SET, MOON DANCER SET, WARRIOR OF RA SET, LADY OF BLOOD SET, GHILLIE DRAGON SET, LUCKY MASOT SET, LOBSTER AVENGER SET, NETHERBRINGER SET, GODZILLA COST x BURN SET, GOLDEN SANDS SET, MANY MORE SETS
+GUNS LAB TOTAL 80 GUNS LAB: M416 LIZARD LEVEL 7, M416 CALL WILD LEVEL 7, AKM DESERT FOSSIL LEVEL 7, AWM MAUVE AVENGER LEVEL 7, AKM GLACIER LEVEL 4, AKM GOLD PIRATE LEVEL 4, VECTOR GOLDEN LEVEL 4, AWM FIELD COMM LEVEL 4, GROZA FOREST LEVEL 5, M762 8-BIT UNI LEVEL 5, UMP EMP LEVEL 4, PP-19 BLAZING LEVEL 4, KAR98 KUKULKAN LEVEL 4, VECTOR MIDNIGHT LEVEL 4, M24 PHARAOH LEVEL 4, UZI ETHEREAL LEVEL 5, VSS CROW LEVEL 5, AKM JACK LAN LEVEL 4, M429 WINTER QUEEN LEVEL 4, UZI ROMANTIC LEVEL 4, AKM GHILLE DRAGON LEVEL 4, SCAR-L DROP BASS LEVEL 4, AWM GODZILLA LEVEL 4, DP-28 JADE DRAGON LEVEL 4, QBZ FATAL STRIKE LEVEL 4, M416 TECHNO CORE LEVEL 4, M762 DEADLY PRECISION LEVEL 4, MG3 SOARING DRAGON LEVEL 4, S12K ATOMIC TRIGGER LEVEL 4, OTHERS BASIC OR LEVEL 2 AND 3
+SPORT CARS: AEGIS LVL 4 UAZ, ANNIVERSARY CELE UAZ, SHARK DACIA, ANNIVERSARY CELE DACIA, GOLDEN SANDS BUGGY
+LOGINS INSTANT CHANGEBLE</div></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/conqueror/">Conqueror</a><a href="/shop/pubg-mobile-accounts/pharaoh/">Pharaoh</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

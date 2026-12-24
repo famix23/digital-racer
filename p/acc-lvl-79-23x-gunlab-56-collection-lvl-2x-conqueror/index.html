@@ -173,7 +173,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -190,10 +190,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -230,13 +234,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -251,7 +257,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -304,7 +311,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/conqueror/">Conqueror</a> / <span>ACC LVL 79 23x GUNLAB 56 COLLECTION LVL 2x CONQUEROR</span></div>
-    
+    <h1 class="main-title" id="prod-title">ACC LVL 79 🏆 23x GUNLAB 👑 56 COLLECTION LVL ⭐ 2x CONQUEROR 🔥</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -315,8 +322,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">ACC LVL 79 🏆 23x GUNLAB 👑 56 COLLECTION LVL ⭐ 2x CONQUEROR 🔥</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -328,14 +333,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap"><img src="/images/uploads/digitalracer-accounts-only-eld-d781e0ba-3f85-4737-ce1c-08deeedc2e8b-20261123d-03.png" alt="ACC LVL 79 🏆 23x GUNLAB 👑 56 COLLECTION LVL ⭐ 2x CONQUEROR 🔥 — image 1" role="button" tabindex="0" aria-label="Show ACC LVL 79 🏆 23x GUNLAB 👑 56 COLLECTION LVL ⭐ 2x CONQUEROR 🔥 image 1" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb active" loading="lazy" decoding="async" onclick="changeMainImage(0)"><img src="/images/uploads/digitalracer-accounts-only-eld-d781e0ba-3f85-4737-ce1c-08deeedc2e8b-20261123d-04.png" alt="ACC LVL 79 🏆 23x GUNLAB 👑 56 COLLECTION LVL ⭐ 2x CONQUEROR 🔥 — image 2" role="button" tabindex="0" aria-label="Show ACC LVL 79 🏆 23x GUNLAB 👑 56 COLLECTION LVL ⭐ 2x CONQUEROR 🔥 image 2" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(1)"><img src="/images/uploads/digitalracer-accounts-only-eld-d781e0ba-3f85-4737-ce1c-08deeedc2e8b-20261123d-05.png" alt="ACC LVL 79 🏆 23x GUNLAB 👑 56 COLLECTION LVL ⭐ 2x CONQUEROR 🔥 — image 3" role="button" tabindex="0" aria-label="Show ACC LVL 79 🏆 23x GUNLAB 👑 56 COLLECTION LVL ⭐ 2x CONQUEROR 🔥 image 3" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(2)"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔐 LOGINS ✨</p><p>📧 EMAIL</p><p>📱 NUMBER</p><p>🎮 ACCOUNT LVL 79</p><p>💥 POPULARITY: 664.44K (LVL 4)</p><p>✨ EXCLUSIVES  ✨</p><p>👑 2x CONQUEROR</p><p>👑 56x COLLECTION LVL</p><p>👑 74x MYTHICS</p><p>👑 23x GUNLAB</p><p>👑 SUPAR SAIYAN GOKU CHARACTER</p><p>👑 6x KILL MSG</p><p>👑 NIGHT PHANTASMA SET (MYTHIC)</p><p>👑 GALADRIA HELMET (MYTHIC)</p><p>👑 NIGHT PHANTASMA UAZ (LVL 1)</p><p>👑 DAWN ACADEMY PONY</p><p>👑 AUSTERE GOLD BACKPACK</p><p>👑 23x SEASON MAXED</p><p>👑 3 CHARACTER UNLOCKED</p><p>✨ COSMETICS  ✨</p><p>🧥 42X MYTHIC OUTFITS</p><p>🕺 33X MYTHIC EMOTES</p><p>🎟 23X ROYAL PASS MAXED</p><p>🛸 06X LANDING HOVERBOARDS</p><p>🔫 191X GUN SKINS</p><p>✨ GEAR &amp; ACCESSORIES ✨</p><p>🔥 01X MYTHIC EMBLEM</p><p>🔥 21X MYTHIC EMBLEM FRAGMENTS</p><p>🔥 03X MODIFICATION MATERIAL PEICE</p><p>🔥 02X SPECIAL MODIFICATION MATERIAL PEICE</p><p>🔥 02X ENGINE CORE</p><p>🔥 48X STAR FRAGMENTS</p><p>🔥 150X CHARACTER VOUCHERS</p><p>✨23X GUNLAB | STACKED ✨</p><p>🔫 THE SEVEN SEAS-M24 (LVL 4)- KILL MSG</p><p>🔫 8-BIT UNICORN-M762 (LVL 4)-KILL MSG</p><p>🔫 SOARING DRAGON-MG3 (LVL 4)-KILL MSG</p><p>🔫 MARINE EVOLUTION-UMP45 (MAX)- KILL MSG</p><p>🔫 PANTHERA PRIME-DBS (MAX)- KILL MSG</p><p>🔫 BURNING GODZILLA-TOMAHAWK (MAX)- KILL MSG</p><p>🔫 OPERATION TOMORROW-SCAR-L (LVL 2)</p><p>🔫 FOREST RAIDER-GROZA (LVL 2)</p><p>🔫 ATOMIC TRIGGER-S12K (LVL 2)</p><p>🔫 ICICLE-MINI14 (LVL 1)</p><p>AND MORE...</p><p>✨ROYAL PASS ✨</p><p>📜 M11 - A19  (23 MAXED)</p><p>✨ RARE SETS  ✨</p><p>🧥 NIGHT PHANTASMA SET</p><p>🧥 SON GOKU CHARACTER SET</p><p>🧥 DRAGONFLAME BERSERKER SET</p><p>🧥 AUREATE SPLENDOR SET</p><p>🧥 PUPPET AGENT SET</p><p>🧥 ROYAL AURUM SET</p><p>🧥 HIGH ELF SET</p><p>🧥 BURNING GODZILLA SET</p><p>🧥 CHROMESHARK SHREDDER SET</p><p>🧥 SERENE RAPTURE SET</p><p>🧥 DREAD DOC SET</p><p>MANY MORE..</p><p>✨ VEHICLES  ✨</p><p>🛻 NIGHT PHANTASMA UAZ (LVL 1)</p><p>🛻 MOUSE TRAP UAZ</p><p>🚗 SOARING EAGLE DACIA</p><p>🚗 GOLDEN JAWS DACIA</p><p>🏍 ROMANTIC BIKE</p><p>🏎 GOLDEN WINGS BUGGY</p><p>🏎 RUSHSHARK BUGGY</p><p>🏎 JADE PALACE BUGGY</p><p>🏎 PRECISION CARVER BUGGY</p><p>🚌 SCRAGGLE PLUSH BUS</p><p>🚘 02X UAZ SKINS</p><p>🚖 02X DACIA SKINS</p><p>🏍 05X BIKE SKINS</p><p>🏎 07X BUGGY SKIN</p><p>⛵ 03X BOAT</p><p>🚌 04X OTHERS SKINS</p><p>Buy now on whatsapp number +923454342911</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/conqueror/">Conqueror</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -353,6 +350,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔐 LOGINS ✨</p><p>📧 EMAIL</p><p>📱 NUMBER</p><p>🎮 ACCOUNT LVL 79</p><p>💥 POPULARITY: 664.44K (LVL 4)</p><p>✨ EXCLUSIVES  ✨</p><p>👑 2x CONQUEROR</p><p>👑 56x COLLECTION LVL</p><p>👑 74x MYTHICS</p><p>👑 23x GUNLAB</p><p>👑 SUPAR SAIYAN GOKU CHARACTER</p><p>👑 6x KILL MSG</p><p>👑 NIGHT PHANTASMA SET (MYTHIC)</p><p>👑 GALADRIA HELMET (MYTHIC)</p><p>👑 NIGHT PHANTASMA UAZ (LVL 1)</p><p>👑 DAWN ACADEMY PONY</p><p>👑 AUSTERE GOLD BACKPACK</p><p>👑 23x SEASON MAXED</p><p>👑 3 CHARACTER UNLOCKED</p><p>✨ COSMETICS  ✨</p><p>🧥 42X MYTHIC OUTFITS</p><p>🕺 33X MYTHIC EMOTES</p><p>🎟 23X ROYAL PASS MAXED</p><p>🛸 06X LANDING HOVERBOARDS</p><p>🔫 191X GUN SKINS</p><p>✨ GEAR &amp; ACCESSORIES ✨</p><p>🔥 01X MYTHIC EMBLEM</p><p>🔥 21X MYTHIC EMBLEM FRAGMENTS</p><p>🔥 03X MODIFICATION MATERIAL PEICE</p><p>🔥 02X SPECIAL MODIFICATION MATERIAL PEICE</p><p>🔥 02X ENGINE CORE</p><p>🔥 48X STAR FRAGMENTS</p><p>🔥 150X CHARACTER VOUCHERS</p><p>✨23X GUNLAB | STACKED ✨</p><p>🔫 THE SEVEN SEAS-M24 (LVL 4)- KILL MSG</p><p>🔫 8-BIT UNICORN-M762 (LVL 4)-KILL MSG</p><p>🔫 SOARING DRAGON-MG3 (LVL 4)-KILL MSG</p><p>🔫 MARINE EVOLUTION-UMP45 (MAX)- KILL MSG</p><p>🔫 PANTHERA PRIME-DBS (MAX)- KILL MSG</p><p>🔫 BURNING GODZILLA-TOMAHAWK (MAX)- KILL MSG</p><p>🔫 OPERATION TOMORROW-SCAR-L (LVL 2)</p><p>🔫 FOREST RAIDER-GROZA (LVL 2)</p><p>🔫 ATOMIC TRIGGER-S12K (LVL 2)</p><p>🔫 ICICLE-MINI14 (LVL 1)</p><p>AND MORE...</p><p>✨ROYAL PASS ✨</p><p>📜 M11 - A19  (23 MAXED)</p><p>✨ RARE SETS  ✨</p><p>🧥 NIGHT PHANTASMA SET</p><p>🧥 SON GOKU CHARACTER SET</p><p>🧥 DRAGONFLAME BERSERKER SET</p><p>🧥 AUREATE SPLENDOR SET</p><p>🧥 PUPPET AGENT SET</p><p>🧥 ROYAL AURUM SET</p><p>🧥 HIGH ELF SET</p><p>🧥 BURNING GODZILLA SET</p><p>🧥 CHROMESHARK SHREDDER SET</p><p>🧥 SERENE RAPTURE SET</p><p>🧥 DREAD DOC SET</p><p>MANY MORE..</p><p>✨ VEHICLES  ✨</p><p>🛻 NIGHT PHANTASMA UAZ (LVL 1)</p><p>🛻 MOUSE TRAP UAZ</p><p>🚗 SOARING EAGLE DACIA</p><p>🚗 GOLDEN JAWS DACIA</p><p>🏍 ROMANTIC BIKE</p><p>🏎 GOLDEN WINGS BUGGY</p><p>🏎 RUSHSHARK BUGGY</p><p>🏎 JADE PALACE BUGGY</p><p>🏎 PRECISION CARVER BUGGY</p><p>🚌 SCRAGGLE PLUSH BUS</p><p>🚘 02X UAZ SKINS</p><p>🚖 02X DACIA SKINS</p><p>🏍 05X BIKE SKINS</p><p>🏎 07X BUGGY SKIN</p><p>⛵ 03X BOAT</p><p>🚌 04X OTHERS SKINS</p><p>Buy now on whatsapp number +923454342911</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/conqueror/">Conqueror</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

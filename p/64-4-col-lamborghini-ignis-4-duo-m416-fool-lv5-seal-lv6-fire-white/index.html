@@ -172,7 +172,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -189,10 +189,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -229,13 +233,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -250,7 +256,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -303,7 +310,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/mummy/">Mummy</a> / <span>64.4+ COL LAMBORGHINI IGNIS 4 DUO M416 FOOL LV5+SEAL LV6…</span></div>
-    
+    <h1 class="main-title" id="prod-title">64.4+ COL 📈 LAMBORGHINI 🏎️ IGNIS 4⭐ 👑 DUO M416 FOOL LV5+SEAL LV6 🔫 FIRE+WHITE MUMMY 🏺 ULTIMATE 🌟 20 GUNLAB 💥 12 KILL MSG ☠️ S5 PONY 🐴 MYTHIC LOBBY 🏰</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -314,8 +321,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">64.4+ COL 📈 LAMBORGHINI 🏎️ IGNIS 4⭐ 👑 DUO M416 FOOL LV5+SEAL LV6 🔫 FIRE+WHITE MUMMY 🏺 ULTIMATE 🌟 20 GUNLAB 💥 12 KILL MSG ☠️ S5 PONY 🐴 MYTHIC LOBBY 🏰</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -327,14 +332,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap"><img src="/images/uploads/digitalracer-accounts-only-eld-510af2b2-b906-418f-7f2a-08df422a6afa-20261126-01.jpg" alt="64.4+ COL 📈 LAMBORGHINI 🏎️ IGNIS 4⭐ 👑 DUO M416 FOOL LV5+SEAL LV6 🔫 FIRE+WHITE MUMMY 🏺 ULTIMATE 🌟 20 GUNLAB 💥 12 KILL MSG ☠️ S5 PONY 🐴 MYTHIC LOBBY 🏰 — image 1" role="button" tabindex="0" aria-label="Show 64.4+ COL 📈 LAMBORGHINI 🏎️ IGNIS 4⭐ 👑 DUO M416 FOOL LV5+SEAL LV6 🔫 FIRE+WHITE MUMMY 🏺 ULTIMATE 🌟 20 GUNLAB 💥 12 KILL MSG ☠️ S5 PONY 🐴 MYTHIC LOBBY 🏰 image 1" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb active" loading="lazy" decoding="async" onclick="changeMainImage(0)"><img src="/images/uploads/digitalracer-accounts-only-eld-510af2b2-b906-418f-7f2a-08df422a6afa-20261126-02.jpg" alt="64.4+ COL 📈 LAMBORGHINI 🏎️ IGNIS 4⭐ 👑 DUO M416 FOOL LV5+SEAL LV6 🔫 FIRE+WHITE MUMMY 🏺 ULTIMATE 🌟 20 GUNLAB 💥 12 KILL MSG ☠️ S5 PONY 🐴 MYTHIC LOBBY 🏰 — image 2" role="button" tabindex="0" aria-label="Show 64.4+ COL 📈 LAMBORGHINI 🏎️ IGNIS 4⭐ 👑 DUO M416 FOOL LV5+SEAL LV6 🔫 FIRE+WHITE MUMMY 🏺 ULTIMATE 🌟 20 GUNLAB 💥 12 KILL MSG ☠️ S5 PONY 🐴 MYTHIC LOBBY 🏰 image 2" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(1)"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>✨ EXCLUSIVE PUBG MOBILE (GLOBAL) ACCOUNT FOR SALE</p><p>✅ FULL ACCESS 📥 EMAIL AVAILABLE ♻️ ALL CHANGEABLE</p><p>🎮 ACCOUNT LVL 76</p><p>💥 POPULARITY: 503.34K (LVL 4)</p><p>✨ EXCLUSIVES  ✨</p><p>👑 64.4 COLLECTION LEVEL</p><p>👑 X-SUIT KILL MSG ACC</p><p>👑 2 M416 (FOOL X SEALED)</p><p>👑 3 X-SUITS</p><p>👑 IGNIS X-SUIT (⭐⭐⭐⭐)</p><p>👑 LAMBORGHINI INVENCIBLE SPORT CAR</p><p>👑 1 ULTIMATE</p><p>👑 WHITE MUMMY SET</p><p>👑 GUARDIAN OF NORTH SET X EMOTE</p><p>👑 MASKED PSYCHIC SET</p><p>👑 BLACK RACECAR SET</p><p>👑 URBAN WALKER TOP</p><p>👑 SEASON 5 PONY HAIR</p><p>👑 PUBLING MYTHIC HELMET</p><p>👑 IGNIS MYTHIC BACKPACK</p><p>👑 1X MYTHIC LOBBY</p><p>🏎️  SUPER / RARE CARS SKINS</p><ul><li>LAMBORGHINI INVENCIBLE SPORT CAR</li></ul><p>👗 X-SUIT (3X)</p><ul><li>IGNIS (⭐⭐⭐⭐)</li><li>AVALANCHE (⭐⭐)</li><li>GALADRIA (⭐)</li></ul><p>👑 ULTIMATES  (1X)</p><ul><li>INFERNO FRIEND</li></ul><p>🔫 20X GUNLAB SKINS</p><p>🎒 02X MYTHIC BACKPACK</p><p>👗 75X MYTHIC OUTFITS</p><p>💃 67X MYTHIC EMOTES</p><p>💀 12X KILL MSG</p><p>💣  GRENADES</p><ul><li>03X KILL MSGS</li></ul><p>🔥 MOLOTOVS</p><ul><li>01X KILL MSGS</li></ul><p>COMPANIONS:</p><p>🦁 LION</p><p>🐷 ZANMANG LOOP</p><p>✨ 20X GUNLAB ✨</p><p>🔫 M416 SEALED NETHER (LVL 6)-(KILL MSG) -(FINAL FORM)</p><p>🔫 MK14 GILDED GALAXY (MAXX)-(KILL MSG) -(FINAL FORM)</p><p>🔫 M416 THE FOOL (LVL 5)-(KILL MSG) -(FINAL FORM)</p><p>→(LVL 4) - KILL MSG</p><p>🔫 UMP RAINBOW STINGER</p><p>→ (MAXX) - KILL MSG</p><p>🔫 UMP MARINE EVOLUTION</p><p>🔫 DBS PANTHERA PRIME</p><p>🔫 AMR SCORCHING (LVL 3)-ADVANCE FORM</p><p>🔫 SPYXFAMILY YOR (LVL 2)</p><p>MANY MORE AT LV...1</p><p>✨ ROYAL PASS MAXED ✨ S15 TO A9 MAXXX</p><p>✨ EXTRA MYTHICS ✨</p><p>👕 WHITE MUMMY</p><p>👕 THE GLACIER</p><p>👕 GUARDIAN OF NORTH</p><p>👕 FRIEND HUNTRESS</p><p>👕 MASKED PSYCHIC</p><p>👕 DARK ASSASSIN</p><p>👕 RED COMMANDER</p><p>👕 BLACK RACECAR</p><p>👕 FLOWER QUEEN</p><p>👕 CANDLE GUARDIAN</p><p>👕 FABLED HERO</p><p>👕 SON GOKU</p><p>👕 ULTIMATE GOHAN</p><p>👕 SUAVE ROYAL</p><p>👕 FELINE FIGHTER</p><p>👕 BULMA CHARACTER</p><p>👕 NIGHT PHANTASMA</p><p>👕 SPYXFAMILY THORN</p><p>👕 .. MANY MORE MYHTIC RARE SUITS</p><p>✨ CAR SKINS ✨</p><p>🚘 04X UAZ SKINS</p><p>‎🚖 05X DACIA SKINS</p><p>‎🏍️ 08X BIKE SKINS</p><p>‎🏎️ 08X BUGGY SKIN</p><p>‎🚤 03X BOAT SKINS</p><p>‎🚌 07X OTHERS SKINS</p><p>✨ OTHER ✨</p><p>📅 33X ROOM CARD (7 DAY)</p><p>📅 81X ROOM CARD (1 DAY)</p><p>Buy now on whatsapp number +923454342911</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/mummy/">Mummy</a><a href="/shop/pubg-mobile-accounts/m416-fool/">M416 Fool</a><a href="/shop/pubg-mobile-accounts/sports-car/">Sports Car</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -352,6 +349,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>✨ EXCLUSIVE PUBG MOBILE (GLOBAL) ACCOUNT FOR SALE</p><p>✅ FULL ACCESS 📥 EMAIL AVAILABLE ♻️ ALL CHANGEABLE</p><p>🎮 ACCOUNT LVL 76</p><p>💥 POPULARITY: 503.34K (LVL 4)</p><p>✨ EXCLUSIVES  ✨</p><p>👑 64.4 COLLECTION LEVEL</p><p>👑 X-SUIT KILL MSG ACC</p><p>👑 2 M416 (FOOL X SEALED)</p><p>👑 3 X-SUITS</p><p>👑 IGNIS X-SUIT (⭐⭐⭐⭐)</p><p>👑 LAMBORGHINI INVENCIBLE SPORT CAR</p><p>👑 1 ULTIMATE</p><p>👑 WHITE MUMMY SET</p><p>👑 GUARDIAN OF NORTH SET X EMOTE</p><p>👑 MASKED PSYCHIC SET</p><p>👑 BLACK RACECAR SET</p><p>👑 URBAN WALKER TOP</p><p>👑 SEASON 5 PONY HAIR</p><p>👑 PUBLING MYTHIC HELMET</p><p>👑 IGNIS MYTHIC BACKPACK</p><p>👑 1X MYTHIC LOBBY</p><p>🏎️  SUPER / RARE CARS SKINS</p><ul><li>LAMBORGHINI INVENCIBLE SPORT CAR</li></ul><p>👗 X-SUIT (3X)</p><ul><li>IGNIS (⭐⭐⭐⭐)</li><li>AVALANCHE (⭐⭐)</li><li>GALADRIA (⭐)</li></ul><p>👑 ULTIMATES  (1X)</p><ul><li>INFERNO FRIEND</li></ul><p>🔫 20X GUNLAB SKINS</p><p>🎒 02X MYTHIC BACKPACK</p><p>👗 75X MYTHIC OUTFITS</p><p>💃 67X MYTHIC EMOTES</p><p>💀 12X KILL MSG</p><p>💣  GRENADES</p><ul><li>03X KILL MSGS</li></ul><p>🔥 MOLOTOVS</p><ul><li>01X KILL MSGS</li></ul><p>COMPANIONS:</p><p>🦁 LION</p><p>🐷 ZANMANG LOOP</p><p>✨ 20X GUNLAB ✨</p><p>🔫 M416 SEALED NETHER (LVL 6)-(KILL MSG) -(FINAL FORM)</p><p>🔫 MK14 GILDED GALAXY (MAXX)-(KILL MSG) -(FINAL FORM)</p><p>🔫 M416 THE FOOL (LVL 5)-(KILL MSG) -(FINAL FORM)</p><p>→(LVL 4) - KILL MSG</p><p>🔫 UMP RAINBOW STINGER</p><p>→ (MAXX) - KILL MSG</p><p>🔫 UMP MARINE EVOLUTION</p><p>🔫 DBS PANTHERA PRIME</p><p>🔫 AMR SCORCHING (LVL 3)-ADVANCE FORM</p><p>🔫 SPYXFAMILY YOR (LVL 2)</p><p>MANY MORE AT LV...1</p><p>✨ ROYAL PASS MAXED ✨ S15 TO A9 MAXXX</p><p>✨ EXTRA MYTHICS ✨</p><p>👕 WHITE MUMMY</p><p>👕 THE GLACIER</p><p>👕 GUARDIAN OF NORTH</p><p>👕 FRIEND HUNTRESS</p><p>👕 MASKED PSYCHIC</p><p>👕 DARK ASSASSIN</p><p>👕 RED COMMANDER</p><p>👕 BLACK RACECAR</p><p>👕 FLOWER QUEEN</p><p>👕 CANDLE GUARDIAN</p><p>👕 FABLED HERO</p><p>👕 SON GOKU</p><p>👕 ULTIMATE GOHAN</p><p>👕 SUAVE ROYAL</p><p>👕 FELINE FIGHTER</p><p>👕 BULMA CHARACTER</p><p>👕 NIGHT PHANTASMA</p><p>👕 SPYXFAMILY THORN</p><p>👕 .. MANY MORE MYHTIC RARE SUITS</p><p>✨ CAR SKINS ✨</p><p>🚘 04X UAZ SKINS</p><p>‎🚖 05X DACIA SKINS</p><p>‎🏍️ 08X BIKE SKINS</p><p>‎🏎️ 08X BUGGY SKIN</p><p>‎🚤 03X BOAT SKINS</p><p>‎🚌 07X OTHERS SKINS</p><p>✨ OTHER ✨</p><p>📅 33X ROOM CARD (7 DAY)</p><p>📅 81X ROOM CARD (1 DAY)</p><p>Buy now on whatsapp number +923454342911</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/mummy/">Mummy</a><a href="/shop/pubg-mobile-accounts/m416-fool/">M416 Fool</a><a href="/shop/pubg-mobile-accounts/sports-car/">Sports Car</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

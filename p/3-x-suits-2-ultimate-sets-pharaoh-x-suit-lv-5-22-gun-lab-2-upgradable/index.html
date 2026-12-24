@@ -174,7 +174,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -191,10 +191,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -231,13 +235,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -252,7 +258,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -305,7 +312,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a> / <span>3 X-SUITS + 2 ULTIMATE SETS | Pharaoh X-Suit Lv 5 | 22+…</span></div>
-    
+    <h1 class="main-title" id="prod-title">3 X-SUITS + 2 ULTIMATE SETS | Pharaoh X-Suit Lv 5 | 22+ GUN LAB | 2 UPGRADABLE CARS | 3 COMPANIONS | 650+ OUTFITS | 175+ GUNS | Android &amp; iOS</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -316,8 +323,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">3 X-SUITS + 2 ULTIMATE SETS | Pharaoh X-Suit Lv 5 | 22+ GUN LAB | 2 UPGRADABLE CARS | 3 COMPANIONS | 650+ OUTFITS | 175+ GUNS | Android &amp; iOS</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -329,14 +334,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap"><img src="/images/uploads/digitalracer-account-298731018-01.jpeg" alt="3 X-SUITS + 2 ULTIMATE SETS | Pharaoh X-Suit Lv 5 | 22+ GUN LAB | 2 UPGRADABLE CARS | 3 COMPANIONS | 650+ OUTFITS | 175+ GUNS | Android &amp; iOS — image 1" role="button" tabindex="0" aria-label="Show 3 X-SUITS + 2 ULTIMATE SETS | Pharaoh X-Suit Lv 5 | 22+ GUN LAB | 2 UPGRADABLE CARS | 3 COMPANIONS | 650+ OUTFITS | 175+ GUNS | Android &amp; iOS image 1" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb active" loading="lazy" decoding="async" onclick="changeMainImage(0)"><img src="/images/uploads/digitalracer-account-298731018-02.jpeg" alt="3 X-SUITS + 2 ULTIMATE SETS | Pharaoh X-Suit Lv 5 | 22+ GUN LAB | 2 UPGRADABLE CARS | 3 COMPANIONS | 650+ OUTFITS | 175+ GUNS | Android &amp; iOS — image 2" role="button" tabindex="0" aria-label="Show 3 X-SUITS + 2 ULTIMATE SETS | Pharaoh X-Suit Lv 5 | 22+ GUN LAB | 2 UPGRADABLE CARS | 3 COMPANIONS | 650+ OUTFITS | 175+ GUNS | Android &amp; iOS image 2" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(1)"><img src="/images/uploads/digitalracer-account-298731018-03.jpeg" alt="3 X-SUITS + 2 ULTIMATE SETS | Pharaoh X-Suit Lv 5 | 22+ GUN LAB | 2 UPGRADABLE CARS | 3 COMPANIONS | 650+ OUTFITS | 175+ GUNS | Android &amp; iOS — image 3" role="button" tabindex="0" aria-label="Show 3 X-SUITS + 2 ULTIMATE SETS | Pharaoh X-Suit Lv 5 | 22+ GUN LAB | 2 UPGRADABLE CARS | 3 COMPANIONS | 650+ OUTFITS | 175+ GUNS | Android &amp; iOS image 3" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(2)"><img src="/images/uploads/digitalracer-account-298731018-04.jpeg" alt="3 X-SUITS + 2 ULTIMATE SETS | Pharaoh X-Suit Lv 5 | 22+ GUN LAB | 2 UPGRADABLE CARS | 3 COMPANIONS | 650+ OUTFITS | 175+ GUNS | Android &amp; iOS — image 4" role="button" tabindex="0" aria-label="Show 3 X-SUITS + 2 ULTIMATE SETS | Pharaoh X-Suit Lv 5 | 22+ GUN LAB | 2 UPGRADABLE CARS | 3 COMPANIONS | 650+ OUTFITS | 175+ GUNS | Android &amp; iOS image 4" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(3)"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 ACCOUNT DETAILS 🔥</p><p>Device: Android &amp; iOS</p><p>💵190+ UC AVAILABLE💵</p><p>ROYAL PASS</p><p>M7, M12,M17, A1, A2, A3, A4, A5, A6, A7, A8, A12, A15, A16 [All Max]</p><p>3 X-SUITS</p><p>✦</p><p>Golden Pharaoh X-Suit (5-Star)</p><p>✦</p><p>Anukhra X-Suit (2-Star)</p><p>✦</p><p>Iridescence X-Suit (1-Star)</p><p>2 ULTIMATE SETS</p><p>✦</p><p>Foxy Flare Set</p><p>✦</p><p>Cryonix Wraith Set</p><p>3 COMPANIONS</p><p>✦</p><p>Buddy Spirit Kitty</p><p>✦</p><p>Leopard Buddy</p><p>✦</p><p>Kitten</p><p>RARE OUTFITS</p><p>✦</p><p>Invader Set</p><p>✦</p><p>Fiend Huntress Set</p><p>✦</p><p>Gunslinger Set</p><p>✦</p><p>Illumispark Set</p><p>✦</p><p>Whiteout Apex Set</p><p>✦</p><p>Seraphic Diva Set</p><p>COLLECTIONS</p><p>✦</p><p>PHARAOH&#x27;S REGALIA</p><p>Backpack</p><p>✦</p><p>DEATHKNELL SHROUD</p><p>Backpack</p><p>✦</p><p>FOXY FLARE COVER</p><p>Ultimate</p><p>✦</p><p>CRYONIX WRAITH MASK</p><p>Ultimate</p><p>UPGRADABLE GUNS</p><p>✦</p><p>Void Souleater - UMP45 (Lv. 7)</p><p>✦</p><p>Decisive Day - AKM (Lv. 5)</p><p>✦</p><p>Nautical Warrior - DP-28 (Lv. 4)</p><p>✦</p><p>8-bit Unicorn - M762 (Lv. 4)</p><p>✦</p><p>Marine Evolution - UMP45 (Lv. 3)</p><p>✦</p><p>Nightscape Gladiator - PP-19 Bizon (Lv. 3)</p><p>✦</p><p>Glacier Hammer - UZI (Lv. 3)</p><p>✦</p><p>Drakonbane Remnant - Machete (Lv. 2)</p><p>✦</p><p>Frostbite Fang - Kar98K (Lv. 1)</p><p>✦</p><p>Mageblaze - SLR (Lv. 1)</p><p>✦</p><p>Panthera Prime - DBS (Lv. 1)</p><p>✦</p><p>Lilac Finesse - Thompson SMG (Lv. 1)</p><p>✦</p><p>Seadream Melody - SLR (Lv. 1)</p><p>✦</p><p>Patchmetal Bunny - Mk47 (Lv. 1)</p><p>✦</p><p>Chow Blaster - SCAR-L (Lv. 1)</p><p>✦</p><p>Candied Haunter - MP7 (Lv. 1)</p><p>✦</p><p>Winter Patrol - VSS (Lv. 1)</p><p>✦</p><p>Rustborn Strider - NS2000 (Lv. 1)</p><p>✦</p><p>Absolute Zero - Vector (Lv. 1)</p><p>✦</p><p>Icy Lure - QBZ (Lv. 1)</p><p>✦</p><p>Circus of Screams - Crossbow (Lv. 1)</p><p>✦</p><p>Faerie Luster - Pan (Lv. 1)</p><p>SUPER CARS</p><p>✦</p><p>Boldline Cruiser - UAZ (Lv. 1)</p><p>✦</p><p>Duneshine - Dacia (Lv. 1)</p><p>✦</p><p>Seasonal Delicacies - UAZ</p><p>✦</p><p>+ MORE VEHICLES</p><p>GLIDERS</p><p>✦</p><p>Lightborne Wings</p><p>✦</p><p>Nether Voyage</p><p>✦</p><p>Celestium Vanguard</p><p>✦</p><p>Sacred Scarab</p><p>✦</p><p>Cycle (2,3,4,5,6)</p><p>INVENTORY</p><p>✦</p><p>OUTFIT</p><p>650+</p><p>✦</p><p>GUN SKIN</p><p>175+ [22 GUN LAB]</p><p>✦</p><p>CAR</p><p>21+ [2 UPGRADABLE]</p><p>✦</p><p>GRENADE</p><p>35+</p><p>✦</p><p>EMOTE</p><p>129+ [Rare Mythic Emotes]</p><p>✦</p><p>BIG MATERIAL</p><p>1</p><p>✦</p><p>STARFORGE STONE</p><p>1</p><p>✦</p><p>ENGINE CORE</p><p>1</p><p>✦</p><p>MYTHIC EMBLEM</p><p>2</p><p>✦</p><p>DEVICE</p><p>Android &amp; iOS</p><p>✦</p><p>SERVER</p><p>Ready to Change</p><p>✦</p><p>HIGHEST RANK</p><p>ACE DOMINATOR</p><p>✦</p><p>ACHIEVEMENT POINT</p><p>6400+</p><p>✦</p><p>ROOM CARDS</p><p>90+</p><p>Title : Mythic Fashion, Perfectionist, Unique Destiny, Overachiever, Six Lineages + 29 More...</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing (currently listed as ASIA). Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a><a href="/shop/pubg-mobile-accounts/pharaoh/">Pharaoh</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -354,6 +351,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 ACCOUNT DETAILS 🔥</p><p>Device: Android &amp; iOS</p><p>💵190+ UC AVAILABLE💵</p><p>ROYAL PASS</p><p>M7, M12,M17, A1, A2, A3, A4, A5, A6, A7, A8, A12, A15, A16 [All Max]</p><p>3 X-SUITS</p><p>✦</p><p>Golden Pharaoh X-Suit (5-Star)</p><p>✦</p><p>Anukhra X-Suit (2-Star)</p><p>✦</p><p>Iridescence X-Suit (1-Star)</p><p>2 ULTIMATE SETS</p><p>✦</p><p>Foxy Flare Set</p><p>✦</p><p>Cryonix Wraith Set</p><p>3 COMPANIONS</p><p>✦</p><p>Buddy Spirit Kitty</p><p>✦</p><p>Leopard Buddy</p><p>✦</p><p>Kitten</p><p>RARE OUTFITS</p><p>✦</p><p>Invader Set</p><p>✦</p><p>Fiend Huntress Set</p><p>✦</p><p>Gunslinger Set</p><p>✦</p><p>Illumispark Set</p><p>✦</p><p>Whiteout Apex Set</p><p>✦</p><p>Seraphic Diva Set</p><p>COLLECTIONS</p><p>✦</p><p>PHARAOH&#x27;S REGALIA</p><p>Backpack</p><p>✦</p><p>DEATHKNELL SHROUD</p><p>Backpack</p><p>✦</p><p>FOXY FLARE COVER</p><p>Ultimate</p><p>✦</p><p>CRYONIX WRAITH MASK</p><p>Ultimate</p><p>UPGRADABLE GUNS</p><p>✦</p><p>Void Souleater - UMP45 (Lv. 7)</p><p>✦</p><p>Decisive Day - AKM (Lv. 5)</p><p>✦</p><p>Nautical Warrior - DP-28 (Lv. 4)</p><p>✦</p><p>8-bit Unicorn - M762 (Lv. 4)</p><p>✦</p><p>Marine Evolution - UMP45 (Lv. 3)</p><p>✦</p><p>Nightscape Gladiator - PP-19 Bizon (Lv. 3)</p><p>✦</p><p>Glacier Hammer - UZI (Lv. 3)</p><p>✦</p><p>Drakonbane Remnant - Machete (Lv. 2)</p><p>✦</p><p>Frostbite Fang - Kar98K (Lv. 1)</p><p>✦</p><p>Mageblaze - SLR (Lv. 1)</p><p>✦</p><p>Panthera Prime - DBS (Lv. 1)</p><p>✦</p><p>Lilac Finesse - Thompson SMG (Lv. 1)</p><p>✦</p><p>Seadream Melody - SLR (Lv. 1)</p><p>✦</p><p>Patchmetal Bunny - Mk47 (Lv. 1)</p><p>✦</p><p>Chow Blaster - SCAR-L (Lv. 1)</p><p>✦</p><p>Candied Haunter - MP7 (Lv. 1)</p><p>✦</p><p>Winter Patrol - VSS (Lv. 1)</p><p>✦</p><p>Rustborn Strider - NS2000 (Lv. 1)</p><p>✦</p><p>Absolute Zero - Vector (Lv. 1)</p><p>✦</p><p>Icy Lure - QBZ (Lv. 1)</p><p>✦</p><p>Circus of Screams - Crossbow (Lv. 1)</p><p>✦</p><p>Faerie Luster - Pan (Lv. 1)</p><p>SUPER CARS</p><p>✦</p><p>Boldline Cruiser - UAZ (Lv. 1)</p><p>✦</p><p>Duneshine - Dacia (Lv. 1)</p><p>✦</p><p>Seasonal Delicacies - UAZ</p><p>✦</p><p>+ MORE VEHICLES</p><p>GLIDERS</p><p>✦</p><p>Lightborne Wings</p><p>✦</p><p>Nether Voyage</p><p>✦</p><p>Celestium Vanguard</p><p>✦</p><p>Sacred Scarab</p><p>✦</p><p>Cycle (2,3,4,5,6)</p><p>INVENTORY</p><p>✦</p><p>OUTFIT</p><p>650+</p><p>✦</p><p>GUN SKIN</p><p>175+ [22 GUN LAB]</p><p>✦</p><p>CAR</p><p>21+ [2 UPGRADABLE]</p><p>✦</p><p>GRENADE</p><p>35+</p><p>✦</p><p>EMOTE</p><p>129+ [Rare Mythic Emotes]</p><p>✦</p><p>BIG MATERIAL</p><p>1</p><p>✦</p><p>STARFORGE STONE</p><p>1</p><p>✦</p><p>ENGINE CORE</p><p>1</p><p>✦</p><p>MYTHIC EMBLEM</p><p>2</p><p>✦</p><p>DEVICE</p><p>Android &amp; iOS</p><p>✦</p><p>SERVER</p><p>Ready to Change</p><p>✦</p><p>HIGHEST RANK</p><p>ACE DOMINATOR</p><p>✦</p><p>ACHIEVEMENT POINT</p><p>6400+</p><p>✦</p><p>ROOM CARDS</p><p>90+</p><p>Title : Mythic Fashion, Perfectionist, Unique Destiny, Overachiever, Six Lineages + 29 More...</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing (currently listed as ASIA). Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a><a href="/shop/pubg-mobile-accounts/pharaoh/">Pharaoh</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

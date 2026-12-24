@@ -173,7 +173,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -190,10 +190,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -230,13 +234,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -251,7 +257,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -304,7 +311,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a> / <span>Glacier Max | IRIDESCENCE X-SUIT | Level 76 | SCAR-L MAX…</span></div>
-    
+    <h1 class="main-title" id="prod-title">❄️ Glacier Max | ✨ IRIDESCENCE X-SUIT | 🔥 Level 76 | 🎯 SCAR-L MAX | 👕 Mythic Fashion 88 | 23 GunLab</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -315,8 +322,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">❄️ Glacier Max | ✨ IRIDESCENCE X-SUIT | 🔥 Level 76 | 🎯 SCAR-L MAX | 👕 Mythic Fashion 88 | 23 GunLab</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -328,14 +333,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap"><img src="/images/uploads/digitalracer-gb-4522718-20261121b-01.webp" alt="❄️ Glacier Max | ✨ IRIDESCENCE X-SUIT | 🔥 Level 76 | 🎯 SCAR-L MAX | 👕 Mythic Fashion 88 | 23 GunLab — image 1" role="button" tabindex="0" aria-label="Show ❄️ Glacier Max | ✨ IRIDESCENCE X-SUIT | 🔥 Level 76 | 🎯 SCAR-L MAX | 👕 Mythic Fashion 88 | 23 GunLab image 1" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb active" loading="lazy" decoding="async" onclick="changeMainImage(0)"><img src="/images/uploads/digitalracer-gb-4522718-20261121b-02.webp" alt="❄️ Glacier Max | ✨ IRIDESCENCE X-SUIT | 🔥 Level 76 | 🎯 SCAR-L MAX | 👕 Mythic Fashion 88 | 23 GunLab — image 2" role="button" tabindex="0" aria-label="Show ❄️ Glacier Max | ✨ IRIDESCENCE X-SUIT | 🔥 Level 76 | 🎯 SCAR-L MAX | 👕 Mythic Fashion 88 | 23 GunLab image 2" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(1)"><img src="/images/uploads/digitalracer-gb-4522718-20261121b-05.webp" alt="❄️ Glacier Max | ✨ IRIDESCENCE X-SUIT | 🔥 Level 76 | 🎯 SCAR-L MAX | 👕 Mythic Fashion 88 | 23 GunLab — image 3" role="button" tabindex="0" aria-label="Show ❄️ Glacier Max | ✨ IRIDESCENCE X-SUIT | 🔥 Level 76 | 🎯 SCAR-L MAX | 👕 Mythic Fashion 88 | 23 GunLab image 3" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(2)"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 PUBG MOBILE MYTHIC ACCOUNT 🔥 GLACIER M416 MAX + SCAR-L MAX + ORIGIN LUMEN ULT + 80+ MYTHICS</p><p>🎮 Platform: Android / iOS</p><p>📊 Account Level: 76 (Heavy Account)</p><p>🏆 Collection Level: 59+</p><p>✨ Mythic Fashion: 88/300 (84 Single Mythics)</p><p>🔫 Gun Labs: 23+ (2 MAXED)</p><p>🚗 Vehicles: Multiple UAZ + Dacia + Motorcycles</p><p>🎟 RP: Active Progress</p><p>🔐 Login: Google + 3rd Party Linked (Same) | Other Empty</p><p>━━━━━━━━━━━━━━━━━━━━━━━</p><p>🔥 **HIGHLIGHTS**</p><p>✔️ ORIGIN LUMEN ULTIMATE SET</p><p>✔️ IRIDESCENCE X-SUIT (Level 1)</p><p>✔️ M416 GLACIER – MAX</p><p>✔️ SCAR-L (Chow) – MAX</p><p>✔️ AKM Glacier Level 4</p><p>✔️ 1x Mythic Lobby Theme</p><p>✔️ Cat Buddy Companion Unlocked</p><p>✔️ 503K Popularity (Purple Tier)</p><p>✔️ LOADED INVENTORY WITH RARE ITEMS</p><p>━━━━━━━━━━━━━━━━━━━━━━━</p><p>🔫 **GUN LABS (TOP UPGRADES)**</p><p>• M416 Glacier – MAX</p><p>• SCAR-L Chow – MAX</p><p>• AKM Glacier – Level 4</p><p>• UMP45 EMP – Level 4</p><p>🔫 More Labs:</p><p>S12K Trigger (Lv2), DP28 Hunter (Lv1), M762 8-Bit (Lv1), UMP45 Fantasy (Lv1), Kar98K Shark (Lv1), AKM Bunny (Lv1) &amp; more</p><p>━━━━━━━━━━━━━━━━━━━━━━━</p><p>👕 **MYTHIC / RARE SETS**</p><p>• Origin Lumen (Ultimate Set)</p><p>• Dream Idol Set</p><p>• Dystopian Set</p><p>• Black Racer Set</p><p>• Fiend Hunter Set</p><p>• Killing Machine Set</p><p>• Golden Sands Set</p><p>• Night Stalker Set</p><p>• Spectral Set</p><p>• Spirit Sentry Set</p><p>• Desert Warrior Set</p><p>━━━━━━━━━━━━━━━━━━━━━━━</p><p>🚗 **VEHICLES &amp; EXTRAS**</p><p>✔️ Racer UAZ</p><p>✔️ Voyage UAZ</p><p>✔️ Merry UAZ</p><p>✔️ Anniversary UAZ</p><p>✔️ Aravain Dacia / Spring Dacia / Eagle Dacia</p><p>✔️ Phantom / Flashy / Violet Motorcycles</p><p>✔️ Mythic Helmets &amp; Backpacks (Rare)</p><p>✔️ Companion (Cat Buddy)</p><p>━━━━━━━━━━━━━━━━━━━━━━━</p><p>Buy now on whatsapp number +923454342911</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -353,6 +350,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 PUBG MOBILE MYTHIC ACCOUNT 🔥 GLACIER M416 MAX + SCAR-L MAX + ORIGIN LUMEN ULT + 80+ MYTHICS</p><p>🎮 Platform: Android / iOS</p><p>📊 Account Level: 76 (Heavy Account)</p><p>🏆 Collection Level: 59+</p><p>✨ Mythic Fashion: 88/300 (84 Single Mythics)</p><p>🔫 Gun Labs: 23+ (2 MAXED)</p><p>🚗 Vehicles: Multiple UAZ + Dacia + Motorcycles</p><p>🎟 RP: Active Progress</p><p>🔐 Login: Google + 3rd Party Linked (Same) | Other Empty</p><p>━━━━━━━━━━━━━━━━━━━━━━━</p><p>🔥 **HIGHLIGHTS**</p><p>✔️ ORIGIN LUMEN ULTIMATE SET</p><p>✔️ IRIDESCENCE X-SUIT (Level 1)</p><p>✔️ M416 GLACIER – MAX</p><p>✔️ SCAR-L (Chow) – MAX</p><p>✔️ AKM Glacier Level 4</p><p>✔️ 1x Mythic Lobby Theme</p><p>✔️ Cat Buddy Companion Unlocked</p><p>✔️ 503K Popularity (Purple Tier)</p><p>✔️ LOADED INVENTORY WITH RARE ITEMS</p><p>━━━━━━━━━━━━━━━━━━━━━━━</p><p>🔫 **GUN LABS (TOP UPGRADES)**</p><p>• M416 Glacier – MAX</p><p>• SCAR-L Chow – MAX</p><p>• AKM Glacier – Level 4</p><p>• UMP45 EMP – Level 4</p><p>🔫 More Labs:</p><p>S12K Trigger (Lv2), DP28 Hunter (Lv1), M762 8-Bit (Lv1), UMP45 Fantasy (Lv1), Kar98K Shark (Lv1), AKM Bunny (Lv1) &amp; more</p><p>━━━━━━━━━━━━━━━━━━━━━━━</p><p>👕 **MYTHIC / RARE SETS**</p><p>• Origin Lumen (Ultimate Set)</p><p>• Dream Idol Set</p><p>• Dystopian Set</p><p>• Black Racer Set</p><p>• Fiend Hunter Set</p><p>• Killing Machine Set</p><p>• Golden Sands Set</p><p>• Night Stalker Set</p><p>• Spectral Set</p><p>• Spirit Sentry Set</p><p>• Desert Warrior Set</p><p>━━━━━━━━━━━━━━━━━━━━━━━</p><p>🚗 **VEHICLES &amp; EXTRAS**</p><p>✔️ Racer UAZ</p><p>✔️ Voyage UAZ</p><p>✔️ Merry UAZ</p><p>✔️ Anniversary UAZ</p><p>✔️ Aravain Dacia / Spring Dacia / Eagle Dacia</p><p>✔️ Phantom / Flashy / Violet Motorcycles</p><p>✔️ Mythic Helmets &amp; Backpacks (Rare)</p><p>✔️ Companion (Cat Buddy)</p><p>━━━━━━━━━━━━━━━━━━━━━━━</p><p>Buy now on whatsapp number +923454342911</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

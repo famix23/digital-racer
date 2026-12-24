@@ -174,7 +174,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -191,10 +191,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -231,13 +235,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -252,7 +258,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -305,7 +312,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/conqueror/">Conqueror</a> / <span>OG C1S3 CONQUEROR Title | Inferno Rider Helmet | MrBeast…</span></div>
-    
+    <h1 class="main-title" id="prod-title">🔥 OG C1S3 CONQUEROR Title | ⚡ Inferno Rider Helmet | 🎥 MrBeast Hoodie | 🥋 Bruce Lee T-Shirt | 🍥 Akatsuki Naruto | 👊 One-Punch Man | 🔓 Full Access</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -316,8 +323,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">🔥 OG C1S3 CONQUEROR Title | ⚡ Inferno Rider Helmet | 🎥 MrBeast Hoodie | 🥋 Bruce Lee T-Shirt | 🍥 Akatsuki Naruto | 👊 One-Punch Man | 🔓 Full Access</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -329,14 +334,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap"><img src="/images/uploads/digitalracer-accounts-only-eld-29a6b0fc-dbd7-4b3b-6f24-08df37aebeb5-20261125-01.jpg" alt="🔥 OG C1S3 CONQUEROR Title | ⚡ Inferno Rider Helmet | 🎥 MrBeast Hoodie | 🥋 Bruce Lee T-Shirt | 🍥 Akatsuki Naruto | 👊 One-Punch Man | 🔓 Full Access — image 1" role="button" tabindex="0" aria-label="Show 🔥 OG C1S3 CONQUEROR Title | ⚡ Inferno Rider Helmet | 🎥 MrBeast Hoodie | 🥋 Bruce Lee T-Shirt | 🍥 Akatsuki Naruto | 👊 One-Punch Man | 🔓 Full Access image 1" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb active" loading="lazy" decoding="async" onclick="changeMainImage(0)"><img src="/images/uploads/digitalracer-accounts-only-eld-29a6b0fc-dbd7-4b3b-6f24-08df37aebeb5-20261125-03.jpg" alt="🔥 OG C1S3 CONQUEROR Title | ⚡ Inferno Rider Helmet | 🎥 MrBeast Hoodie | 🥋 Bruce Lee T-Shirt | 🍥 Akatsuki Naruto | 👊 One-Punch Man | 🔓 Full Access — image 2" role="button" tabindex="0" aria-label="Show 🔥 OG C1S3 CONQUEROR Title | ⚡ Inferno Rider Helmet | 🎥 MrBeast Hoodie | 🥋 Bruce Lee T-Shirt | 🍥 Akatsuki Naruto | 👊 One-Punch Man | 🔓 Full Access image 2" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(1)"><img src="/images/uploads/digitalracer-accounts-only-eld-29a6b0fc-dbd7-4b3b-6f24-08df37aebeb5-20261125-04.jpg" alt="🔥 OG C1S3 CONQUEROR Title | ⚡ Inferno Rider Helmet | 🎥 MrBeast Hoodie | 🥋 Bruce Lee T-Shirt | 🍥 Akatsuki Naruto | 👊 One-Punch Man | 🔓 Full Access — image 3" role="button" tabindex="0" aria-label="Show 🔥 OG C1S3 CONQUEROR Title | ⚡ Inferno Rider Helmet | 🎥 MrBeast Hoodie | 🥋 Bruce Lee T-Shirt | 🍥 Akatsuki Naruto | 👊 One-Punch Man | 🔓 Full Access image 3" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(2)"><img src="/images/uploads/digitalracer-accounts-only-eld-29a6b0fc-dbd7-4b3b-6f24-08df37aebeb5-20261125-05.jpg" alt="🔥 OG C1S3 CONQUEROR Title | ⚡ Inferno Rider Helmet | 🎥 MrBeast Hoodie | 🥋 Bruce Lee T-Shirt | 🍥 Akatsuki Naruto | 👊 One-Punch Man | 🔓 Full Access — image 4" role="button" tabindex="0" aria-label="Show 🔥 OG C1S3 CONQUEROR Title | ⚡ Inferno Rider Helmet | 🎥 MrBeast Hoodie | 🥋 Bruce Lee T-Shirt | 🍥 Akatsuki Naruto | 👊 One-Punch Man | 🔓 Full Access image 4" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(3)"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 ACCOUNT HIGHLIGHTS 🔥</p><p>🏆 OG C1S3 PUBG CONQUEROR title (obtained 2022, in use)</p><p>🔥 Inferno Rider Helmet (mythic)</p><p>🎥 MrBeast Hoodie</p><p>🥋 Bruce Lee T-Shirt</p><p>• Mercenary Coat</p><p>• emoji King Top</p><p>🍥 Akatsuki Set (Naruto collab)</p><p>👊 One-Punch Man collab headgear</p><p>👗 Mythic: Martial Champion Set, Dragonflame Berserker, Serene Affection Set + more</p><p>🎒 Brilliant Anniversary Backpack (1st anniversary)</p><p>• Lucky Cat + Deluxe Treasure Backpacks</p><p>🔫 6 lab guns: 8-Bit Blast UMP45 (Lv 3), Lilac Finesse Thompson, Nightscape Gladiator Bizon + more</p><p>🎖️ Played for 6 years</p><p>• Platinum III</p><p>• I AM #1 + C6S17 Ace Master titles</p><p>━━━━━━━━━━━━━━━━━━</p><p>👕 RARE SHIRTS &amp; PANTS</p><p>• MrBeast Hoodie</p><p>• Bruce Lee T-Shirt</p><p>• Mercenary Coat</p><p>• emoji King Top</p><p>• Vengeful Skull Sweater</p><p>• Retro Vest</p><p>• Hot Pizza Uniform</p><p>• Skeleton Hand Agent</p><p>• Tracksuit Pants + more</p><p>👗 MYTHIC FASHION</p><p>• Martial Champion Set</p><p>• Dragonflame Berserker</p><p>• Serene Affection Set</p><p>• CYCLE 7 Set</p><p>• Akatsuki Set (Naruto collab)</p><p>• PurPink Set</p><p>• Swordsman Set</p><p>• Scrapper&#x27;s Set</p><p>• Bunny Swimsuit</p><p>🪖 HELMETS &amp; HEADGEAR / 🎒 BACKPACKS</p><p>• Inferno Rider Helmet</p><p>• Imperial Enforcer Helmet</p><p>• Melodic Feline Helmet</p><p>• Phantom Luster Helmet</p><p>• One-Punch Man collab headgear</p><p>• Great White Virtuoso</p><p>• Gold Sheriff Hat</p><p>• Road Rage Hat</p><p>• Panda Warrior Cover</p><p>🔫 GUN LAB COLLECTION</p><p>• 8-Bit Blast UMP45 (Lv 3)</p><p>• Lilac Finesse Thompson SMG</p><p>• Nightscape Gladiator PP-19 Bizon</p><p>• Nautical Expert SLR</p><p>• Killer Tune M24</p><p>• Grocery Bag Machete</p><p>🎉 EXTRAS</p><p>• Titles: C1S3 PUBG Conqueror, Overachiever, 6-Year Glorious, I AM #1, C4S10 Ace, C6S17 Ace Master, C7S21 Ace</p><p>• Mischievous Night parachute</p><p>• Scarlet Cloak</p><p>• Rash Shark Buggy</p><p>━━━━━━━━━━━━━━━━━━</p><p>🔐 FULL ACCESS – email + password changeable</p><p>🌍 GLOBAL account | ✅ No bans | 📧 Original email</p><p>📱 All login platforms: Android / iOS / Google / Apple</p><p>⚡ INSTANT DELIVERY</p><p>📸 Check all pictures – every item is shown</p><p>Buy now on whatsapp number +923454342911</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/conqueror/">Conqueror</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -354,6 +351,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 ACCOUNT HIGHLIGHTS 🔥</p><p>🏆 OG C1S3 PUBG CONQUEROR title (obtained 2022, in use)</p><p>🔥 Inferno Rider Helmet (mythic)</p><p>🎥 MrBeast Hoodie</p><p>🥋 Bruce Lee T-Shirt</p><p>• Mercenary Coat</p><p>• emoji King Top</p><p>🍥 Akatsuki Set (Naruto collab)</p><p>👊 One-Punch Man collab headgear</p><p>👗 Mythic: Martial Champion Set, Dragonflame Berserker, Serene Affection Set + more</p><p>🎒 Brilliant Anniversary Backpack (1st anniversary)</p><p>• Lucky Cat + Deluxe Treasure Backpacks</p><p>🔫 6 lab guns: 8-Bit Blast UMP45 (Lv 3), Lilac Finesse Thompson, Nightscape Gladiator Bizon + more</p><p>🎖️ Played for 6 years</p><p>• Platinum III</p><p>• I AM #1 + C6S17 Ace Master titles</p><p>━━━━━━━━━━━━━━━━━━</p><p>👕 RARE SHIRTS &amp; PANTS</p><p>• MrBeast Hoodie</p><p>• Bruce Lee T-Shirt</p><p>• Mercenary Coat</p><p>• emoji King Top</p><p>• Vengeful Skull Sweater</p><p>• Retro Vest</p><p>• Hot Pizza Uniform</p><p>• Skeleton Hand Agent</p><p>• Tracksuit Pants + more</p><p>👗 MYTHIC FASHION</p><p>• Martial Champion Set</p><p>• Dragonflame Berserker</p><p>• Serene Affection Set</p><p>• CYCLE 7 Set</p><p>• Akatsuki Set (Naruto collab)</p><p>• PurPink Set</p><p>• Swordsman Set</p><p>• Scrapper&#x27;s Set</p><p>• Bunny Swimsuit</p><p>🪖 HELMETS &amp; HEADGEAR / 🎒 BACKPACKS</p><p>• Inferno Rider Helmet</p><p>• Imperial Enforcer Helmet</p><p>• Melodic Feline Helmet</p><p>• Phantom Luster Helmet</p><p>• One-Punch Man collab headgear</p><p>• Great White Virtuoso</p><p>• Gold Sheriff Hat</p><p>• Road Rage Hat</p><p>• Panda Warrior Cover</p><p>🔫 GUN LAB COLLECTION</p><p>• 8-Bit Blast UMP45 (Lv 3)</p><p>• Lilac Finesse Thompson SMG</p><p>• Nightscape Gladiator PP-19 Bizon</p><p>• Nautical Expert SLR</p><p>• Killer Tune M24</p><p>• Grocery Bag Machete</p><p>🎉 EXTRAS</p><p>• Titles: C1S3 PUBG Conqueror, Overachiever, 6-Year Glorious, I AM #1, C4S10 Ace, C6S17 Ace Master, C7S21 Ace</p><p>• Mischievous Night parachute</p><p>• Scarlet Cloak</p><p>• Rash Shark Buggy</p><p>━━━━━━━━━━━━━━━━━━</p><p>🔐 FULL ACCESS – email + password changeable</p><p>🌍 GLOBAL account | ✅ No bans | 📧 Original email</p><p>📱 All login platforms: Android / iOS / Google / Apple</p><p>⚡ INSTANT DELIVERY</p><p>📸 Check all pictures – every item is shown</p><p>Buy now on whatsapp number +923454342911</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/conqueror/">Conqueror</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

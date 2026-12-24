@@ -171,7 +171,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -188,10 +188,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -228,13 +232,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -249,7 +255,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -302,7 +309,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/m416-fool/">M416 Fool</a> / <span>GLACIER + ROARING MAX | M416 FOOL FINAL | 89 MYTHIC | 34x…</span></div>
-    
+    <h1 class="main-title" id="prod-title">🔥 GLACIER + ROARING MAX | M416 FOOL FINAL | 89 MYTHIC | 34x GUNLAB | TRIPLE M416 + AKM + M762 | 2x MYTHIC LOBBY | S4 FACES</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -313,8 +320,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">🔥 GLACIER + ROARING MAX | M416 FOOL FINAL | 89 MYTHIC | 34x GUNLAB | TRIPLE M416 + AKM + M762 | 2x MYTHIC LOBBY | S4 FACES</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -326,14 +331,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap" style="display: none;"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔶 M416 GLACIER x M416 ROARING (MAX COMBO) • M416 FOOL FINAL FORM • TRIPLE M416 x AKM x M762 x GROZA x DP-28 x DUAL UMP45 (KILL MSG COMBO) • QUEEN OF WRAITH SET • UNHINGED MORTICIAN SET • 89/300 MYTHIC FASHION • 34x GUN-LAB • 22x EXTRA MYTHICS • 2x MYTHIC LOBBIES • S4 FACES • LOADED INVENTORY 🔶</p><p>‎🔆 MYTHIC FASHION 89/300</p><p>‎🔆 UNIQUE DESTINY</p><p>‎🔆 1.34M POPULARITY</p><p>‎🔆 2x GUN-SLOTS</p><p>‎🔆 SPIDERMAN BRAND NEW DAY THEME</p><p>‎🔆 EXCLUSIVE BAY ZONE THEME</p><p>‎♠️ Level: 82 V.High</p><p>‎♠️ Collection Level: 62</p><p>‎♠️ RP: M2 M14 M15 M16 M17 M18 M19 M20 M21 M22 A1 A2 A3 A5 A7 A11 A13 A14 A16 A20° Max</p><p>‎♠️ S4 Faces</p><p>‎♠️ 2x Companion</p><p>‎♠️ 5x Characters</p><p>‎🔫 M416 Glacier MAX</p><p>‎🔫 M416 Roaring Immolation MAX</p><p>‎🔫 M416 The Fool Lv.6</p><p>‎🔫 AKM Roaring Tiger Lv.5</p><p>‎🔫 M762 Concerto Of Love Lv.4</p><p>‎🔫 GROZA Eventide Aria Lv.4</p><p>‎🔫 DP-28 Gilded Jade Dragon Lv.4</p><p>‎🔫 UMP45 Platinum Ripper Lv.4</p><p>‎🔫 UMP45 8-Bit Blast Lv.4</p><p>‎🔫 SLR Nautical Expert MAX</p><p>‎🔫 UMP45 Marine Evolution MAX</p><p>‎🔫 PP-19 Bizon Nightscape MAX</p><p>‎🔫 MACHETE Drakonbane MAX</p><p>‎🔫 SCAR-L Radiant Citadel Lv.1</p><p>‎🔫 SCAR-L Chow Blaster Lv.1</p><p>‎🔫 AUG Wandering Circus Lv.1</p><p>‎🔫 GROZA Primordial Remnants Lv.1</p><p>‎🔫 HONEY BADGER Melodic Rhythm Lv.1</p><p>‎🔫 M16A4 PUBG Mobile x G-Dragon Lv.1</p><p>‎🔫 M16A4 Thornrose Dawn Lv.1</p><p>‎🔫 KAR98K Wavesong Sprite Lv.1</p><p>‎🔫 MK-14 Gilded Galaxy Lv.1</p><p>‎🔫 VSS Winter Patrol Lv.1</p><p>‎🔫 SLR Megablaze Lv.1</p><p>‎🔫 M249 Winter Queen IV Lv.1</p><p>‎🔫 MG3 Soaring Dragon Lv.1</p><p>‎🔫 VECTOR Blood Tooth Lv.1</p><p>‎🔫 PP-19 Bizon Auspicious Lion Lv.1</p><p>‎🔫 UZI Chained Inferno Lv.1</p><p>‎🔫 S12K Atomic Trigger Lv.1</p><p>‎🔫 NS2000 Rustborn Strider Lv.1</p><p>‎🔫 MP7 Candied Haunter Lv.1</p><p>‎🔫 PAN Night Of Rock Lv.1</p><p>‎🔫 CROSSBOW Circus Of Screams Lv.1</p><p>‎💣 Roaring Immolation Grenade (Kill Msg)</p><p>‎💣 Golden Glaze Grenade (Kill Msg)</p><p>‎💣 Bloody Amber Grenade (Kill Msg)</p><p>‎🥋 Steel Soldier Suit (M+E)</p><p>‎🥋 Queen Of Wraith Set (M+E)</p><p>‎🥋 Unhinged Mortician Set (M+E)</p><p>‎🥋 Invader Set (M+E)</p><p>‎🥋 Glacier Set (M+E)</p><p>‎🥋 Black Shark Diving Outfit (M)</p><p>‎🥋 Cuddly Bear Set (M)</p><p>‎🥋 Great White Virtuoso Set (M)</p><p>‎🥋 Oasis Charm Set (M)</p><p>‎🥋 Night Phantasma Set (M)</p><p>‎🥋 Sweet Songbird Set (M)</p><p>‎🥋 Kafka Hibino Character Set (M)</p><p>‎🥋 Kikoru Shinomiya Character Set (M)</p><p>‎🥋 Kaiju No.8 Set (M)</p><p>‎🥋 Bulma Character Set (M)</p><p>‎🥋 Fiend Huntress Set (M)</p><p>‎🥋 Cycle 3 Set (M)</p><p>‎🥋 Cycle 4 Set (M)</p><p>‎🥋 Cycle 6 Set (M)</p><p>‎🥋 Cycle 7 Set (M)</p><p>‎🥋 Cycle 8 Set (M)</p><p>‎🥋 Cycle 9 Set (M)</p><p>‎🏎‍🟀 NIGHT PHANTASMA - UAZ (LV.3)</p><p>‎🏎‍🟀 SWEET REVERIE - CONVERTIBLE (LV.1)</p><p>‎🏎‍🟀 Sugarplush Voyage - UAZ</p><p>‎🏎‍🟀 Steamclad Racer - UAZ</p><p>‎🏎‍🟀 Beach Pool - Convertible</p><p>‎🏎‍🟀 Count - Dacia</p><p>‎🏎‍🟀 Tulip - Dacia</p><p>‎🏎‍🟀 Precision Carver - Buggy</p><p>‎👁️‍🗨️ 49 Helmet</p><p>‎👁️‍🗨️ 47 Bagpack</p><p>‎👁️‍🗨️ AM-705</p><p>Buy now on whatsapp number +923454342911</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/m416-fool/">M416 Fool</a><a href="/shop/pubg-mobile-accounts/m762/">M762</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -351,6 +348,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔶 M416 GLACIER x M416 ROARING (MAX COMBO) • M416 FOOL FINAL FORM • TRIPLE M416 x AKM x M762 x GROZA x DP-28 x DUAL UMP45 (KILL MSG COMBO) • QUEEN OF WRAITH SET • UNHINGED MORTICIAN SET • 89/300 MYTHIC FASHION • 34x GUN-LAB • 22x EXTRA MYTHICS • 2x MYTHIC LOBBIES • S4 FACES • LOADED INVENTORY 🔶</p><p>‎🔆 MYTHIC FASHION 89/300</p><p>‎🔆 UNIQUE DESTINY</p><p>‎🔆 1.34M POPULARITY</p><p>‎🔆 2x GUN-SLOTS</p><p>‎🔆 SPIDERMAN BRAND NEW DAY THEME</p><p>‎🔆 EXCLUSIVE BAY ZONE THEME</p><p>‎♠️ Level: 82 V.High</p><p>‎♠️ Collection Level: 62</p><p>‎♠️ RP: M2 M14 M15 M16 M17 M18 M19 M20 M21 M22 A1 A2 A3 A5 A7 A11 A13 A14 A16 A20° Max</p><p>‎♠️ S4 Faces</p><p>‎♠️ 2x Companion</p><p>‎♠️ 5x Characters</p><p>‎🔫 M416 Glacier MAX</p><p>‎🔫 M416 Roaring Immolation MAX</p><p>‎🔫 M416 The Fool Lv.6</p><p>‎🔫 AKM Roaring Tiger Lv.5</p><p>‎🔫 M762 Concerto Of Love Lv.4</p><p>‎🔫 GROZA Eventide Aria Lv.4</p><p>‎🔫 DP-28 Gilded Jade Dragon Lv.4</p><p>‎🔫 UMP45 Platinum Ripper Lv.4</p><p>‎🔫 UMP45 8-Bit Blast Lv.4</p><p>‎🔫 SLR Nautical Expert MAX</p><p>‎🔫 UMP45 Marine Evolution MAX</p><p>‎🔫 PP-19 Bizon Nightscape MAX</p><p>‎🔫 MACHETE Drakonbane MAX</p><p>‎🔫 SCAR-L Radiant Citadel Lv.1</p><p>‎🔫 SCAR-L Chow Blaster Lv.1</p><p>‎🔫 AUG Wandering Circus Lv.1</p><p>‎🔫 GROZA Primordial Remnants Lv.1</p><p>‎🔫 HONEY BADGER Melodic Rhythm Lv.1</p><p>‎🔫 M16A4 PUBG Mobile x G-Dragon Lv.1</p><p>‎🔫 M16A4 Thornrose Dawn Lv.1</p><p>‎🔫 KAR98K Wavesong Sprite Lv.1</p><p>‎🔫 MK-14 Gilded Galaxy Lv.1</p><p>‎🔫 VSS Winter Patrol Lv.1</p><p>‎🔫 SLR Megablaze Lv.1</p><p>‎🔫 M249 Winter Queen IV Lv.1</p><p>‎🔫 MG3 Soaring Dragon Lv.1</p><p>‎🔫 VECTOR Blood Tooth Lv.1</p><p>‎🔫 PP-19 Bizon Auspicious Lion Lv.1</p><p>‎🔫 UZI Chained Inferno Lv.1</p><p>‎🔫 S12K Atomic Trigger Lv.1</p><p>‎🔫 NS2000 Rustborn Strider Lv.1</p><p>‎🔫 MP7 Candied Haunter Lv.1</p><p>‎🔫 PAN Night Of Rock Lv.1</p><p>‎🔫 CROSSBOW Circus Of Screams Lv.1</p><p>‎💣 Roaring Immolation Grenade (Kill Msg)</p><p>‎💣 Golden Glaze Grenade (Kill Msg)</p><p>‎💣 Bloody Amber Grenade (Kill Msg)</p><p>‎🥋 Steel Soldier Suit (M+E)</p><p>‎🥋 Queen Of Wraith Set (M+E)</p><p>‎🥋 Unhinged Mortician Set (M+E)</p><p>‎🥋 Invader Set (M+E)</p><p>‎🥋 Glacier Set (M+E)</p><p>‎🥋 Black Shark Diving Outfit (M)</p><p>‎🥋 Cuddly Bear Set (M)</p><p>‎🥋 Great White Virtuoso Set (M)</p><p>‎🥋 Oasis Charm Set (M)</p><p>‎🥋 Night Phantasma Set (M)</p><p>‎🥋 Sweet Songbird Set (M)</p><p>‎🥋 Kafka Hibino Character Set (M)</p><p>‎🥋 Kikoru Shinomiya Character Set (M)</p><p>‎🥋 Kaiju No.8 Set (M)</p><p>‎🥋 Bulma Character Set (M)</p><p>‎🥋 Fiend Huntress Set (M)</p><p>‎🥋 Cycle 3 Set (M)</p><p>‎🥋 Cycle 4 Set (M)</p><p>‎🥋 Cycle 6 Set (M)</p><p>‎🥋 Cycle 7 Set (M)</p><p>‎🥋 Cycle 8 Set (M)</p><p>‎🥋 Cycle 9 Set (M)</p><p>‎🏎‍🟀 NIGHT PHANTASMA - UAZ (LV.3)</p><p>‎🏎‍🟀 SWEET REVERIE - CONVERTIBLE (LV.1)</p><p>‎🏎‍🟀 Sugarplush Voyage - UAZ</p><p>‎🏎‍🟀 Steamclad Racer - UAZ</p><p>‎🏎‍🟀 Beach Pool - Convertible</p><p>‎🏎‍🟀 Count - Dacia</p><p>‎🏎‍🟀 Tulip - Dacia</p><p>‎🏎‍🟀 Precision Carver - Buggy</p><p>‎👁️‍🗨️ 49 Helmet</p><p>‎👁️‍🗨️ 47 Bagpack</p><p>‎👁️‍🗨️ AM-705</p><p>Buy now on whatsapp number +923454342911</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/m416-fool/">M416 Fool</a><a href="/shop/pubg-mobile-accounts/m762/">M762</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

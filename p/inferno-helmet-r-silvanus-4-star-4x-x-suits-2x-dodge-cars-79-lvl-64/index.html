@@ -171,7 +171,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -188,10 +188,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -228,13 +232,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -249,7 +255,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -302,7 +309,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a> / <span>Inferno Helmet (R) | Silvanus (4-Star) | 4x X-Suits | 2x…</span></div>
-    
+    <h1 class="main-title" id="prod-title">Inferno Helmet (R) | Silvanus (4-Star) | 4x X-Suits | 2x Dodge Cars | 79 Lvl | 64 Clc | 109 MF | 20x Gunlabs | 20x Gunlabs | M416 Tidal Max | AKM Wandering Lvl 4 | ACE32 Lvl 4 | MG3 Lvl 4 | S12K Atomic Lvl 4 | M24 Lvl 4 🩶✨</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -313,8 +320,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">Inferno Helmet (R) | Silvanus (4-Star) | 4x X-Suits | 2x Dodge Cars | 79 Lvl | 64 Clc | 109 MF | 20x Gunlabs | 20x Gunlabs | M416 Tidal Max | AKM Wandering Lvl 4 | ACE32 Lvl 4 | MG3 Lvl 4 | S12K Atomic Lvl 4 | M24 Lvl 4 🩶✨</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -326,14 +331,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap" style="display: none;"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🩶 INFERNO HELMET x SILVANUS (4-STAR) x M416 TIDAL MAX x 2X DODGE SPORTS CARS x PINEAPPLE SET 🩶</p><p>[ 2x SPORT CARS + 4x X-SUITS ]</p><p>[ M416 x AKM x MG3 x S12K KILL MSG COMBO ]</p><p>[ 109 MYTHICS + LOADED INVENTORY ]</p><p>[ 1M+ POPULARITY + CONQUEROR ]</p><p>Account Lvl 79</p><p>Collection Lvl 64</p><p>𝐂𝐎𝐋𝐋𝐄𝐂𝐓𝐈𝐎𝐍 𝐌𝐘𝐓𝐇𝐈𝐂𝐒 : 𝟏𝟎𝟗</p><p>𝐓𝐎𝐓𝐀𝐋 𝐔𝐋𝐓𝐈𝐌𝐀𝐓𝐄 : 𝟎𝟏</p><p>🩶 𝐑𝐀𝐑𝐄 𝐌𝐘𝐓𝐇𝐈𝐂𝐒 🩶</p><p>Sweet Pineapple Set</p><p>Killing Machine Set</p><p>The Invader Set</p><p>Bunny Girl Set</p><p>Dream Idol Set</p><p>Lumos Demon Set</p><p>Lunar Witch Set</p><p>Poseidon Ironguard Set</p><p>Dragon Empress Set</p><p>Fiend Huntress Set</p><p>Cycle 2 Set</p><p>Cycle 3 Set</p><p>Cycle 4 Set</p><p>Cycle 5 Set</p><p>🩶 𝟒𝐱 𝐗-𝐒𝐔𝐈𝐓𝐒 🩶</p><p>Silvanus Lvl 4</p><p>Fiore Lady Lvl 1</p><p>Poseidon Lvl 1</p><p>Avalanche Lvl 1</p><p>🩶 𝟐𝐱 𝐒𝐏𝐎𝐑𝐓 𝐂𝐀𝐑𝐒 🩶</p><p>Dodge Challenger (Hellfire)</p><p>Dodge Hornet GLH (Redline)</p><p>🩶 𝟐𝟎𝐱 𝐆𝐔𝐍𝐋𝐀𝐁 🩶</p><p>Kill Message Combo Active</p><p>M416 Tidal Embrace Lv.7 Max</p><p>AKM Wandering Tyrant Lvl 4</p><p>ACE32 Icicle Spike Lvl 4</p><p>MG3 Soaring Dragon Lvl 4</p><p>S12K Atomic Trigger Lvl 4</p><p>M24 Seven Seas Lvl 4</p><p>UMP Carnival Waves Lvl 3</p><p>DBS Panthera Prime Lvl 3</p><p>SCAR-L Chow Blaster Lvl 2</p><p>VSS Crow Lvl 2</p><p>Mini14 Icicle Lvl 1</p><p>PP19 Chameleon Lvl 1</p><p>Thompson Candy Lvl 1</p><p>UMP Marine Evolution Lvl 1</p><p>Thompson Finesse Lvl 1</p><p>VSS Winter Patrol Lvl 1</p><p>MP7 Candied Lvl 1</p><p>Crossbow Circus Lvl 1</p><p>Drakonbane Mech Lvl 1</p><p>Pan Faerie Luster Lvl 1</p><p>🩶 𝐕𝐄𝐇𝐈𝐂𝐋𝐄𝐒 🩶</p><p>Aegis UAZ Lvl 3</p><p>Mouse Trap UAZ</p><p>Merry Yeti UAZ</p><p>Sugarpulse UAZ</p><p>Infected Grizzly Dacia</p><p>Golden Jaws Dacia</p><p>Alligator Buggy</p><p>Street Art Buggy</p><p>Rash Shark Buggy</p><p>🩶 𝐓𝐈𝐓𝐋𝐄𝐒 🩶</p><p>C5S14 Conqueror</p><p>Unique Destiny</p><p>🩶 𝐑𝐀𝐑𝐄 𝐈𝐓𝐄𝐌𝐒 🩶</p><p>Bay Exclusion Theme</p><p>48x Helmets</p><p>52x Backpacks</p><p>🩶 𝐋𝐎𝐆𝐈𝐍𝐒 🩶</p><p>Empty</p><p>3rd Email</p><p>Number Empty</p><p>Buy now on whatsapp number +923454342911</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -351,6 +348,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🩶 INFERNO HELMET x SILVANUS (4-STAR) x M416 TIDAL MAX x 2X DODGE SPORTS CARS x PINEAPPLE SET 🩶</p><p>[ 2x SPORT CARS + 4x X-SUITS ]</p><p>[ M416 x AKM x MG3 x S12K KILL MSG COMBO ]</p><p>[ 109 MYTHICS + LOADED INVENTORY ]</p><p>[ 1M+ POPULARITY + CONQUEROR ]</p><p>Account Lvl 79</p><p>Collection Lvl 64</p><p>𝐂𝐎𝐋𝐋𝐄𝐂𝐓𝐈𝐎𝐍 𝐌𝐘𝐓𝐇𝐈𝐂𝐒 : 𝟏𝟎𝟗</p><p>𝐓𝐎𝐓𝐀𝐋 𝐔𝐋𝐓𝐈𝐌𝐀𝐓𝐄 : 𝟎𝟏</p><p>🩶 𝐑𝐀𝐑𝐄 𝐌𝐘𝐓𝐇𝐈𝐂𝐒 🩶</p><p>Sweet Pineapple Set</p><p>Killing Machine Set</p><p>The Invader Set</p><p>Bunny Girl Set</p><p>Dream Idol Set</p><p>Lumos Demon Set</p><p>Lunar Witch Set</p><p>Poseidon Ironguard Set</p><p>Dragon Empress Set</p><p>Fiend Huntress Set</p><p>Cycle 2 Set</p><p>Cycle 3 Set</p><p>Cycle 4 Set</p><p>Cycle 5 Set</p><p>🩶 𝟒𝐱 𝐗-𝐒𝐔𝐈𝐓𝐒 🩶</p><p>Silvanus Lvl 4</p><p>Fiore Lady Lvl 1</p><p>Poseidon Lvl 1</p><p>Avalanche Lvl 1</p><p>🩶 𝟐𝐱 𝐒𝐏𝐎𝐑𝐓 𝐂𝐀𝐑𝐒 🩶</p><p>Dodge Challenger (Hellfire)</p><p>Dodge Hornet GLH (Redline)</p><p>🩶 𝟐𝟎𝐱 𝐆𝐔𝐍𝐋𝐀𝐁 🩶</p><p>Kill Message Combo Active</p><p>M416 Tidal Embrace Lv.7 Max</p><p>AKM Wandering Tyrant Lvl 4</p><p>ACE32 Icicle Spike Lvl 4</p><p>MG3 Soaring Dragon Lvl 4</p><p>S12K Atomic Trigger Lvl 4</p><p>M24 Seven Seas Lvl 4</p><p>UMP Carnival Waves Lvl 3</p><p>DBS Panthera Prime Lvl 3</p><p>SCAR-L Chow Blaster Lvl 2</p><p>VSS Crow Lvl 2</p><p>Mini14 Icicle Lvl 1</p><p>PP19 Chameleon Lvl 1</p><p>Thompson Candy Lvl 1</p><p>UMP Marine Evolution Lvl 1</p><p>Thompson Finesse Lvl 1</p><p>VSS Winter Patrol Lvl 1</p><p>MP7 Candied Lvl 1</p><p>Crossbow Circus Lvl 1</p><p>Drakonbane Mech Lvl 1</p><p>Pan Faerie Luster Lvl 1</p><p>🩶 𝐕𝐄𝐇𝐈𝐂𝐋𝐄𝐒 🩶</p><p>Aegis UAZ Lvl 3</p><p>Mouse Trap UAZ</p><p>Merry Yeti UAZ</p><p>Sugarpulse UAZ</p><p>Infected Grizzly Dacia</p><p>Golden Jaws Dacia</p><p>Alligator Buggy</p><p>Street Art Buggy</p><p>Rash Shark Buggy</p><p>🩶 𝐓𝐈𝐓𝐋𝐄𝐒 🩶</p><p>C5S14 Conqueror</p><p>Unique Destiny</p><p>🩶 𝐑𝐀𝐑𝐄 𝐈𝐓𝐄𝐌𝐒 🩶</p><p>Bay Exclusion Theme</p><p>48x Helmets</p><p>52x Backpacks</p><p>🩶 𝐋𝐎𝐆𝐈𝐍𝐒 🩶</p><p>Empty</p><p>3rd Email</p><p>Number Empty</p><p>Buy now on whatsapp number +923454342911</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

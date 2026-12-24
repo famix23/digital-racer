@@ -173,7 +173,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -190,10 +190,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -230,13 +234,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -251,7 +257,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -304,7 +311,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a> / <span>2 X-SUITS + 3 ULTIMATE SETS | 4 MYTHIC VEHICLES | 9x…</span></div>
-    
+    <h1 class="main-title" id="prod-title">2 X-SUITS + 3 ULTIMATE SETS | 4 MYTHIC VEHICLES | 9x CONQUEROR | 33+ GUN LAB | 900+ OUTFITS | 260+ GUNS | Android &amp; iOS</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -315,8 +322,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">2 X-SUITS + 3 ULTIMATE SETS | 4 MYTHIC VEHICLES | 9x CONQUEROR | 33+ GUN LAB | 900+ OUTFITS | 260+ GUNS | Android &amp; iOS</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -328,14 +333,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap"><img src="/images/uploads/digitalracer-account-299020043-01.jpg" alt="2 X-SUITS + 3 ULTIMATE SETS | 4 MYTHIC VEHICLES | 9x CONQUEROR | 33+ GUN LAB | 900+ OUTFITS | 260+ GUNS | Android &amp; iOS — image 1" role="button" tabindex="0" aria-label="Show 2 X-SUITS + 3 ULTIMATE SETS | 4 MYTHIC VEHICLES | 9x CONQUEROR | 33+ GUN LAB | 900+ OUTFITS | 260+ GUNS | Android &amp; iOS image 1" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb active" loading="lazy" decoding="async" onclick="changeMainImage(0)"><img src="/images/uploads/digitalracer-account-299020043-02.jpg" alt="2 X-SUITS + 3 ULTIMATE SETS | 4 MYTHIC VEHICLES | 9x CONQUEROR | 33+ GUN LAB | 900+ OUTFITS | 260+ GUNS | Android &amp; iOS — image 2" role="button" tabindex="0" aria-label="Show 2 X-SUITS + 3 ULTIMATE SETS | 4 MYTHIC VEHICLES | 9x CONQUEROR | 33+ GUN LAB | 900+ OUTFITS | 260+ GUNS | Android &amp; iOS image 2" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(1)"><img src="/images/uploads/digitalracer-account-299020043-03.jpg" alt="2 X-SUITS + 3 ULTIMATE SETS | 4 MYTHIC VEHICLES | 9x CONQUEROR | 33+ GUN LAB | 900+ OUTFITS | 260+ GUNS | Android &amp; iOS — image 3" role="button" tabindex="0" aria-label="Show 2 X-SUITS + 3 ULTIMATE SETS | 4 MYTHIC VEHICLES | 9x CONQUEROR | 33+ GUN LAB | 900+ OUTFITS | 260+ GUNS | Android &amp; iOS image 3" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(2)"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 ACCOUNT DETAILS 🔥</p><p>Device: Android &amp; iOS</p><p>✦</p><p>Royal Pass:-</p><p>✦</p><p>S14, S15, S16, S17, S18, S19, M1, M2, M5, M8, M9, M20, M21, M22, A1, A2, A9, A10, A11, A12, A18 [21 RP FULL MAX]</p><p>🔥🔥9 TIMES PUBG CONQUEROR🔥🔥</p><p>(S18, S19, C2S4, C7S20, C7S21, C8S22, C8S24, S28, S29) (TITLE + FRAME + TAG)</p><p>UPGRADABLE GUNS (33 TOTAL)</p><p>✦</p><p>Platinum Skeleton - M762</p><p>Lv. 8</p><p>✦</p><p>Phoenix Rising - SCAR-L</p><p>Lv. 5</p><p>✦</p><p>Noctum Sunder - M762</p><p>Lv. 5</p><p>✦</p><p>Soulspecter Shredder - M762</p><p>Lv. 4</p><p>✦</p><p>Mecha Drake - Vector</p><p>Lv. 4</p><p>✦</p><p>Killer Tune - M24</p><p>Lv. 4</p><p>✦</p><p>Rainbow Stinger - UMP45</p><p>Lv. 4</p><p>✦</p><p>Marine Evolution - UMP45</p><p>Lv. 3</p><p>✦</p><p>Kitty Kadence - Kar98K</p><p>Lv. 3</p><p>✦</p><p>Chow Blaster - SCAR-L</p><p>Lv. 3</p><p>✦</p><p>Splendid Assault - S1897</p><p>Lv. 2</p><p>✦</p><p>Bloodwing Raven - ASM Abakan</p><p>Lv. 1</p><p>+ 21 MORE SKINS</p><p>MYTHICAL &amp; UPGRADABLE VEHICLES</p><p>✦</p><p>Aston Martin Valkyrie (Racing Green)</p><p>✦</p><p>Jorsche 911 Carrera 4 GTS Cabriolet (Rubystar)</p><p>✦</p><p>Tesla Roadster (Amethyst)</p><p>✦</p><p>Night Ember - Motorcycle</p><p>MYTHIC</p><p>✦</p><p>Violet Flame Horse</p><p>MYTHIC</p><p>✦</p><p>Boldline Cruiser - UAZ</p><p>Lv. 2</p><p>✦</p><p>Night Phantasma - UAZ</p><p>Lv. 1</p><p>✦</p><p>Sweet Reverie Convertible</p><p>Lv. 1</p><p>COLLECTIONS</p><p>⛑</p><p>Auric Reign Helmet</p><p>ULTIMATE</p><p>⛑</p><p>Piercing Fang Helmet</p><p>⛑</p><p>PUBLING Helmet</p><p>⛑</p><p>Glacier Helmet</p><p>⛑</p><p>S28 Helmet</p><p>🎒</p><p>Vampiric Compulsion Backpack</p><p>🎒</p><p>Blood Raven Backpack</p><p>🎒</p><p>Butterfly Wings Backpack</p><p>🎒</p><p>Magical Charm Backpack</p><p>🎒</p><p>Blackthorn Specter Backpack</p><p>💥OLD CONQUEROR FRAME AVAILABLE (S18,S19)💥</p><p>2 X-SUITS</p><p>✦</p><p>Phoenixtra X-Suit (4-Star)</p><p>✦</p><p>Blood Raven X-Suit (1-Star)</p><p>3 ULTIMATE SUITS</p><p>✦</p><p>Psychophage Set</p><p>✦</p><p>The Reaper&#x27;s End Set</p><p>✦</p><p>Macabre Valentine Set</p><p>RARE MYTHICS</p><p>✦</p><p>Invader Set</p><p>✦</p><p>Extreme Punk Set</p><p>✦</p><p>Fiend Huntress Set</p><p>✦</p><p>Rouge Set</p><p>✦</p><p>Moon Dancer Set</p><p>✦</p><p>Aria Maiden Set</p><p>RESOURCES &amp; MATERIALS</p><p>🐶 CAMPANION</p><p>Arctic Wolf.</p><p>🎑 THEME</p><p>Beyond Underworld (Rare) + 2 More</p><p>💵 UC</p><p>210+</p><p>🌟 STARFORGE STONE</p><p>25</p><p>⚙️ ENGINE CORE</p><p>2</p><p>💎 MYTHIC EMBLEM</p><p>2</p><p>🔥 MATERIAL</p><p>1</p><p>🏘️ ROOM CARDS</p><p>65+</p><p>GLIDERS</p><p>7+ Gliders &amp; Hoverboards (4 Mythic)</p><p>INVENTORY</p><p>✦</p><p>OUTFITS</p><p>900+</p><p>✦</p><p>GUN SKINS</p><p>260+ [ GUN LAB]</p><p>✦</p><p>VEHICLES</p><p>32+ [3 Rare Legendary &amp; 2 MYTHIC &amp; 3 UPGRADABLE]</p><p>✦</p><p>EMOTE</p><p>150+ [Rare Mythic Emotes]</p><p>✦</p><p>THROWABLE</p><p>109+ [32 UPGRADABLE]</p><p>✦</p><p>DEVICE</p><p>Android &amp; iOS</p><p>✦</p><p>SERVER</p><p>Ready to Change</p><p>✦</p><p>ACHIEVEMENT POINT</p><p>7750+</p><p>TITLES &amp; ACHIEVEMENTS</p><p>🔥S18, S19, C2S4, C7S20, C7S21, C8S22, C8S24, S28, S29 - PUBG CONQUEROR🔥</p><p>Unique Destiny, Collector, Mythic Fashion, Perfectionist, Six Lineages + 28 MORE...</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing (currently listed as ASIA). Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a><a href="/shop/pubg-mobile-accounts/conqueror/">Conqueror</a></p></nav>
     </div>
     
     <div class="right-column">
@@ -353,6 +350,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔥 ACCOUNT DETAILS 🔥</p><p>Device: Android &amp; iOS</p><p>✦</p><p>Royal Pass:-</p><p>✦</p><p>S14, S15, S16, S17, S18, S19, M1, M2, M5, M8, M9, M20, M21, M22, A1, A2, A9, A10, A11, A12, A18 [21 RP FULL MAX]</p><p>🔥🔥9 TIMES PUBG CONQUEROR🔥🔥</p><p>(S18, S19, C2S4, C7S20, C7S21, C8S22, C8S24, S28, S29) (TITLE + FRAME + TAG)</p><p>UPGRADABLE GUNS (33 TOTAL)</p><p>✦</p><p>Platinum Skeleton - M762</p><p>Lv. 8</p><p>✦</p><p>Phoenix Rising - SCAR-L</p><p>Lv. 5</p><p>✦</p><p>Noctum Sunder - M762</p><p>Lv. 5</p><p>✦</p><p>Soulspecter Shredder - M762</p><p>Lv. 4</p><p>✦</p><p>Mecha Drake - Vector</p><p>Lv. 4</p><p>✦</p><p>Killer Tune - M24</p><p>Lv. 4</p><p>✦</p><p>Rainbow Stinger - UMP45</p><p>Lv. 4</p><p>✦</p><p>Marine Evolution - UMP45</p><p>Lv. 3</p><p>✦</p><p>Kitty Kadence - Kar98K</p><p>Lv. 3</p><p>✦</p><p>Chow Blaster - SCAR-L</p><p>Lv. 3</p><p>✦</p><p>Splendid Assault - S1897</p><p>Lv. 2</p><p>✦</p><p>Bloodwing Raven - ASM Abakan</p><p>Lv. 1</p><p>+ 21 MORE SKINS</p><p>MYTHICAL &amp; UPGRADABLE VEHICLES</p><p>✦</p><p>Aston Martin Valkyrie (Racing Green)</p><p>✦</p><p>Jorsche 911 Carrera 4 GTS Cabriolet (Rubystar)</p><p>✦</p><p>Tesla Roadster (Amethyst)</p><p>✦</p><p>Night Ember - Motorcycle</p><p>MYTHIC</p><p>✦</p><p>Violet Flame Horse</p><p>MYTHIC</p><p>✦</p><p>Boldline Cruiser - UAZ</p><p>Lv. 2</p><p>✦</p><p>Night Phantasma - UAZ</p><p>Lv. 1</p><p>✦</p><p>Sweet Reverie Convertible</p><p>Lv. 1</p><p>COLLECTIONS</p><p>⛑</p><p>Auric Reign Helmet</p><p>ULTIMATE</p><p>⛑</p><p>Piercing Fang Helmet</p><p>⛑</p><p>PUBLING Helmet</p><p>⛑</p><p>Glacier Helmet</p><p>⛑</p><p>S28 Helmet</p><p>🎒</p><p>Vampiric Compulsion Backpack</p><p>🎒</p><p>Blood Raven Backpack</p><p>🎒</p><p>Butterfly Wings Backpack</p><p>🎒</p><p>Magical Charm Backpack</p><p>🎒</p><p>Blackthorn Specter Backpack</p><p>💥OLD CONQUEROR FRAME AVAILABLE (S18,S19)💥</p><p>2 X-SUITS</p><p>✦</p><p>Phoenixtra X-Suit (4-Star)</p><p>✦</p><p>Blood Raven X-Suit (1-Star)</p><p>3 ULTIMATE SUITS</p><p>✦</p><p>Psychophage Set</p><p>✦</p><p>The Reaper&#x27;s End Set</p><p>✦</p><p>Macabre Valentine Set</p><p>RARE MYTHICS</p><p>✦</p><p>Invader Set</p><p>✦</p><p>Extreme Punk Set</p><p>✦</p><p>Fiend Huntress Set</p><p>✦</p><p>Rouge Set</p><p>✦</p><p>Moon Dancer Set</p><p>✦</p><p>Aria Maiden Set</p><p>RESOURCES &amp; MATERIALS</p><p>🐶 CAMPANION</p><p>Arctic Wolf.</p><p>🎑 THEME</p><p>Beyond Underworld (Rare) + 2 More</p><p>💵 UC</p><p>210+</p><p>🌟 STARFORGE STONE</p><p>25</p><p>⚙️ ENGINE CORE</p><p>2</p><p>💎 MYTHIC EMBLEM</p><p>2</p><p>🔥 MATERIAL</p><p>1</p><p>🏘️ ROOM CARDS</p><p>65+</p><p>GLIDERS</p><p>7+ Gliders &amp; Hoverboards (4 Mythic)</p><p>INVENTORY</p><p>✦</p><p>OUTFITS</p><p>900+</p><p>✦</p><p>GUN SKINS</p><p>260+ [ GUN LAB]</p><p>✦</p><p>VEHICLES</p><p>32+ [3 Rare Legendary &amp; 2 MYTHIC &amp; 3 UPGRADABLE]</p><p>✦</p><p>EMOTE</p><p>150+ [Rare Mythic Emotes]</p><p>✦</p><p>THROWABLE</p><p>109+ [32 UPGRADABLE]</p><p>✦</p><p>DEVICE</p><p>Android &amp; iOS</p><p>✦</p><p>SERVER</p><p>Ready to Change</p><p>✦</p><p>ACHIEVEMENT POINT</p><p>7750+</p><p>TITLES &amp; ACHIEVEMENTS</p><p>🔥S18, S19, C2S4, C7S20, C7S21, C8S22, C8S24, S28, S29 - PUBG CONQUEROR🔥</p><p>Unique Destiny, Collector, Mythic Fashion, Perfectionist, Six Lineages + 28 MORE...</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing (currently listed as ASIA). Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p><a href="/shop/pubg-mobile-accounts/x-suits/">X-Suit</a><a href="/shop/pubg-mobile-accounts/conqueror/">Conqueror</a></p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>

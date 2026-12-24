@@ -21,7 +21,7 @@ h1{font-size:clamp(1.7rem,2.9vw,2.35rem);line-height:1.17;max-width:840px;margin
 p{color:var(--muted);margin:0 0 14px}.lede{font-size:1.12rem;color:var(--text);max-width:920px}
 .cta{display:inline-block;background:var(--gold);color:#111;text-decoration:none;padding:11px 19px;border-radius:5px;font-weight:750;margin:12px 0}
 .cta.wa-shop-cta{background:#25D366;color:#07301c;margin-left:12px;min-height:44px}.cta.wa-shop-cta:hover,.cta.wa-shop-cta:focus-visible{background:#32eb77;outline:2px solid var(--gold);outline-offset:2px}
-.detail{max-width:920px}.listing-head{margin-top:44px;border-top:1px solid var(--line);padding-top:12px}.count{color:var(--muted);font-size:.9rem}
+.detail{max-width:920px}.listing-head{margin-top:12px;padding-top:4px}.count{color:var(--muted);font-size:.9rem}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px;margin:20px 0}
 .product-card{display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:16px;text-decoration:none;color:var(--text)}
 .product-card:hover{border-color:var(--gold)}
@@ -100,15 +100,15 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
 <header><a href="/"><strong>Digital Racer</strong></a><nav aria-label="Main navigation"><a href="/catalog">Catalog</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></nav></header>
 <main id="content">
 <p class="crumb"><a href="/">Home</a> / %%CATEGORY%%</p>
-<p class="eyebrow">Digital Racer • Category storefront</p><h1>%%HEADING%%</h1>
-<p class="lede">%%INTRO%%</p>
-<a class="cta" href="/catalog?category=%%QUERY%%">Browse all %%CATEGORY%% listings</a>
-<a class="cta wa-shop-cta" href="%%WHATSAPP_URL%%" target="_blank" rel="noopener noreferrer">Buy %%CATEGORY%% on WhatsApp ↗</a>
-<section class="listing-head"><h2>Explore available products</h2><p class="count">%%COUNT%% listings. Compare featured products and browse the rest below. Verify current availability and regional eligibility before ordering.</p>
+<h1>%%HEADING%%</h1>
+<section class="listing-head"><h2>Explore available products</h2><p class="count">%%COUNT%% listings. Compare featured products and browse the rest below.</p>
 <div class="cards dr-shop-grid">%%CARDS%%</div>
 %%DIRECTORY%%
 %%FEATURES%%
 <a href="/catalog?category=%%QUERY%%">See all %%CATEGORY%% entries in the full catalog</a></section>
+<p class="lede">%%INTRO%%</p>
+<a class="cta" href="/catalog?category=%%QUERY%%">Browse all %%CATEGORY%% listings</a>
+<a class="cta wa-shop-cta" href="%%WHATSAPP_URL%%" target="_blank" rel="noopener noreferrer">Buy %%CATEGORY%% on WhatsApp ↗</a>
 <details class="detail dr-buying-advice"><summary>Buying guide and item details</summary>%%SECTIONS%%</details>
 %%FAQ%%
 <section class="dr-international-buyers" aria-labelledby="dr-international-title"><h2 id="dr-international-title">International buyers</h2><p>Ordering from the USA, UK, Europe, Australia, or New Zealand? All prices are listed in USD. Message us on WhatsApp with your country and PUBG Mobile server/region (Global, NA, Europe, or Asia), and we'll confirm listing compatibility, delivery steps, and accepted payment options before you pay. <a href="/contact/">Contact Digital Racer</a>.</p></section>

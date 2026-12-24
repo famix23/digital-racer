@@ -167,7 +167,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .lightbox-next { right: 20px; }
 .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
-.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+.desc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-top: 24px; }
 .desc-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .desc-content { font-size: 0.9rem; color: #f2f2f2; line-height: 1.7; word-break: break-word; }
 .desc-content ul { padding-left: 20px; margin-top: 10px; }
@@ -184,10 +184,14 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .guarantee-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
 .guarantee-box span { color: var(--accent); font-weight: 700; }
 
-.dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
-.dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-.dr-before-order p, .dr-browse-similar p { display: block; color: var(--muted); line-height: 1.65; font-size: 0.9rem; }
+.dr-buyer-info, .dr-before-order, .dr-browse-similar { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+.dr-buyer-info h2, .dr-before-order h2, .dr-browse-similar h2 { display: block; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dr-buyer-info p, .dr-before-order p, .dr-browse-similar p, .dr-buyer-info li { display: block; color: var(--muted); line-height: 1.55; font-size: 0.88rem; }
+.dr-buyer-info ul { margin: 8px 0 0; padding-left: 18px; }
+.dr-buyer-info li { display: list-item; margin: 0 0 6px; }
 .dr-browse-similar a { display: inline-flex; align-items: center; min-height: 40px; margin: 4px 10px 4px 0; color: var(--accent); }
+.dr-buyer-info details { margin-top: 8px; }
+.dr-buyer-info summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .related-section { max-width: 1200px; margin: 50px auto 0; padding: 0 5vw; }
 .related-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .related-title span { color: var(--accent); }
@@ -224,13 +228,15 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 }
 .product-grid-layout > *, .left-column > * { min-width: 0; }
 @media (max-width: 900px) {
-  /* Phones/tablets: show price + Buy Now right after the photos, before the long description */
+  /* Phones/tablets: image, then price + Buy Now, then description and buyer notes */
   .product-grid-layout { display: flex; flex-direction: column; gap: 20px; }
   .left-column { display: contents; }
   .image-box { order: 1; }
   .gallery-wrap { order: 2; margin-top: -8px; }
   .right-column { order: 3; }
   .desc-card { order: 4; }
+  .dr-buyer-info, .dr-before-order { order: 5; }
+  .dr-browse-similar { order: 6; }
   .buy-card { position: static; padding: 20px; gap: 16px; }
   .breadcrumb { font-size: 0.75rem; }
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
@@ -245,7 +251,8 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .trust-badges-row { gap: 8px; }
   .trust-badge { font-size: 0.72rem; letter-spacing: 1px; padding: 6px 10px; }
-  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 16px; }
+  .main-title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .trust-badges-row { display: none; }
   .main-nav-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
   .gal-thumb { width: 72px; height: 54px; }
   .buy-price-label { font-size: 0.75rem; }
@@ -298,7 +305,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 <div class="main-wrapper" id="main-content" role="main" tabindex="-1">
   <div class="product-header-section">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/shop/pubg-mobile-accounts/" id="bread-cat">Account</a> / <span>ACC LVL 78 24x GUNLAB 12x KILL MSG 55 COLLECTION LVL</span></div>
-    
+    <h1 class="main-title" id="prod-title">ACC LVL 78 🏆 24x GUNLAB ⚡ 12x KILL MSG 🔥 55 COLLECTION LVL ⭐</h1>
     <div class="trust-badges-row">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -309,8 +316,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
         Product Details
       </div>
     </div>
-
-    <h1 class="main-title" id="prod-title">ACC LVL 78 🏆 24x GUNLAB ⚡ 12x KILL MSG 🔥 55 COLLECTION LVL ⭐</h1>
   </div>
   <div class="product-grid-layout">
     <div class="left-column">
@@ -322,14 +327,6 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
       
       <div id="gallery-container" class="gallery-wrap"><img src="/images/uploads/digitalracer-accounts-only-gb-7516140-20261123-03.png" alt="ACC LVL 78 🏆 24x GUNLAB ⚡ 12x KILL MSG 🔥 55 COLLECTION LVL ⭐ — image 1" role="button" tabindex="0" aria-label="Show ACC LVL 78 🏆 24x GUNLAB ⚡ 12x KILL MSG 🔥 55 COLLECTION LVL ⭐ image 1" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb active" loading="lazy" decoding="async" onclick="changeMainImage(0)"><img src="/images/uploads/digitalracer-accounts-only-gb-7516140-20261123-04.png" alt="ACC LVL 78 🏆 24x GUNLAB ⚡ 12x KILL MSG 🔥 55 COLLECTION LVL ⭐ — image 2" role="button" tabindex="0" aria-label="Show ACC LVL 78 🏆 24x GUNLAB ⚡ 12x KILL MSG 🔥 55 COLLECTION LVL ⭐ image 2" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(1)"><img src="/images/uploads/digitalracer-accounts-only-gb-7516140-20261123-05.png" alt="ACC LVL 78 🏆 24x GUNLAB ⚡ 12x KILL MSG 🔥 55 COLLECTION LVL ⭐ — image 3" role="button" tabindex="0" aria-label="Show ACC LVL 78 🏆 24x GUNLAB ⚡ 12x KILL MSG 🔥 55 COLLECTION LVL ⭐ image 3" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="gal-thumb " loading="lazy" decoding="async" onclick="changeMainImage(2)"></div>
-      
-      <!-- Description Card Always Displays Now -->
-      <div class="desc-card" id="desc-card-wrapper">
-        <div class="desc-title">Description</div>
-        <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔐 LOGINS ✨</p><p>📧 EMAIL</p><p>📱 NUMBER</p><p>🎮 ACCOUNT LVL 78</p><p>💥 POPULARITY: 1.38M (LVL 5)</p><p>✨ EXCLUSIVES  ✨</p><p>👑 PULSING LIGHT-AKM (LVL 2)</p><p>👑 1x CONQUEROR</p><p>👑 55x COLLECTION LVL</p><p>👑 67X MYTHICS</p><p>👑 24x GUNLAB</p><p>👑 12x KILL MSG</p><p>👑 MAGICAL CHARM x PHARAOHS BACKPACK (MYTHIC)</p><p>👑 NETHER VOYAGE GLIDER (MYTHIC)</p><p>👑 PANDA COMPANION</p><p>👑 CLOCKWORK TIN HELMET</p><p>👑 3 CHARACTERS UNLOCKED</p><p>✨ COSMETICS  ✨</p><p>🧥 35X MYTHIC OUTFITS</p><p>🕺 28X MYTHIC EMOTES</p><p>🎟 17X ROYAL PASS MAXED</p><p>🛸 08X LANDING HOVERBOARDS</p><p>🔫 162X GUN SKINS</p><p>✨ GEAR &amp; ACCESSORIES ✨</p><p>🔥 01X MYTHIC EMBLEM</p><p>🔥 19X MYTHIC EMBLEM FRAGMENTS</p><p>🔥 09X MODIFICATION MATERIAL PEICE</p><p>🔥 17X SPECIAL MODIFICATION MATERIAL PEICE</p><p>🔥 19X CHARACTER VOUCHERS</p><p>🔥 45X STAR FRAGMENTS</p><p>✨24X GUNLAB | STACKED ✨</p><p>🔫 RAINBOW STINGER-UMP (LVL 4)-KILL MSG</p><p>🔫 WANDERING CIRCUS-AUG (LVL 4)-KILL MSG</p><p>🔫 PUMPKIN CAROL-GROZA (LVL 4)-KILL MSG</p><p>🔫 UNICORN-M762 (LVL 4)-KILL MSG</p><p>🔫 PANTHERA PRIME-DBS (MAX)-KILL MSG</p><p>🔫 SPIRIT SENTRY-UZI (MAX)-KILL MSG</p><p>🔫 CHOW BLASTER-SCAR-L (MAX)-KILL MSG</p><p>🔫 PULSING LIGHT-AKM (LVL 2)</p><p>🔫 CONCERTO OF LOVE-M762 (LVL 1)</p><p>🔫 TERROR FANG-KAR98 (LVL 1)</p><p>AND MORE...</p><p>✨ROYAL PASS ✨</p><p>📜 M19 - A19  (17 MAXED)</p><p>✨ RARE SETS  ✨</p><p>🧥 WARRIOR OF NUT</p><p>🧥 UNDERWORLD ARISTOCART SET</p><p>🧥 DINO DREAM SET</p><p>🧥 RESPLENDENT DAWN SET</p><p>🧥 RUSTBORN STRIDER SET</p><p>🧥 MIDNIGHT REVENANT SET</p><p>🧥 DRAGONFLAME BERSERKER SET</p><p>🧥 FIEND HUNTRESS SET</p><p>🧥 VENERABLE ASSASSIN SET</p><p>MANY MORE..</p><p>✨ VEHICLES  ✨</p><p>🛻 BOLDLINE CRUISER UAZ (LVL 1)</p><p>🛻 SUGARPLUSH UAZ</p><p>🛻 STEAMCLAD UAZ</p><p>🛻 LAUREL ACADEMY UAZ</p><p>🚗 DUNESHINE DACIA (LVL 1)</p><p>🏎 RASH SHARK BUGGY</p><p>🏎 SWIFTSOUL BUGGY</p><p>🏎 LIFESAVER BUGGY</p><p>🚌 CARTOON CHICKEN BUS</p><p>🚘 04X UAZ SKINS</p><p>🚖 01X DACIA SKINS</p><p>🏍 03X BIKE SKINS</p><p>🏎 04X BUGGY SKIN</p><p>⛵ 01X BOAT</p><p>🚌 03X OTHERS SKINS</p><p>Buy now on whatsapp number +923454342911</p></div>
-      </div>
-      <section class="dr-before-order" id="before-order" aria-label="Before you order"><h2>Before you order</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
-      <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p>Compare more listings in the matching shop category.</p></nav>
     </div>
     
     <div class="right-column">
@@ -347,6 +344,13 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       </div>
     </div>
   </div>
+  <!-- Description Card Always Displays Now -->
+  <div class="desc-card" id="desc-card-wrapper">
+    <div class="desc-title">Description</div>
+    <div class="desc-content" id="prod-desc"><p><strong>Buy now on whatsapp number +923454342911</strong></p><br><p>🔐 LOGINS ✨</p><p>📧 EMAIL</p><p>📱 NUMBER</p><p>🎮 ACCOUNT LVL 78</p><p>💥 POPULARITY: 1.38M (LVL 5)</p><p>✨ EXCLUSIVES  ✨</p><p>👑 PULSING LIGHT-AKM (LVL 2)</p><p>👑 1x CONQUEROR</p><p>👑 55x COLLECTION LVL</p><p>👑 67X MYTHICS</p><p>👑 24x GUNLAB</p><p>👑 12x KILL MSG</p><p>👑 MAGICAL CHARM x PHARAOHS BACKPACK (MYTHIC)</p><p>👑 NETHER VOYAGE GLIDER (MYTHIC)</p><p>👑 PANDA COMPANION</p><p>👑 CLOCKWORK TIN HELMET</p><p>👑 3 CHARACTERS UNLOCKED</p><p>✨ COSMETICS  ✨</p><p>🧥 35X MYTHIC OUTFITS</p><p>🕺 28X MYTHIC EMOTES</p><p>🎟 17X ROYAL PASS MAXED</p><p>🛸 08X LANDING HOVERBOARDS</p><p>🔫 162X GUN SKINS</p><p>✨ GEAR &amp; ACCESSORIES ✨</p><p>🔥 01X MYTHIC EMBLEM</p><p>🔥 19X MYTHIC EMBLEM FRAGMENTS</p><p>🔥 09X MODIFICATION MATERIAL PEICE</p><p>🔥 17X SPECIAL MODIFICATION MATERIAL PEICE</p><p>🔥 19X CHARACTER VOUCHERS</p><p>🔥 45X STAR FRAGMENTS</p><p>✨24X GUNLAB | STACKED ✨</p><p>🔫 RAINBOW STINGER-UMP (LVL 4)-KILL MSG</p><p>🔫 WANDERING CIRCUS-AUG (LVL 4)-KILL MSG</p><p>🔫 PUMPKIN CAROL-GROZA (LVL 4)-KILL MSG</p><p>🔫 UNICORN-M762 (LVL 4)-KILL MSG</p><p>🔫 PANTHERA PRIME-DBS (MAX)-KILL MSG</p><p>🔫 SPIRIT SENTRY-UZI (MAX)-KILL MSG</p><p>🔫 CHOW BLASTER-SCAR-L (MAX)-KILL MSG</p><p>🔫 PULSING LIGHT-AKM (LVL 2)</p><p>🔫 CONCERTO OF LOVE-M762 (LVL 1)</p><p>🔫 TERROR FANG-KAR98 (LVL 1)</p><p>AND MORE...</p><p>✨ROYAL PASS ✨</p><p>📜 M19 - A19  (17 MAXED)</p><p>✨ RARE SETS  ✨</p><p>🧥 WARRIOR OF NUT</p><p>🧥 UNDERWORLD ARISTOCART SET</p><p>🧥 DINO DREAM SET</p><p>🧥 RESPLENDENT DAWN SET</p><p>🧥 RUSTBORN STRIDER SET</p><p>🧥 MIDNIGHT REVENANT SET</p><p>🧥 DRAGONFLAME BERSERKER SET</p><p>🧥 FIEND HUNTRESS SET</p><p>🧥 VENERABLE ASSASSIN SET</p><p>MANY MORE..</p><p>✨ VEHICLES  ✨</p><p>🛻 BOLDLINE CRUISER UAZ (LVL 1)</p><p>🛻 SUGARPLUSH UAZ</p><p>🛻 STEAMCLAD UAZ</p><p>🛻 LAUREL ACADEMY UAZ</p><p>🚗 DUNESHINE DACIA (LVL 1)</p><p>🏎 RASH SHARK BUGGY</p><p>🏎 SWIFTSOUL BUGGY</p><p>🏎 LIFESAVER BUGGY</p><p>🚌 CARTOON CHICKEN BUS</p><p>🚘 04X UAZ SKINS</p><p>🚖 01X DACIA SKINS</p><p>🏍 03X BIKE SKINS</p><p>🏎 04X BUGGY SKIN</p><p>⛵ 01X BOAT</p><p>🚌 03X OTHERS SKINS</p><p>Buy now on whatsapp number +923454342911</p></div>
+  </div>
+  <section class="dr-buyer-info dr-before-order" id="before-order" aria-label="Buyer and order info"><h2>Buyer / order info</h2><p>Confirm the PUBG Mobile server/region for this listing. Prices are listed in USD. Order on WhatsApp and ask Digital Racer to confirm listing compatibility, delivery steps and accepted payment options before you pay. See the <a href="/contact/">international buyer checklist</a>.</p></section>
+  <nav class="dr-browse-similar" id="browse-similar" aria-label="Browse similar collections"><h2>Browse similar</h2><p>Compare more listings in the matching shop category.</p></nav>
 </div>
 <div class="related-section">
   <div class="related-title">More <span>Products</span> Available</div>
