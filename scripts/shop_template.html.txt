@@ -87,7 +87,12 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
 .dr-feature-card li{border-top:1px solid var(--line);padding:8px 0}
 .dr-feature-card li a{display:block;color:#efd99b;font-weight:650;font-size:.84rem;line-height:1.4;overflow-wrap:anywhere}
 .dr-feature-card li span{font-size:.78rem;color:#d4ded2}
-@media(max-width:750px){.dr-feature-grid{grid-template-columns:1fr}.dr-feature-groups{padding:12px;margin:17px 0}.dr-feature-card{padding:12px}}
+.dr-shop-faq{margin:28px 0 18px;padding:17px;border:1px solid var(--line);border-radius:11px;background:#11100e}
+.dr-shop-faq h2{margin:0 0 12px}
+.dr-shop-faq details{border-top:1px solid var(--line);padding:10px 0}
+.dr-shop-faq summary{cursor:pointer;font-weight:700;color:var(--gold)}
+.dr-shop-faq details p{margin:8px 0 0}
+@media(max-width:750px){.dr-feature-grid{grid-template-columns:1fr}.dr-feature-groups{padding:12px;margin:17px 0}.dr-feature-card{padding:12px}.dr-shop-faq{padding:12px;margin:18px 0}}
 </style><link rel="stylesheet" href="/assets/storefront-polish.css"><link rel="stylesheet" href="/assets/directory-cards.css">
 </head><body class="dr-category-page">
 <header><a href="/"><strong>Digital Racer</strong></a><nav aria-label="Main navigation"><a href="/catalog">Catalog</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></nav></header>
@@ -103,6 +108,7 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
 %%FEATURES%%
 <a href="/catalog?category=%%QUERY%%">See all %%CATEGORY%% entries in the full catalog</a></section>
 <details class="detail dr-buying-advice"><summary>Buying guide and item details</summary>%%SECTIONS%%</details>
+%%FAQ%%
 <nav class="directory" aria-label="Other product categories"><h2>Shop other categories</h2>%%HUBLINKS%%</nav>
 <p style="margin-top:25px">These are independent product and educational listings, not official publisher endorsements. Read <a href="/guides/pubg-mobile-account-safety/">account restrictions</a>, <a href="/guides/pubg-mobile-uc-top-up-safety/">UC safety</a> and our <a href="/contact/">international enquiry information</a>.</p>
 </main><footer>© 2026 Digital Racer · Independent gaming marketplace information</footer>

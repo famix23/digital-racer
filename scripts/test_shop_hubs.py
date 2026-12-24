@@ -52,11 +52,22 @@ def main():
         assert 'data-filter="' + hub["category"] + '"' in catalog, (slug, "catalog filter missing")
         scripts = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, flags=re.S)
         assert len(scripts) == 1, (slug, "schema")
-        schema = json.loads(scripts[0])
-        assert schema["@type"] == "CollectionPage" and schema["url"] == canonical
+        payload = json.loads(scripts[0])
+        graph = payload.get("@graph") or [payload]
+        schema = next(item for item in graph if item.get("@type") == "CollectionPage")
+        faq = next(item for item in graph if item.get("@type") == "FAQPage")
+        assert schema["url"] == canonical
         breadcrumb = schema.get("breadcrumb", {}).get("itemListElement", [])
         assert [part.get("name") for part in breadcrumb] == ["Home", "Catalog", hub["category"]], (slug, "breadcrumb schema")
         assert breadcrumb[0].get("item") == HOST + "/" and breadcrumb[1].get("item") == HOST + "/catalog", (slug, "breadcrumb URLs")
+        assert breadcrumb[2].get("item") == canonical, (slug, "hub breadcrumb URL")
+        faqs = hub.get("faqs") or []
+        assert len(faqs) >= 3, (slug, "faq count")
+        assert 'class="dr-shop-faq"' in page and "Frequently asked questions" in page, (slug, "visible FAQ")
+        questions = [item.get("name") for item in faq.get("mainEntity", [])]
+        assert questions == [item["question"] for item in faqs], (slug, "FAQ schema questions")
+        for item in faqs:
+            assert item["question"] in page and item["answer"] in page, (slug, "FAQ copy missing", item["question"])
         featured = [(manifest[i], item) for i, item in enumerate(items)
                     if item["category"] == hub["category"]][::-1]
         if slug == "pubg-mobile-car-cards":

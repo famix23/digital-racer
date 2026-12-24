@@ -75,6 +75,7 @@ collections:
                 name: "thumbnail"
                 widget: "image"
                 required: false
+                hint: "For new uploads, use a descriptive filename such as pubg-mobile-account-m416-glacier-01.webp. Do not rename existing catalog image files."
 
               - label: "Reference listing (disables ordering)"
                 name: "reference_only"

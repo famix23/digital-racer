@@ -129,7 +129,7 @@ def main():
             warnings.append(f"{label}: thin/missing SEO meta description ({len(description)} chars)")
         if len(description) > 175:
             warnings.append(f"{label}: long SEO meta description ({len(description)} chars)")
-        if len(title) > 78:
+        if len(title) > 65:
             warnings.append(f"{label}: long document title ({len(title)} chars)")
         # Source inventory titles remain untouched; search titles must be unique.
         if not title.strip():

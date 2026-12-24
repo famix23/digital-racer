@@ -47,8 +47,8 @@ def test(url: str) -> tuple[str, int | None, str, str | None, list[str], str]:
                 time.sleep((attempt + 1) * 0.5)
                 continue
             return url, None, "", f"Network failure: {type(exc).__name__}: {str(exc)[:120]}", [], ""
-        if status in (429, 500, 502, 503, 504) and attempt < 2:
-            time.sleep((attempt + 1) * 1.0)
+        if status in (404, 429, 500, 502, 503, 504) and attempt < 2:
+            time.sleep((attempt + 1) * 1.5)
             continue
         if status != 200:
             return url, status, final, f"Unexpected HTTP status {status}", [], ""

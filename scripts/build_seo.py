@@ -43,6 +43,18 @@ LOGO_PATH = "/images/icons/icon-512.png"
 CATEGORY_LABELS = {"Account": "PUBG Mobile Account", "Car Card": "PUBG Mobile Car Skin Card",
                    "UC Top-Up": "PUBG Mobile UC Top-Up", "In-Game Items": "PUBG Mobile In-Game Item",
                    "Rank Boosting": "PUBG Mobile Rank Boosting Service", "Popularity": "PUBG Mobile Popularity"}
+CATEGORY_HUBS = {
+    "Account": "/shop/pubg-mobile-accounts/",
+    "Car Card": "/shop/pubg-mobile-car-cards/",
+    "UC Top-Up": "/shop/pubg-mobile-uc-top-ups/",
+    "In-Game Items": "/shop/pubg-mobile-in-game-items/",
+    "Popularity": "/shop/pubg-mobile-popularity/",
+    "Rank Boosting": "/shop/pubg-mobile-rank-boosting/",
+}
+
+
+def category_hub_path(category):
+    return CATEGORY_HUBS.get(category) or "/catalog"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = "p"  # pre-rendered product pages live at /p/<slug>/
@@ -549,7 +561,7 @@ def related_choices(product, all_products, limit=4):
 
 # Preserve the seller's verbatim visible title (H1 and cards). Only the
 # HTML title/OG/Twitter titles are shortened to avoid overlong search snippets.
-MAX_SEARCH_TITLE_LENGTH = 78
+MAX_SEARCH_TITLE_LENGTH = 65
 
 
 def _short_product_title(p):
@@ -561,17 +573,54 @@ def _short_product_title(p):
     return short
 
 
-def _title_suffix(p):
-    if p["display_title"] != p["title"] or "pubg" in p["clean_title"].lower():
-        return f" | {SITE_NAME}"
-    return f" – {p['cat_label']} | {SITE_NAME}"
+def _strip_brand_suffix(text):
+    return re.sub(r"\s*\|\s*Digital Racer\s*$", "", str(text or ""), flags=re.I).strip()
+
+
+def _search_context_label(p):
+    if p["category"] == "In-Game Items":
+        blob = " ".join([
+            p["display_title"], p["desc_raw"],
+            str(p["raw"].get("source_game") or ""),
+            str(p["raw"].get("seo_title") or ""),
+        ]).casefold()
+        return "PUBG Mobile Item" if "pubg" in blob else "In-Game Item"
+    return {
+        "Account": "PUBG Mobile Account",
+        "Car Card": "PUBG Mobile Car Card",
+        "UC Top-Up": "PUBG Mobile UC",
+        "Popularity": "PUBG Mobile Popularity",
+        "Rank Boosting": "PUBG Mobile Rank Boost",
+    }.get(p["category"], p["cat_label"])
+
+
+def _has_search_context(text, p):
+    folded = str(text or "").casefold()
+    if "pubg mobile" in folded:
+        return True
+    return _search_context_label(p).casefold() in folded
+
+
+def compose_search_title(p, listing_number=None, source=None):
+    """Build a unique ~60-65 character HTML title without changing the H1."""
+    body = strip_symbols(_strip_brand_suffix(source if source is not None else (
+        p["raw"].get("seo_title") or p["clean_display_title"] or p["display_title"]
+    ))) or p["clean_display_title"]
+    context = _search_context_label(p)
+    extra = " | " + context
+    suffix = f" · {listing_number}" if listing_number else ""
+    title = truncate(body, MAX_SEARCH_TITLE_LENGTH - len(suffix)) + suffix
+    # Truncation can drop a trailing PUBG Mobile phrase, and a bare PUBG label
+    # is not enough category context for search snippets.
+    if (not _has_search_context(title, p)) or len(title) < 20:
+        budget = MAX_SEARCH_TITLE_LENGTH - len(extra) - len(suffix)
+        title = truncate(body, max(12, budget)) + extra + suffix
+    if len(title) > MAX_SEARCH_TITLE_LENGTH:
+        title = truncate(title, MAX_SEARCH_TITLE_LENGTH)
+    return title
 
 
 SEO_SHORT_TITLES = {p["url"]: _short_product_title(p) for p in products}
-SEO_ORIGINAL_TITLES = {
-    p["url"]: SEO_SHORT_TITLES[p["url"]] + _title_suffix(p)
-    for p in products
-}
 # Narrow, source-verified search-title pilot. Never changes seller titles or copy.
 # Each entry is guarded by the original metadata value; stale overrides are ignored.
 FEATURE_FIRST_TITLE_PILOT = {
@@ -613,23 +662,12 @@ FEATURE_FIRST_TITLE_PILOT = {
 SEO_META_TITLES = {}
 for p in products:
     url = p["url"]
-    suffix = _title_suffix(p)
-    original = SEO_ORIGINAL_TITLES[url]
     pilot = FEATURE_FIRST_TITLE_PILOT.get(url)
     if (pilot and p["raw"].get("seo_title") == pilot[0]
             and re.search(r"\b(?:m416\s+glacier|glacier\s+m416)\b", p["clean_display_title"], re.I)):
-        SEO_META_TITLES[url] = pilot[1]
+        SEO_META_TITLES[url] = compose_search_title(p, source=pilot[1])
         continue
-    if p["raw"].get("seo_title"):
-        SEO_META_TITLES[url] = truncate(p["raw"]["seo_title"], MAX_SEARCH_TITLE_LENGTH)
-        continue
-    if len(original) > MAX_SEARCH_TITLE_LENGTH:
-        SEO_META_TITLES[url] = (
-            truncate(SEO_SHORT_TITLES[url], MAX_SEARCH_TITLE_LENGTH - len(suffix))
-            + suffix
-        )
-    else:
-        SEO_META_TITLES[url] = original
+    SEO_META_TITLES[url] = compose_search_title(p)
 
 # Never introduce duplicate search titles when two supplier titles begin alike.
 for _ in range(len(products)):
@@ -640,18 +678,9 @@ for _ in range(len(products)):
     before = tuple(SEO_META_TITLES[url] for url in colliding)
     for url in colliding:
         item = PRODUCT_BY_URL[url]
-        peers = TITLE_PEERS[item["clean_title"]]
-        if len(peers) > 1:
-            # Retain the genuine product's distinguishing listing number in
-            # the metadata suffix, never alter its supplier-written H1.
-            number = 1 + TITLE_POSITION[url]
-            suffix = f" · Listing {number} | {SITE_NAME}"
-            SEO_META_TITLES[url] = (
-                truncate(item["clean_display_title"], MAX_SEARCH_TITLE_LENGTH - len(suffix))
-                + suffix
-            )
-        else:
-            SEO_META_TITLES[url] = SEO_ORIGINAL_TITLES[url]
+        # Keep the supplier-written H1 unchanged; distinguish the snippet only.
+        number = 1 + GLOBAL_POSITION[url]
+        SEO_META_TITLES[url] = compose_search_title(item, listing_number=number)
     if before == tuple(SEO_META_TITLES[url] for url in colliding):
         raise ValueError("Product SEO titles are not unique even before shortening")
 else:
@@ -756,8 +785,9 @@ def product_page(p, others):
     if not product_ld["image"]:
         del product_ld["image"]
     org_ld = {"@context": "https://schema.org", **ORG}
+    hub = category_hub_path(p["category"])
     bc = crumbs(("Home", SITE_URL + "/"), ("Catalog", SITE_URL + "/catalog"),
-                (p["category"], SITE_URL + "/catalog?category=" + quote(p["category"])), (short, None))
+                (p["category"], SITE_URL + hub), (short, None))
     extra = ""
     if p["price_num"]:
         extra = (f'<meta property="product:price:amount" content="{p["price_num"]}">\n'
@@ -769,7 +799,7 @@ def product_page(p, others):
     f = p["url"]
     # --- body: same elements the page's JavaScript fills in, so it looks identical before/after JS
     s = replace_one(s, r'(<a href="/catalog" id="bread-cat">).*?(</a>)',
-                    lambda m: f'<a href="/catalog?category={esc(quote(p["category"]))}" id="bread-cat">{esc(p["category"])}</a>', f, "breadcrumb")
+                    lambda m: f'<a href="{esc(category_hub_path(p["category"]))}" id="bread-cat">{esc(p["category"])}</a>', f, "breadcrumb")
     s = replace_one(s, r'(<h1 class="main-title" id="prod-title">).*?(</h1>)',
                     lambda m: m.group(1) + esc(p["display_title"]) + m.group(2), f, "title h1")
     s = replace_one(s, r'(<div class="buy-price" id="prod-price">).*?(</div>)',
@@ -812,8 +842,9 @@ def product_page(p, others):
         s = replace_one(s, r'<img src="" alt="" id="main-display-img"[^>]*>',
                         lambda m: f'<img src="{esc(display_image(image, 960))}" alt="{esc(p["display_title"])}" role="button" tabindex="0" aria-label="Enlarge product image" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){{event.preventDefault();this.click()}}" id="main-display-img" data-index="0" fetchpriority="high" onclick="openLightbox(this.getAttribute(\'data-index\'))" style="display: block;">', f, "main image")
         if multi:
-            thumbs = "".join(f'<img src="{esc(display_image(im))}" alt="Product image {i + 1}" role="button" tabindex="0" aria-label="Show product image {i + 1}" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){{event.preventDefault();this.click()}}" class="gal-thumb {"active" if i == 0 else ""}" loading="lazy" decoding="async" onclick="changeMainImage({i})">'
-                             for i, im in enumerate(p["images"]))
+            thumbs = "".join(
+                f'<img src="{esc(display_image(im))}" alt="{esc(p["display_title"])} — image {i + 1}" role="button" tabindex="0" aria-label="Show {esc(p["display_title"])} image {i + 1}" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){{event.preventDefault();this.click()}}" class="gal-thumb {"active" if i == 0 else ""}" loading="lazy" decoding="async" onclick="changeMainImage({i})">'
+                for i, im in enumerate(p["images"]))
             s = replace_one(s, r'(<div id="gallery-container" class="gallery-wrap">)(</div>)', lambda m: m.group(1) + thumbs + m.group(2), f, "gallery")
         else:
             s = replace_one(s, r'<div id="gallery-container" class="gallery-wrap"></div>', '<div id="gallery-container" class="gallery-wrap" style="display: none;"></div>', f, "gallery")

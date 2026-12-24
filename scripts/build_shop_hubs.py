@@ -206,19 +206,42 @@ def build_shop_hubs(root, products, write, check_only=False, changed=None):
         remaining = [p for p in matches if p["url"] not in featured_urls]
         directory = paginated_directory(root, hub, remaining, write, check_only, changed, image_map=image_map)
         canonical = SITE + "/shop/" + slug + "/"
-        schema = {
-            "@context": "https://schema.org", "@type": "CollectionPage",
+        faqs = hub.get("faqs") or []
+        if len(faqs) < 3:
+            raise ValueError(f"Shop hub needs at least three FAQs: {slug}")
+        collection = {
+            "@type": "CollectionPage",
             "name": hub["title"], "url": canonical, "description": hub["description"],
             "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": "Catalog", "item": SITE + "/catalog"},
-                {"@type": "ListItem", "position": 3, "name": hub["category"]}]},
+                {"@type": "ListItem", "position": 3, "name": hub["category"], "item": canonical}]},
             "mainEntity": {"@type": "ItemList", "numberOfItems": len(chosen),
                 "itemListElement": [
                     {"@type": "ListItem", "position": i + 1,
                      "name": p["display_title"], "url": SITE + p["url"]}
                     for i, p in enumerate(chosen)]}
         }
+        faq_schema = {
+            "@type": "FAQPage",
+            "url": canonical,
+            "mainEntity": [
+                {"@type": "Question", "name": item["question"],
+                 "acceptedAnswer": {"@type": "Answer", "text": item["answer"]}}
+                for item in faqs
+            ],
+        }
+        schema = {"@context": "https://schema.org", "@graph": [collection, faq_schema]}
+        faq_html = (
+            '<section class="dr-shop-faq" aria-labelledby="dr-shop-faq-title">'
+            '<h2 id="dr-shop-faq-title">Frequently asked questions</h2>'
+            + "".join(
+                "<details><summary>" + esc(item["question"]) + "</summary><p>"
+                + esc(item["answer"]) + "</p></details>"
+                for item in faqs
+            )
+            + "</section>"
+        )
         sections = "\n".join(
             "<section><h2>" + esc(section["heading"]) + "</h2>" +
             "".join("<p>" + esc(para) + "</p>" for para in section["paragraphs"]) +
@@ -280,7 +303,7 @@ def build_shop_hubs(root, products, write, check_only=False, changed=None):
             "CANONICAL": esc(canonical), "SCHEMA": json.dumps(schema, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
             "CATEGORY": esc(hub["category"]), "HEADING": esc(hub["title"]),
             "INTRO": esc(hub["intro"]), "SECTIONS": sections, "CARDS": cards,
-            "FEATURES": features,
+            "FEATURES": features, "FAQ": faq_html,
             "COUNT": str(len(matches)), "DIRECTORY": directory, "HUBLINKS": links,
             "QUERY": esc(quote(hub["category"], safe="")),
             "WHATSAPP_URL": esc("https://wa.me/923454342911?text=" + quote(
