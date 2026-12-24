@@ -1065,11 +1065,11 @@ Google specifically recommends crawlable navigation, correct canonical URLs, hel
 
 ---
 
-# PART E — 37. MANDATORY EXECUTION PRIORITY AND ORDER
+# PART E — 37. MANDATORY EXECUTION PRIORITY AND CONCURRENT IMPORTS
 
 All previously established policies remain mandatory.
 
-Execute improvements in the following priority order.
+Execute repairs and SEO improvements in the following priority order. These priorities govern remediation work; they do not impose a blanket hold or prerequisite completion of unrelated sitewide improvements on requested bulk imports. Start requested bulk imports immediately and run them in parallel with remediation, subject to all applicable mandatory quality and release checks.
 
 ## P0 — Critical
 
@@ -1087,13 +1087,13 @@ Execute improvements in the following priority order.
 9. Improve mobile and desktop performance.
 10. Optimize genuine product images for Google Images discovery.
 
-## P2 — Secondary Priority
+## Requested bulk imports — Concurrent operational priority
 
-11. Continue further bulk product imports only after the critical defects and mandatory publication safeguards have been addressed and verified.
+11. Continue requested bulk product imports immediately in verified batches while investigating and repairing catalog quality and SEO problems in parallel. Do not wait for completion of unrelated P0 or P1 repairs, sitewide audits, or Google indexing before importing and publishing compliant batches.
 
-Do not prioritize increasing product quantity over repairing existing catalog quality and SEO problems.
+Never prioritize product quantity over mandatory product quality, seller privacy, technical integrity, or SEO eligibility. Keep every existing mandatory quality gate, source verification, privacy review, deployment safeguard, and production verification requirement intact. Quarantine failing or unresolved products, and continue with other qualifying products and batches. When a required build, release, or production-safety check fails, resolve the failure before publishing the affected batch; never bypass or weaken a check.
 
-Do not wait for Google to finish indexing the entire catalog before resuming imports. Resume only when the technical defects have been corrected and the mandatory quality gates are functioning.
+Do not wait for Google to finish indexing the entire catalog. If an applicable mandatory safeguard fails or the outgoing batch cannot be verified, hold the affected publication; unrelated unresolved work is not a blanket import pause.
 
 Implement all actionable improvements immediately rather than merely documenting recommendations or scheduling future work.
 
@@ -1119,7 +1119,7 @@ Report the implementation and verification status of every priority individually
 | Product structured data | P1 — High |
 | Mobile performance | P1 — High |
 | Google Images optimization | P1 — High |
-| Further bulk product imports | P2 — Secondary |
+| Requested bulk product imports | Concurrent — proceed immediately with verified batches |
 
 ---
 
@@ -1177,7 +1177,7 @@ Use AGENTS.md to direct future sessions to the complete policy documentation and
 
 Implement automated regression tests that prove the established requirements cannot be silently bypassed.
 
-Continue the current assignment until every feasible P0 and P1 requirement has been implemented, tested and appropriately verified.
+Continue remediation work until every feasible P0 and P1 requirement has been implemented, tested and appropriately verified. Carry out requested bulk imports concurrently under Part E; do not defer compliant batches solely because unrelated remediation remains open.
 
 Do not substitute another recommendations-only report for implementation.
 
