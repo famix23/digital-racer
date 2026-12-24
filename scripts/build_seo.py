@@ -631,6 +631,25 @@ else:
     raise ValueError("Cannot resolve SEO title collisions")
 
 
+# Verified feature-first metadata refinements; leave supplier copy unchanged.
+# Apply after normal collision handling, and never introduce duplicate titles.
+FEATURE_SEARCH_TITLE_REFINEMENTS = {
+    "/p/m416-glacier-lvl-3-15-mythics/": ("PUBG Mobile account - M416 GLACIER LVL 3 15 MYTHICS | Digital Racer", "M416 Glacier Lv3, 15 Mythics | PUBG Mobile Account | Digital Racer"),
+    "/p/yellow-mummy-set-m416-glacier-lv-6/": ("PUBG Mobile account - Yellow Mummy Set M416 Glacier Lv.6 | Digital Racer", "Yellow Mummy Set, M416 Glacier Lv6 | PUBG Mobile Account | Digital Racer"),
+    "/p/pubg-mobile-account-lv-50-m416-glacier-lv-3/": ("Lv 50 – M416 Glacier Lv 3 | Digital Racer", "M416 Glacier Lv3 | PUBG Mobile Account Lv50 | Digital Racer"),
+    "/p/pubg-mobile-account-lv-69-m416-glacier-metro-lv-30/": ("Lv 69 – M416 Glacier & Metro Lv 30 | Digital Racer", "M416 Glacier, Metro Lv30 | PUBG Mobile Account Lv69 | Digital Racer"),
+    "/p/pubg-mobile-account-lv-75-time-traveler-set-m416-glacier/": ("Lv 75 – Time Traveler Set & M416 Glacier | Digital Racer", "Time Traveler Set, M416 Glacier | PUBG Mobile Account Lv75 | Digital Racer"),
+    "/p/pubg-mobile-account-lv-67-chaosphage-mummy-set-m416-glacier-lv-4/": ("Lv 67 – Chaosphage Mummy Set, M416 Glacier Lv 4 | Digital Racer", "Chaosphage Mummy, M416 Glacier Lv4 | PUBG Mobile Account Lv67 | Digital Racer"),
+}
+for p in products:
+    url = p["url"]
+    refinement = FEATURE_SEARCH_TITLE_REFINEMENTS.get(url)
+    if (refinement and SEO_META_TITLES[url] == refinement[0]
+            and re.search(r"\bm416\s+glacier\b", p["clean_display_title"], re.I)
+            and len(refinement[1]) <= MAX_SEARCH_TITLE_LENGTH
+            and refinement[1] not in SEO_META_TITLES.values()):
+        SEO_META_TITLES[url] = refinement[1]
+
 # Human-useful on-page buyer checks for very brief reseller descriptions.
 # Keep the original supplier description and title exactly as provided.
 def buyer_verification_notes(p):
