@@ -153,6 +153,16 @@ def article_body(post):
         heading, note = SHOPPING_NOTES[post["slug"]]
         parts.append(f'<aside class="more"><h2>{html.escape(heading)}</h2><p>{note}</p></aside>')
     parts.append('<section class="more"><h2>Explore more on Digital Racer</h2><p><a href="/blog/">More gaming articles</a> · <a href="/guides/">Gaming guides</a> · <a href="/catalog">Gaming catalog</a></p></section>')
+    if str(post.get("category", "")).lower().startswith("pubg"):
+        parts.append(
+            '<p>Browse current category hubs: '
+            '<a href="/shop/pubg-mobile-accounts/">PUBG Mobile accounts</a> · '
+            '<a href="/shop/pubg-mobile-car-cards/">car cards</a> · '
+            '<a href="/shop/pubg-mobile-uc-top-ups/">UC top-ups</a> · '
+            '<a href="/shop/pubg-mobile-in-game-items/">in-game items</a> · '
+            '<a href="/shop/pubg-mobile-popularity/">popularity</a> · '
+            '<a href="/shop/pubg-mobile-rank-boosting/">rank boosting</a>.</p>'
+        )
     return "\n".join(parts)
 
 def build_blog(root, write, check_only=False, changed=None):

@@ -6,6 +6,7 @@ on:
       - 'scripts/audit_live_sitemap.py'
       - 'scripts/audit_product_seo.py'
       - 'scripts/report_priority_product_seo.py'
+      - 'scripts/wait_for_production_deploy.py'
       - '.github/workflows/indexing-http-diagnostics.yml'
   workflow_dispatch:
   push:
@@ -17,6 +18,7 @@ on:
       - 'shop/**'
       - 'scripts/audit_live_sitemap.py'
       - 'scripts/report_priority_product_seo.py'
+      - 'scripts/wait_for_production_deploy.py'
       - '.github/workflows/indexing-http-diagnostics.yml'
   schedule:
     - cron: '19 5 * * 1,3'  # Monday and Wednesday; includes Nov 25 and Dec 2
@@ -25,15 +27,15 @@ permissions:
 jobs:
   inspect:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Allow production CDN deployment to complete
+      - name: Wait until production serves the current sitemap
         if: github.event_name == 'push'
-        run: sleep 45
+        run: python3 scripts/wait_for_production_deploy.py
       - name: Validate all listing SEO signals, images and purchase links
         run: python3 scripts/audit_product_seo.py
       - name: Select and verify 24 high-intent PUBG Mobile product pages

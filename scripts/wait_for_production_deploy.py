@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Wait until production serves the sitemap URLs from this checkout.
+
+Catalog publishes can land in GitHub before Cloudflare finishes uploading the
+new static assets and catalog packs. A fixed short sleep is not enough for a
+large inventory, and a premature live audit then reports 404 pages and missing
+related-product inbound links.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+import json
+import sys
+import time
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+HOST = "https://www.digitalracer.store"
+UA = "DigitalRacer-DeployWait/1.0 (public HTTP health check)"
+TIMEOUT = 12
+MAX_WAIT_SECONDS = 12 * 60
+POLL_SECONDS = 15
+
+
+def fetch(url: str) -> tuple[int | None, str]:
+    request = Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+    try:
+        with urlopen(request, timeout=TIMEOUT) as response:
+            return response.status, response.read(200000).decode("utf-8", "replace")
+    except HTTPError as exc:
+        return exc.code, exc.read(2000).decode("utf-8", "replace")
+    except (URLError, TimeoutError, OSError):
+        return None, ""
+
+
+def expected_probe_urls() -> list[str]:
+    sitemap = ET.parse(ROOT / "sitemap.xml")
+    urls = [item.find("{*}loc").text for item in sitemap.findall("{*}url")]
+    manifest = json.loads((ROOT / "p/index.json").read_text(encoding="utf-8"))
+    probes = [HOST + "/sitemap.xml", HOST + "/"]
+    probes.extend(HOST + entry["url"] for entry in manifest[-8:])
+    shop_pages = [url for url in urls if "/shop/" in url][-4:]
+    probes.extend(shop_pages)
+    # Keep order while dropping duplicates.
+    seen = set()
+    ordered = []
+    for url in probes:
+        if url and url not in seen:
+            seen.add(url)
+            ordered.append(url)
+    return ordered
+
+
+def production_ready(local_urls: set[str], probes: list[str]) -> tuple[bool, str]:
+    status, body = fetch(HOST + "/sitemap.xml")
+    if status != 200:
+        return False, f"live sitemap HTTP {status}"
+    missing = [url for url in probes if url.startswith(HOST + "/p/") or "/shop/" in url]
+    live_has_all = all(url in body for url in missing)
+    if not live_has_all:
+        absent = [url for url in missing if url not in body]
+        return False, "live sitemap missing " + ", ".join(absent[:4])
+    for url in probes:
+        code, _ = fetch(url)
+        if code != 200:
+            return False, f"{url} HTTP {code}"
+    # Confirm the live sitemap is at least as large as the checkout sitemap.
+    live_count = body.count("<loc>")
+    if live_count < len(local_urls):
+        return False, f"live sitemap has {live_count} URLs, checkout has {len(local_urls)}"
+    return True, f"live sitemap {live_count} URLs and {len(probes)} probes returned 200"
+
+
+def main() -> None:
+    sitemap = ET.parse(ROOT / "sitemap.xml")
+    local_urls = {item.find("{*}loc").text for item in sitemap.findall("{*}url")}
+    probes = expected_probe_urls()
+    deadline = time.time() + MAX_WAIT_SECONDS
+    last = "not checked"
+    while time.time() < deadline:
+        ready, last = production_ready(local_urls, probes)
+        print(last, flush=True)
+        if ready:
+            print("Production deploy is serving the current sitemap probes.", flush=True)
+            return
+        time.sleep(POLL_SECONDS)
+    raise SystemExit("Production did not serve the current sitemap before the wait expired: " + last)
+
+
+if __name__ == "__main__":
+    main()
