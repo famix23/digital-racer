@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -167,7 +168,7 @@ class InventoryIndex:
         self.descriptions = {}
         self.images = {}
         source_index = source_index or {}
-        image_paths = []
+        image_paths = {}
         for row in rows:
             key = listing_id(row) or normalize_title(str(row.get("title") or ""))
             sid = listing_id(row)
@@ -186,10 +187,10 @@ class InventoryIndex:
                 for value in image_values(row):
                     path = resolve_image(value, ROOT, ROOT)
                     if path:
-                        image_paths.append((path, key))
+                        image_paths.setdefault(path, key)
         if hash_images and image_paths:
             with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-                futures = {pool.submit(sha256_file, path): key for path, key in image_paths}
+                futures = {pool.submit(sha256_file, path): key for path, key in image_paths.items()}
                 for future in as_completed(futures):
                     self.images.setdefault(future.result(), futures[future])
 
@@ -386,6 +387,40 @@ def evidence_record(row):
     return record
 
 
+def discover_candidates(candidates, inventory, source_index=None):
+    """Private, provisional ID/URL dedupe before fetching offer details.
+    This output is never publishable; the existing two full gates still apply.
+    """
+    index = InventoryIndex(inventory, source_index=source_index)
+    seen_ids, seen_urls = set(), set()
+    survivors, rejected = [], []
+    for row in candidates:
+        sid, url = listing_id(row), listing_url(row)
+        reasons = []
+        if not sid or not url:
+            reasons.append("discovery requires supplier listing ID and URL")
+        if not marketplace_ok(row):
+            reasons.append("marketplace is not approved")
+        duplicate = index.match(row)
+        if duplicate:
+            reasons.append(duplicate)
+        if sid.casefold() in seen_ids or normalize_url(url) in seen_urls:
+            reasons.append("duplicate candidate ID or URL")
+        if reasons:
+            rejected.append({"supplier_listing_id": sid, "reasons": sorted(set(reasons))})
+        else:
+            seen_ids.add(sid.casefold())
+            seen_urls.add(normalize_url(url))
+            survivors.append(row)
+    return {
+        "discovery_candidates": survivors,
+        "rejected": rejected,
+        "summary": {"stage": "discovery-only; not publishable",
+                    "candidates": len(candidates), "survivors": len(survivors),
+                    "rejected": len(rejected)},
+    }
+
+
 def screen_batch(
     candidates,
     inventory,
@@ -482,20 +517,22 @@ def screen_batch(
         require_qr = True
         inspections = {}
         if image_jobs:
+            # Identical resolved paths share one inspection within this unchanged
+            # batch. Every occurrence still participates in duplicate and privacy checks.
+            unique_paths = dict.fromkeys(path for _, path in image_jobs)
             with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
                 futures = {
-                    pool.submit(inspect_image, path, require_ocr, require_qr): (item, path)
-                    for item, path in image_jobs
+                    pool.submit(inspect_image, path, require_ocr, require_qr): path
+                    for path in unique_paths
                 }
                 for future in as_completed(futures):
-                    item, path = futures[future]
-                    inspections[(id(item), str(path))] = future.result()
+                    inspections[futures[future]] = future.result()
 
         for item in prepared:
             hashes = []
             flagged = []
             for path in item.get("image_paths") or []:
-                report = inspections[(id(item), str(path))]
+                report = inspections[path]
                 hashes.append(report["sha256"])
                 item["images"].append(
                     {
@@ -575,18 +612,35 @@ def parse_args(argv=None):
     parser.add_argument("--out-dir", default=str(default_out_dir()))
     parser.add_argument("--out-clean", help="Clean apply_reviewed_batch-ready JSON path")
     parser.add_argument("--out-quarantine", help="Quarantine report path")
-    parser.add_argument("--dedupe-only", action="store_true", help="Dedupe before image download")
+    stages = parser.add_mutually_exclusive_group()
+    stages.add_argument("--dedupe-only", action="store_true", help="Full text screening before image download")
+    stages.add_argument("--discovery-only", action="store_true", help="Private provisional ID/URL discovery; no publishable output")
     parser.add_argument("--require-images", action="store_true")
     parser.add_argument("--workers", type=int, default=max(2, min(8, os.cpu_count() or 4)))
     return parser.parse_args(argv)
 
 
 def main(argv=None):
+    started = time.perf_counter()
     args = parse_args(argv)
     batch_path = Path(args.batch)
     inventory = inventory_rows(load_json(Path(args.inventory)))
     candidates = candidate_rows(load_json(batch_path))
     source_index = load_json(Path(args.source_index)) if args.source_index else None
+    if args.discovery_only:
+        if args.out_clean or args.out_quarantine or args.require_images:
+            raise ValueError("Discovery-only does not generate reviewed products or publishable evidence")
+        out_dir = Path(args.out_dir).resolve()
+        if out_dir == ROOT or ROOT in out_dir.parents:
+            raise ValueError("Discovery evidence must stay outside the repository")
+        result = discover_candidates(candidates, inventory, source_index)
+        result["summary"]["elapsed_seconds"] = round(time.perf_counter() - started, 3)
+        # Distinct filename/schema: never overwrite the release gate's clean-batch file.
+        write_json(out_dir / "discovery-candidates.json", {"candidates": result["discovery_candidates"]})
+        write_json(out_dir / "discovery-rejected.json", result["rejected"])
+        write_json(out_dir / "discovery-summary.json", result["summary"])
+        print(json.dumps(result["summary"]))
+        return 0
     result = screen_batch(
         candidates,
         inventory,
@@ -597,6 +651,7 @@ def main(argv=None):
         workers=args.workers,
         require_images=args.require_images or not args.dedupe_only,
     )
+    result["summary"]["elapsed_seconds"] = round(time.perf_counter() - started, 3)
     out_dir = Path(args.out_dir)
     clean_path = Path(args.out_clean) if args.out_clean else out_dir / "clean-batch.json"
     quarantine_path = Path(args.out_quarantine) if args.out_quarantine else out_dir / "quarantine.json"
