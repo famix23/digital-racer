@@ -343,3 +343,33 @@
     if (directory.open) enhance(directory);
   });
 })();
+
+/* Restore the pre-PR-160 desktop product column without changing mobile order.
+   Keep buyer guidance and crawlable links intact; never duplicate content. */
+(function () {
+  "use strict";
+  function restoreDesktopProductColumn() {
+    var layout = document.querySelector(".main-wrapper .product-grid-layout");
+    var left = layout && layout.querySelector(".left-column");
+    var desc = document.getElementById("desc-card-wrapper");
+    if (!left || !desc || desc.parentNode !== layout.parentNode || !window.matchMedia) return;
+    var nodes = [desc, document.getElementById("before-order"), document.getElementById("browse-similar")]
+      .filter(function (node) { return node && node.parentNode === layout.parentNode; });
+    var anchor = document.createComment("Desktop product detail position");
+    desc.parentNode.insertBefore(anchor, desc);
+    var desktop = window.matchMedia("(min-width: 901px)");
+    function apply() {
+      if (desktop.matches) {
+        nodes.forEach(function (node) { left.appendChild(node); });
+      } else {
+        var cursor = anchor;
+        nodes.forEach(function (node) { cursor.parentNode.insertBefore(node, cursor.nextSibling); cursor = node; });
+      }
+    }
+    if (desktop.matches) apply();
+    if (desktop.addEventListener) desktop.addEventListener("change", apply);
+    else if (desktop.addListener) desktop.addListener(apply);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", restoreDesktopProductColumn);
+  else restoreDesktopProductColumn();
+})();
