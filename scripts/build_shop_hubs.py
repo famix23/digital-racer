@@ -209,7 +209,7 @@ def catalog_feature_links(products):
             links.append('<a href="/shop/' + hub + '/#' + feature_id + '">' + esc(label) + '</a>')
     if not links:
         return ""
-    return ('\n      <nav class="catalog-directory-links" aria-label="Browse by featured item">'
+    return ('\n      <nav class="catalog-item-shortcuts" aria-label="Browse by featured item">'
             '<span>Shop by item:</span>' + "".join(links) + '</nav>\n      ')
 
 

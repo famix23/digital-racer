@@ -21,7 +21,17 @@ for(const cls of ["catalog-whatsapp-contact","catalog-directory-links","filter-g
 }
 assert.equal((html.match(/class="filter-btn/g)||[]).length,7,"Retain all 7 working category filters");
 assert.equal((html.match(/class="catalog-directory-links"/g)||[]).length,1);
-assert.equal((html.match(/href="\/shop\/pubg-mobile-[^"]+"/g)||[]).length,6,"Retain all 6 crawlable canonical category links");
+assert.equal((html.match(/href="\/shop\/pubg-mobile-[a-z-]+\/"/g)||[]).length,6,"Retain all 6 crawlable canonical category links");
+// The optional item shortcut navigation is separate from the six category links.
+// Inventory-driven anchor existence and product coverage are checked by test_catalog_recovery.py.
+const itemNav=html.match(/<nav class="catalog-item-shortcuts"[^>]*>([\s\S]*?)<\/nav>/g)||[];
+assert.ok(itemNav.length<=1,"Only one shop-by-item navigation");
+if(itemNav.length){
+  const i=html.indexOf(itemNav[0]);
+  assert.ok(i>indices[2]&&i<indices[3],"Item shortcuts must live in the sidebar");
+  assert.ok(itemNav[0].match(/href="\/shop\/pubg-mobile-[a-z-]+\/#[a-z0-9-]+"/g)?.length,"Item shortcuts must target crawlable category anchors");
+  assert.ok(css.includes(".catalog-item-shortcuts"),"Item shortcuts must share sidebar styling");
+}
 assert.ok(html.includes('id="catalog-filter-open"')&&html.includes('id="catalog-filter-close"')&&html.includes('id="catalog-sidebar-backdrop"'),"Drawer needs open, close and backdrop");
 assert.ok(html.includes('src="/assets/catalog-sidebar.js" defer')&&html.includes('href="/assets/catalog-sidebar.css"'),"Page must load specific lightweight layout assets");
 assert.ok(css.includes("grid-template-columns:minmax(215px,240px) minmax(0,1fr)"),"Desktop must display a left rail beside product cards");
