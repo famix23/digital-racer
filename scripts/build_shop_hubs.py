@@ -20,6 +20,9 @@ FEATURE_GROUPS = {
         ("glacier-m416", "Glacier M416 accounts",
          "Compare the listed M416 Glacier weapon stage and Gun Lab details on each account page.",
          lambda t: "m416" in t and "glacier" in t),
+        ("inferno-helmet", "Inferno Helmet accounts",
+         "These account titles name the Inferno Helmet. Compare the pictured helmet, other stated cosmetics and the account price; the listing is for an account, not a standalone helmet.",
+         lambda t: "inferno helmet" in t),
         ("x-suits", "X-Suit collections",
          "Compare named X-Suits, their stated stages and other listed items.",
          lambda t: "xsuit" in t.replace("-", "").replace(" ", "")),
@@ -48,6 +51,9 @@ FEATURE_GROUPS = {
          lambda t: "ferrari" in t),
     ],
     "pubg-mobile-in-game-items": [
+        ("frostwave-packs", "Frostwave Dance Good Fortune packs",
+         "Compare the exact pack quantity and listed total price. These are crate or lucky-draw offers, not a guarantee of the M416 Glacier skin or another reward.",
+         lambda t: "frostwave" in t),
         ("karambit-cards", "Karambit skin and gift cards",
          "Compare exact Karambit card names, listed prices and transfer requirements.",
          lambda t: "karambit" in t),
@@ -57,6 +63,9 @@ FEATURE_GROUPS = {
         ("taurino-assassino", "Taurino Assassino collectibles",
          "Explore Taurino Assassino variants and inspect the listed rarity or upgrade level.",
          lambda t: "taurino" in t and ("assassino" in t or "assasino" in t)),
+        ("gingy-crunchy", "Gingy Crunchy collectibles",
+         "Check whether the listed Gingy Crunchy offer is for one item, multiple items or a named Prestige or star variant. Compare the listed price and in-game transfer details.",
+         lambda t: "gingy" in t and "crunchy" in t),
         ("brainrot-items", "Brainrot Battle and Royale items",
          "Compare the exact Brainrot Battle or Royale collectible, stated stars, variant and price. Confirm the requested item and gifting eligibility before payment.",
          lambda t: "brainrot" in unicodedata.normalize("NFKC", t).casefold()),
@@ -64,6 +73,9 @@ FEATURE_GROUPS = {
 }
 
 FEATURE_BROWSE = {
+  "inferno-helmet": ["", "Inferno Helmet"],
+  "frostwave-packs": ["", "Frostwave"],
+  "gingy-crunchy": ["", "Gingy Crunchy"],
   "glacier-m416": [
     "/shop/pubg-mobile-accounts/m416-glacier/",
     "M416 Glacier"
@@ -117,6 +129,88 @@ FEATURE_BROWSE = {
     "Brainrot"
   ]
 }
+
+
+# Reviewed buyer-intent entry points: exact current inventory URLs only.
+# If a listing disappears or no longer matches the title/category, fall back
+# to real current examples rather than leaving stale links or cached prices.
+FEATURE_PRIORITY = {
+    "glacier-m416": [
+        "/p/pubg-mobile-listing-high-end-pubg-mobile-account-102-mythics-m416-glacier-max-conqueror/",
+        "/p/pubg-mobile-listing-pgm611-collection-58-s3-western-cap-m416-glacier-lv-6-vampire-set/",
+        "/p/pubg-mobile-listing-rare-ghidorah-set-blood-raven-x-suit-m416-glacier-lv-4-m24-lv-4-s5/",
+        "/p/pubg-mobile-listing-pgm655-m416-joker-lvl7-m416-glacier-lvl6-akm-pirate-lvl6-scar-l-thorn/"
+    ],
+    "inferno-helmet": [
+        "/p/inferno-helmet/",
+        "/p/pubg-mobile-listing-quadra-m416-inferno-helmet-5-x-suits-134-mythics-3-sports-cars-47/",
+        "/p/pubg-mobile-listing-81-mythics-59-collection-28-gun-lab-2-max-guns-blood-raven-galadria-x/",
+        "/p/pubg-mobile-listing-lv83-collection-73-mythic-fashion-v-inferno-helmet-white-commander/"
+    ],
+    "x-suits": [
+        "/p/pubg-mobile-listing-dual-ultimate-mummy-4x-x-suit-dual-sports-car-halloween-bag-7k-uc/",
+        "/p/pubg-mobile-listing-cheapest-drop-car-all-face-hair-beard-inferno-74-collection-6x-x-suit/",
+        "/p/pubg-mobile-listing-69-collection-dravion-x-suit-4-5-max-guns-golden-claw-set-lv-83/",
+        "/p/pubg-mobile-listing-121-mythics-68-collection-38-gun-lab-1-max-gun-phoenixtra-2-x-suit/"
+    ],
+    "frostwave-packs": [
+        "/p/pubg-mobile-100-frostwave-dance-good-fortune-packs-33-07-offer/",
+        "/p/pubg-mobile-10-frostwave-dance-good-fortune-packs-3-86-offer/",
+        "/p/50x-new-glacier-crates-frostwave-dance-crates-chance-to-get-m416/",
+        "/p/1000x-frostwave-dance-good-fortune-pack-box-m416-glacier-box-chance/"
+    ],
+    "karambit-cards": [
+        "/p/karambit-knife-metro-royal/",
+        "/p/pubg-mobile-karambit-blazing-sun-knife-skin-card-21-94-offer/",
+        "/p/pubg-mobile-metro-royale-blazing-sun-karambit-100-00-offer/",
+        "/p/pubg-mobile-listing-pubgm-karambit-card-instant-delivery/"
+    ],
+    "taurino-assassino": [
+        "/p/taurino-assassino/",
+        "/p/new-max-prestige-taurino-assassino-6-stars-47-95-m-s-royal-mode/",
+        "/p/pubg-mobile-prestige-taurino-assassino-max-level-35-00-offer/"
+    ],
+    "gingy-crunchy": [
+        "/p/gingy-crunchy-candragoni/",
+        "/p/pubg-mobile-gingy-crunchy-candragoni-zero-star-5-51-offer/",
+        "/p/gingy-crunchy-chadragoni-prestige-new-brainrot-battle-8-30m-s-dragoni/",
+        "/p/x10-gingy-crunchy-candragoni-royal-mode/"
+    ]
+}
+
+
+def feature_examples(feature_id, found):
+    by_url = {p["url"]: p for p in found}
+    preferred = [by_url[url] for url in FEATURE_PRIORITY.get(feature_id, ()) if url in by_url]
+    used = {p["url"] for p in preferred}
+    return (preferred + [p for p in found if p["url"] not in used])[:4]
+
+
+# Anchor destinations are generated only where matching products exist, so
+# the catalog gets crawlable links without adding competing indexable routes.
+CATALOG_FEATURES = (
+    ("pubg-mobile-accounts", "Account", "glacier-m416", "M416 Glacier accounts"),
+    ("pubg-mobile-accounts", "Account", "inferno-helmet", "Inferno Helmet accounts"),
+    ("pubg-mobile-accounts", "Account", "x-suits", "X-Suit accounts"),
+    ("pubg-mobile-car-cards", "Car Card", "bentley-batur", "Bentley Batur cards"),
+    ("pubg-mobile-car-cards", "Car Card", "ferrari-car-cards", "Ferrari cards"),
+    ("pubg-mobile-in-game-items", "In-Game Items", "frostwave-packs", "Frostwave packs"),
+    ("pubg-mobile-in-game-items", "In-Game Items", "karambit-cards", "Karambit cards"),
+    ("pubg-mobile-in-game-items", "In-Game Items", "taurino-assassino", "Taurino Assassino"),
+    ("pubg-mobile-in-game-items", "In-Game Items", "gingy-crunchy", "Gingy Crunchy"),
+)
+
+
+def catalog_feature_links(products):
+    links = []
+    for hub, category, feature_id, label in CATALOG_FEATURES:
+        predicate = next(group[3] for group in FEATURE_GROUPS[hub] if group[0] == feature_id)
+        if any(p["category"] == category and predicate(p["display_title"].casefold()) for p in products):
+            links.append('<a href="/shop/' + hub + '/#' + feature_id + '">' + esc(label) + '</a>')
+    if not links:
+        return ""
+    return ('\n      <nav class="catalog-directory-links" aria-label="Browse by featured item">'
+            '<span>Shop by item:</span>' + "".join(links) + '</nav>\n      ')
 
 
 def esc(value):
@@ -264,7 +358,7 @@ def build_shop_hubs(root, products, write, check_only=False, changed=None):
                 shortcuts.append('<a href="#' + feature_id + '">' + esc(name) + '</a>')
                 # Price ranges describe exactly the pictured examples, never
                 # a promised minimum or stock status for the whole collection.
-                examples = found[:4]
+                examples = feature_examples(feature_id, found)
                 prices = [p.get("price_num") for p in examples
                           if not p["raw"].get("reference_only") and not p["raw"].get("availability_unverified")]
                 price_note = ""
@@ -272,7 +366,7 @@ def build_shop_hubs(root, products, write, check_only=False, changed=None):
                     low, high = min(prices, key=float), max(prices, key=float)
                     span = "$" + low + ("–$" + high if low != high else "")
                     price_note = " · Pictured listings " + esc(span) + " USD"
-                items = "".join("<li>" + shop_card(p, image_map, "feature") + "</li>" for p in found[:4])
+                items = "".join("<li>" + shop_card(p, image_map, "feature") + "</li>" for p in examples)
                 target, query = FEATURE_BROWSE[feature_id]
                 browse = target or ("/catalog?category=" + quote(hub["category"], safe="") +
                                     "&search=" + quote(query, safe=""))

@@ -192,3 +192,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    from test_catalog_recovery import main as recovery_checks
+    recovery_checks()
