@@ -13,6 +13,9 @@ Pull-request and main-branch checks run `scripts/test_future_import_titles.py` a
 After assembling the outgoing inventory or template changes, run the required generation and release checks from the repository root for the release candidate, rather than for each individual listing. Routine imports follow the Fast Routine Import Checklist in `AGENTS.md`. Local core gates for a routine release candidate:
 
 ```sh
+# Optional if discovery only returned IDs/URLs; output is private and NOT publishable.
+python3 scripts/fast_screen_batch.py --batch /tmp/digitalracer-batch/discovered.json --discovery-only --out-dir /tmp/digitalracer-batch
+# Fetch exact full offer details for survivors before this required text gate.
 python3 scripts/fast_screen_batch.py --batch /tmp/digitalracer-batch/candidates.json --dedupe-only
 python3 scripts/fast_screen_batch.py --batch /tmp/digitalracer-batch/staged.json --image-root /tmp/digitalracer-batch/images --require-images
 DR_INVENTORY_BASE=<published-sha> python3 scripts/test_future_import_titles.py
@@ -22,7 +25,7 @@ DR_INVENTORY_BASE=<published-sha> python3 scripts/test_import_quality.py
 python3 scripts/build_images.py
 python3 scripts/build_seo.py
 python3 scripts/build_seo.py --check
-python3 scripts/test_fast_screen_batch.py
+ # Run screener regression fixture for screener changes or as required by CI; not an additional routine local gate.
 ```
 
 GitHub Actions CI then runs the full storefront, SEO, indexing, mobile, privacy and deterministic rebuild suite on the pull request. Do not locally duplicate that entire CI suite during a routine import unless a core gate or CI failure requires it.
@@ -37,7 +40,7 @@ The CMS dependency is version-pinned with an SRI hash in `admin/index.html`. Upd
 
 ## Efficient routine catalog releases
 
-Follow the Fast Routine Import Checklist in `AGENTS.md`. Use `scripts/fast_screen_batch.py` on the staged private batch: first `--dedupe-only` before image download, then full OCR/QR/privacy screening after images exist. The script writes a private `apply_reviewed_batch`-ready JSON and a quarantine report under `/tmp/digitalracer-fast-screen` by default. Flagged images need quarantine or targeted contact-sheet review; clean images do not need one-by-one manual inspection.
+Follow the Fast Routine Import Checklist in `AGENTS.md`. Use `scripts/fast_screen_batch.py` on the staged private batch: first `--dedupe-only` before image download, then full OCR/QR/privacy screening after images exist. The script writes a private `apply_reviewed_batch`-ready JSON and a quarantine report under `/tmp/digitalracer-fast-screen` by default. Flagged images need quarantine or targeted contact-sheet review; clean images do not need one-by-one manual inspection. Reuse the full screen result for identical staged bytes/baseline/inputs/version/environment at the same prescribed stage; do not OCR the same unchanged batch twice. Summary JSON includes elapsed screening seconds; follow the 30-minute target and record actual stage times as described in AGENTS.md.
 
 Maintain a private source/review and candidate/test-result checkpoint, and resume from the first incomplete or invalidated step. A test mentioned in multiple sections is one obligation per exact candidate and prescribed stage, not multiple manual executions. Reuse only a verified pass with identical relevant inputs, baseline, artifacts, test version and environment. Preserve required CI and fresh live checks. Inspect compact results; retain full logs privately. On failure, resolve the blocker or quarantine invalid products, rerun failed/invalidated checks and hold the affected release until mandatory gates pass.
 
