@@ -36,22 +36,22 @@
 .catalog-container .catalog-sidebar .filter-group .filter-btn.active::after{
   content:"✓";margin-left:10px;font-size:1rem;font-weight:900
 }
-.catalog-container .catalog-sidebar .catalog-directory-links{
+.catalog-container .catalog-sidebar :is(.catalog-directory-links,.catalog-item-shortcuts){
   display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;
   gap:3px;overflow:visible;margin:16px 0 0;padding:13px 0 0;
   border-top:1px solid var(--border);border-bottom:0;scroll-snap-type:none;
 }
-.catalog-container .catalog-sidebar .catalog-directory-links>span{
+.catalog-container .catalog-sidebar :is(.catalog-directory-links,.catalog-item-shortcuts)>span{
   margin:0 0 5px;font-size:.71rem;letter-spacing:.04em;text-transform:uppercase;
   color:var(--muted);white-space:normal
 }
-.catalog-container .catalog-sidebar .catalog-directory-links>a{
+.catalog-container .catalog-sidebar :is(.catalog-directory-links,.catalog-item-shortcuts)>a{
   justify-content:flex-start;min-width:0;width:100%;min-height:37px;padding:7px 9px;
   border:0;border-radius:7px;background:transparent;color:var(--text);
   font-size:.76rem;line-height:1.35;white-space:normal;text-decoration:none;
 }
-.catalog-container .catalog-sidebar .catalog-directory-links>a:hover,
-.catalog-container .catalog-sidebar .catalog-directory-links>a:focus-visible{
+.catalog-container .catalog-sidebar :is(.catalog-directory-links,.catalog-item-shortcuts)>a:hover,
+.catalog-container .catalog-sidebar :is(.catalog-directory-links,.catalog-item-shortcuts)>a:focus-visible{
   color:var(--accent);background:var(--surface2)
 }
 .catalog-container .catalog-sidebar .catalog-safety{
@@ -121,7 +121,7 @@ html[data-dr-theme="light"] .catalog-container .catalog-sidebar .catalog-safety{
   }
   .catalog-container .catalog-sidebar .filter-group{gap:7px}
   .catalog-container .catalog-sidebar .filter-group .filter-btn{min-height:48px;font-size:.86rem}
-  .catalog-container .catalog-sidebar .catalog-directory-links>a{min-height:43px;font-size:.86rem}
+  .catalog-container .catalog-sidebar :is(.catalog-directory-links,.catalog-item-shortcuts)>a{min-height:43px;font-size:.86rem}
   .catalog-container .catalog-sidebar .catalog-whatsapp-contact a{font-size:.86rem}
 }
 @media(max-width:390px){

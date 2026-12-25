@@ -21,6 +21,7 @@ every run. Use `--check` to exit non-zero if any file would change (handy in CI)
 from collections import Counter, defaultdict
 from reseller_descriptions import HASH_FILE, render_source, verify_description
 import html
+import hashlib
 import json
 import os
 import re
@@ -36,9 +37,9 @@ WHATSAPP = "923454342911"
 HOME_TITLE = "PUBG Mobile Accounts, Car Cards & UC | Digital Racer"
 HOME_DESC = ("Browse PUBG Mobile accounts, car cards, UC top-ups, in-game items and "
              "rank boosting. See USD prices and product photos. Buy directly on WhatsApp.")
-CATALOG_TITLE = "PUBG Mobile Item Catalog & USD Prices | Digital Racer"
-CATALOG_DESC = ("Search PUBG Mobile listings by item, model or weapon. Compare Bentley and Ferrari car cards, "
-                "M416 Glacier accounts, UC packs and in-game items by USD price.")
+CATALOG_TITLE = "PUBG Mobile Catalog: Car Cards & Accounts | Digital Racer"
+CATALOG_DESC = ("Compare PUBG Mobile car cards, M416 Glacier and Inferno Helmet accounts, UC top-ups, "
+                "Frostwave packs and Karambit listings. View photos and USD prices.")
 LOGO_PATH = "/images/icons/icon-512.png"
 CATEGORY_LABELS = {"Account": "PUBG Mobile Account", "Car Card": "PUBG Mobile Car Skin Card",
                    "UC Top-Up": "PUBG Mobile UC Top-Up", "In-Game Items": "PUBG Mobile In-Game Item",
@@ -395,7 +396,28 @@ def fit_meta_length(text):
     return text[:155]
 
 
+RECOVERY_SNIPPETS = json.loads(read("content/product-search-recovery.json"))
+
+
+def reviewed_recovery_snippet(p):
+    """Use a reviewed search snippet only while its exact listing source is unchanged."""
+    entry = RECOVERY_SNIPPETS.get(p["url"])
+    if not entry or p["title"] != entry["source_title"]:
+        return None
+    if hashlib.sha256(p["desc_raw"].encode("utf-8")).hexdigest() != entry["source_description_sha256"]:
+        return None
+    return entry
+
+
 def product_meta_base(p):
+    recovery = reviewed_recovery_snippet(p)
+    if recovery:
+        text = (f"{recovery['facts']} Listed price: ${p['price']} USD.")
+        if p["raw"].get("reference_only") is True:
+            text = text.replace("Listed price:", "Last listed price:")
+        safe = _privacy_clean_meta(text)
+        if safe:
+            return fit_meta_length(safe)
     supplied = p["raw"].get("seo_description")
     if isinstance(supplied, str) and supplied.strip():
         cleaned = _privacy_clean_meta(supplied)
@@ -582,6 +604,10 @@ inner = ("\n    " + "\n    ".join(card_html(p, "catalog", eager=i < 2) for i, p 
 s = replace_block(s, "<!-- SEO:GRID:catalog:BEGIN -->", "<!-- SEO:GRID:catalog:END -->", inner, "catalog.html")
 s = re.sub(r'(<p id="catalog-count"[^>]*>).*?(</p>)',
            lambda m: m.group(1) + f"{len(products)} products" + m.group(2), s)
+from build_shop_hubs import catalog_feature_links
+s = replace_block(s, "<!-- SEO:CATALOG_FEATURE_LINKS:BEGIN -->",
+                  "<!-- SEO:CATALOG_FEATURE_LINKS:END -->",
+                  catalog_feature_links(products), "catalog.html")
 write("catalog.html", s)
 
 # ---------------------------------------------------------------- product.html (generic, ?item= links)
@@ -750,6 +776,10 @@ FEATURE_FIRST_TITLE_PILOT = {
 SEO_META_TITLES = {}
 for p in products:
     url = p["url"]
+    recovery = reviewed_recovery_snippet(p)
+    if recovery:
+        SEO_META_TITLES[url] = compose_search_title(p, source=recovery["title"])
+        continue
     pilot = FEATURE_FIRST_TITLE_PILOT.get(url)
     if (pilot and p["raw"].get("seo_title") == pilot[0]
             and re.search(r"\b(?:m416\s+glacier|glacier\s+m416)\b", p["clean_display_title"], re.I)):
