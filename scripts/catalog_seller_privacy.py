@@ -9,9 +9,9 @@ from catalog_seller_directions import seller_directions
 EMAIL = re.compile(r"\b[\w.+-]+(?:@|\s*\[at\]\s*|\s+at\s+)[\w-]+(?:\.|\s*\[dot\]\s*|\s+dot\s+)[a-z]{2,}\b", re.I)
 EXTERNAL_LINK = re.compile(
     r"(?:https?://|www\.|(?:wa\.me|t\.me|discord\.gg|bit\.ly|tinyurl\.com|"
-    r"telegram\.me|instagram\.com|facebook\.com|messenger\.com)/)", re.I
+    r"telegram\.me|instagram\.com|facebook\.com|messenger\.com|join\.skype\.com|signal\.me|line\.me)/|skype:[^\s]+)", re.I
 )
-HANDLE = re.compile(r"(?<![\w@])@[\w][\w.-]{2,}|\b(?:telegram|discord|instagram)[ \t]*(?:username|handle|id|:)[ \t]*@?[\w.-]+", re.I)
+HANDLE = re.compile(r"(?<![\w@])@[\w][\w.-]{2,}|\b(?:telegram|discord|instagram|skype|signal|wechat|whatsapp)[ \t]*(?:(?:username|handle|id)[ \t]*:?|:)[ \t]*@?[\w.-]+", re.I)
 PHONE = re.compile(r"(?<![\w.])(?:\+|00)(?:[\s().\-–]*\d){7,15}(?!\d)", re.I)
 CONTACT_LINE = re.compile(r"\b(?:contact|phone|mobile number|whats\s*app|telegram)\b[^.?!\n]{0,40}?(?:\d[\s\W_]*){7,}", re.I)
 CREDENTIALS = re.compile(r"\b(?:password|recovery email|login credentials)\s*[:=]\s*\S+", re.I)
