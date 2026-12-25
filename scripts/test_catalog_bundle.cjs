@@ -37,10 +37,17 @@ async function test() {
     assets.range = !assets.range;
     const response = await serveCatalogBundle(get(url), assets);
     assert.equal(response.status, 200);
-    assert.deepEqual(Buffer.from(await response.arrayBuffer()), expected);
+    const served = Buffer.from(await response.arrayBuffer());
+    // HTML bundles normalize CRLF across Git checkouts. Binary assets must match byte-for-byte.
+    if (page) {
+      assert.equal(served.toString('utf8').replaceAll('\r\n', '\n'),
+        expected.toString('utf8').replaceAll('\r\n', '\n'), url);
+    } else {
+      assert.deepEqual(served, expected, url);
+    }
     if (page) assert.equal((await serveCatalogBundle(get(url + 'index.html'), assets)).status, 301);
     const head = await serveCatalogBundle(new Request(get(url), {method:'HEAD'}), assets);
-    assert.equal(Number(head.headers.get('Content-Length')), expected.length);
+    assert.equal(Number(head.headers.get('Content-Length')), served.length);
     assert.equal((await head.arrayBuffer()).byteLength, 0);
   }
   console.log('Verified catalog bundle routes:', Object.keys(entries).length);
