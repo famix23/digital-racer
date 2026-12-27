@@ -1046,7 +1046,8 @@ def product_page(p, others):
         s = s.replace("\n        Instant Delivery\n", "\n        Digital Delivery\n")
         if it.get("asset_bundle") is not True:
             s = s.replace("Verified Account", "Account Details" if "account" in p["category"].lower() else "Item Details")
-        s = s.replace('>Instant</span>', '>Digital delivery</span>')
+        if not (it.get("listing_origin") == "original" and it.get("preserve_instant_delivery") is True):
+            s = s.replace('>Instant</span>', '>Digital delivery</span>')
         s = s.replace('<span>SECURE GUARANTEE:</span> All transactions and asset transfers are verified and protected for smooth delivery.',
                       '<span>ORDER DETAILS:</span> Order directly from Digital Racer using Buy Now.')
     if reference_only:
