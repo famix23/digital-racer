@@ -45,7 +45,7 @@
     if (!current || !candidate || !validUrl(candidate.url) ||
         candidate.url === current.url) return -1;
     var sameCategory = candidate.category === current.category;
-    var sameBrand = brandOf(current) && brandOf(current) === brandOf(candidate);
+    var sameBrand = sameCategory && brandOf(current) && brandOf(current) === brandOf(candidate);
     var shared = 0, a = tokens(current.title), b = tokens(candidate.title);
     a.forEach(function (word) { if (b.has(word)) shared++; });
     var currentPrice = Number(current.price), candidatePrice = Number(candidate.price);
