@@ -18,7 +18,7 @@
 <meta property="og:description" content="PUBG Mobile Car Skin Card · $165.50 USD · Order on WhatsApp. PUBG Mobile Bentley vehicle skin card for sale. The listing specifies 1 key/card. Confirm…">
 <meta property="og:url" content="https://www.digitalracer.store/p/bentley-car-key-old-new-single-car-key-details-car-images-in/">
 <meta property="og:image" content="https://www.digitalracer.store/images/uploads/pubg-mobile-bentley-bentley-car-key-old-new-single-car-ke-7906bc5a9f83.jpg">
-<meta property="og:image:alt" content="BENTLEY CAR KEY | OLD &amp; NEW SINGLE CAR KEY | DETAILS &amp; CAR IMAGES IN DESCRIPTION">
+<meta property="og:image:alt" content="Green Bentley convertible in PUBG Mobile showroom preview">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PUBG Mobile Bentley Car Card | 1-Key Gift">
 <meta name="twitter:description" content="PUBG Mobile Car Skin Card · $165.50 USD · Order on WhatsApp. PUBG Mobile Bentley vehicle skin card for sale. The listing specifies 1 key/card. Confirm…">
@@ -320,7 +320,7 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
       
       <div class="image-box" id="prod-img-container">
         <div class="main-nav-btn main-prev" id="main-prev" style="display: none;" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" aria-label="Previous image" onclick="event.stopPropagation(); navigateMainGallery(-1)">&#10094;</div>
-        <img src="/images/uploads/pubg-mobile-bentley-bentley-car-key-old-new-single-car-ke-7906bc5a9f83.jpg" alt="BENTLEY CAR KEY | OLD &amp; NEW SINGLE CAR KEY | DETAILS &amp; CAR IMAGES IN DESCRIPTION" role="button" tabindex="0" aria-label="Enlarge product image" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" id="main-display-img" data-index="0" fetchpriority="high" onclick="openLightbox(this.getAttribute('data-index'))" style="display: block;">
+        <img src="/images/uploads/pubg-mobile-bentley-bentley-car-key-old-new-single-car-ke-7906bc5a9f83.jpg" alt="Green Bentley convertible in PUBG Mobile showroom preview" width="1400" height="787" role="button" tabindex="0" aria-label="Enlarge product image" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" id="main-display-img" data-index="0" fetchpriority="high" onclick="openLightbox(this.getAttribute('data-index'))" style="display: block;">
         <div class="main-nav-btn main-next" id="main-next" style="display: none;" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" aria-label="Next image" onclick="event.stopPropagation(); navigateMainGallery(1)">&#10095;</div>
       </div>
       
@@ -434,14 +434,14 @@ Delivery Process:
     return html;
   }
 
-  window.galleryImages = []; window.currentMainIndex = 0; window.currentLightBoxIndex = 0;
+  window.drCarImageAlts = {"/images/uploads/pubg-mobile-bentley-bentley-car-key-old-new-single-car-ke-7906bc5a9f83.jpg": "Green Bentley convertible in PUBG Mobile showroom preview"}; window.galleryImages = []; window.currentMainIndex = 0; window.currentLightBoxIndex = 0;
 
   window.changeMainImage = function(index) { window.currentMainIndex = parseInt(index); updateMainGalleryUI(); }
   window.navigateMainGallery = function(direction) { if (window.galleryImages.length <= 1) return; window.currentMainIndex = (window.currentMainIndex + direction + window.galleryImages.length) % window.galleryImages.length; updateMainGalleryUI(); }
   window.updateMainGalleryUI = function() {
     const imgEl = document.getElementById('main-display-img');
     imgEl.src = displayImage(window.galleryImages[window.currentMainIndex], 960);
-    imgEl.alt = (document.getElementById('prod-title').textContent || 'Product') + ' — image ' + (window.currentMainIndex + 1);
+    imgEl.alt = window.drCarImageAlts[window.galleryImages[window.currentMainIndex]] || (document.getElementById('prod-title').textContent || 'Product') + ' — image ' + (window.currentMainIndex + 1);
     imgEl.setAttribute('data-index', window.currentMainIndex);
     document.querySelectorAll('.gal-thumb').forEach((el, idx) => { if (idx === window.currentMainIndex) el.classList.add('active'); else el.classList.remove('active'); });
   }
@@ -449,7 +449,7 @@ Delivery Process:
   let galleryReturnFocus = null;
   window.openLightbox = function(index) { if (window.galleryImages.length === 0) return; window.currentLightBoxIndex = parseInt(index); updateLightboxUI(); galleryReturnFocus = document.activeElement; document.getElementById('lightbox').classList.add('show'); document.body.style.overflow = 'hidden'; document.getElementById('lb-close').focus(); }
   window.updateLightboxUI = function() {
-    document.getElementById('lightbox-img').alt = document.getElementById('prod-title').textContent + ' — photo ' + (window.currentLightBoxIndex + 1);
+    document.getElementById('lightbox-img').alt = window.drCarImageAlts[window.galleryImages[window.currentLightBoxIndex]] || document.getElementById('prod-title').textContent + ' — photo ' + (window.currentLightBoxIndex + 1);
     document.getElementById('lightbox-img').src = window.galleryImages[window.currentLightBoxIndex];
     if (window.galleryImages.length > 1) { document.getElementById('lb-prev').style.display = 'block'; document.getElementById('lb-next').style.display = 'block'; } 
     else { document.getElementById('lb-prev').style.display = 'none'; document.getElementById('lb-next').style.display = 'none'; }
@@ -551,14 +551,14 @@ Delivery Process:
 
           if (currentImages.length > 0) {
             mainImgEl.src = displayImage(currentImages[0], 960);
-            mainImgEl.alt = productDisplayTitle(product);
+            mainImgEl.alt = window.drCarImageAlts[currentImages[0]] || productDisplayTitle(product);
             mainImgEl.style.display = 'block';
             
             if (currentImages.length > 1) {
               mainPrevBtn.style.display = 'block';
               mainNextBtn.style.display = 'block';
               galContainer.innerHTML = currentImages.map((img, index) => {
-                const galleryAlt = `${productDisplayTitle(product)} — image ${index + 1}`;
+                const galleryAlt = window.drCarImageAlts[img] || `${productDisplayTitle(product)} — image ${index + 1}`;
                 return `<img src="${escapeHTML(displayImage(img))}" alt="${escapeHTML(galleryAlt)}" role="button" tabindex="0" aria-label="Show ${escapeHTML(galleryAlt)}" class="gal-thumb ${index === 0 ? 'active' : ''}" loading="lazy" decoding="async" onclick="changeMainImage(${index})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();changeMainImage(${index})}">`;
               }).join('');
             } else {

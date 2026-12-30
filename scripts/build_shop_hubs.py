@@ -306,7 +306,7 @@ def build_shop_hubs(root, products, write, check_only=False, changed=None):
         from build_feature_collections import aggregate_offer, collection_navigation
         collection = {
             "@type": "CollectionPage",
-            "name": hub["title"], "url": canonical, "description": hub["description"],
+            "name": hub.get("heading", hub["title"]), "url": canonical, "description": hub["description"],
             "inLanguage": "en",
             "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
@@ -398,7 +398,7 @@ def build_shop_hubs(root, products, write, check_only=False, changed=None):
             "TITLE": esc(hub["seo_title"] + " | Digital Racer"),
             "DESCRIPTION": esc(hub["description"]),
             "CANONICAL": esc(canonical), "SCHEMA": json.dumps(schema, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
-            "CATEGORY": esc(hub["category"]), "HEADING": esc(hub["title"]),
+            "CATEGORY": esc(hub["category"]), "HEADING": esc(hub.get("heading", hub["title"])),
             "INTRO": esc(hub["intro"]), "SECTIONS": sections, "CARDS": cards,
             "FEATURES": features, "FAQ": faq_html,
             "COUNT": str(len(matches)), "DIRECTORY": directory, "HUBLINKS": links,
@@ -432,7 +432,9 @@ def build_shop_hubs(root, products, write, check_only=False, changed=None):
             raw_image = chosen[0]["images"][0]
             social_image = image_map.get(raw_image, {}).get("960", raw_image)
             social_url = social_image if social_image.startswith("https://") else SITE + social_image
+            from car_image_seo import car_image_alt
             social_meta = ('<meta property="og:image" content="' + esc(social_url) + '">\n'
+                           '<meta property="og:image:alt" content="' + esc(car_image_alt(chosen[0], raw_image) or chosen[0]["display_title"]) + '">\n'
                            '<meta name="twitter:card" content="summary_large_image">\n'
                            '<meta name="twitter:image" content="' + esc(social_url) + '">\n')
             page = page.replace('<meta name="theme-color"', social_meta + '<meta name="theme-color"', 1)
