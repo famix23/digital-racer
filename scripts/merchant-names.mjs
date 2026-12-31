@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { gzipSync, gunzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import { useRenderedProduct, omitLongSlugSku } from "./static-product.mjs";
+import { thumbnailTargets } from "./legacy-thumbnails.mjs";
 import entries from "../src/catalog-bundle-index.mjs";
 
 function merchantName(title) {
@@ -114,3 +115,8 @@ for (const number of packs) {
 flushOverflow();
 if (bundled) writeFileSync("src/catalog-bundle-index.mjs", "export default " + JSON.stringify(entries) + ";\n");
 console.log("Static product pages optimized:", changed, "pages,", bundled, "packed copies");
+
+// Recreate the lookup on each deployment so withdrawn and replaced files drop out.
+const targets = thumbnailTargets(catalog, entries);
+writeFileSync("src/legacy-thumbnail-targets.mjs", "export default " + JSON.stringify(targets) + ";\n");
+console.log("Legacy image redirects:", Object.values(targets).reduce((n, [sizes]) => n + sizes.length, 0));

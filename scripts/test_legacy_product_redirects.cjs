@@ -30,6 +30,47 @@ async function main() {
       }
     }
   };
+  const { thumbnailTargets } = await import('../scripts/legacy-thumbnails.mjs');
+  const { default: thumbnails } = await import('../src/legacy-thumbnail-targets.mjs');
+  const { default: packed } = await import('../src/catalog-bundle-index.mjs');
+  const catalog = JSON.parse(fs.readFileSync(path.join(root, 'assets/catalog-index.json'), 'utf8'));
+  const targets = thumbnailTargets(catalog, packed);
+  assert.ok(Object.keys(targets).length > 0);
+  const config = fs.readFileSync(path.join(root, 'wrangler.jsonc'), 'utf8');
+  assert.ok(config.includes('"/images/optimized/*"'));
+  Object.assign(thumbnails, targets);
+  let redirects = 0;
+  for (const [key, [sizes, target]] of Object.entries(targets)) {
+    assert.match(key, /^[a-f0-9]{20}$/);
+    assert.ok(target.startsWith('/images/uploads/'));
+    for (const width of sizes) {
+      const source = canonicalURL('/images/optimized/' + key + '-' + width + '.webp?ref=old');
+      const response = await worker.fetch(new Request(source), env);
+      assert.equal(response.status, 301);
+      assert.equal(response.headers.get('Location'), canonicalURL(target));
+      redirects++;
+    }
+  }
+  const [key, [sizes, dest]] = Object.entries(targets)[0];
+  const src = canonicalURL('/images/optimized/' + key + '-' + sizes[0] + '.webp');
+  const head = await worker.fetch(new Request(src, {method: 'HEAD'}), env);
+  assert.equal(head.status, 301);
+  assert.equal(head.headers.get('Location'), canonicalURL(dest));
+  assert.equal(assetCalls.length, 0);
+  for (const request of [
+    new Request(src, {method: 'POST'}),
+    new Request(src.replace(key, '00000000000000000000')),
+    new Request(src.replace('-' + sizes[0], '-800')),
+    new Request(src + '.html'),
+  ]) {
+    const fallback = await worker.fetch(request, env);
+    assert.equal(fallback.headers.get('Location'), null);
+  }
+  assert.equal(assetCalls.length, 4);
+  assetCalls.length = 0;
+  assert.deepEqual(thumbnailTargets([], {}), {});
+  assert.deepEqual(thumbnailTargets([{thumbnail: dest}], {[decodeURI(dest)]: [0,0,1,1,'0'.repeat(64)]}), {});
+  console.log('Passed: ' + redirects + ' exact legacy thumbnail redirects and safe fallbacks.');
   const get = url => worker.fetch(new Request(url), env);
   const rootURL = 'https://www.digitalracer.store';
   const titles = new Map();
