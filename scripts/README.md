@@ -101,3 +101,16 @@ ambiguous context before approving the exact deletion; preserve game facts and
 official DigitalRacer support. Legacy cleanup can use a deletion-only reviewed
 record for the same canonical URL. All other production changes continue to
 require full source and original image review.
+
+### PUBG Mobile car-card image SEO pilot
+
+Only eligible Car Card listings use the reviewed image labels in
+`scripts/car_image_labels.json`. Existing image and product URLs are immutable
+for this pilot. For a newly approved car-card upload, generate the filename
+using `python3 scripts/seo_image_filename.py --title '<verified title>' --category 'Car Card' --index 1 --source '<reviewed image file>'`
+before saving it, using sanitized public title terms and the content digest,
+not any reseller ID. Keep the original bytes and provenance evidence private;
+record a concise visual description, SHA-256, width and height of each approved
+public image in the label map. Labels must describe the actual image (including
+promotional artwork or collection grids), not unverified item claims. Keep
+shared-image labels generic and never add private contact information.

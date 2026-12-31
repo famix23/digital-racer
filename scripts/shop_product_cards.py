@@ -5,6 +5,7 @@ View/Buy Now/WhatsApp actions used by the main catalog, without a second feed.
 """
 from html import escape
 import re
+from car_image_seo import car_image_alt
 
 
 def esc(value):
@@ -28,7 +29,7 @@ def shop_card(product, image_map, slot, preferred=None):
     }
     cls, image_class = styling[slot]
     if isinstance(image, str) and re.fullmatch(r"/images/(?:uploads|optimized)/[A-Za-z0-9._%/-]+\.(?:webp|png|jpe?g)", image, re.I):
-        photo = (f'<img class="{image_class} prod-img" src="{esc(image)}" alt="{esc(title)}"'
+        photo = (f'<img class="{image_class} prod-img" src="{esc(image)}" alt="{esc(car_image_alt(product, source) or title)}"'
                  ' loading="lazy" decoding="async" width="360" height="225">')
     else:
         photo = '<span class="dr-shop-image-missing">Photo not available</span>'

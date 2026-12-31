@@ -82,7 +82,7 @@ for (const [slug,anchor,label] of collectionPaths) {
     'Feature section needs real product listings: '+anchor);
   for(const url of destinations)assert.ok(manifestLinks.has(url),'Feature points at non-product URL: '+url);
 }
-assert.ok(read('shop/pubg-mobile-car-cards/index.html').includes('<title>PUBG Mobile Bentley Car Skin Cards for Sale | Digital Racer</title>'),
+assert.ok(read('shop/pubg-mobile-car-cards/index.html').includes('<title>PUBG Mobile Car Skins for Sale: Bentley &amp; Ferrari | Digital Racer</title>'),
   'Car card SEO title must match real buying intent without altering product titles');
 assert.ok(home.includes('href="/shop/pubg-mobile-uc-top-ups/">PUBG Mobile UC top-ups</a>'),
   'High-intent UC shoppers must reach canonical UC category');
