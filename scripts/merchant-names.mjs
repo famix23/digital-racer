@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { gzipSync, gunzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
-import { useRenderedProduct } from "./static-product.mjs";
+import { useRenderedProduct, omitLongSlugSku } from "./static-product.mjs";
 import entries from "../src/catalog-bundle-index.mjs";
 
 function merchantName(title) {
@@ -31,7 +31,7 @@ function update(html, url) {
     return updated;
   });
   if (!found) throw Error("Missing Product: " + url);
-  return useRenderedProduct(result);
+  return useRenderedProduct(omitLongSlugSku(result, url));
 }
 
 const catalog = JSON.parse(readFileSync("assets/catalog-index.json", "utf8"));

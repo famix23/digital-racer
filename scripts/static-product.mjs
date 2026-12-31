@@ -21,3 +21,20 @@ export function useRenderedProduct(html) {
     window.galleryImages = renderedPhotos;
   } else ${renderer}`);
 }
+
+
+// Long URL slugs cease to be valid merchant SKUs after 50 characters.
+// Omit that optional field instead of truncating or inventing identifiers.
+// Preserve any genuine SKU that is independent of the URL.
+export function omitLongSlugSku(html, url) {
+  const slug = url.split("/")[2];
+  if (!slug || slug.length <= 50 || !/^[a-z0-9-]+$/.test(slug)) return html;
+  return html.replace(/<script type="application\/ld\+json">([^]*?)<\/script>/g, (script, body) => {
+    const product = JSON.parse(body);
+    if (product["@type"] !== "Product" || product.sku !== slug ||
+        product.url !== "https://www.digitalracer.store" + url) return script;
+    delete product.sku;
+    return '<script type="application/ld+json">\n' +
+      JSON.stringify(product, null, 1).replaceAll("</", "<\\/") + "\n</script>";
+  });
+}
