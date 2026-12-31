@@ -603,7 +603,7 @@ inner = ("\n    " + "\n    ".join(card_html(p, "catalog", eager=i < 2) for i, p 
     '\n    <p style="color: var(--muted);">No products found matching your search.</p>\n    '
 s = replace_block(s, "<!-- SEO:GRID:catalog:BEGIN -->", "<!-- SEO:GRID:catalog:END -->", inner, "catalog.html")
 s = re.sub(r'(<p id="catalog-count"[^>]*>).*?(</p>)',
-           lambda m: m.group(1) + f"{len(products)} products" + m.group(2), s)
+           lambda m: m.group(1) + f"Showing {len(catalog_preview)} of {len(products)} products" + m.group(2), s)
 from build_shop_hubs import catalog_feature_links
 s = replace_block(s, "<!-- SEO:CATALOG_FEATURE_LINKS:BEGIN -->",
                   "<!-- SEO:CATALOG_FEATURE_LINKS:END -->",

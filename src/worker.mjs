@@ -1,4 +1,5 @@
 import { serveCatalogBundle } from "./catalog-bundle.mjs";
+import thumbnailTargets from "./legacy-thumbnail-targets.mjs";
 import { giftRoute } from "./gifting.mjs";
 import { serveFeatureCollection } from "./feature-shopping.mjs";
 export { GiftStore } from "./gifting.mjs";
@@ -44,6 +45,14 @@ export function canonicalProductRoute(title, manifest) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/images/optimized/") &&
+        (request.method === "GET" || request.method === "HEAD")) {
+      const match = /^\/images\/optimized\/([a-f0-9]{20})-(480|960)\.webp$/.exec(url.pathname);
+      const target = match && thumbnailTargets[match[1]];
+      if (target && target[0].includes(Number(match[2]))) {
+        return Response.redirect(CANONICAL_ORIGIN + target[1], 301);
+      }
+    }
     if (url.pathname === '/gift' || url.pathname.startsWith('/gift/') || url.pathname === '/admin/gifting' || url.pathname.startsWith('/admin/gifting/')) {
       return giftRoute(request, env);
     }
