@@ -453,11 +453,11 @@ def display_image(image, size=480):
 
 def sitemap_product_images(images):
     """List the rendered hero image first, retaining existing original image URLs."""
-    originals = [abs_url(image) for image in images[:10]]
+    originals = [abs_url(image) for image in images]
     if not originals:
         return []
     hero = abs_url(display_image(images[0], 960))
-    return list(dict.fromkeys([hero, *originals]))
+    return list(dict.fromkeys([hero, *originals]))[:1000]  # Google image sitemap limit per URL
 
 
 def card_html(p, indent, eager=False):

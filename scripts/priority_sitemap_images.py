@@ -1,10 +1,14 @@
-"""Select already-rendered product images for five priority search landing pages."""
+"""Select already-rendered product images for priority search landing pages."""
 from html.parser import HTMLParser
 import re
 import unicodedata
 from urllib.parse import urlsplit
 
 PRIORITY = {
+    "/shop/pubg-mobile-accounts/": r"account|mythic|glacier|x[ -]?suit|gun[ -]?lab|level",
+    "/shop/pubg-mobile-accounts/pharaoh/": r"pharaoh|pharoah",
+    "/shop/pubg-mobile-accounts/m416-fool/": r"fool",
+    "/shop/pubg-mobile-car-cards/ferrari/": r"ferrari",
     "/shop/pubg-mobile-accounts/m416-glacier/": r"glacier",
     "/shop/pubg-mobile-accounts/x-suits/": r"x[ -]?suits?|blood raven|pharaoh",
     "/shop/pubg-mobile-car-cards/": r"bentley|bentayga|continental gtc|flying spur|batur|ferrari|laferrari|supercar|car skin|car card",
@@ -21,7 +25,7 @@ class VisibleProductImages(HTMLParser):
         self.pattern = re.compile(PRIORITY[route], re.I)
         self.car_hub = route == "/shop/pubg-mobile-car-cards/"
         self.limit = 16 if self.car_hub else 4
-        self.image_class = ("collection-product" if route.startswith("/shop/pubg-mobile-accounts/") else "product-card")
+        self.image_class = ("collection-product" if route.count("/") == 4 else "product-card")
         self.product_link = ""
         self.urls = []
         self.ferrari_urls = set()
@@ -36,7 +40,7 @@ class VisibleProductImages(HTMLParser):
             return
         src = attrs.get("src", "") or ""
         parsed = urlsplit(src)
-        if not re.fullmatch(r"/images/(?:optimized|uploads)/[^/]+\.(?:webp|png|jpe?g)", parsed.path, re.I):
+        if not re.fullmatch(r"/images/(?:optimized|uploads)/[^/]+\.(?:webp|png|jpe?g|avif)", parsed.path, re.I):
             return
         if parsed.netloc or parsed.scheme or parsed.query or parsed.fragment:
             return

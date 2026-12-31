@@ -412,32 +412,22 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
   document.getElementById('search-btn').addEventListener('click', handleSearch);
   document.getElementById('search-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') handleSearch(); });
 
-  // Clean product URLs (/p/<slug>/) are listed in /p/index.json by scripts/build_seo.py.
-  // Items without a pre-rendered page yet fall back to the old product.html?item= link.
-  let productUrls = [];
-  function productUrl(p) {
-    const m = matchingProduct(productUrls, p);
-    return m ? m.url : `/product.html?item=${encodeURIComponent(p.title)}`;
-  }
-  function loadProductUrls() {
-    return fetch('/p/index.json').then(r => r.ok ? r.json() : []).then(d => { productUrls = Array.isArray(d) ? d : []; }).catch(() => {});
-  }
-
-  function formatImagePath(rawPath) { return safeImagePath(rawPath); }
+  // The compact feed already carries canonical URLs and approved display titles.
+  function productUrl(p) { return p.url; }
 
   function createCardHTML(product) {
     const rawImg = product.image || product.thumbnail || product.img || product.photo || product.picture || "";
     const bgImage = displayImage(rawImg);
     const badgeHtml = product.badge ? `<div class="prod-badge">${escapeHTML(product.badge)}</div>` : '';
-    const waMessage = "Hello Digital Racer! I want to buy " + productDisplayTitle(product) + " (listed $" + product.price + " USD). Please confirm availability and delivery. Product: https://www.digitalracer.store" + productUrl(product);
+    const waMessage = "Hello Digital Racer! I want to buy " + product.title + " (listed $" + product.price + " USD). Please confirm availability and delivery. Product: https://www.digitalracer.store" + productUrl(product);
     const waHref = "https://wa.me/923454342911?text=" + encodeURIComponent(waMessage);
     return `
       <div class="dr-product-tile">
       <a href="${productUrl(product)}" class="product-card">
-        <div class="prod-img-wrap">${bgImage ? `<img src="${escapeHTML(bgImage)}" class="prod-img" alt="${escapeHTML(productDisplayTitle(product))}" loading="lazy" decoding="async" onerror="this.style.display='none'">` : '<span style="color: var(--muted); padding: 1rem; display: block;">No image available</span>'} ${badgeHtml}</div>
+        <div class="prod-img-wrap">${bgImage ? `<img src="${escapeHTML(bgImage)}" class="prod-img" alt="${escapeHTML(product.title)}" loading="lazy" decoding="async" onerror="this.style.display='none'">` : '<span style="color: var(--muted); padding: 1rem; display: block;">No image available</span>'} ${badgeHtml}</div>
         <div class="prod-content">
           <div class="prod-category">${escapeHTML(product.category || 'Product')}</div>
-          <div class="prod-title">${escapeHTML(productDisplayTitle(product))}</div>
+          <div class="prod-title">${escapeHTML(product.title)}</div>
           <div class="prod-footer">
             <div class="prod-price">$${escapeHTML(product.price)} USD</div>
             <div class="prod-btn">View</div>
@@ -450,20 +440,22 @@ a, button, select, input { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25)
 
   // Keep the static product cards available immediately. Refresh only after load.
   function refreshHomepageInventory() {
-    Promise.all([fetch('/inventory.json'), loadProductUrls()]).then(([response]) => response)
-    .then(async response => {
-      if (!response.ok) throw new Error(`File Not Found (HTTP ${response.status}).`);
-      const text = await response.text();
-      try { return JSON.parse(text); } 
-      catch (e) { throw new Error(`Data format error.`); }
+    fetch('/assets/catalog-index.json')
+    .then(response => {
+      if (!response.ok) throw new Error('Catalog unavailable');
+      return response.json();
     })
-    .then(data => {
-      const products = Array.isArray(data) ? data : (data.items || data.products || data.inventory || []);
-      const accProducts = products.filter(p => (p.category || '').toLowerCase().includes('account')).slice(-4).reverse();
-      const carProducts = products.filter(p => { const cat = (p.category || '').toLowerCase(); return cat.includes('car') || cat.includes('skin') || cat.includes('card'); }).slice(-4).reverse();
-      const ucProducts = products.filter(p => (p.category || '').toLowerCase().includes('uc')).slice(-4).reverse();
-      const itemProducts = products.filter(p => (p.category || '').toLowerCase().includes('item')).slice(-4).reverse();
-      const boostProducts = products.filter(p => { const cat = (p.category || '').toLowerCase(); return cat.includes('boost') || cat.includes('rank'); }).slice(-4).reverse();
+    .then(products => {
+      if (!Array.isArray(products) || !products.length ||
+          products.some(p => !p || !/^\/p\/[a-z0-9-]+\/$/.test(p.url) || !p.title)) {
+        throw new Error('Incomplete catalog');
+      }
+      // catalog-index.json lists the newest products first.
+      const accProducts = products.filter(p => (p.category || '').toLowerCase().includes('account')).slice(0, 4);
+      const carProducts = products.filter(p => { const cat = (p.category || '').toLowerCase(); return cat.includes('car') || cat.includes('skin') || cat.includes('card'); }).slice(0, 4);
+      const ucProducts = products.filter(p => (p.category || '').toLowerCase().includes('uc')).slice(0, 4);
+      const itemProducts = products.filter(p => (p.category || '').toLowerCase().includes('item')).slice(0, 4);
+      const boostProducts = products.filter(p => { const cat = (p.category || '').toLowerCase(); return cat.includes('boost') || cat.includes('rank'); }).slice(0, 4);
 
       function renderGrid(items, containerId, label) {
         const container = document.getElementById(containerId);
