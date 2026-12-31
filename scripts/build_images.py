@@ -27,7 +27,11 @@ assets = ROOT / "assets"
 assets.mkdir(exist_ok=True)
 text = json.dumps(mapping, ensure_ascii=False, separators=(",", ":"))
 (assets / "image-map.json").write_text(text + "\n", encoding="utf-8")
-(assets / "image-map.js").write_text("window.DR_IMAGES = " + text + ";\n", encoding="utf-8")
+# displayImage() already falls back to the canonical source. Ship only
+# real derivatives to browsers, keeping the full map for build-time consumers.
+overrides = {url: sizes for url, sizes in mapping.items() if any(src != url for src in sizes.values())}
+(assets / "image-map.js").write_text("window.DR_IMAGES = " + json.dumps(
+    overrides, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
 
 optimized = ROOT / "images" / "optimized"
 removed = 0

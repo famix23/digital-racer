@@ -202,11 +202,18 @@ CATALOG_FEATURES = (
 
 
 def catalog_feature_links(products):
+    from build_feature_collections import groups_for, route
+    collections = {config["slug"]: route(config["slug"], 1) for config, _ in groups_for(products)}
+    direct = {"glacier-m416": "m416-glacier", "x-suits": "x-suits", "ferrari-car-cards": "ferrari"}
     links = []
     for hub, category, feature_id, label in CATALOG_FEATURES:
         predicate = next(group[3] for group in FEATURE_GROUPS[hub] if group[0] == feature_id)
         if any(p["category"] == category and predicate(p["display_title"].casefold()) for p in products):
-            links.append('<a href="/shop/' + hub + '/#' + feature_id + '">' + esc(label) + '</a>')
+            target = collections.get(direct.get(feature_id)) or "/shop/" + hub + "/#" + feature_id
+            links.append('<a href="' + esc(target) + '">' + esc(label) + '</a>')
+    for slug, label in (("pharaoh", "Pharaoh accounts"), ("m416-fool", "M416 The Fool accounts")):
+        if slug in collections:
+            links.append('<a href="' + esc(collections[slug]) + '">' + esc(label) + '</a>')
     if not links:
         return ""
     return ('\n      <nav class="catalog-item-shortcuts" aria-label="Browse by featured item">'

@@ -18,6 +18,14 @@ assert.equal(sandbox.safeImagePath('images/a.jpg'), '/images/a.jpg');
 assert.equal(sandbox.safeImagePath('https://example.com/a.jpg'), 'https://example.com/a.jpg');
 const payload = '\"><img src=x onerror=alert(1)><script>alert(2)</script>&';
 assert.ok(!sandbox.escapeHTML(payload).includes('<'));
+// No browser needs a copy of each identity mapping. Keep every image URL stable.
+vm.runInContext(read('assets/image-map.js'), sandbox);
+const sizes = JSON.parse(read('assets/image-map.json'));
+for (const [src, variants] of Object.entries(sizes)) {
+  for (const [size, url] of Object.entries(variants)) assert.equal(sandbox.displayImage(src, size), url);
+  if (Object.values(variants).every(url => url === src)) assert.ok(!sandbox.window.DR_IMAGES[src]);
+}
+assert.ok(!/fetch\('\/(?:inventory|p\/index)\.json'/.test(read('index.html')), 'Homepage must use the card feed');
 const data = JSON.parse(read('inventory.json'));
 const products = Array.isArray(data) ? data : data.items;
 const manifest = JSON.parse(read('p/index.json'));
@@ -72,4 +80,39 @@ for (const item of products.filter(row => row.category === 'Rank Boosting')) {
   assert.ok(page.includes('<span>Delivery</span><span style="color: var(--accent);">Confirm timeframe</span>'),
     'Rank boosting must ask buyers to confirm the fulfilment timeline: ' + url);
 }
+// Run the same packaging transform as Workers against every generated product.
+async function checkDeployment() {
+  const { useRenderedProduct, omitLongSlugSku } = await import('./static-product.mjs');
+  assert.equal(useRenderedProduct(read('product.html')), read('product.html'));
+  for (const { url } of manifest) {
+    const page = read(url.slice(1) + 'index.html');
+    const marked = omitLongSlugSku(page, url);
+    const blocks = source => [...source.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(match => JSON.parse(match[1]));
+    const original = blocks(page);
+    const productData = original.find(x => x['@type'] === 'Product');
+    if (productData.sku === url.split('/')[2] && productData.sku.length > 50) delete productData.sku;
+    assert.deepEqual(blocks(marked), original, url);
+    assert.equal(marked.split('</head>')[1], page.split('</head>')[1], url);
+    assert.equal(omitLongSlugSku(marked, url), marked);
+    const deployed = useRenderedProduct(marked);
+    const row = productsByURL.get(url);
+    if (row.reference_only === true || row.availability_unverified === true) {
+      assert.equal(deployed, marked);
+      continue;
+    }
+    assert.ok(deployed.includes('const productUrlsReady = renderedPhotos.length ? null :'), url);
+    assert.ok(deployed.includes('window.galleryImages = renderedPhotos;'), url);
+    assert.ok(deployed.includes("preset && !urlParams.has('item')"), url);
+    assert.equal(deployed.split('const urlParams =')[0], marked.split('const urlParams =')[0]);
+    assert.equal(useRenderedProduct(deployed), deployed);
+    const photos = [...page.split('<script>window.DR_PRESET =')[0].matchAll(/<img src="([^"]+)"[^>]+class="gal-thumb[ "]/g)].map(m => m[1]);
+    const hero = page.match(/<img src="([^"]+)"[^>]+id="main-display-img"/)[1];
+    const product = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const originals = product.image.map(src => sandbox.escapeHTML(src.replace(/^https:\/\/www\.digitalracer\.store\//, '/')));
+    assert.deepEqual(photos.length ? photos : [hero], originals, url);
+  }
+  console.log('Verified rendered product galleries and packaging for', manifest.length, 'routes.');
+}
+checkDeployment().catch(error => {console.error(error); process.exitCode = 1;});
 console.log(`Passed: ${products.length} distinct product URLs, matching offer prices, indexable pages, injection regressions and inline JavaScript syntax.`);

@@ -7,6 +7,7 @@ from pathlib import Path
 import json
 import re
 
+from build_feature_collections import groups_for, route
 from build_shop_hubs import CATALOG_FEATURES, FEATURE_GROUPS, FEATURE_PRIORITY, catalog_feature_links, feature_examples
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,12 +31,22 @@ def main():
     start, end = "<!-- SEO:CATALOG_FEATURE_LINKS:BEGIN -->", "<!-- SEO:CATALOG_FEATURE_LINKS:END -->"
     assert catalog.count(start) == catalog.count(end) == 1
     assert catalog.split(start, 1)[1].split(end, 1)[0] == catalog_feature_links(products)
-    all_links = re.findall(r'href="(/shop/[^"]+/#[-a-z0-9]+)"', catalog.split(start, 1)[1].split(end, 1)[0])
+    all_links = re.findall(r'href="(/shop/[^"]+)"', catalog.split(start, 1)[1].split(end, 1)[0])
     assert len(set(all_links)) == len(all_links)
+    collections = {c["slug"]: route(c["slug"], 1) for c, _ in groups_for(products)}
+    for slug in ("pharaoh", "m416-fool"):
+        assert (route(slug, 1) in all_links) == (slug in collections)
+    for dest in all_links:
+        if "#" not in dest:
+            target = (ROOT / dest.strip("/") / "index.html").read_text(encoding="utf-8")
+            assert 'rel="canonical" href="https://www.digitalracer.store' + dest + '"' in target
+            assert 'class="product-card collection-product"' in target
+    assert catalog_feature_links([]) == ""
     for hub, category, anchor, _ in CATALOG_FEATURES:
         predicate = next(g[3] for g in FEATURE_GROUPS[hub] if g[0] == anchor)
         found = [p for p in reversed(products) if p["category"] == category and predicate(p["display_title"].casefold())]
-        href = f"/shop/{hub}/#{anchor}"
+        direct = {"glacier-m416": "m416-glacier", "x-suits": "x-suits", "ferrari-car-cards": "ferrari"}
+        href = collections.get(direct.get(anchor)) or f"/shop/{hub}/#{anchor}"
         assert (href in all_links) == bool(found), (href, "stale or missing catalog shortcut")
         if not found:
             continue
