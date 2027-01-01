@@ -196,3 +196,5 @@ if __name__ == "__main__":
     recovery_checks()
     from test_car_image_seo import test as car_image_checks
     car_image_checks()
+    from test_arabic_shop import validate as arabic_checks
+    arabic_checks(ROOT)
