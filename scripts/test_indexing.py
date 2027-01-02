@@ -49,8 +49,15 @@ def require(condition, message):
         raise AssertionError(message)
 
 def main():
-    sitemap = ET.parse(ROOT / "sitemap.xml")
-    urls = [e.find("{*}loc").text for e in sitemap.findall("{*}url")]
+    # Both published sitemaps participate in the same strict URL/link audit.
+    sitemap_names = ("sitemap.xml", "sitemap-ar.xml")
+    robots_text = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    for name in sitemap_names:
+        require("Sitemap: " + HOST + "/" + name in robots_text.splitlines(),
+                f"Sitemap not discoverable from robots.txt: {name}")
+    entries = [entry for name in sitemap_names
+               for entry in ET.parse(ROOT / name).findall("{*}url")]
+    urls = [e.find("{*}loc").text for e in entries]
     require(urls and len(urls) == len(set(urls)), "Empty sitemap or duplicate URL")
     routes = set()
     for full in urls:
@@ -73,7 +80,7 @@ def main():
         "/blog/" + post["slug"] + "/": post.get("modified", post["published"])
         for post in load_posts(ROOT)
     }
-    for entry in sitemap.findall("{*}url"):
+    for entry in entries:
         loc = entry.find("{*}loc").text
         route = urlsplit(loc).path
         lastmod = entry.find("{*}lastmod")
