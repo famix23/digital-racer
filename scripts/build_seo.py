@@ -1182,7 +1182,7 @@ for p in products:
 x.append("</urlset>")
 write("sitemap.xml", "\n".join(x) + "\n")
 
-write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: " + SITE_URL + "/sitemap.xml\n")
+write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: " + SITE_URL + "/sitemap.xml\nSitemap: " + SITE_URL + "/sitemap-ar.xml\n")
 
 # Keep standalone site heads and the publisher authorization in sync, too.
 for rel in ("404.html", "admin/index.html", "about/index.html",

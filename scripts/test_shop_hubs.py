@@ -64,7 +64,11 @@ def main():
         assert offer.get("@type") == "AggregateOffer", (slug, "AggregateOffer")
         assert offer.get("priceCurrency") == "USD" and offer.get("offerCount", 0) > 0, (slug, "offer counts")
         assert "AggregateRating" not in page and '"Review"' not in page, (slug, "no fabricated ratings")
-        assert "Ordering from the USA, UK, Europe, Australia, or New Zealand?" in page, (slug, "international buyers")
+        if slug == "pubg-mobile-car-cards":
+            assert "Ordering from Saudi Arabia, the UAE, Kuwait, Qatar, the USA or elsewhere?" in page, (slug, "primary international markets")
+            assert "final amount, exchange rate and payment fees in your currency before paying" in page, (slug, "international price clarity")
+        else:
+            assert "Ordering from the USA, UK, Europe, Australia, or New Zealand?" in page, (slug, "international buyers")
         faqs = hub.get("faqs") or []
         assert len(faqs) >= 3, (slug, "faq count")
         assert 'class="dr-shop-faq"' in page and "Frequently asked questions" in page, (slug, "visible FAQ")
@@ -196,3 +200,5 @@ if __name__ == "__main__":
     recovery_checks()
     from test_car_image_seo import test as car_image_checks
     car_image_checks()
+    from test_arabic_shop import validate as arabic_checks
+    arabic_checks(ROOT)
