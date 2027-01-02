@@ -110,6 +110,34 @@ async function main() {
       assert.equal(response.headers.get('location'), canonicalURL(route));
     }
   }
+  const spacingCases = [
+    ['WEDDING DRESS • X-SUIT (5-STAR) • M416 FOOL x AKM PULSING (MAX )06/300 MYTHIC FASHION • 43x GUN-LAB • 22x EXTRA MYTHICS • GOLDEN MIDAS TOUCH • 4x MYTHIC LOBBIE',
+     '/p/wedding-dress-x-suit-5-star-m416-fool-x-akm-pulsing-max-06-300-mythic/'],
+    ['Karambit Blazing Sun Card Instant Delivery Just We Need To Add Each Other As A Friend',
+     '/p/karambit-blazing-sun-card-instant-delivery-just-we-need-to-add-each/'],
+  ];
+  for (const [title, route] of spacingCases) {
+    const target = manifest.find(row => row.url === route);
+    if (!target) {
+      // A future withdrawal must not resurrect or redirect the old query.
+      assert.equal(canonicalProductRoute(title, manifest), null);
+      continue;
+    }
+    assert.equal(target.title.trim().replace(/\s+/g, ' '), title);
+    for (const originalRoute of ['/product', '/product.html']) {
+      const response = await get(rootURL + originalRoute + '?item=' + encodeURIComponent(title));
+      assert.equal(response.status, 301);
+      assert.equal(response.headers.get('location'), canonicalURL(route));
+    }
+  }
+  const spaced = [
+    {title: 'Rare  Card', url: '/p/rare-card-one/'},
+    {title: 'Rare   Card', url: '/p/rare-card-two/'},
+  ];
+  assert.equal(canonicalProductRoute('Rare Card', spaced), null, 'Whitespace collisions cannot choose an item');
+  assert.equal(canonicalProductRoute('Rare  Card', spaced), '/p/rare-card-one/', 'Exact match wins');
+  assert.equal(canonicalProductRoute('rare Card', spaced), null, 'Case and spelling are not normalized');
+  assert.equal(canonicalProductRoute('Rare Card', [{title: 'Rare  Card', url: 'https://evil.example'}]), null);
   for (const uri of ['/product', '/product.html?item=Not%20a%20real%20listing', '/catalog']) {
     const response = await get(rootURL + uri);
     assert.equal(response.status, 200, 'Unknown/non-product requests retain asset behavior');

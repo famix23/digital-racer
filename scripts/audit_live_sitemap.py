@@ -70,8 +70,11 @@ def test(url: str) -> tuple[str, int | None, str, str | None, list[str], str]:
     raise AssertionError("Unreachable retry loop")
 
 def main() -> None:
-    sitemap = ET.parse(ROOT / "sitemap.xml")
-    urls = [item.find("{*}loc").text for item in sitemap.findall("{*}url")]
+    urls = []
+    for name in ("sitemap.xml", "sitemap-ar.xml"):
+        path = ROOT / name
+        if name == "sitemap.xml" or path.is_file():
+            urls.extend(item.find("{*}loc").text for item in ET.parse(path).findall("{*}url"))
     if not urls or len(urls) != len(set(urls)):
         raise SystemExit("Sitemap is empty or contains duplicate canonical URLs")
     if any(urlsplit(u).scheme + "://" + urlsplit(u).netloc != HOST for u in urls):

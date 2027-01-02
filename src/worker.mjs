@@ -39,7 +39,15 @@ export function canonicalProductRoute(title, manifest) {
   if (matches.length > 1) return null; // Multiple listings: do not guess which to send buyers to.
   const alias = LEGACY_TITLES.get(title);
   // Avoid stale aliases when the original listing has been removed.
-  return alias && manifest.some(row => row.url === alias) ? alias : null;
+  if (alias && manifest.some(row => row.url === alias)) return alias;
+  // Historical search links may carry collapsed display whitespace. Match
+  // spacing only, never spelling, case, punctuation or a guessed product.
+  // Keep the noindex fallback if more than one listing could match.
+  const normalized = title.trim().replace(/\s+/g, " ");
+  if (!normalized) return null;
+  const spacingMatches = manifest.filter(row => row && typeof row.title === "string" &&
+    row.title.trim().replace(/\s+/g, " ") === normalized && SAFE_PRODUCT_ROUTE.test(row.url));
+  return spacingMatches.length === 1 ? spacingMatches[0].url : null;
 }
 
 export default {
