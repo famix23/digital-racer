@@ -50,6 +50,10 @@ def require(condition, message):
 
 def main():
     sitemap = ET.parse(ROOT / "sitemap.xml")
+    international = ET.parse(ROOT / "sitemap-international.xml")
+    # Validate the combined sitemap population with the same canonical, robots,
+    # existence, duplicate, lastmod and full HTML coverage assertions below.
+    sitemap.getroot().extend(international.getroot().findall("{*}url"))
     urls = [e.find("{*}loc").text for e in sitemap.findall("{*}url")]
     require(urls and len(urls) == len(set(urls)), "Empty sitemap or duplicate URL")
     routes = set()
