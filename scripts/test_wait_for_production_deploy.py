@@ -30,6 +30,7 @@ def test_sitemap_limit_covers_current_checkout():
     assert len(sitemap) > waiter.HTML_FETCH_LIMIT, "sitemap should exceed the HTML probe cap"
     assert len(sitemap) < waiter.SITEMAP_FETCH_LIMIT, "raise SITEMAP_FETCH_LIMIT before the sitemap exceeds 20 MB"
     assert waiter.fetch_limit_for(waiter.HOST + "/sitemap.xml") == waiter.SITEMAP_FETCH_LIMIT
+    assert waiter.fetch_limit_for(waiter.HOST + "/sitemap-ar.xml") == waiter.SITEMAP_FETCH_LIMIT
     assert waiter.fetch_limit_for(waiter.HOST + "/") == waiter.HTML_FETCH_LIMIT
 
 
@@ -53,10 +54,36 @@ def test_fetch_reads_full_sitemap_and_keeps_html_cap():
         assert len(html) == waiter.HTML_FETCH_LIMIT
 
 
+def test_localized_release_does_not_pass_before_sitemap_is_live():
+    host = waiter.HOST
+    main = host + "/sitemap.xml"
+    arabic = host + "/sitemap-ar.xml"
+    route = host + "/ar/shop/pubg-mobile-car-cards/"
+    def xml(url):
+        return "<urlset><url><loc>" + url + "</loc></url></urlset>"
+    responses = {
+        main: (200, xml(host + "/")),
+        host + "/": (200, "home"),
+        host + "/robots.txt": (200, "Sitemap: " + main),
+        arabic: (404, ""),
+        route: (404, ""),
+    }
+    with patch.object(waiter, "fetch", lambda url: responses[url]):
+        assert waiter.production_ready({host + "/"}, [host + "/"])[0]
+        assert not waiter.production_ready({host + "/"}, [host + "/"], {arabic: {route}})[0]
+        responses[host + "/robots.txt"] = (200, "Sitemap: " + main + "\nSitemap: " + arabic)
+        assert not waiter.production_ready({host + "/"}, [host + "/"], {arabic: {route}})[0]
+        responses[arabic] = (200, xml(route))
+        assert not waiter.production_ready({host + "/"}, [host + "/"], {arabic: {route}})[0]
+        responses[route] = (200, "Arabic")
+        assert waiter.production_ready({host + "/"}, [host + "/"], {arabic: {route}})[0]
+
+
 def main():
     test_sitemap_limit_covers_current_checkout()
     test_fetch_reads_full_sitemap_and_keeps_html_cap()
-    print("Passed: production waiter reads the full sitemap and keeps the HTML fetch cap.")
+    test_localized_release_does_not_pass_before_sitemap_is_live()
+    print("Passed: full sitemap fetch, HTML cap and localized deployment gate.")
 
 
 if __name__ == "__main__":

@@ -30,7 +30,7 @@ SITEMAP_FETCH_LIMIT = 20_000_000
 
 
 def fetch_limit_for(url: str) -> int:
-    return SITEMAP_FETCH_LIMIT if url.rstrip("/").endswith("/sitemap.xml") else HTML_FETCH_LIMIT
+    return SITEMAP_FETCH_LIMIT if url.rstrip("/").rsplit("/", 1)[-1] in ("sitemap.xml", "sitemap-ar.xml") else HTML_FETCH_LIMIT
 
 
 def fetch(url: str, limit: int | None = None) -> tuple[int | None, str]:
@@ -43,6 +43,19 @@ def fetch(url: str, limit: int | None = None) -> tuple[int | None, str]:
         return exc.code, exc.read(2000).decode("utf-8", "replace")
     except (URLError, TimeoutError, OSError):
         return None, ""
+
+
+def supplemental_sitemap_urls() -> dict[str, set[str]]:
+    """Only consider localization sitemap files that exist in this checkout."""
+    result = {}
+    for name in ("sitemap-ar.xml",):
+        path = ROOT / name
+        if path.is_file():
+            urls = {item.find("{*}loc").text for item in ET.parse(path).findall("{*}url")}
+            if not urls:
+                raise ValueError(f"Empty supplemental sitemap: {name}")
+            result[HOST + "/" + name] = urls
+    return result
 
 
 def expected_probe_urls() -> list[str]:
@@ -63,7 +76,8 @@ def expected_probe_urls() -> list[str]:
     return ordered
 
 
-def production_ready(local_urls: set[str], probes: list[str]) -> tuple[bool, str]:
+def production_ready(local_urls: set[str], probes: list[str],
+                     supplemental: dict[str, set[str]] | None = None) -> tuple[bool, str]:
     status, body = fetch(HOST + "/sitemap.xml")
     if status != 200:
         return False, f"live sitemap HTTP {status}"
@@ -80,17 +94,42 @@ def production_ready(local_urls: set[str], probes: list[str]) -> tuple[bool, str
     live_count = body.count("<loc>")
     if live_count < len(local_urls):
         return False, f"live sitemap has {live_count} URLs, checkout has {len(local_urls)}"
-    return True, f"live sitemap {live_count} URLs and {len(probes)} probes returned 200"
+    # Main sitemap may remain byte-identical during a localized release. Require
+    # the additional sitemap, its discovery signal, and each localized URL.
+    supplemental = supplemental or {}
+    if supplemental:
+        robots_status, robots = fetch(HOST + "/robots.txt")
+        if robots_status != 200:
+            return False, f"live robots.txt HTTP {robots_status}"
+        advertised = {line.strip() for line in robots.splitlines()}
+        for sitemap_url, expected in supplemental.items():
+            if "Sitemap: " + sitemap_url not in advertised:
+                return False, "live robots.txt missing " + sitemap_url
+            code, xml = fetch(sitemap_url)
+            if code != 200:
+                return False, f"{sitemap_url} HTTP {code}"
+            try:
+                actual = {item.find("{*}loc").text for item in ET.fromstring(xml).findall("{*}url")}
+            except (ET.ParseError, AttributeError):
+                return False, "malformed live supplemental sitemap: " + sitemap_url
+            if not expected.issubset(actual):
+                return False, "live supplemental sitemap missing checkout URLs: " + sitemap_url
+            for url in sorted(expected):
+                code, _ = fetch(url)
+                if code != 200:
+                    return False, f"{url} HTTP {code}"
+    return True, f"live sitemap {live_count} URLs and {len(probes)} probes returned 200; {len(supplemental)} supplemental sitemap(s) verified"
 
 
 def main() -> None:
     sitemap = ET.parse(ROOT / "sitemap.xml")
     local_urls = {item.find("{*}loc").text for item in sitemap.findall("{*}url")}
     probes = expected_probe_urls()
+    supplemental = supplemental_sitemap_urls()
     deadline = time.time() + MAX_WAIT_SECONDS
     last = "not checked"
     while time.time() < deadline:
-        ready, last = production_ready(local_urls, probes)
+        ready, last = production_ready(local_urls, probes, supplemental)
         print(last, flush=True)
         if ready:
             print("Production deploy is serving the current sitemap probes.", flush=True)
