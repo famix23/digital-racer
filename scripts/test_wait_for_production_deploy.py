@@ -79,11 +79,24 @@ def test_localized_release_does_not_pass_before_sitemap_is_live():
         assert waiter.production_ready({host + "/"}, [host + "/"], {arabic: {route}})[0]
 
 
+def test_same_size_stale_main_sitemap_is_not_a_deployment():
+    host = waiter.HOST
+    expected = {host + "/", host + "/p/new-product/"}
+    def response(url):
+        if url == host + "/sitemap.xml":
+            return 200, "<urlset><url><loc>" + host + "/</loc></url><url><loc>" + host + "/p/stale-product/</loc></url></urlset>"
+        return 200, "home"
+    with patch.object(waiter, "fetch", response):
+        ready, message = waiter.production_ready(expected, [host + "/"])
+        assert not ready and "new-product" in message
+
+
 def main():
     test_sitemap_limit_covers_current_checkout()
     test_fetch_reads_full_sitemap_and_keeps_html_cap()
     test_localized_release_does_not_pass_before_sitemap_is_live()
-    print("Passed: full sitemap fetch, HTML cap and localized deployment gate.")
+    test_same_size_stale_main_sitemap_is_not_a_deployment()
+    print("Passed: full sitemap fetch, HTML cap, exact main sitemap membership and localized deployment gate.")
 
 
 if __name__ == "__main__":

@@ -90,10 +90,19 @@ def production_ready(local_urls: set[str], probes: list[str],
         code, _ = fetch(url)
         if code != 200:
             return False, f"{url} HTTP {code}"
-    # Confirm the live sitemap is at least as large as the checkout sitemap.
-    live_count = body.count("<loc>")
-    if live_count < len(local_urls):
-        return False, f"live sitemap has {live_count} URLs, checkout has {len(local_urls)}"
+    # A larger but stale sitemap is not sufficient: require each expected URL.
+    # Permit additional inventory published concurrently on a newer main commit.
+    try:
+        nodes = ET.fromstring(body).findall("{*}url")
+        live_urls = {item.find("{*}loc").text for item in nodes}
+    except (ET.ParseError, AttributeError):
+        return False, "malformed live main sitemap"
+    if len(live_urls) != len(nodes) or None in live_urls:
+        return False, "live main sitemap has duplicate or missing URLs"
+    live_count = len(live_urls)
+    missing_urls = local_urls - live_urls
+    if missing_urls:
+        return False, "live main sitemap missing checkout URLs: " + ", ".join(sorted(missing_urls)[:4])
     # Main sitemap may remain byte-identical during a localized release. Require
     # the additional sitemap, its discovery signal, and each localized URL.
     supplemental = supplemental or {}
