@@ -3,3 +3,4 @@ Allow: /
 Disallow: /admin/
 
 Sitemap: https://www.digitalracer.store/sitemap.xml
+Sitemap: https://www.digitalracer.store/sitemap-international.xml

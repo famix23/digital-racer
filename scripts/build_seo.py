@@ -1182,7 +1182,10 @@ for p in products:
 x.append("</urlset>")
 write("sitemap.xml", "\n".join(x) + "\n")
 
-write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: " + SITE_URL + "/sitemap.xml\n")
+from build_international_shop import build_international_shop
+build_international_shop(products, write)
+
+write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: " + SITE_URL + "/sitemap.xml\nSitemap: " + SITE_URL + "/sitemap-international.xml\n")
 
 # Keep standalone site heads and the publisher authorization in sync, too.
 for rel in ("404.html", "admin/index.html", "about/index.html",
